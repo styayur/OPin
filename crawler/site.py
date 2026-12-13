@@ -599,10 +599,13 @@ field is filled.</p>
 <p>Every source is approved by hand: robots.txt read and recorded, the entry path scoped, the publisher
 identity noted. Adding one is a pull request, not a config toggle.</p>
 <h2>Re-running it</h2>
-<pre><code>python -m crawler crawl          # read the approved sources
-python -m crawler export --site docs   # rewrite this site</code></pre>
+<pre><code>opindex crawl                     # read the approved sources
+opindex export --out docs         # rewrite this site and the feeds
+python tools/check_site.py        # gate the folder before it is committed</code></pre>
 <p class="hint">The dataset, RSS and calendar are projections of the same validated rows, published by
-rename so a failed build leaves the last good snapshot in place.</p>
+rename so a failed build leaves the last good snapshot in place. What was checked before this release,
+and what was not, is recorded in
+<a href="{esc(BRAND.repo_url)}/blob/main/ACCEPTANCE.md">the acceptance log</a>.</p>
 </section>"""
     return body
 
