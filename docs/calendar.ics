@@ -1,0 +1,144 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Open Opportunity Index//openopportunityindex//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Open Opportunity Index deadlines
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:cie-a0f46df45ee1d5f7@openopportunityindex
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Registration closes — 中国电子学会柔性电子分会关于举办
+ 第九届“生物、有机与纳米电子学”（ISBONE 2026）国际
+ 讨会会议的通知
+DESCRIPTION:https://www.cie.org.cn/list_43/17080.html Source grade A\; fee stated as
+  unknown.
+URL:https://www.cie.org.cn/list_43/17080.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chinawriter-16b9d53142c153cf@openopportunityindex
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Submissions close — 第二届“你好青春·华语大学生诗歌大
+ 赛”征稿启事
+DESCRIPTION:https://www.chinawriter.com.cn/n1/2026/0821/c403988-40783999.html Source
+  grade B\; fee stated as unknown. The source states this date only coars
+ ely.
+URL:https://www.chinawriter.com.cn/n1/2026/0821/c403988-40783999.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cie-b94d031bb7005574@openopportunityindex
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Submissions close — 第二十一届高校电子信息学院院长（
+ 主任）年会暨第四届高校电子信息学科建设大会教育
+ 文通知
+DESCRIPTION:https://www.cie.org.cn/list_43/17105.html Source grade A\; fee stated as
+  unknown.
+URL:https://www.cie.org.cn/list_43/17105.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cie-357d82a4ef642be4@openopportunityindex
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270507
+DTEND;VALUE=DATE:20270508
+SUMMARY:Registration closes — 中国电子学会关于开展2027全国优质
+ 普作品征集、遴选、推荐工作的通知
+DESCRIPTION:https://www.cie.org.cn/list_43/17086.html Source grade A\; fee stated as
+  unknown.
+URL:https://www.cie.org.cn/list_43/17086.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chinawriter-fd015bcbf4ebe6f9@openopportunityindex
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20261202
+SUMMARY:Submissions close — 国家广播电视总局 中国作家协会关于
+ 展“剧美中国”优秀剧本征集推荐活动的通知
+DESCRIPTION:https://www.chinawriter.com.cn/n1/2026/0410/c403988-40698949.html Source
+  grade B\; fee stated as unknown. The source states this date only coars
+ ely.
+URL:https://www.chinawriter.com.cn/n1/2026/0410/c403988-40698949.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chinawriter-c62b9e2d482963e4@openopportunityindex
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20261125
+DTEND;VALUE=DATE:20261126
+SUMMARY:Submissions close — 2026年赣州“新实力”文学提升计划暨 
+ 《今朝》改稿系列活动征稿公告
+DESCRIPTION:https://www.chinawriter.com.cn/n1/2026/1113/c403988-40833532.html Source
+  grade B\; fee stated as unknown.
+URL:https://www.chinawriter.com.cn/n1/2026/1113/c403988-40833532.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chinawriter-f0dcf0f1262e9c49@openopportunityindex
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20261011
+DTEND;VALUE=DATE:20261012
+SUMMARY:Submissions close — 第三届漓江文学奖全球征稿正式启动
+DESCRIPTION:https://www.chinawriter.com.cn/n1/2026/0630/c403988-40750801.html Source
+  grade B\; fee stated as unknown.
+URL:https://www.chinawriter.com.cn/n1/2026/0630/c403988-40750801.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chinawriter-1846b59286acd17d@openopportunityindex
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20261008
+DTEND;VALUE=DATE:20261009
+SUMMARY:Submissions close — 第九届“贵州大曲杯·记忆里的味道”
+ 全国征文大赛启事
+DESCRIPTION:https://www.chinawriter.com.cn/n1/2026/0520/c403988-40723802.html Source
+  grade C\; fee stated as unknown.
+URL:https://www.chinawriter.com.cn/n1/2026/0520/c403988-40723802.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bjp-astro-a624332918c2c4ba@openopportunityindex
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260930
+DTEND;VALUE=DATE:20261001
+SUMMARY:Submissions close — “‘一带一路’的星空”特别展示单
+ 征稿即将结束-北京天文馆
+DESCRIPTION:https://www.bjp.org.cn/kphd/sy/4028c136a0cfe3f301a0d276fa47000a.shtml So
+ urce grade B\; fee stated as unknown.
+URL:https://www.bjp.org.cn/kphd/sy/4028c136a0cfe3f301a0d276fa47000a.shtml
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chinawriter-25ee9ef0d8ba50cd@openopportunityindex
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260615
+DTEND;VALUE=DATE:20260616
+SUMMARY:Submissions close — 全国石油职工诗歌创作大赛征稿启事
+DESCRIPTION:https://www.chinawriter.com.cn/n1/2026/0416/c403988-40702628.html Source
+  grade B\; fee stated as unknown.
+URL:https://www.chinawriter.com.cn/n1/2026/0416/c403988-40702628.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:drivendata-78ec621c09c24c38@openopportunityindex
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20240501
+DTEND;VALUE=DATE:20240502
+SUMMARY:Submissions close — Pose Bowl: Spacecraft Detection and Pose Estimatio
+ n Challenge
+DESCRIPTION:https://www.drivendata.org/competitions/group/competition-nasa-spacecraf
+ t Source grade A\; fee stated as unknown. The source states this date on
+ ly coarsely.
+URL:https://www.drivendata.org/competitions/group/competition-nasa-spacecraf
+ t
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

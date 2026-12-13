@@ -1,0 +1,100 @@
+{
+  "dataset": "openopportunityindex",
+  "schema_version": 1,
+  "generated_at": "2026-12-13T14:40:41Z",
+  "last_run": {
+    "id": 14,
+    "started_at": "2026-12-13T13:56:56Z",
+    "finished_at": "2026-12-13T13:57:12Z",
+    "mode": "offline",
+    "sources": "mlh,cie,drivendata,pku-iie,chinawriter,datafountain,bjp-astro",
+    "discovered": 139,
+    "inserted": 0,
+    "updated": 0,
+    "unchanged": 136,
+    "rejected": 3,
+    "requests": 0,
+    "bytes_read": 0,
+    "egress_mode": "offline",
+    "status": "ok",
+    "notes": ""
+  },
+  "counts": {
+    "publishable": 113,
+    "open_or_upcoming": 4,
+    "with_stated_deadline": 11,
+    "sources": 6,
+    "quarantined": 24
+  },
+  "sources": [
+    {
+      "id": "bjp-astro",
+      "health": "fresh",
+      "grade": "B",
+      "review_status": "approved",
+      "last_run_at": "2026-12-13T13:57:12+00:00",
+      "consecutive_failures": 0,
+      "last_error": null
+    },
+    {
+      "id": "chinawriter",
+      "health": "fresh",
+      "grade": "B",
+      "review_status": "approved",
+      "last_run_at": "2026-12-13T13:57:09+00:00",
+      "consecutive_failures": 0,
+      "last_error": null
+    },
+    {
+      "id": "cie",
+      "health": "fresh",
+      "grade": "A",
+      "review_status": "approved",
+      "last_run_at": "2026-12-13T13:57:01+00:00",
+      "consecutive_failures": 0,
+      "last_error": null
+    },
+    {
+      "id": "datafountain",
+      "health": "fresh",
+      "grade": "B",
+      "review_status": "approved",
+      "last_run_at": "2026-12-13T13:57:12+00:00",
+      "consecutive_failures": 0,
+      "last_error": null
+    },
+    {
+      "id": "drivendata",
+      "health": "fresh",
+      "grade": "A",
+      "review_status": "approved",
+      "last_run_at": "2026-12-13T13:57:05+00:00",
+      "consecutive_failures": 0,
+      "last_error": null
+    },
+    {
+      "id": "mlh",
+      "health": "fresh",
+      "grade": "A",
+      "review_status": "approved",
+      "last_run_at": "2026-12-13T13:56:59+00:00",
+      "consecutive_failures": 0,
+      "last_error": null
+    },
+    {
+      "id": "pku-iie",
+      "health": "fresh",
+      "grade": "B",
+      "review_status": "approved",
+      "last_run_at": "2026-12-13T13:57:08+00:00",
+      "consecutive_failures": 0,
+      "last_error": null
+    }
+  ],
+  "known_limits": [
+    "102 publishable records state no deadline; they stay undated rather than receiving an invented cutoff.",
+    "GitHub Pages cannot send the security headers this project documents; the portal ships them as <meta> tags where the platform honours them, and frame protection relies on the origin's own policy.",
+    "Egress protection is host allowlisting plus TLS plus a resolver check; on this development machine a fake-IP tunnel narrows the IP-range defence, which is declared in sources/egress.json.",
+    "Six source families are covered. Sites that need JavaScript to list their notices are marked unsupported rather than scraped around."
+  ]
+}
