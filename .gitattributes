@@ -1,6 +1,11 @@
 # The repository stores LF; Windows checkouts must not rewrite Python or JSON into CRLF.
 * text=auto eol=lf
 
+# RFC 5545 requires CRLF in an iCalendar stream, and RFC 822-style dates in the RSS
+# feed must not be rewritten either. Git must leave these byte-exact in both directions.
+*.ics -text
+*.xml -text
+
 *.png binary
 *.jpg binary
 *.ico binary

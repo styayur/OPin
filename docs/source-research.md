@@ -1,8 +1,11 @@
 # Source Research — candidate public sources
 
 Method: direct HTTP with stdlib `urllib` (httpx/`.venv` not yet installed), UA
-`OpportunityIndexBot/0.1 (+https://github.com/styayur/opportunity-index)`, >=1.15s per host,
+`OpportunityIndexBot/0.1 (+https://github.com/styayur/OPin)`, >=1.15s per host,
 no proxies, no CAPTCHA/login bypass. 42 requests total. Verified 2026-12-13.
+
+The shipped client sends a different, descriptive UA — see `crawler/brand.py` — because
+this research pass happened before the collector existed.
 
 ## Summary
 
