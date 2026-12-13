@@ -1,11 +1,11 @@
 {
   "dataset": "openopportunityindex",
   "schema_version": 1,
-  "generated_at": "2026-12-13T14:40:41Z",
+  "generated_at": "2026-12-13T14:52:18Z",
   "last_run": {
-    "id": 14,
-    "started_at": "2026-12-13T13:56:56Z",
-    "finished_at": "2026-12-13T13:57:12Z",
+    "id": 15,
+    "started_at": "2026-12-13T14:47:25Z",
+    "finished_at": "2026-12-13T14:47:42Z",
     "mode": "offline",
     "sources": "mlh,cie,drivendata,pku-iie,chinawriter,datafountain,bjp-astro",
     "discovered": 139,
@@ -32,7 +32,7 @@
       "health": "fresh",
       "grade": "B",
       "review_status": "approved",
-      "last_run_at": "2026-12-13T13:57:12+00:00",
+      "last_run_at": "2026-12-13T14:47:42+00:00",
       "consecutive_failures": 0,
       "last_error": null
     },
@@ -41,7 +41,7 @@
       "health": "fresh",
       "grade": "B",
       "review_status": "approved",
-      "last_run_at": "2026-12-13T13:57:09+00:00",
+      "last_run_at": "2026-12-13T14:47:39+00:00",
       "consecutive_failures": 0,
       "last_error": null
     },
@@ -50,7 +50,7 @@
       "health": "fresh",
       "grade": "A",
       "review_status": "approved",
-      "last_run_at": "2026-12-13T13:57:01+00:00",
+      "last_run_at": "2026-12-13T14:47:29+00:00",
       "consecutive_failures": 0,
       "last_error": null
     },
@@ -59,7 +59,7 @@
       "health": "fresh",
       "grade": "B",
       "review_status": "approved",
-      "last_run_at": "2026-12-13T13:57:12+00:00",
+      "last_run_at": "2026-12-13T14:47:42+00:00",
       "consecutive_failures": 0,
       "last_error": null
     },
@@ -68,7 +68,7 @@
       "health": "fresh",
       "grade": "A",
       "review_status": "approved",
-      "last_run_at": "2026-12-13T13:57:05+00:00",
+      "last_run_at": "2026-12-13T14:47:34+00:00",
       "consecutive_failures": 0,
       "last_error": null
     },
@@ -77,7 +77,7 @@
       "health": "fresh",
       "grade": "A",
       "review_status": "approved",
-      "last_run_at": "2026-12-13T13:56:59+00:00",
+      "last_run_at": "2026-12-13T14:47:28+00:00",
       "consecutive_failures": 0,
       "last_error": null
     },
@@ -86,7 +86,7 @@
       "health": "fresh",
       "grade": "B",
       "review_status": "approved",
-      "last_run_at": "2026-12-13T13:57:08+00:00",
+      "last_run_at": "2026-12-13T14:47:37+00:00",
       "consecutive_failures": 0,
       "last_error": null
     }
