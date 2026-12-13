@@ -3,7 +3,61 @@
 All dates are the date the work landed. Format follows Keep a Changelog; the project follows
 semantic versioning.
 
-## Unreleased
+## v0.1.0 “Genesis” — 2026-12-13
+
+First runnable release: seven approved sources, 137 records collected, 113 published, 24 held back by
+the gate, a 132-page static portal and three open feeds.
+
+### Phase 5 — open feeds and atomic publication
+
+- `crawler/publish.py`: JSON dataset (the stored record verbatim), RSS 2.0 with `opind:` extension
+  elements, ICS with RFC 5545 folding, all-day events, stable `UID:<record id>` so a re-publish
+  updates a subscriber's entry instead of stacking duplicates, and `status.json` with the last run,
+  per-source health and the declared known limits. Every writer goes through `write_atomic`, which
+  writes a sibling temp file and `os.replace`s it, so a crash leaves the previous artefact intact.
+- Records with no stated date are absent from the calendar rather than given an invented one.
+- Fixes: `xml_text` escaped nothing beyond the five XML entities and left control characters that make
+  an XML parser choke; `public_dict` re-emitted date-only values as midnight datetimes, which broke
+  the round trip through the model's own precision check.
+
+### Phase 4 — static portal
+
+- `crawler/site.py` renders index, open, categories, per-category, per-source, method and one detail
+  page per record (132 pages for 113 records) with every value escaped; `crawler/static/` holds the
+  native CSS and a ~40-line filter script that only hides cards already in the DOM.
+- Each detail page shows the field table, the quoted evidence behind it (excerpt, URL, observed time,
+  extraction method), the risk flags a reader should weigh, and any alternate origins.
+- Links are relative and derived from each page's own output path, so the site works from a filesystem
+  checkout and from `https://styayur.github.io/OPin/` alike. Stale pages from an earlier export are
+  pruned only after the whole new portal has rendered successfully.
+- `tools/check_site.py` verifies the committed artefact: feeds parse, front-page counts match the
+  dataset, no third-party script/asset/image reference, CSP meta present, ICS uses CRLF and unique UIDs.
+
+### Phase 3 — grading, risk detection, deduplication, publication gate
+
+- `crawler/verification/`: `grading.grade_for` (source grade downgraded by unresolved evidence gaps),
+  `risks.detect_risks` warnings (`deadline_passed`, `conflicting_fee_statement`, `body_thin`,
+  `conflicting_deadlines`, …) with a `BLOCKING` subset, and `grading.decide` returning the publishable
+  verdict plus machine-readable reasons.
+- `crawler/verification/dedup.py`: title-normalisation key plus date proximity and organiser overlap
+  decide a cross-source duplicate; the merge keeps one canonical record and attaches the other as an
+  alternate (capped, deduplicated by URL).
+- 24 records are held back by the gate with recorded reasons — course previews and duty rosters from a
+  university channel, and undated notices that would read as actionable but are not.
+
+### Phase 2 — adapters and the collection pipeline
+
+- `crawler/adapters/`: `md_table`, `html_list`, `html_cards`, `html_channel` — all configuration-driven
+  from `adapter_config`; no adapter creates an HTTP client.
+- `crawler/pipeline.py`: per-source client so one site cannot exhaust another's request budget,
+  conditional GET against stored ETag/Last-Modified, content-hash short-circuit, same-day reuse of the
+  snapshot already on disk, fixtures for offline replay, and the build → verify → write sequence that
+  quarantines or releases each record inside a transaction.
+- Fixes found while running against live sites: a card grid's `row_selector` matched the anchor itself
+  so zero rows were read; flattening a detail body onto one line merged `主办单位:X` into the following
+  sentence and produced an invented organiser; a `.md` URL that answered with HTML was mined as
+  markdown and yielded the page's own markup as the summary; `报名` on the line above disqualified a
+  `作品截稿日期` deadline below it; a listing-only record was published with a fabricated status.
 
 ### Phase 1 — foundation
 
@@ -39,9 +93,9 @@ semantic versioning.
 - `opindex` CLI (`crawler/cli.py`, `crawler/__main__.py`): `init`, `status`, `sources list|check`,
   `net probe`, `validate` — non-interactive, `--json` where it helps, with stable exit codes
   0/1/2/3/4. `net probe` accepts only registered source ids, never an arbitrary URL.
-- Offline test suite: 243 tests across model, extraction, storage, source governance, CLI behaviour
-  and the whole security surface, with a recording transport that fails the suite if a blocked host
-  ever reaches a socket.
+- Offline test suite at the end of Phase 1: 243 tests across model, extraction, storage, source
+  governance, CLI behaviour and the whole security surface, with a recording transport that fails the
+  suite if a blocked host ever reaches a socket. The suite now stands at 273 tests, still offline.
 - Fixes found by those tests: redirects were not being followed from the re-validated hop; quarantine
   release did not restore the previous visibility; a deadline moved earlier was logged as an
   extension; `localhost` and other non-public hostnames were accepted by the URL guard; off-site links
@@ -53,11 +107,8 @@ semantic versioning.
 
 ### Planned
 
-- Phase 2: adapters (`md_table`, `html_list`, `html_cards`, `html_channel`) and offline fixtures.
-- Phase 3: grading, risk detection, deduplication, change tracking, publication gate.
-- Phase 4: static portal.
-- Phase 5: JSON/RSS/ICS feeds and atomic publication.
-- Phase 6: security regression suite, quality benchmark, performance runs, CI, acceptance matrix.
+- Phase 6: quality benchmark beyond the current sample, scheduled collection in CI, and an acceptance
+  matrix re-run against the published site.
 
 ## v0.0.0 — 2026-12-13
 

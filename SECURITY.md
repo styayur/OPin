@@ -1,8 +1,9 @@
 # Security policy
 
-Scope: the collector (`crawler/`) and the static portal (`web/`). This document states what is
-**enforced in code**, what is **declared configuration**, and what remains **unproven** — including
-the one place where this workstation's network forces a narrower claim than the design intends.
+Scope: the collector (`crawler/`) and the static portal it publishes (`crawler/site.py` → `docs/`).
+This document states what is **enforced in code**, what is **declared configuration**, and what remains
+**unproven** — including the one place where this workstation's network forces a narrower claim than
+the design intends.
 
 Contact: `opportunity-index@proton.me`. Please do not open a public issue for a live vulnerability.
 
@@ -28,7 +29,7 @@ Contact: `opportunity-index@proton.me`. Please do not open a public issue for a 
 | No new domains at run time | `crawler/security/urls.py::resolve_href` | Off-site links are dropped. Adding a host is a registry edit with a review record |
 | Registry gate | `crawler/models/source.py` | `enabled: true` is rejected unless the review is `approved`, dated, named, and carries a robots decision |
 | No shell, no eval, no raw HTML | portal build | Fetched text is treated as data; templates escape; only `https` links become clickable, with `rel="noopener noreferrer external"` |
-| No third-party assets | `web/` | No remote fonts, images, analytics, ad scripts or trackers |
+| No third-party assets | `crawler/static/`, `docs/` | No remote fonts, images, analytics, ad scripts or trackers |
 
 ## 2. Declared configuration (a deliberate narrowing)
 

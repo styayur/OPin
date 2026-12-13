@@ -1,0 +1,62 @@
+name: ci
+
+# Third-party actions are pinned to immutable commit SHAs, each resolved from the
+# release tag it stands for (gh api repos/<owner>/<repo>/git/ref/tags/<tag>):
+#   actions/checkout      v7.0.1 -> 3d3c42e5aac5ba805825da76410c181273ba90b1
+#   actions/setup-python  v7.1.0 -> 6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+          python -m pip check
+      - name: lint
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: tests
+        run: python -m pytest -q
+
+  # The portal under docs/ is a build artefact that GitHub Pages serves directly, so
+  # CI checks the artefact readers get rather than rebuilding it from page snapshots
+  # that stay out of the repository.
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: install
+        run: python -m pip install -e .
+      - name: registry policy gate
+        run: python -m crawler.cli validate --registry-only
+      - name: published site gate
+        run: python tools/check_site.py
