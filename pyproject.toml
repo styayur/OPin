@@ -56,3 +56,6 @@ ignore = ["S101"]
 # Ambiguous-unicode warnings assume English prose. This project matches Chinese
 # notices, so full-width punctuation inside strings and docstrings is the point.
 "crawler/**" = ["RUF001", "RUF002"]
+# The page templates are HTML; a tag that runs past column 100 is more readable
+# than the same markup chopped across four lines.
+"crawler/site.py" = ["E501"]

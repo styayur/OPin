@@ -1,0 +1,74 @@
+:root {
+  --bg: #fbfbf9;
+  --fg: #1a1a1a;
+  --muted: #5c5c57;
+  --line: #dfdfd8;
+  --accent: #1a4f7a;
+  --warn: #8a5000;
+  --ok: #175d3a;
+  --card: #ffffff;
+  --max: 68rem;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.55 "Iowan Old Style", "Palatino Linotype", "Source Han Serif SC", serif;
+}
+a { color: var(--accent); }
+.skip {
+  position: absolute; left: -9999px; top: 0; background: var(--fg); color: #fff; padding: 0.5rem 1rem;
+}
+.skip:focus { left: 0.5rem; top: 0.5rem; z-index: 10; }
+header.site, footer.site, main { max-width: var(--max); margin: 0 auto; padding: 1rem 1.25rem; }
+header.site { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: baseline;
+  border-bottom: 1px solid var(--line); }
+.brand .tag { display: block; color: var(--muted); font-size: 0.85rem; }
+header.site nav a { margin-right: 0.85rem; text-decoration: none; border-bottom: 2px solid transparent; }
+header.site nav a[aria-current="page"] { border-bottom-color: var(--accent); }
+main section, article.detail { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1.25rem; }
+h1 { font-size: 1.6rem; margin: 0.2rem 0 0.6rem; }
+h2 { font-size: 1.15rem; margin: 1.6rem 0 0.5rem; }
+.lead { color: var(--muted); }
+.tools { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0.75rem 0; }
+.tools label { font-size: 0.85rem; color: var(--muted); display: flex; flex-direction: column; gap: 0.2rem; }
+input, select { font: inherit; padding: 0.4rem; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+.count { color: var(--muted); font-size: 0.85rem; }
+.card { border: 1px solid var(--line); border-radius: 6px; padding: 0.9rem 1rem; margin-bottom: 0.9rem; background: #fff; }
+.card h3 { margin: 0 0 0.35rem; font-size: 1.08rem; line-height: 1.35; }
+.card h3 a { text-decoration: none; }
+.card h3 a:hover, .card h3 a:focus { text-decoration: underline; }
+.meta { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: baseline; margin: 0 0 0.3rem; font-size: 0.85rem; color: var(--muted); }
+.sub { font-size: 0.85rem; color: var(--muted); margin: 0 0 0.4rem; }
+.sum { margin: 0 0 0.5rem; }
+.badge { padding: 0.1rem 0.45rem; border-radius: 999px; font-size: 0.75rem; border: 1px solid var(--line); }
+.badge-open { color: var(--ok); border-color: var(--ok); }
+.badge-upcoming { color: var(--accent); border-color: var(--accent); }
+.badge-closed { color: var(--muted); }
+.badge-cancelled, .badge-unknown { color: var(--warn); border-color: var(--warn); }
+.grade { font-variant-numeric: tabular-nums; }
+.chip { display: inline-block; font-size: 0.75rem; border: 1px solid var(--line); border-radius: 4px;
+  padding: 0.05rem 0.35rem; margin-right: 0.25rem; color: var(--muted); background: #f5f5f1; }
+.warn { color: var(--warn); font-size: 0.85rem; margin: 0.4rem 0 0; }
+.empty { color: var(--muted); }
+.crumbs { font-size: 0.85rem; color: var(--muted); }
+.cta { display: inline-block; border: 1px solid var(--accent); border-radius: 4px; padding: 0.4rem 0.7rem; text-decoration: none; }
+table.fields { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+table.fields th { text-align: left; width: 13rem; color: var(--muted); font-weight: 600; vertical-align: top; padding: 0.4rem 0.6rem 0.4rem 0; }
+table.fields td { padding: 0.4rem 0; border-top: 1px solid var(--line); vertical-align: top; }
+table.fields thead th { border-bottom: 1px solid var(--line); }
+.src { font-size: 0.8rem; }
+.hint { color: var(--muted); font-size: 0.8rem; }
+ul.list { columns: 2; }
+ul.warnings { color: var(--warn); padding-left: 1.1rem; }
+pre { background: #f2f2ec; border: 1px solid var(--line); border-radius: 4px; padding: 0.75rem; overflow-x: auto; }
+code { font-family: ui-monospace, "Cascadia Mono", Menlo, monospace; font-size: 0.9em; }
+footer.site { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); }
+@media (max-width: 42rem) { ul.list { columns: 1; } table.fields th { width: 8rem; } }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #14161a; --fg: #e8e8e4; --muted: #a5a59d; --line: #2c3038; --accent: #86bde8; --warn: #e0a45c;
+    --ok: #7fd0a4; --card: #191c21; }
+  input, select { background: #101216; color: var(--fg); }
+  .chip { background: #1f232a; }
+}

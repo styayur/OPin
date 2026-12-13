@@ -408,7 +408,11 @@ def find_labeled_date(
     lookback = max(before, _QUALIFIER_LOOKBACK)
     for label in ordered:
         for m in re.finditer(re.escape(label), folded, re.I):
-            span_text = folded[max(0, m.start() - lookback) : m.start()]
+            # Only this line qualifies the label. A "报名" on the line above must
+            # not disqualify "作品截稿日期" on the line below.
+            window = m.start() - lookback
+            line_start = folded.rfind("\n", 0, m.start()) + 1
+            span_text = folded[max(max(window, line_start), 0) : m.start()]
             if any(x in span_text for x in exclude):
                 continue
             tail = folded[m.end() : m.end() + after]

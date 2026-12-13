@@ -9,18 +9,42 @@
       "enabled": true,
       "source_type": "organizer_official",
       "expected_grade": "A",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "region_hint": "global",
       "timezone": "UTC",
-      "allowed_hosts": ["www.mlh.com", "events.mlh.com", "events.mlh.io"],
-      "entry_urls": ["https://www.mlh.com/seasons/2026/events.md"],
-      "detail_path_prefixes": ["/events/", "/seasons/"],
+      "allowed_hosts": [
+        "www.mlh.com",
+        "events.mlh.com",
+        "events.mlh.io"
+      ],
+      "entry_urls": [
+        "https://www.mlh.com/seasons/2026/events.md"
+      ],
+      "detail_path_prefixes": [
+        "/events/",
+        "/seasons/"
+      ],
       "adapter": "md_table",
       "adapter_config": {
-        "table_sections": ["Upcoming Events", "Past Events"],
-        "columns": ["Event", "Dates", "Location", "Format"],
+        "table_sections": [
+          "Upcoming Events",
+          "Past Events"
+        ],
+        "columns": [
+          "Event",
+          "Dates",
+          "Location",
+          "Format"
+        ],
         "detail_md_suffix": ".md",
-        "key_lines": ["Status", "Dates", "Location", "Format"]
+        "key_lines": [
+          "Status",
+          "Dates",
+          "Location",
+          "Format"
+        ]
       },
       "crawl_interval_hours": 24,
       "requests_per_second": 0.9,
@@ -40,7 +64,10 @@
         "redistribution_terms": "Event metadata is published for public discovery; the index stores excerpts and links back to the season page.",
         "publisher_identity": "Major League Hacking (event organiser and season publisher)"
       },
-      "tags": ["hackathon", "international"],
+      "tags": [
+        "hackathon",
+        "international"
+      ],
       "offline_fixture": null,
       "notes": "Rows may link to events.mlh.io instead of /events/<slug>.md. www.mlh.com intermittently redirects /robots.txt to events.mlh.com, the organisation's newer host; that host was fetched, its robots.txt read (open) and added to allowed_hosts by review rather than followed automatically.",
       "added_on": "2026-12-13"
@@ -52,12 +79,20 @@
       "enabled": true,
       "source_type": "organizer_official",
       "expected_grade": "A",
-      "languages": ["zh"],
+      "languages": [
+        "zh"
+      ],
       "region_hint": "CN",
       "timezone": "Asia/Shanghai",
-      "allowed_hosts": ["www.cie.org.cn"],
-      "entry_urls": ["https://www.cie.org.cn/list_43/"],
-      "detail_path_prefixes": ["/list_43/"],
+      "allowed_hosts": [
+        "www.cie.org.cn"
+      ],
+      "entry_urls": [
+        "https://www.cie.org.cn/list_43/"
+      ],
+      "detail_path_prefixes": [
+        "/list_43/"
+      ],
       "adapter": "html_list",
       "adapter_config": {
         "row_selector": "ul.headlines-list li",
@@ -86,7 +121,11 @@
         "redistribution_terms": "Public notices from a professional association; excerpt plus link only.",
         "publisher_identity": "中国电子学会 (Chinese Institute of Electronics)"
       },
-      "tags": ["competition", "award", "cn"],
+      "tags": [
+        "competition",
+        "award",
+        "cn"
+      ],
       "offline_fixture": null,
       "notes": "Sibling channels /list_42/ (新闻资讯) and /about_301/ (大赛赛项) stay out of scope until reviewed.",
       "added_on": "2026-12-13"
@@ -98,12 +137,20 @@
       "enabled": true,
       "source_type": "organizer_official",
       "expected_grade": "A",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "region_hint": "global",
       "timezone": "UTC",
-      "allowed_hosts": ["www.drivendata.org"],
-      "entry_urls": ["https://www.drivendata.org/competitions/"],
-      "detail_path_prefixes": ["/competitions/"],
+      "allowed_hosts": [
+        "www.drivendata.org"
+      ],
+      "entry_urls": [
+        "https://www.drivendata.org/competitions/"
+      ],
+      "detail_path_prefixes": [
+        "/competitions/"
+      ],
       "adapter": "html_cards",
       "adapter_config": {
         "row_selector": "div.panel-container",
@@ -112,7 +159,9 @@
         "deadline_selector": ".end-date",
         "prize_selector": "span.prize",
         "detail_title_selector": "h1",
-        "ignore_attributes": ["data-deadline"],
+        "ignore_attributes": [
+          "data-deadline"
+        ],
         "max_rows": 24
       },
       "crawl_interval_hours": 48,
@@ -133,7 +182,10 @@
         "redistribution_terms": "Public competition listings; prize text quoted as excerpt with a link back.",
         "publisher_identity": "DrivenData (competition platform and organiser)"
       },
-      "tags": ["data-science", "international"],
+      "tags": [
+        "data-science",
+        "international"
+      ],
       "offline_fixture": null,
       "notes": "drivendata.co publishes an Atom feed, but its entries are blog posts, not competition records — kept out of the registry.",
       "added_on": "2026-12-13"
@@ -145,16 +197,24 @@
       "enabled": true,
       "source_type": "university_announcement",
       "expected_grade": "B",
-      "languages": ["zh"],
+      "languages": [
+        "zh"
+      ],
       "region_hint": "CN",
       "timezone": "Asia/Shanghai",
-      "allowed_hosts": ["sie.pku.edu.cn"],
-      "entry_urls": ["https://sie.pku.edu.cn/xwgg/tzgg/index.htm"],
-      "detail_path_prefixes": ["/xwgg/"],
+      "allowed_hosts": [
+        "sie.pku.edu.cn"
+      ],
+      "entry_urls": [
+        "https://sie.pku.edu.cn/xwgg/tzgg/index.htm"
+      ],
+      "detail_path_prefixes": [
+        "/xwgg/"
+      ],
       "adapter": "html_list",
       "adapter_config": {
-        "row_selector": "ul.block-list64 li a.gpTextArea",
-        "link_selector": "a",
+        "row_selector": "ul.block-list64 li",
+        "link_selector": "a.gpTextArea",
         "date_selector": "span.gpArticleDate",
         "title_selector": "p.gpArticleTitle",
         "title_meta": "ArticleTitle",
@@ -181,7 +241,11 @@
         "redistribution_terms": "University notice board, public. Excerpt plus link; no full-text mirror.",
         "publisher_identity": "北京大学创新创业学院"
       },
-      "tags": ["university", "competition", "cn"],
+      "tags": [
+        "university",
+        "competition",
+        "cn"
+      ],
       "offline_fixture": null,
       "notes": "The gp-* CMS class prefix recurs across Chinese university sites, which is why the selectors sit in adapter_config rather than in code.",
       "added_on": "2026-12-13"
@@ -193,12 +257,20 @@
       "enabled": true,
       "source_type": "authorized_republisher",
       "expected_grade": "B",
-      "languages": ["zh"],
+      "languages": [
+        "zh"
+      ],
       "region_hint": "CN",
       "timezone": "Asia/Shanghai",
-      "allowed_hosts": ["www.chinawriter.com.cn"],
-      "entry_urls": ["https://www.chinawriter.com.cn/403982/403988/index.html"],
-      "detail_path_prefixes": ["/n1/"],
+      "allowed_hosts": [
+        "www.chinawriter.com.cn"
+      ],
+      "entry_urls": [
+        "https://www.chinawriter.com.cn/403982/403988/index.html"
+      ],
+      "detail_path_prefixes": [
+        "/n1/"
+      ],
       "adapter": "html_list",
       "adapter_config": {
         "row_selector": "ul.previous_list li",
@@ -229,7 +301,11 @@
         "redistribution_terms": "Calls are republished with 来源 attribution; the index keeps the notice excerpt and links to this page, which is itself the attributed republication.",
         "publisher_identity": "中国作家网 (中国作家协会主办)"
       },
-      "tags": ["writing", "call-for-entries", "cn"],
+      "tags": [
+        "writing",
+        "call-for-entries",
+        "cn"
+      ],
       "offline_fixture": null,
       "notes": "Adjacent channels under 403982/ cover other 活动 types; only the reviewed 征文 channel is enabled.",
       "added_on": "2026-12-13"
@@ -241,12 +317,20 @@
       "enabled": true,
       "source_type": "authorized_republisher",
       "expected_grade": "B",
-      "languages": ["zh"],
+      "languages": [
+        "zh"
+      ],
       "region_hint": "CN",
       "timezone": "Asia/Shanghai",
-      "allowed_hosts": ["www.datafountain.cn"],
-      "entry_urls": ["https://www.datafountain.cn/competitions"],
-      "detail_path_prefixes": ["/competitions/"],
+      "allowed_hosts": [
+        "www.datafountain.cn"
+      ],
+      "entry_urls": [
+        "https://www.datafountain.cn/competitions"
+      ],
+      "detail_path_prefixes": [
+        "/competitions/"
+      ],
       "adapter": "html_cards",
       "adapter_config": {
         "row_selector": "div.compt-item",
@@ -277,7 +361,10 @@
         "redistribution_terms": "Platform listing of third-party competitions; prize and deadline are read from the card and the detail page with the source link retained.",
         "publisher_identity": "DataFountain 竞赛平台 (competition host, not the organisers)"
       },
-      "tags": ["data-science", "cn"],
+      "tags": [
+        "data-science",
+        "cn"
+      ],
       "offline_fixture": null,
       "notes": "Two date shapes appear: dotted 2026.04.07 on the card, Chinese 2026年6月10日24：00 in detail prose.",
       "added_on": "2026-12-13"
@@ -289,25 +376,31 @@
       "enabled": true,
       "source_type": "organizer_official",
       "expected_grade": "B",
-      "languages": ["zh"],
+      "languages": [
+        "zh"
+      ],
       "region_hint": "CN",
       "timezone": "Asia/Shanghai",
-      "allowed_hosts": ["www.bjp.org.cn"],
+      "allowed_hosts": [
+        "www.bjp.org.cn"
+      ],
       "entry_urls": [
         "https://www.bjp.org.cn/kphd/sy/list.shtml",
         "https://www.bjp.org.cn/kphd/sy/index.shtml"
       ],
-      "detail_path_prefixes": ["/kphd/"],
+      "detail_path_prefixes": [
+        "/kphd/"
+      ],
       "adapter": "html_channel",
       "adapter_config": {
-        "row_selector": "ul.block_list li a.linex1",
+        "row_selector": "ul.block_list li",
         "date_selector": "span",
         "title_from_text": true,
-        "title_selector": "h2.title",
         "date_meta_selector": "h3.date",
         "date_strip_prefix": "发布时间：",
         "body_selector": "div.content_block.article",
-        "max_rows": 12
+        "max_rows": 12,
+        "link_selector": "a.linex1"
       },
       "crawl_interval_hours": 168,
       "requests_per_second": 0.7,
@@ -327,7 +420,11 @@
         "redistribution_terms": "Public science-institution open call; excerpt plus link only.",
         "publisher_identity": "北京天文馆 (National Astronomical Planetarium, Beijing)"
       },
-      "tags": ["photography", "call-for-entries", "cn"],
+      "tags": [
+        "photography",
+        "call-for-entries",
+        "cn"
+      ],
       "offline_fixture": null,
       "notes": "expected_grade is lowered to B from the organizer_official default because the call text is thin and the deadline is prose-embedded.",
       "added_on": "2026-12-13"

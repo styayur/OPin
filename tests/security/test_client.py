@@ -177,11 +177,13 @@ def test_conditional_get_headers_are_sent() -> None:
     assert "If-Modified-Since" in sent
 
 
-def test_user_agent_is_descriptive_not_generic() -> None:
+def test_user_agent_identifies_the_operator() -> None:
+    """A site owner must be able to see who is asking and how to reach them."""
     client = make_client([(200, {}, b"ok")])
     client.get(f"https://{APPROVED}/a.html")
-    assert "OPin" not in client._ua
     assert client._ua.startswith("OpenOpportunityIndex/")
+    assert "https://" in client._ua and "@" in client._ua
+    assert client._ua not in {"curl", "python-httpx", "Mozilla/5.0"}
 
 
 def test_hard_stop_status_stops_the_source() -> None:

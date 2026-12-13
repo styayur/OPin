@@ -1,18 +1,19 @@
 """Single place where product identity is defined.
 
 The working code name is *Opportunity Index*; it is not a final brand. Renaming
-the product means editing this file (and the generated ``web/src/brand.json``)
-only — no adapter, template or data value hard-codes the name.
+the product means editing this file only — no adapter, template or data value
+hard-codes the name.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 
-# Placeholder repository URL until the owner creates the public repository.
-# Nothing in the crawler fetches this value; it exists for the User-Agent policy.
-REPO_URL = "https://github.com/styayur/opportunity-index"
+REPO_URL = "https://github.com/styayur/OPin"
 CONTACT = "opportunity-index@proton.me"
+# Where the public portal is served. Feeds need absolute links; the pages themselves
+# use relative URLs so the site also works from a checkout or a different path.
+SITE_URL = "https://styayur.github.io/OPin"
 
 
 @dataclass(frozen=True, slots=True)
@@ -27,6 +28,7 @@ class Brand:
     contact: str = CONTACT
     license_id: str = "AGPL-3.0-only"
     base_path: str = "/"
+    site_url: str = SITE_URL
     language: str = "zh-CN"
 
 
@@ -50,6 +52,7 @@ def as_dict(brand: Brand = BRAND) -> dict[str, str]:
         "contact": brand.contact,
         "license": brand.license_id,
         "basePath": brand.base_path,
+        "siteUrl": brand.site_url,
         "language": brand.language,
     }
 

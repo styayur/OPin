@@ -111,6 +111,9 @@ def money(expr: str) -> tuple[float, str] | None:
 _FEE_FREE = re.compile(
     r"(?:免收|不(?:收取|收)|无需缴纳?|无须缴纳?|不收)(?:任何)?(?:报名|参赛|参评|评审|投稿)?(?:费|费用|收费)"
     r"|(?:报名|参赛|投稿|评审)费(?:用)?\s*(?:为|是|:)?\s*(?:无|零|0)(?:元|元人民币)?"
+    # Squash folds the full-width colon, so a fee line ending in the waiver word
+    # reaches this pattern with an ASCII separator at most.
+    r"|(?:报名|参赛|参评|评审|投稿|入赛|入场)费(?:用)?\s*(?:为|是|:)?\s*(?:完全|全程)?免费"
     r"|免费(?:参加|参赛|报名|参与|投稿|加入|入赛|注册|入场)"
     r"|(?:no|without|free of)\s+(?:any\s+)?(?:charge|cost)"
     r"|\bno\s+(?:any\s+)?(?:registration|entry|participation|submission|contest|competition)?\s*fee\b"

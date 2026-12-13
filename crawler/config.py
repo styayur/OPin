@@ -18,7 +18,6 @@ DB_PATH = DATA_DIR / "private" / "opportunity-index.sqlite3"
 EVIDENCE_DIR = DATA_DIR / "private" / "pages"
 PUBLIC_DIR = DATA_DIR / "public"
 FIXTURES_DIR = DATA_DIR / "fixtures"
-WEB_DATA_DIR = PROJECT_ROOT / "web" / "src" / "data"
 SCHEMA_VERSION = 1
 
 
@@ -69,7 +68,7 @@ def build_policy(
 
 
 def ensure_dirs() -> None:
-    for path in (DATA_DIR / "private", PUBLIC_DIR, EVIDENCE_DIR, WEB_DATA_DIR):
+    for path in (DATA_DIR / "private", PUBLIC_DIR, EVIDENCE_DIR, FIXTURES_DIR):
         path.mkdir(parents=True, exist_ok=True)
 
 

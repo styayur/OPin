@@ -1,0 +1,467 @@
+"""One crawl run, end to end: fetch, adapt, record, verify, store.
+
+The pipeline is deliberately boring. Each source is fetched through the same
+guarded client, each record is written inside its own transaction, and a record is
+only published when the gate says so. When something goes wrong the last good
+records stay exactly where they were.
+"""
+
+from __future__ import annotations
+
+import hashlib
+from dataclasses import dataclass, field
+from datetime import UTC, date, datetime
+from pathlib import Path
+from typing import Any
+
+from crawler.adapters import UnknownAdapter, get_adapter
+from crawler.brand import user_agent as brand_user_agent
+from crawler.config import EVIDENCE_DIR, FIXTURES_DIR
+from crawler.models.opportunity import Opportunity
+from crawler.models.source import SourceSpec
+from crawler.record import RecordError, build_record
+from crawler.security.client import RestrictedClient
+from crawler.sources import source_path_prefixes
+from crawler.storage.db import Database, canonical_json
+from crawler.verification.dedup import find_existing_duplicate, merge_alternate
+from crawler.verification.grading import decide, grade_for
+from crawler.verification.risks import detect_risks
+
+MAX_BODY_BYTES = 4_000_000
+_COUNTED = (
+    "discovered",
+    "inserted",
+    "updated",
+    "unchanged",
+    "rejected",
+    "quarantined",
+    "merged",
+    "requests",
+)
+
+
+@dataclass(slots=True)
+class SourceOutcome:
+    source_id: str
+    discovered: int = 0
+    inserted: int = 0
+    updated: int = 0
+    unchanged: int = 0
+    rejected: int = 0
+    quarantined: int = 0
+    merged: int = 0
+    requests: int = 0
+    bytes_read: int = 0
+    egress_mode: str = ""
+    error: str | None = None
+    notes: list[str] = field(default_factory=list)
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "source_id": self.source_id,
+            "discovered": self.discovered,
+            "inserted": self.inserted,
+            "updated": self.updated,
+            "unchanged": self.unchanged,
+            "rejected": self.rejected,
+            "quarantined": self.quarantined,
+            "merged": self.merged,
+            "requests": self.requests,
+            "bytes_read": self.bytes_read,
+            "egress_mode": self.egress_mode,
+            "error": self.error,
+            "notes": self.notes[:20],
+        }
+
+
+@dataclass(slots=True)
+class RunReport:
+    run_id: int
+    mode: str
+    started_at: str
+    finished_at: str = ""
+    egress_mode: str = "none"
+    outcomes: list[SourceOutcome] = field(default_factory=list)
+
+    @property
+    def totals(self) -> dict[str, int]:
+        return {k: sum(getattr(o, k) for o in self.outcomes) for k in _COUNTED}
+
+    @property
+    def bytes_read(self) -> int:
+        return sum(o.bytes_read for o in self.outcomes)
+
+    @property
+    def failed(self) -> bool:
+        """Failed means nothing usable was written *and* at least one source broke."""
+        return bool(any(o.error for o in self.outcomes)) and self.totals["inserted"] == 0
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "run_id": self.run_id,
+            "mode": self.mode,
+            "started_at": self.started_at,
+            "finished_at": self.finished_at,
+            "egress_mode": self.egress_mode,
+            "totals": self.totals,
+            "bytes_read": self.bytes_read,
+            "sources": [o.as_dict() for o in self.outcomes],
+        }
+
+
+def _now() -> datetime:
+    return datetime.now(UTC).replace(microsecond=0)
+
+
+def _hash(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8", "replace")).hexdigest()
+
+
+def _slug(url: str) -> str:
+    return _hash(url)[:20]
+
+
+def save_page(source_id: str, url: str, text: str) -> str:
+    """Keep the page that produced a record so the claim can be re-checked offline."""
+    path = EVIDENCE_DIR / source_id / f"{_slug(url)}.html"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    return str(path)
+
+
+def load_page(local_path: str | None) -> str | None:
+    if not local_path:
+        return None
+    path = Path(local_path)
+    if not path.is_file():
+        return None
+    return path.read_text(encoding="utf-8", errors="replace")
+
+
+def read_document(
+    client: RestrictedClient | None,
+    db: Database,
+    url: str,
+    source_id: str,
+    *,
+    offline_text: str | None = None,
+) -> tuple[str | None, str]:
+    """Return ``(text, state)``: fresh, unchanged, fixture, or a fetch_error reason."""
+    prior = db.document_state(url)
+    if offline_text is not None:
+        return offline_text, "fixture"
+    if client is None:
+        return None, "no_client"
+
+    result = client.get(
+        url,
+        etag=(prior or {}).get("etag"),
+        last_modified=(prior or {}).get("last_modified"),
+    )
+    if result.not_modified:
+        return load_page((prior or {}).get("local_path")), "unchanged"
+    if not result.ok:
+        reason = (result.error.value if result.error else "unsuccessful") + f":{result.status}"
+        _remember_failed_document(db, url, source_id, prior, result, reason)
+        return None, f"fetch_error:{reason}"
+    if len(result.body or b"") > MAX_BODY_BYTES:
+        return None, "too_large"
+
+    text = result.text()
+    digest = result.content_hash or _hash(text)
+    if prior and prior.get("content_hash") == digest:
+        return load_page(prior.get("local_path")) or text, "unchanged"
+    db.record_document(
+        url=url,
+        source_id=source_id,
+        status=result.status,
+        content_hash=digest,
+        etag=result.headers.get("etag"),
+        last_modified=result.headers.get("last-modified"),
+        fetched_at=_now().isoformat(),
+        media_type=result.media_type,
+        byte_size=len(result.body or b""),
+        error=None,
+        local_path=save_page(source_id, url, text),
+    )
+    return text, "fresh"
+
+
+def _remember_failed_document(db, url, source_id, prior, result, reason: str) -> None:
+    db.record_document(
+        url=url,
+        source_id=source_id,
+        status=result.status or None,
+        content_hash=(prior or {}).get("content_hash"),
+        etag=(prior or {}).get("etag"),
+        last_modified=(prior or {}).get("last_modified"),
+        fetched_at=_now().isoformat(),
+        media_type=result.media_type or None,
+        byte_size=None,
+        error=reason,
+        local_path=(prior or {}).get("local_path"),
+    )
+
+
+def verify(
+    opp: Opportunity, *, spec_grade: str, today: date, detail_fetched: bool
+) -> tuple[Opportunity, str, bool, list[str]]:
+    """Attach warnings, grade the record, run the publication gate."""
+    warnings = detect_risks(opp, today=today, detail_fetched=detail_fetched)
+    payload = opp.model_dump(mode="python")
+    payload["verification"]["warnings"] = [w.model_dump(mode="python") for w in warnings]
+    stamped = Opportunity.model_validate(payload)
+    grade = grade_for(spec_grade, stamped, warnings)
+    decision = decide(stamped, grade, warnings, today=today)
+    final = stamped.model_dump(mode="python")
+    final["verification"]["source_grade"] = grade
+    final["verification"]["review_note"] = decision.as_note()[:580]
+    return Opportunity.model_validate(final), grade, decision.publishable, decision.reasons
+
+
+def _snapshot(client: RestrictedClient | None) -> tuple[int, int]:
+    if client is None:
+        return 0, 0
+    return client.stats.requests, client.stats.bytes_read
+
+
+def fixture_text(base: Path | None, url: str) -> str | None:
+    if base is None:
+        return None
+    for candidate in (base / f"{_slug(url)}.html", base / f"{_slug(url)}.md"):
+        if candidate.is_file():
+            return candidate.read_text(encoding="utf-8", errors="replace")
+    return None
+
+
+def collect_source(
+    spec: SourceSpec,
+    db: Database,
+    *,
+    client: RestrictedClient | None = None,
+    today: date | None = None,
+    limit: int | None = None,
+    offline: bool = False,
+) -> SourceOutcome:
+    """Walk one source: the listing pages, then the detail page behind each row."""
+    today = today or date.today()
+    outcome = SourceOutcome(source_id=spec.id)
+    try:
+        adapter = get_adapter(spec.adapter)
+    except UnknownAdapter as exc:
+        outcome.error = str(exc)
+        return outcome
+
+    base = Path(FIXTURES_DIR) / spec.id if offline else None
+    listing_client = None if offline else client
+
+    start_stats = _snapshot(client)
+
+    def finish(done: SourceOutcome) -> SourceOutcome:
+        done.requests = client.stats.requests - start_stats[0] if client else 0
+        done.bytes_read = client.stats.bytes_read - start_stats[1] if client else 0
+        return done
+
+    for listing_url in spec.entry_urls:
+        text, state = read_document(
+            listing_client, db, listing_url, spec.id, offline_text=fixture_text(base, listing_url)
+        )
+        if text is None:
+            outcome.notes.append(f"{state} for listing {listing_url}")
+            outcome.error = outcome.error or state
+            continue
+        for entry in adapter.entries(spec, text, listing_url):
+            if client is not None and client.requests_left <= 0:
+                outcome.notes.append("request budget for this run is spent")
+                return finish(outcome)
+            if limit and outcome.discovered >= limit:
+                outcome.notes.append(f"stopped at limit {limit}")
+                return finish(outcome)
+            outcome.discovered += 1
+            entry.listing_url = entry.listing_url or listing_url
+            _collect_entry(spec, adapter, db, entry, listing_url, today, outcome, client, base)
+    return finish(outcome)
+
+
+def _readable_page(db: Database, url: str, today: date) -> str | None:
+    """A detail page this source already stored today, read back without the network.
+
+    Rebuilding from the copy on disk keeps records in step with the extraction
+    code and spends no request, which is what lets a 15-request budget reach
+    further down a listing on the next run instead of re-reading the same rows.
+    """
+    state = db.document_state(url)
+    if not state or state.get("error") or not state.get("local_path"):
+        return None
+    if str(state.get("fetched_at") or "")[:10] != today.isoformat():
+        return None
+    return load_page(state["local_path"])
+
+
+def _collect_entry(spec, adapter, db, entry, listing_url, today, outcome, client, base) -> None:
+    """Fetch the detail page, build the record and let the gate decide its fate."""
+    cached = None if client is None else _readable_page(db, entry.url, today)
+    if cached is not None:
+        text = cached
+    else:
+        text, state = read_document(
+            client, db, entry.url, spec.id, offline_text=fixture_text(base, entry.url)
+        )
+        if text is None:
+            outcome.notes.append(f"{state} for {entry.url}")
+    parsed = adapter.detail(spec, text, entry.url) if text else None
+    if parsed is not None and not parsed.body.strip():
+        # The page was reachable but yielded nothing to read from: treat the row as
+        # listing-only rather than inventing fields from an unusable document.
+        parsed = None
+    try:
+        record = build_record(spec, entry, parsed, fetched_at=_now(), health="fresh", today=today)
+    except (RecordError, ValueError) as exc:
+        outcome.rejected += 1
+        outcome.notes.append(f"rejected {entry.url}: {exc}")
+        return
+    final, _grade, publishable, reasons = verify(
+        record,
+        spec_grade=spec.expected_grade,
+        today=today,
+        detail_fetched=parsed is not None,
+    )
+    try:
+        with db.transaction():
+            _write(db, final, spec.id, publishable, reasons, outcome)
+    except Exception as exc:  # one bad row must not abort the source
+        outcome.rejected += 1
+        outcome.notes.append(f"write failed for {entry.url}: {type(exc).__name__}: {exc}")
+
+
+def _write(
+    db: Database, opp: Opportunity, source_id: str, publishable: bool, reasons, outcome
+) -> None:
+    duplicate = find_existing_duplicate(db, opp)
+    if duplicate is not None:
+        merged = merge_alternate(duplicate, opp)
+        db.upsert_opportunity(
+            merged,
+            publishable=publishable,
+            source_id=merged.source.source_id,
+            content_hash=_hash(canonical_json(merged)),
+        )
+        db.link_source(merged)
+        db.store_evidence(merged)
+        outcome.merged += 1
+        return
+    state = db.upsert_opportunity(
+        opp, publishable=publishable, source_id=source_id, content_hash=_hash(canonical_json(opp))
+    )
+    db.link_source(opp)
+    db.store_evidence(opp)
+    if state == "new":
+        outcome.inserted += 1
+    elif state == "updated":
+        outcome.updated += 1
+    else:
+        outcome.unchanged += 1
+    if not publishable:
+        outcome.quarantined += 1
+        db.quarantine(
+            opp.id, reasons[0] if reasons else "gate_rejected", "; ".join(reasons), source_id
+        )
+    else:
+        db.release_quarantine(opp.id)
+
+
+def run(
+    specs: list[SourceSpec],
+    db: Database,
+    *,
+    client: RestrictedClient | None = None,
+    mode: str = "live",
+    today: date | None = None,
+    limit: int | None = None,
+) -> RunReport:
+    """Crawl every source in turn; one broken source never stops the others."""
+    started = _now()
+    report = RunReport(
+        run_id=db.start_run(mode, [s.id for s in specs]),
+        mode=mode,
+        started_at=started.isoformat(),
+        egress_mode="offline" if mode == "offline" else "unknown",
+    )
+    offline = mode == "offline"
+    for spec in specs:
+        # Each source gets its own client, so its own request budget is the limit.
+        own = None if offline or client is not None else client_for(spec)
+        active = client if own is None else own
+        try:
+            outcome = collect_source(
+                spec, db, client=active, today=today, limit=limit, offline=offline
+            )
+        finally:
+            if own is not None:
+                outcome.egress_mode = own.egress_mode()
+                own.close()
+        _mark_source(db, spec, outcome)
+        report.outcomes.append(outcome)
+    seen = {o.egress_mode for o in report.outcomes if o.egress_mode}
+    if seen:
+        report.egress_mode = ",".join(sorted(seen))
+    totals = report.totals
+    db.finish_run(
+        report.run_id,
+        discovered=totals["discovered"],
+        inserted=totals["inserted"],
+        updated=totals["updated"],
+        unchanged=totals["unchanged"],
+        rejected=totals["rejected"],
+        requests=totals["requests"],
+        bytes_read=report.bytes_read,
+        egress_mode=report.egress_mode,
+        status="failed" if report.failed else "ok",
+        notes="; ".join(f"{o.source_id}: {o.error}" for o in report.outcomes if o.error)[:500],
+    )
+    db.set_meta("last_run_at", _now().isoformat())
+    report.finished_at = _now().isoformat()
+    return report
+
+
+def _mark_source(db: Database, spec: SourceSpec, outcome: SourceOutcome) -> None:
+    prior = db.source_row(spec.id)
+    failures = int(prior["consecutive_failures"]) if prior else 0
+    broke = bool(outcome.error) and outcome.discovered == 0
+    row = spec.as_row(health="stale" if broke else "fresh", last_error=outcome.error)
+    row["consecutive_failures"] = failures + 1 if broke else 0
+    row["last_run_at"] = _now().isoformat()
+    db.upsert_source(row)
+
+
+def client_for(spec: SourceSpec) -> RestrictedClient:
+    """A client that can only reach one source, for as many requests as that source allows."""
+    from crawler.config import build_policy, load_egress
+
+    policy = build_policy(
+        set(spec.allowed_hosts),
+        allowed_paths=source_path_prefixes(spec),
+        egress=load_egress(),
+    )
+    return RestrictedClient(
+        policy,
+        max_requests=spec.max_requests_per_run,
+        requests_per_second=spec.requests_per_second,
+        max_bytes=spec.max_bytes_per_response,
+        user_agent=brand_user_agent(),
+    )
+
+
+__all__ = [
+    "MAX_BODY_BYTES",
+    "RunReport",
+    "SourceOutcome",
+    "client_for",
+    "collect_source",
+    "fixture_text",
+    "load_page",
+    "read_document",
+    "run",
+    "save_page",
+    "verify",
+]

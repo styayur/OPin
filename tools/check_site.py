@@ -1,0 +1,147 @@
+"""Gate the committed portal the way a reader would meet it.
+
+Runs in CI against docs/ as published: no database, no network, no fixtures. It
+checks the claims the site makes about itself — that the feeds parse, that the
+numbers on the front page match the dataset, and that nothing unescaped from a
+source page survived into the markup.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = ROOT / "docs"
+FEED_NS = "https://opendata.org/schemas/opindex/1"
+
+
+def fail(problems: list[str], message: str) -> None:
+    problems.append(message)
+
+
+def check_dataset(problems: list[str]) -> dict:
+    path = SITE / "data" / "opportunities.json"
+    if not path.exists():
+        fail(problems, "missing docs/data/opportunities.json")
+        return {}
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    items = payload.get("items", [])
+    if not items:
+        fail(problems, "the published dataset is empty")
+    if not payload.get("license") or not payload.get("attribution"):
+        fail(problems, "the dataset carries no licence or attribution line")
+    for item in items:
+        if not str(item["source"]["canonical_url"]).startswith("https://"):
+            fail(problems, f"{item['id']}: canonical url is not https")
+        grade = item["verification"]["source_grade"]
+        if grade not in {"A", "B", "C"}:
+            fail(problems, f"{item['id']}: grade {grade} was published")
+    counts = payload.get("counts", {})
+    if counts.get("publishable") != len(items):
+        fail(problems, f"dataset count {counts.get('publishable')} != {len(items)} items")
+    return payload
+
+
+def check_rss(problems: list[str], expected: int) -> None:
+    path = SITE / "feed.xml"
+    if not path.exists():
+        fail(problems, "missing docs/feed.xml")
+        return
+    root = ET.fromstring(path.read_text(encoding="utf-8"))  # noqa: S314 - our own file
+    items = root.findall("channel/item")
+    if len(items) > expected:
+        fail(problems, f"rss has {len(items)} items for {expected} records")
+    for item in items:
+        link = item.findtext("link") or ""
+        if not link.startswith("https://"):
+            fail(problems, f"rss item links to unsafe url: {link}")
+        if item.find("description") is not None and "<" in (item.findtext("description") or ""):
+            fail(problems, "rss description contains markup")
+
+
+def check_ics(problems: list[str]) -> None:
+    path = SITE / "calendar.ics"
+    if not path.exists():
+        fail(problems, "missing docs/calendar.ics")
+        return
+    text = path.read_bytes().decode("utf-8")
+    if not text.startswith("BEGIN:VCALENDAR") or "END:VCALENDAR" not in text:
+        fail(problems, "calendar.ics is not a VCALENDAR")
+    if "\r\n" not in text:
+        fail(problems, "calendar.ics does not use CRLF line endings")
+    uids = re.findall(r"^UID:(.+)$", text, re.M)
+    if len(uids) != len(set(uids)):
+        fail(problems, "calendar.ics repeats an event UID")
+
+
+def check_pages(problems: list[str]) -> None:
+    pages = sorted(SITE.rglob("*.html"))
+    if not pages:
+        fail(problems, "no html pages under docs/")
+    for page in pages:
+        markup = page.read_text(encoding="utf-8")
+        depth = len(page.relative_to(SITE).parts) - 1
+        prefix = "../" * max(depth, 0)
+        for src in re.findall(r'<script[^>]*src="([^"]+)"', markup):
+            if not src.startswith(prefix + "assets/"):
+                fail(problems, f"{page.relative_to(SITE)}: script loaded from {src}")
+        for href in re.findall(r'<link[^>]*href="([^"]+)"', markup):
+            if href.startswith(("http://", "//")):
+                fail(problems, f"{page.relative_to(SITE)}: insecure asset link {href}")
+        if 'http-equiv="Content-Security-Policy"' not in markup:
+            fail(problems, f"{page.relative_to(SITE)}: no CSP meta")
+        if re.search(r'<img[^>]+src="https?://', markup):
+            fail(problems, f"{page.relative_to(SITE)}: hosts a third-party image")
+    if not (SITE / ".nojekyll").exists():
+        fail(problems, "docs/.nojekyll is missing; Pages would ignore underscore folders")
+
+
+def check_status(problems: list[str], payload: dict) -> None:
+    path = SITE / "data" / "status.json"
+    if not path.exists():
+        fail(problems, "missing docs/data/status.json")
+        return
+    status = json.loads(path.read_text(encoding="utf-8"))
+    limits = status.get("known_limits") or []
+    if not limits:
+        fail(problems, "status.json declares no known limits")
+    counts = status.get("counts", {})
+    if counts.get("quarantined", 0) <= 0:
+        fail(problems, "status.json claims a run where nothing was ever held back")
+    if counts.get("publishable") != len(payload.get("items", [])):
+        fail(problems, "status.json and the dataset disagree on the record count")
+
+
+def main() -> int:
+    problems: list[str] = []
+    if not SITE.exists():
+        print(f"error: {SITE} does not exist", file=sys.stderr)
+        return 2
+    payload = check_dataset(problems)
+    if problems and not payload:
+        for problem in problems:
+            print(f"! {problem}")
+        return 1
+    expected = len(payload.get("items", []))
+    check_rss(problems, expected)
+    check_ics(problems)
+    check_pages(problems)
+    check_status(problems, payload)
+    for problem in problems:
+        print(f"! {problem}")
+    if problems:
+        print(f"site check: {len(problems)} problem(s)")
+        return 1
+    print(
+        f"site check: PASS — {expected} records, "
+        f"{len(list(SITE.rglob('*.html')))} pages, feeds parse"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

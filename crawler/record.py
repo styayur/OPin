@@ -1,0 +1,446 @@
+"""From one listing row plus one detail document to one Opportunity record.
+
+Every populated field carries the URL it was read from and a bounded excerpt. A
+value the source does not state is left ``None``/``unknown`` here; the rules that
+turn silence into a fabricated answer are exactly the ones this file refuses to
+implement.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import re
+from datetime import date, datetime
+
+from crawler.adapters.base import Entry, Parsed
+from crawler.extraction.dates import find_labeled_date, find_range, parse_date_token
+from crawler.extraction.fields import (
+    classify_categories,
+    extract_copyright,
+    extract_eligibility,
+    extract_fee,
+    extract_organizations,
+    extract_prize,
+    extract_summary,
+)
+from crawler.extraction.textnorm import normalize_title
+from crawler.models.opportunity import (
+    DATE_FIELDS,
+    Eligibility,
+    EntryFee,
+    FieldEvidence,
+    Opportunity,
+    Organization,
+    Prize,
+    SourceRef,
+    Verification,
+    strip_control,
+)
+from crawler.models.source import SourceSpec
+from crawler.security.urls import is_clickable, normalize_url
+
+# Registration gates participation, submission gates the work. Reading one as the
+# other is the most common way an index lies about a deadline.
+_REGISTRATION_LABELS = (
+    "报名截止",
+    "报名截止日期",
+    "报名时间截止",
+    "申请截止",
+    "注册截止",
+    "报名结束",
+    "registration deadline",
+    "application deadline",
+    "apply by",
+    "applications close",
+    "register by",
+)
+_SUBMISSION_LABELS = (
+    "作品提交截止",
+    "投稿截止",
+    "提交截止",
+    "征集截止",
+    "征稿截止",
+    "征文截止",
+    "来稿截止",
+    "申报截止",
+    "参评截止",
+    "截稿",
+    "截稿日期",
+    "递交截止",
+    "submission deadline",
+    "submissions due",
+    "abstract deadline",
+    "entries close",
+    "closing date",
+)
+# "报名" in front of a bare "截止" means registration, not submission.
+_SUBMIT_EXCLUDE = ("报名", "注册", "申请")
+# A window stated as "open from X to Y" closes at Y. The label alone is not a
+# deadline claim, so the sentence has to carry an end word before it is read as one.
+_WINDOW_LABELS: dict[str, tuple[str, ...]] = {
+    "submission_deadline": ("征稿时间", "征集时间", "投稿时间", "征文时间", "来稿时间"),
+    "registration_deadline": ("报名时间", "申报时间", "申请时间"),
+}
+_END_MARKER = re.compile(r"(截至|截止|至|到|前|结束|截|through|until|by)", re.I)
+_ANY_DEADLINE = re.compile(r"(截止|截稿|deadline|due|closing|ends? on)", re.I)
+_TITLE_MAX = 300
+
+
+class RecordError(ValueError):
+    pass
+
+
+def stable_id(source_id: str, canonical_url: str) -> str:
+    """Content-addressed id: survives a retitled notice, changes when the URL does."""
+    # A label, not a security boundary: nothing here is defended against collision.
+    normalized = normalize_url(canonical_url).encode("utf-8")
+    digest = hashlib.sha1(normalized, usedforsecurity=False).hexdigest()
+    stem = re.sub(r"[^a-z0-9._-]", "-", source_id.lower())
+    return f"{stem[:28]}-{digest[:16]}"
+
+
+def _evidence(
+    url: str, observed_at: datetime, excerpt: str | None, *, method: str = "regex"
+) -> FieldEvidence:
+    return FieldEvidence(
+        source_url=url,
+        observed_at=observed_at,
+        excerpt=strip_control(excerpt or "")[:280] or None,
+        method=method,
+    )
+
+
+def _date_pair(text: str, default_tz: str | None, *, compact: bool = False):
+    """Parse one date string, returning ``(value, precision)`` or ``(None, None)``."""
+    parsed = parse_date_token(text, default_tz=default_tz, allow_compact=compact)
+    if not parsed.ok or parsed.value is None:
+        return None, None
+    return parsed.value, parsed.precision
+
+
+def _deadline_labels(body: str, default_tz: str | None) -> dict[str, tuple]:
+    """Split labelled deadlines, and keep bare ones as a note instead of a slot."""
+    out: dict[str, tuple] = {}
+    reg = find_labeled_date(body, _REGISTRATION_LABELS, default_tz=default_tz, before=20, after=60)
+    sub = find_labeled_date(
+        body,
+        _SUBMISSION_LABELS,
+        default_tz=default_tz,
+        before=20,
+        after=60,
+        exclude=_SUBMIT_EXCLUDE,
+    )
+    if reg and reg.parsed.value is not None:
+        out["registration_deadline"] = (reg.parsed.value, reg.parsed.precision, reg.parsed.raw)
+    if sub and sub.parsed.value is not None:
+        out["submission_deadline"] = (sub.parsed.value, sub.parsed.precision, sub.parsed.raw)
+    return out
+
+
+def derive_status(
+    today: date,
+    *,
+    published: date | datetime | None,
+    registration_deadline: date | datetime | None,
+    submission_deadline: date | datetime | None,
+    event_end: date | datetime | None,
+    declared: str | None = None,
+) -> str:
+    """Page unreachable is not cancellation, and a past deadline is not a cancelled event."""
+    word = (declared or "").strip().lower()
+    if word in {"ended", "closed", "过期", "已结束", "completed"}:
+        return "closed"
+    if word in {"upcoming", "announcement"}:
+        return "upcoming"
+    if word in {"open", "ongoing", "in progress", "可报名", "进行中", "报名中"}:
+        return "open"
+    last = _latest(submission_deadline, registration_deadline, event_end)
+    if last is not None:
+        return "open" if _day(last) >= today else "closed"
+    if published is not None and _day(published) >= today:
+        return "upcoming"
+    return "unknown"
+
+
+def _day(value: date | datetime) -> date:
+    return value.date() if isinstance(value, datetime) else value
+
+
+def _latest(*values):
+    present = [v for v in values if v is not None]
+    return max(present, key=_day) if present else None
+
+
+def build_record(
+    spec: SourceSpec,
+    entry: Entry,
+    parsed: Parsed | None,
+    *,
+    fetched_at: datetime,
+    health: str = "fresh",
+    today: date | None = None,
+) -> Opportunity:
+    """Merge listing hints with the detail document; the detail document wins."""
+    today = today or fetched_at.date()
+    default_tz = spec.timezone
+    document = parsed or Parsed(url=entry.url)
+    body = document.body or ""
+    hints = {**entry.fields, **document.fields}
+
+    title = (document.title or entry.title or "").strip()[:_TITLE_MAX]
+    if not title:
+        raise RecordError(f"{entry.url}: no title on the listing row or the detail page")
+    title_url = document.url if document.title else (entry.listing_url or document.url)
+
+    evidence: dict[str, FieldEvidence] = {}
+    precision: dict[str, str] = {}
+    values: dict[str, object] = {}
+
+    published = _pick_published(entry, document, default_tz)
+    published_value, published_precision, published_from = published
+    if published_value is not None:
+        values["published_at"] = published_value
+        precision["published_at"] = published_precision
+        evidence["published_at"] = _evidence(
+            published_from, fetched_at, _raw_near(body, published_value, document, entry)
+        )
+
+    for name in ("registration_deadline", "submission_deadline"):
+        from_card = _deadline_from_hints(hints, name, default_tz)
+        found = (
+            from_card
+            or _deadline_from_labels(body, name, default_tz)
+            or _deadline_from_window(body, name, default_tz)
+        )
+        if found is None:
+            continue
+        value, prec, raw, source_url = found
+        # A card value was read on the listing page; a prose value on the detail page.
+        source_url = source_url or (
+            (entry.listing_url or document.url) if from_card else document.url
+        )
+        values[name] = value
+        precision[name] = prec
+        evidence[name] = _evidence(source_url, fetched_at, raw)
+
+    if "event_start" in hints or "date_range" in hints:
+        _apply_range(hints, values, precision, evidence, fetched_at, default_tz, document, entry)
+
+    fee = extract_fee(body)
+    values["entry_fee"] = fee.value if isinstance(fee.value, EntryFee) else EntryFee()
+    if fee.state != "absent":
+        evidence["entry_fee"] = fee.evidence(document.url, fetched_at)
+
+    prize = extract_prize(body)
+    values["prize"] = prize.value if isinstance(prize.value, Prize) else Prize()
+    if prize.state != "absent" and prize.found:
+        evidence["prize"] = prize.evidence(document.url, fetched_at)
+
+    organizers, co_organizers, org_hit = extract_organizations(body)
+    organizers = _with_hinted_organizer(organizers, hints, spec)
+    if organizers:
+        values["organizers"] = organizers
+        values["co_organizers"] = co_organizers
+        if org_hit.found:
+            evidence["organizers"] = org_hit.evidence(document.url, fetched_at)
+
+    eligibility = extract_eligibility(body)
+    values["eligibility"] = (
+        eligibility.value if isinstance(eligibility.value, Eligibility) else Eligibility()
+    )
+    if eligibility.found and eligibility.state != "absent":
+        evidence["eligibility"] = eligibility.evidence(document.url, fetched_at)
+
+    rights = extract_copyright(body)
+    if rights.found and isinstance(rights.value, str):
+        values["copyright_terms"] = rights.value
+        evidence["copyright_terms"] = rights.evidence(document.url, fetched_at)
+
+    categories = classify_categories(title, body)
+    values["categories"] = categories.value or ["other"]
+    if categories.found and categories.state != "absent":
+        evidence["categories"] = categories.evidence(document.url, fetched_at)
+
+    summary = extract_summary(body, meta=document.meta)
+    if summary.found:
+        values["summary"] = summary.value
+        evidence["summary"] = summary.evidence(document.url, fetched_at)
+
+    note = _deadline_note(body, values)
+    if note:
+        values["deadline_note"] = note
+
+    if default_tz:
+        values["timezone"] = default_tz
+
+    status = derive_status(
+        today,
+        published=published_value,
+        registration_deadline=values.get("registration_deadline"),
+        submission_deadline=values.get("submission_deadline"),
+        event_end=values.get("event_end"),
+        declared=hints.get("status"),
+    )
+
+    apply_url = hints.get("apply_url") or document.apply_url
+    canonical = normalize_url(entry.url)
+    source = SourceRef(
+        source_id=spec.id,
+        type=spec.source_type,
+        canonical_url=canonical,
+        application_url=apply_url if is_clickable(apply_url or "") else None,
+        first_seen_at=fetched_at,
+        last_seen_at=fetched_at,
+        health=health,
+    )
+    evidence.setdefault(
+        "title",
+        _evidence(title_url, fetched_at, title, method="selector"),
+    )
+
+    payload = {
+        "id": stable_id(spec.id, canonical),
+        "title": strip_control(title),
+        "title_norm": normalize_title(title)[:_TITLE_MAX],
+        "status": status,
+        "date_precision": {k: precision.get(k, "unknown") for k in DATE_FIELDS if k in precision},
+        "source": source,
+        "verification": Verification(
+            source_grade=spec.expected_grade,
+            field_evidence=evidence,
+            reviewed_at=fetched_at,
+        ),
+        "created_at": fetched_at,
+        "updated_at": fetched_at,
+        **values,
+    }
+    return Opportunity.model_validate(payload)
+
+
+def _pick_published(entry: Entry, document: Parsed, default_tz: str | None):
+    """A detail page's own publish marker beats a listing column, which may be a crawl date."""
+    for raw, url in (
+        (document.fields.get("published"), document.url),
+        (entry.published, entry.listing_url or document.url),
+    ):
+        if not raw:
+            continue
+        value, prec = _date_pair(raw, default_tz)
+        if value is not None:
+            return value, prec, url
+    return None, None, document.url
+
+
+def _raw_near(body: str, value, document: Parsed, entry: Entry) -> str:
+    text = strip_control(str(value))
+    if text and text in body:
+        index = body.index(text)
+        return body[max(0, index - 40) : index + len(text) + 40]
+    return document.fields.get("published") or entry.published or text
+
+
+def _deadline_from_hints(hints: dict[str, str], name: str, default_tz: str | None):
+    """A card that states its own deadline is stronger evidence than prose mining."""
+    raw = hints.get(name)
+    if not raw:
+        return None
+    value, prec = _date_pair(raw, default_tz)
+    if value is None:
+        return None
+    return value, prec, raw, hints.get(f"{name}_url") or ""
+
+
+def _deadline_from_labels(body: str, name: str, default_tz: str | None):
+    labels = _REGISTRATION_LABELS if name == "registration_deadline" else _SUBMISSION_LABELS
+    exclude = _SUBMIT_EXCLUDE if name == "submission_deadline" else ()
+    hit = find_labeled_date(
+        body, labels, default_tz=default_tz, before=24, after=80, exclude=exclude
+    )
+    if hit is None or hit.parsed.value is None:
+        return None
+    return hit.parsed.value, hit.parsed.precision, hit.parsed.raw or "", ""
+
+
+def _deadline_from_window(body: str, name: str, default_tz: str | None):
+    """Read "征稿时间：自即日起至 2026 年 12 月 5 日" as the closing date, not the opening one.
+
+    Only the end word makes the window a deadline; without one the sentence is a
+    duration and the slot stays empty.
+    """
+    labels = _WINDOW_LABELS.get(name, ())
+    hit = find_labeled_date(body, labels, default_tz=default_tz, before=24, after=110)
+    if hit is None:
+        return None
+    tail = body[hit.end : hit.end + 110]
+    marker = _END_MARKER.search(tail)
+    if not marker:
+        return None
+    window = tail[: marker.end() + 26]
+    span = find_range(window, default_tz=default_tz)
+    closing = span[1] if span else _first_date(window, default_tz)
+    if closing is None or closing.value is None:
+        return None
+    raw = (hit.label + " " + window).strip()
+    return closing.value, closing.precision, raw[:280], ""
+
+
+def _first_date(window: str, default_tz: str | None):
+    for token in re.findall(r"(20\d{2})[年./-](\d{1,2})[月./-]?(\d{0,2})?", window):
+        text = token[0] + "年" + token[1] + "月" + (token[2] + "日" if token[2] else "")
+        parsed = parse_date_token(text, default_tz=default_tz)
+        if parsed.ok and parsed.value is not None:
+            return parsed
+    return None
+
+
+def _apply_range(hints, values, precision, evidence, fetched_at, default_tz, document, entry):
+    raw = hints.get("date_range") or " – ".join(
+        filter(None, (hints.get("event_start"), hints.get("event_end")))
+    )
+    if not raw:
+        return
+    origin = entry.listing_url or document.url
+    span = find_range(raw, default_tz=default_tz)
+    if span:
+        for name, parsed in zip(("event_start", "event_end"), span, strict=False):
+            if parsed.value is None:
+                continue
+            values[name] = parsed.value
+            precision[name] = parsed.precision
+            evidence[name] = _evidence(origin, fetched_at, parsed.raw or raw)
+        return
+    for name in ("event_start", "event_end"):
+        if name in hints:
+            value, prec = _date_pair(hints[name], default_tz, compact=True)
+            if value is None:
+                continue
+            values[name] = value
+            precision[name] = prec
+            evidence[name] = _evidence(origin, fetched_at, hints[name])
+            break
+
+
+def _deadline_note(body: str, values: dict) -> str | None:
+    """State a bare deadline verbatim when nothing says which gate it belongs to."""
+    if "registration_deadline" in values or "submission_deadline" in values:
+        return None
+    for line in re.split(r"[\r\n]+", body or ""):
+        if _ANY_DEADLINE.search(line) and re.search(r"(19|20)\d{2}", line):
+            return strip_control(line)[:280]
+    return None
+
+
+def _with_hinted_organizer(organizers, hints: dict[str, str], spec: SourceSpec):
+    if organizers:
+        return organizers
+    named = strip_control(hints.get("organizer") or "")
+    if named and len(named) <= 200:
+        return [Organization(name=named, role="organizer")]
+    # An institution announcing its own call is the organiser; the registry says so.
+    identity = strip_control(spec.policy_review.publisher_identity or "")
+    if spec.source_type == "organizer_official" and identity and len(identity) <= 200:
+        return [Organization(name=identity, role="organizer")]
+    return organizers
+
+
+__all__ = ["RecordError", "build_record", "derive_status", "stable_id"]

@@ -63,12 +63,15 @@ def _coerce_instant(value: Any) -> datetime | date | None:
         if not text:
             return None
         try:
-            return datetime.fromisoformat(text)
+            # A date-only string has to stay a date: datetime.fromisoformat would
+            # accept it at midnight and hand the reader a time nobody stated.
+            return date.fromisoformat(text)
         except ValueError:
-            try:
-                return date.fromisoformat(text)
-            except ValueError as exc:  # pragma: no cover - surfaced by caller
-                raise ValueError(f"not an ISO 8601 date or datetime: {text!r}") from exc
+            pass
+        try:
+            return datetime.fromisoformat(text)
+        except ValueError as exc:  # pragma: no cover - surfaced by caller
+            raise ValueError(f"not an ISO 8601 date or datetime: {text!r}") from exc
     raise ValueError(f"unsupported date value: {value!r}")
 
 
@@ -299,6 +302,10 @@ class Opportunity(BaseModel):
     registration_opens_at: datetime | date | None = None
     registration_deadline: datetime | date | None = None
     submission_deadline: datetime | date | None = None
+    # The event itself runs between these. Never exchanged for a deadline: a
+    # hackathon that ends on Sunday did not close submissions on Sunday.
+    event_start: datetime | date | None = None
+    event_end: datetime | date | None = None
     timezone: str | None = Field(default=None, max_length=64)
     date_precision: dict[str, DatePrecisionLevel] = Field(default_factory=dict)
 
@@ -349,7 +356,13 @@ class Opportunity(BaseModel):
         return sorted(set(v))
 
     @field_validator(
-        "published_at", "registration_opens_at", "registration_deadline", "submission_deadline"
+        "published_at",
+        "registration_opens_at",
+        "registration_deadline",
+        "submission_deadline",
+        "event_start",
+        "event_end",
+        mode="before",
     )
     @classmethod
     def _parse_dates(cls, v: Any) -> datetime | date | None:
@@ -362,6 +375,8 @@ class Opportunity(BaseModel):
             ("registration_opens_at", self.registration_opens_at),
             ("registration_deadline", self.registration_deadline),
             ("submission_deadline", self.submission_deadline),
+            ("event_start", self.event_start),
+            ("event_end", self.event_end),
         ):
             _check_precision(value, self.date_precision.get(key, "unknown"), key)
         if self.date_precision.get("submission_deadline", "unknown") == "unknown" and value_is_set(
@@ -370,6 +385,12 @@ class Opportunity(BaseModel):
             raise UnknownDateError("submission_deadline set without precision")
 
         # Registration cannot close before it opens.
+        if (
+            self.event_start is not None
+            and self.event_end is not None
+            and comparable(self.event_start) > comparable(self.event_end)
+        ):
+            raise ValueError("event_start is after event_end")
         if (
             self.registration_opens_at is not None
             and self.registration_deadline is not None
@@ -412,6 +433,8 @@ DATE_FIELDS: tuple[str, ...] = (
     "registration_opens_at",
     "registration_deadline",
     "submission_deadline",
+    "event_start",
+    "event_end",
 )
 
 __all__ = [

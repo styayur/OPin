@@ -365,6 +365,77 @@ def _revalidate(blob: str) -> None:
     Opportunity.model_validate_json(blob)
 
 
+# ------------------------------------------------------------- crawl ----
+
+
+def command_crawl(args: argparse.Namespace) -> int:
+    registry, error = _registry_or_error()
+    if registry is None:
+        return _fail(error or "registry unavailable", EXIT_UNSAFE_CONFIG)
+    specs = [s for s in _select(registry, args.source) if s.enabled]
+    if not specs:
+        return _fail("no enabled source matches the request", EXIT_USAGE)
+
+    from crawler.pipeline import run
+    from crawler.storage.db import Database
+
+    ensure_dirs()
+    db = Database(DB_PATH)
+    try:
+        report = run(specs, db, mode="offline" if args.offline else "live", limit=args.limit)
+    finally:
+        db.close()
+        db.close()
+
+    _emit(report.as_dict(), args.json)
+    if not args.json:
+        for outcome in report.outcomes:
+            flag = "!" if outcome.error else " "
+            print(
+                f"{flag} {outcome.source_id:<14} read {outcome.discovered:>3}  "
+                f"new {outcome.inserted:>3}  upd {outcome.updated:>3}  "
+                f"same {outcome.unchanged:>3}  held {outcome.quarantined:>3}"
+                + (f"  ({outcome.error})" if outcome.error else "")
+            )
+        totals = report.totals
+        print(
+            f"run {report.run_id}: {totals['discovered']} read, {totals['inserted']} new, "
+            f"{totals['updated']} updated, {totals['quarantined']} held back, "
+            f"{totals['requests']} requests, egress={report.egress_mode}"
+        )
+    return EXIT_FAILURE if report.failed else EXIT_OK
+
+
+# ------------------------------------------------------------ export ----
+
+
+def command_export(args: argparse.Namespace) -> int:
+    from pathlib import Path
+
+    from crawler.site import build
+    from crawler.storage.db import Database
+
+    if not DB_PATH.exists():
+        return _fail("no database yet — run `opindex crawl` first", EXIT_UNAVAILABLE)
+    out = Path(args.out)
+    ensure_dirs()
+    db = Database(DB_PATH)
+    try:
+        summary = build(db, out, site_url=args.site_url)
+    finally:
+        db.close()
+
+    _emit({"output": str(out), **summary}, args.json)
+    if not args.json:
+        counts = summary["counts"]
+        print(
+            f"{out}: {summary['pages']} pages for {summary['records']} records "
+            f"({counts['open_or_upcoming']} open, {counts['with_stated_deadline']} dated, "
+            f"{counts['quarantined']} held back) from {counts['sources']} sources"
+        )
+    return EXIT_OK
+
+
 # ------------------------------------------------------------- build ----
 
 
@@ -402,6 +473,19 @@ def build_parser() -> argparse.ArgumentParser:
     probe.add_argument("--source", required=True)
     probe.add_argument("--json", action="store_true")
     probe.set_defaults(func=command_net_probe)
+
+    crawl = sub.add_parser("crawl", help="collect from approved sources into the local index")
+    crawl.add_argument("--source", help="limit to one source id")
+    crawl.add_argument("--offline", action="store_true", help="rebuild from data/fixtures only")
+    crawl.add_argument("--limit", type=int, help="cap the rows read per listing page")
+    crawl.add_argument("--json", action="store_true")
+    crawl.set_defaults(func=command_crawl)
+
+    export = sub.add_parser("export", help="write the static portal and the open feeds")
+    export.add_argument("--out", default="docs", help="directory to publish into")
+    export.add_argument("--site-url", default="", help="absolute base for feed links")
+    export.add_argument("--json", action="store_true")
+    export.set_defaults(func=command_export)
 
     validate = sub.add_parser("validate", help="check the registry and stored records")
     validate.add_argument("--registry-only", action="store_true")
