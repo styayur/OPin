@@ -1,8 +1,8 @@
 # Acceptance record — v0.1.0 “Genesis”
 
-Verified 2026-12-13 against `https://styayur.github.io/OPin/` and the commit history at
-`HEAD = 53f9e8c` plus the two commits that followed. Statuses are honest: **PASS** means someone
-observed it, **NOT EXECUTED** means it was never tried, and neither is written as a pass.
+Verified 2026-12-13 against `https://styayur.github.io/OPin/` and the commit history through the last
+push of the v0.1.0 work. Statuses are honest: **PASS** means someone observed it, **NOT EXECUTED** means
+it was never tried, and neither is written as a pass.
 
 ## 1. Collection and provenance
 
@@ -11,7 +11,7 @@ observed it, **NOT EXECUTED** means it was never tried, and neither is written a
 | Only approved hosts are reachable | PASS | `tests/security/test_urls.py`, `test_network.py`; `opindex net probe --source <id>` accepts only registry ids |
 | Seven sources with dated human review + robots decision | PASS | `sources/registry.json`, `sources/policies/*.json` |
 | Per-source request budget (≤15/run, ~1 rps) | PASS | `crawler/pipeline.py::client_for`; live run recorded `requests` per source, not cumulative |
-| Conditional GET / unchanged short-circuit | PASS | live run then `crawl --offline` replay: run 14 reported 136 unchanged, 0 requests |
+| Conditional GET / unchanged short-circuit | PASS | live run then `crawl --offline` replay: run 15 reported 136 unchanged, 0 requests |
 | No new hosts discovered at run time | PASS | off-registry row dropped — `test_a_row_pointing_off_the_registry_never_becomes_an_entry` |
 | Evidence attached to every populated field | PASS | `test_every_populated_field_carries_the_page_it_came_from`; detail pages render the quote table |
 

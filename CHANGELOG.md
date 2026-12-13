@@ -5,8 +5,23 @@ semantic versioning.
 
 ## v0.1.0 “Genesis” — 2026-12-13
 
-First runnable release: seven approved sources, 137 records collected, 113 published, 24 held back by
-the gate, a 132-page static portal and three open feeds.
+First runnable release: seven approved sources, 137 stored records (139 discoveries before dedup),
+113 published, 24 held back by the gate, a 132-page static portal and three open feeds, published to
+GitHub Pages.
+
+### Phase 6 — publication and acceptance
+
+- `https://github.com/styayur/OPin` holds the code; `docs/` is the published portal, served from
+  `https://styayur.github.io/OPin/` by GitHub Pages, so the artefact a reader opens is the artefact in
+  the repository. Third-party page snapshots stay out of the tree.
+- `.github/workflows/ci.yml` runs the suite, the linters, `opindex validate --registry-only` and
+  `tools/check_site.py` under `permissions: contents: read`, with the pinned actions checked out at
+  their immutable SHAs. No job performs collection, so no crawl credential sits in CI.
+- `.gitattributes` stores LF and keeps the calendar byte-exact; the first Pages build failed the ICS
+  check because the CRLF stream had been normalised away on the way in.
+- `ACCEPTANCE.md` records the matrix honestly: what passed, what is blocked by the platform (custom
+  response headers on a project Pages site), and what was not executed at all — a ≥30-sample human
+  field-accuracy benchmark, scheduled collection, and a run at a scale beyond a few hundred records.
 
 ### Phase 5 — open feeds and atomic publication
 
@@ -95,7 +110,7 @@ the gate, a 132-page static portal and three open feeds.
   0/1/2/3/4. `net probe` accepts only registered source ids, never an arbitrary URL.
 - Offline test suite at the end of Phase 1: 243 tests across model, extraction, storage, source
   governance, CLI behaviour and the whole security surface, with a recording transport that fails the
-  suite if a blocked host ever reaches a socket. The suite now stands at 273 tests, still offline.
+  suite if a blocked host ever reaches a socket. The suite now stands at 276 tests, still offline.
 - Fixes found by those tests: redirects were not being followed from the re-validated hop; quarantine
   release did not restore the previous visibility; a deadline moved earlier was logged as an
   extension; `localhost` and other non-public hostnames were accepted by the URL guard; off-site links
@@ -107,8 +122,10 @@ the gate, a 132-page static portal and three open feeds.
 
 ### Planned
 
-- Phase 6: quality benchmark beyond the current sample, scheduled collection in CI, and an acceptance
-  matrix re-run against the published site.
+- A ≥30-sample human field-accuracy benchmark, so the published grades carry a measured error rate
+  rather than a reasoned one.
+- Scheduled collection on a host without a fake-IP tunnel, which narrows the declared egress caveats.
+- An acceptance matrix re-run at a scale beyond a few hundred records.
 
 ## v0.0.0 — 2026-12-13
 

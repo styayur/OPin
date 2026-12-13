@@ -23,7 +23,7 @@ the index altogether.
 | Held back by the gate | 24, each with a recorded reason |
 | Carrying a deadline this index could read | 11 |
 | Open or upcoming right now | 4 |
-| Offline tests | 273 |
+| Offline tests | 276 |
 
 Four open notices out of 137 collected is what an honest count looks like. Most of what these sites
 publish is news, and most deadlines on the web are stated in a way that cannot be safely parsed. The
@@ -64,7 +64,7 @@ opindex crawl                     # collect from the approved registry into the 
 opindex crawl --source mlh        # one source only
 opindex export --out docs         # rebuild the portal, the feeds and the dataset
 opindex validate                  # registry gate + every stored record re-parsed
-python -m pytest                  # 273 tests, no network access required
+python -m pytest                  # 276 tests, no network access required
 ```
 
 `crawl` needs outbound HTTPS to the seven registered hosts. `export` works from whatever the local
