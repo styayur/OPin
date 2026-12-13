@@ -1,0 +1,7 @@
+{
+  "$comment": "Machine-level egress allowances. This is not source policy; it describes how this workstation reaches the internet.",
+  "tunnel_ranges": ["198.18.0.0/15"],
+  "reason": "This workstation runs a transparent proxy in fake-IP TUN mode, so every public hostname resolves into 198.18.0.0/15 before the proxy dials the real destination. Without this grant the connect-layer guard rejects all outbound traffic on this host.",
+  "residual_risk": "Final destination selection is delegated to the local proxy rather than to an address this program validated. Host allowlisting, HTTPS-only, port 443-only and TLS certificate verification remain enforced in code. On networks without such a proxy, set tunnel_ranges to [] and the strict path applies unchanged.",
+  "source_review_exempt": false
+}

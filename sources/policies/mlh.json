@@ -1,0 +1,20 @@
+{
+  "blocked": false,
+  "byte_size": 31020,
+  "checked_at": "2026-12-13T12:49:42Z",
+  "entry_status": 200,
+  "findings": [
+    "https://www.mlh.com/seasons/2026/events.md -> 200 text/markdown 31020 bytes"
+  ],
+  "media_type": "text/markdown",
+  "reachable": true,
+  "review_patch": {
+    "robots_allows": true,
+    "robots_summary": "# See http://www.robotstxt.org/robotstxt.html for documentation on how to use the robots.txt file",
+    "robots_url": "https://events.mlh.com/robots.txt"
+  },
+  "robots_allowed": true,
+  "robots_note": "events.mlh.com: no applicable group",
+  "source_id": "mlh",
+  "verdict": "OK"
+}

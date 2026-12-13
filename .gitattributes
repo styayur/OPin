@@ -1,0 +1,8 @@
+# The repository stores LF; Windows checkouts must not rewrite Python or JSON into CRLF.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff2 binary
+*.gz binary

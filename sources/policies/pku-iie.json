@@ -1,0 +1,20 @@
+{
+  "blocked": false,
+  "byte_size": 27193,
+  "checked_at": "2026-12-13T12:49:47Z",
+  "entry_status": 200,
+  "findings": [
+    "https://sie.pku.edu.cn/xwgg/tzgg/index.htm -> 200 text/html 27193 bytes"
+  ],
+  "media_type": "text/html",
+  "reachable": true,
+  "review_patch": {
+    "robots_allows": true,
+    "robots_summary": "no robots.txt published (sie.pku.edu.cn: HTTP 404); absence is not a refusal",
+    "robots_url": "https://sie.pku.edu.cn/robots.txt"
+  },
+  "robots_allowed": true,
+  "robots_note": "no robots.txt published (sie.pku.edu.cn: HTTP 404); absence is not a refusal",
+  "source_id": "pku-iie",
+  "verdict": "OK"
+}

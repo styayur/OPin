@@ -1,0 +1,20 @@
+{
+  "blocked": false,
+  "byte_size": 15498,
+  "checked_at": "2026-12-13T12:49:48Z",
+  "entry_status": 200,
+  "findings": [
+    "https://www.chinawriter.com.cn/403982/403988/index.html -> 200 text/html 15498 bytes"
+  ],
+  "media_type": "text/html",
+  "reachable": true,
+  "review_patch": {
+    "robots_allows": true,
+    "robots_summary": "no robots.txt published (www.chinawriter.com.cn: HTTP 404); absence is not a refusal",
+    "robots_url": "https://www.chinawriter.com.cn/robots.txt"
+  },
+  "robots_allowed": true,
+  "robots_note": "no robots.txt published (www.chinawriter.com.cn: HTTP 404); absence is not a refusal",
+  "source_id": "chinawriter",
+  "verdict": "OK"
+}

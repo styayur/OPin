@@ -1,0 +1,20 @@
+{
+  "blocked": false,
+  "byte_size": 14265,
+  "checked_at": "2026-12-13T12:49:43Z",
+  "entry_status": 200,
+  "findings": [
+    "https://www.cie.org.cn/list_43/ -> 200 text/html 14265 bytes"
+  ],
+  "media_type": "text/html",
+  "reachable": true,
+  "review_patch": {
+    "robots_allows": true,
+    "robots_summary": "User-agent: * Allow: / Disallow: /ad*",
+    "robots_url": "https://www.cie.org.cn/robots.txt"
+  },
+  "robots_allowed": true,
+  "robots_note": "www.cie.org.cn: matched Allow / -> allowed",
+  "source_id": "cie",
+  "verdict": "OK"
+}
