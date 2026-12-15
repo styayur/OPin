@@ -29,17 +29,19 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - name: install
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+      - name: Install locked dependencies
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install -e ".[dev]"
-          python -m pip check
-      - name: lint
+          uv sync --locked --extra dev
+          uv pip check
+      - name: Lint
         run: |
-          ruff check .
-          ruff format --check .
-      - name: tests
-        run: python -m pytest -q
+          uv run --no-sync ruff check .
+          uv run --no-sync ruff format --check .
+      - name: Test
+        run: uv run --no-sync pytest -q
 
   # The portal under docs/ is a build artefact that GitHub Pages serves directly, so
   # CI checks the artefact readers get rather than rebuilding it from page snapshots
@@ -54,9 +56,12 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - name: install
-        run: python -m pip install -e .
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+      - name: Install locked runtime dependencies
+        run: uv sync --locked
       - name: registry policy gate
-        run: python -m crawler.cli validate --registry-only
+        run: uv run --no-sync python -m crawler.cli validate --registry-only
       - name: published site gate
-        run: python tools/check_site.py
+        run: uv run --no-sync python tools/check_site.py
