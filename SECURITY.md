@@ -5,7 +5,7 @@ This document states what is **enforced in code**, what is **declared configurat
 **unproven** — including the one place where this workstation's network forces a narrower claim than
 the design intends.
 
-Contact: `opportunity-index@proton.me`. Please do not open a public issue for a live vulnerability.
+Use [GitHub private vulnerability reporting](https://github.com/styayur/OPin/security/advisories/new) or email `opportunity-index@proton.me` to report a suspected vulnerability privately. Keep live vulnerability details out of public issues.
 
 ## 1. Enforced in code
 
