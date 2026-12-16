@@ -43,7 +43,7 @@ _PUNCT_MAP = str.maketrans(
     }
 )
 _NOISE_DASH_RE = re.compile(r"(?<=\s)[-]{2,}(?=\s)|(?<=\s)[=]{2,}(?=\s)")
-_CJK_RE = re.compile(r"[㐀-䶿一-鿿豈-﫿぀-ヿ]")
+_CJK_RE = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
 _TOKEN_RE = re.compile(r"[a-z0-9]+|[㐀-䶿一-鿿]")
 
 

@@ -16,6 +16,7 @@ from crawler.extraction.fields import (
     extract_summary,
     money,
 )
+from crawler.extraction.textnorm import has_cjk
 
 NOW = datetime(2026, 12, 13, 8, 0, tzinfo=UTC)
 
@@ -215,3 +216,8 @@ def test_summary_prefers_an_explicit_description() -> None:
 def test_summary_falls_back_to_the_body() -> None:
     hit = extract_summary("第一段太短。\n\n第二段足够长,可以当作摘要是可以的,内容也还完整。")
     assert "第二段" in hit.value
+
+
+def test_cjk_script_blocks_are_disjoint() -> None:
+    assert all(has_cjk(char) for char in ("\u3041", "\u3400", "\u4e00", "\uf900", "\ufaff"))
+    assert all(not has_cjk(char) for char in ("A", "\uac00", "\ue000", "\uf8ff"))
