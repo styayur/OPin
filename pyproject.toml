@@ -6,7 +6,7 @@ requires-python = ">=3.12,<3.16"
 license = "AGPL-3.0-only"
 authors = [{ name = "styayur" }]
 dependencies = [
-    "httpx>=0.28,<0.29",
+    "httpx>=0.28,<0.30",
     "beautifulsoup4>=4.12,<5",
     "lxml>=5.0,<7",
     "pydantic>=2.9,<3",
