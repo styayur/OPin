@@ -1,0 +1,25 @@
+# Open Opportunity Index
+
+查找比赛、资助、黑客松与征集公告。逐项核对来源原文、采集时间与风险提示。费用未说明时按未知处理，奖金池也可能覆盖多个奖项。报名截止时间请以主办方为准。
+
+[浏览公告](https://styayur.github.io/OPin/) · [数据集](docs/data/opportunities.json) · [RSS](https://styayur.github.io/OPin/feed.xml) · [日历](https://styayur.github.io/OPin/calendar.ics) · [English](README.md)
+
+## 本地检查
+
+使用 Python 3.12–3.15 与 uv。在仓库根目录完成安装后，下列检查无需访问公告来源。
+
+```powershell
+uv sync --extra dev
+uv run opindex init
+uv run opindex status
+uv run opindex sources check --offline
+uv run python -m pytest
+```
+
+## 收录边界
+
+仅抓取[登记并经人工审核的来源](sources/registry.json)。每项提取值都附原文依据，证据缺失或冲突时隔离记录。新克隆不包含第三方网页快照，需完成获准的在线采集后才能重建完整索引。请勿用空数据库覆盖已发布目录。
+
+客户端仅访问获准主机的 HTTPS 443 端口，限制请求频率与响应大小，遇到访问限制或验证页面即停止。静态门户无账户、跟踪或第三方脚本，Pages 只能用 HTML 元标签提供部分安全策略。参阅[安全说明](SECURITY.md)和[收录方法](docs/method.html)。
+
+代码采用 [AGPL-3.0-only](LICENSE)，原始公告权利归各发布者所有。
