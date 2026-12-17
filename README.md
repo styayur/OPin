@@ -5,29 +5,9 @@
 **RSS:** <https://styayur.github.io/OPin/feed.xml> ·
 **Calendar:** <https://styayur.github.io/OPin/calendar.ics>
 
-A public index of open calls — competitions, grants, hackathons, submissions — where **every field
-carries the sentence it came from**. The working code name is *Opportunity Index*; product identity
-lives in one file, [`crawler/brand.py`](crawler/brand.py).
+[简体中文](README.zh-CN.md)
 
-An index like this usually fails in one of two ways: it guesses, or it copies. This one refuses both.
-A fee the page never states is reported as *not stated*, not as free. A prize pool is not a first
-prize. A page that has gone missing is *unreachable*, not cancelled. And if the extractor cannot tie a
-value to a line on the page, the field stays empty and the record loses a grade — or loses its place in
-the index altogether.
-
-| As published 2026-12-13 | |
-|---|---|
-| Approved sources | 7 (all with a dated human policy review) |
-| Records collected | 137 |
-| Published | 113 — grade A 49, B 63, C 1 |
-| Held back by the gate | 24, each with a recorded reason |
-| Carrying a deadline this index could read | 11 |
-| Open or upcoming right now | 4 |
-| Offline tests | 276 |
-
-Four open notices out of 137 collected is what an honest count looks like. Most of what these sites
-publish is news, and most deadlines on the web are stated in a way that cannot be safely parsed. The
-index says so rather than filling the gap.
+Find competitions, grants, hackathons and calls for submissions. Follow the source link beside each extracted field to check its wording. An unstated fee is unknown. A prize pool may cover several awards. Verify deadlines with the organizer.
 
 ## What it does
 
@@ -52,7 +32,8 @@ its grade and the commands that rebuilt this snapshot.
 ## Quick start
 
 ```powershell
-uv sync --extra dev          # or: python -m venv .venv && pip install -e ".[dev]"
+uv sync --extra dev
+. .venv\Scripts\Activate.ps1          # or: python -m venv .venv && pip install -e ".[dev]"
 
 opindex init                      # create data/ and the SQLite schema
 opindex status                    # interpreter, egress mode, registry, database counts
@@ -64,10 +45,10 @@ opindex crawl                     # collect from the approved registry into the 
 opindex crawl --source mlh        # one source only
 opindex export --out docs         # rebuild the portal, the feeds and the dataset
 opindex validate                  # registry gate + every stored record re-parsed
-python -m pytest                  # 276 tests, no network access required
+python -m pytest                  # no network access required
 ```
 
-`crawl` needs outbound HTTPS to the seven registered hosts. `export` works from whatever the local
+`crawl` needs outbound HTTPS to registered hosts. `export` works from whatever the local
 database holds, and `tools/check_site.py` then verifies the folder that gets published. Page snapshots
 stay out of git (they are third-party documents), so a fresh clone replays from its own crawl: run
 `opindex crawl` once, and `scripts/capture_fixtures.py` if you want `--offline` runs afterwards.
@@ -75,25 +56,7 @@ stay out of git (they are third-party documents), so a fresh clone replays from 
 Exit codes are stable for automation: `0` ok, `1` failure, `2` usage, `3` unsafe configuration,
 `4` blocked or unavailable. The CLI is never interactive.
 
-## Layout
-
-| Path | Role |
-|---|---|
-| `crawler/security/` | the only code that touches a socket: URL rules, IP policy, guarded client |
-| `crawler/models/` | Pydantic schema for sources and opportunities, including the anti-fabrication validators |
-| `crawler/extraction/` | date normalisation and rule-based field extraction with evidence |
-| `crawler/adapters/` | configuration-driven readers for four page shapes; none of them opens a connection |
-| `crawler/record.py` | one entry plus one page body → one schema-valid record with its evidence |
-| `crawler/verification/` | risk warnings, grading, duplicate merging, the publication gate |
-| `crawler/pipeline.py` | per-source budgets, conditional GET, quarantining, atomic writes |
-| `crawler/site.py` / `crawler/publish.py` | the static portal and the open feeds |
-| `crawler/storage/` | SQLite: records, change log, quarantine, conditional-GET state, run history |
-| `sources/` | the reviewed registry, the egress declaration, per-source policy notes |
-| `docs/` | the published portal (GitHub Pages serves this folder) and the source research log |
-| `tools/check_site.py` | CI gate over the artefact that actually gets served |
-| `tests/` | `unit`, `security`, `integration` — offline by construction |
-
-## The safety story, in one paragraph
+## Network and publishing safeguards
 
 Every request goes through one client that resolves the hostname, filters the answers against a
 public-address policy, and then **dials the address it validated** — so a second DNS answer cannot
