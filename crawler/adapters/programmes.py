@@ -38,10 +38,11 @@ def facts(key, text, url):
     if key == "cern":
         result["dates"] = re.findall(r"Before.{0,58}", body, re.I)
         result["criteria"] = [
-            clean(t)[:180]
-            for t in main.select("li")
-            if re.search(r"student|national of|semesters|enrolled", t.get_text(), re.I)
-        ][:2]
+            line
+            for t in main.select("li,p")
+            if re.match(r"You (?:are|have|remain|must) ", line := clean(t))
+            and re.search(r"student|national of|semesters|enrolled|degree|studies", line, re.I)
+        ]
     elif key == "amgen":
         result["dates"] = re.findall(r"APPLICATION DEADLINE:\s*\d{1,2} \w+ 20\d\d", body, re.I)
     elif key == "gsoc":
@@ -91,16 +92,13 @@ def entries_from(key, url, data):
         end = datetime.strptime(raw, "Before %d/%m/%Y at %H:%M (Geneva Time)").replace(
             tzinfo=ZoneInfo("Europe/Zurich")
         )
-        yield make(
-            title,
-            raw,
-            end,
-            eligibility=" ".join(
-                s
-                for s in data["criteria"]
-                if len(s) < 180 and re.match(r"You (?:are|have|remain|must) ", s)
-            ),
-        )
+        # Keep complete conditions inside the field evidence limit.
+        criteria = ""
+        for line in sorted(dict.fromkeys(data["criteria"]), key=lambda s: "national of" in s):
+            candidate = (criteria + " " + line).strip()
+            if len(candidate) <= 280 and line.endswith((".", "!", "?")):
+                criteria = candidate
+        yield make(title, raw, end, eligibility=criteria)
     elif key == "amgen":
         (raw,) = data["dates"]
         end = datetime.strptime(raw.split(":")[1].strip(), "%d %B %Y").date()

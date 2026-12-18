@@ -96,11 +96,21 @@ def hydrate(db, rows):
             break
 
 
-def guard(report, before, after):
+def guard(report, before, after, *, pending=()):
+    for outcome in report.outcomes:
+        # Keep safe diagnostics in the Actions log even when no bundle can be built.
+        receipt = outcome.as_dict()
+        receipt.pop("notes")
+        receipt["error"] = bool(outcome.error)
+        print(json.dumps(receipt, sort_keys=True))
+    if any(o.egress_mode != "direct" or not o.requests for o in report.outcomes):
+        raise ValueError("Missing direct collection evidence")
     if report.failed or any(o.error or o.rejected or not o.discovered for o in report.outcomes):
         raise ValueError("Collection failed or listing unexpectedly empty")
     if before - after:
         raise ValueError("Lost records without withdrawal evidence")
+    if pending:
+        raise ValueError(f"Active programmes missing from refresh: {sorted(pending)}")
 
 
 def refresh(site, output, checkpoint, *, now=None):
@@ -127,7 +137,11 @@ def refresh(site, output, checkpoint, *, now=None):
             print("Due", [s.id for s in due])
             if due and load_egress()["tunnel_ranges"]:
                 raise ValueError("Strict direct egress required")
-            before = {o.id for o in db.iter_opportunities(publishable_only=True)}
+            programmes = {s.id for s in due if s.adapter == "programme"}
+            before = {
+                o.id: o.verification.reviewed_at
+                for o in db.iter_opportunities(publishable_only=True)
+            }
             held = json.loads(Path("sources/held.json").read_text())
             for uid, reason in held.items():
                 if uid not in before:
@@ -139,18 +153,32 @@ def refresh(site, output, checkpoint, *, now=None):
             def save():
                 write_atomic(checkpoint, json.dumps(state, indent=2))
 
-            save()
             if due:
+                # A hard kill can bypass finally. Reserve through the job timeout
+                # before any request, then replace with the actual completion.
+                reserve = (now + timedelta(minutes=35)).isoformat()
+                attempts.update({s.id: reserve for s in due})
+                save()
                 try:
                     report = run(due, db)
                 finally:
                     attempts.update({s.id: datetime.now(UTC).isoformat() for s in due})
                     save()
                 print(report.totals)
-                after = {o.id for o in db.iter_opportunities(publishable_only=True)}
-                guard(report, before, after)
+                after = {o.id: o for o in db.iter_opportunities(publishable_only=True)}
+                pending = {
+                    uid
+                    for uid, o in after.items()
+                    if o.source.source_id in programmes
+                    and o.status in {"open", "rolling", "upcoming"}
+                    and (
+                        not o.verification.reviewed_at
+                        or before.get(uid) == o.verification.reviewed_at
+                    )
+                }
+                guard(report, before.keys(), after.keys(), pending=pending)
                 state["validators"] = validators(db)
-                save()
+            save()
             staged = Path(folder) / "docs"
             staged.mkdir()
             (staged / "data").mkdir()

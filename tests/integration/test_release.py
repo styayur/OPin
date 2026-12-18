@@ -58,6 +58,22 @@ def test_programme(key):
         adapter.entries(s, "<main>Layout changed</main>", s.entry_urls[0])
 
 
+def test_cern_criteria_skip_benefits_and_keep_whole_conditions():
+    s = next(s for s in load_registry().enabled_sources() if s.id == "cern")
+    condition = "You must remain enrolled as a student for the entire duration."
+    html = (
+        "<main><h1>Summer students</h1>"
+        + PROGRAMMES["cern"]
+        + "<ul><li>Student insurance</li><li>Student lectures</li></ul>"
+        + "<p>You are a national of "
+        + "x" * 270
+        + ".</p>"
+        + f"<p>{condition}</p></main>"
+    )
+    (row,) = ProgrammeAdapter().entries(s, html, s.entry_urls[0])
+    assert row.fields["criteria"] == condition
+
+
 def test_cycle():
     for s in load_registry().enabled_sources():
         prior = {s.id: {"last_run_at": NOW.isoformat()}}
@@ -70,8 +86,15 @@ def test_cycle():
 def test_loss_not_zero_open():
     from types import SimpleNamespace
 
-    result = SimpleNamespace(failed=False, outcomes=[pipeline.SourceOutcome("test", discovered=1)])
+    outcome = pipeline.SourceOutcome("test", discovered=1, requests=1, egress_mode="direct")
+    result = SimpleNamespace(failed=False, outcomes=[outcome])
     guard(result, {"a"}, {"a"})
+    with pytest.raises(ValueError, match="missing from refresh"):
+        guard(result, {"a"}, {"a"}, pending={"a"})
+    outcome.egress_mode = "mixed"
+    with pytest.raises(ValueError, match="direct"):
+        guard(result, {"a"}, {"a"})
+    outcome.egress_mode = "direct"
     with pytest.raises(ValueError):
         guard(result, {"a"}, set())
     result.outcomes[0].discovered = 0
@@ -208,3 +231,27 @@ def test_missing_checkpoint_defers_even_overdue_sources(tmp_path, monkeypatch):
     state = tmp_path / "state.json"
     refresh(Path("docs"), tmp_path / "check", state, now=later)
     assert len(json.loads(state.read_text())["attempts"]) == len(load_registry().enabled_sources())
+
+
+def test_failed_collection_reserves_only_due_sources(tmp_path, monkeypatch):
+    from tools import refresh as module
+
+    monkeypatch.setenv("CI", "true")
+    monkeypatch.delenv("OPIN_HOLD_FROM", raising=False)
+    state = tmp_path / "cadence.json"
+    now = NOW + timedelta(days=10)
+    state.write_text(json.dumps({"attempts": {"mlh": now.isoformat()}}))
+
+    def interrupted(due, db):
+        attempts = json.loads(state.read_text())["attempts"]
+        assert attempts["mlh"] == now.isoformat()
+        assert due and all(s.id != "mlh" for s in due)
+        assert all(datetime.fromisoformat(attempts[s.id]) > now for s in due)
+        raise RuntimeError("interrupted")
+
+    monkeypatch.setattr(module, "run", interrupted)
+    started = datetime.now(UTC)
+    with pytest.raises(RuntimeError, match="interrupted"):
+        module.refresh(Path("docs"), tmp_path / "review", state, now=now)
+    assert datetime.fromisoformat(json.loads(state.read_text())["attempts"]["esa"]) >= started
+    assert not (tmp_path / "review").exists()
