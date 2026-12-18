@@ -4,6 +4,7 @@ on:
     # Longest reviewed minimum interval is 168 h. Skip sources not yet due.
     - cron: '37 */6 * * *'
   workflow_dispatch:
+  workflow_call:
 permissions:
   contents: read
   actions: read
@@ -12,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   candidate:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || (github.ref == 'refs/heads/codex/discovery' && github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -27,13 +28,17 @@ jobs:
           enable-cache: false
       - run: uv sync --locked
       - run: uv run --no-sync opindex validate --registry-only
-      - name: Restore cadence from preceding main run
+      - name: Recover the latest usable checkpoint on this branch
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           test "$GITHUB_RUN_ATTEMPT" = 1
-          runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/refresh.yml/runs?branch=main&status=completed&per_page=50" --jq '.workflow_runs[] | select(.conclusion != "skipped") | [.id,.updated_at] | @tsv')
+          endpoint="refresh.yml/runs?branch=main"
+          if [ "$GITHUB_REF_NAME" = "codex/discovery" ]; then
+            endpoint="ci.yml/runs?branch=codex%2Fdiscovery&event=workflow_dispatch"
+          fi
+          runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$endpoint&status=completed&per_page=50" --jq '.workflow_runs[] | select(.conclusion != "skipped") | [.id,.updated_at] | @tsv')
           if [ -n "$runs" ]; then
             while read -r id finished; do
               if gh run download "$id" -n cadence -D "dist/state-$id" && test -s "dist/state-$id/cadence.json"; then

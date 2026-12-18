@@ -10,13 +10,18 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      refresh:
+        type: boolean
+        description: Build a strictly scheduled review candidate on codex/discovery
+        default: false
 
 permissions:
   contents: read
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   tests:
@@ -77,3 +82,10 @@ jobs:
           path: dist/OPin-v0.2.0-rc.1.*
           if-no-files-found: error
           retention-days: 14
+
+  preview-refresh:
+    if: github.event_name == 'workflow_dispatch' && inputs.refresh && github.ref == 'refs/heads/codex/discovery'
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/refresh.yml
