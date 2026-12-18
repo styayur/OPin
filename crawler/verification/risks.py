@@ -39,7 +39,7 @@ def _day(value: date | datetime | None) -> date | None:
 
 
 def detect_risks(opp, *, today: date, detail_fetched: bool = True) -> list[RiskWarning]:
-    out: list[RiskWarning] = []
+    out = [w for w in opp.verification.warnings if w.code == "source_declared_cancellation"]
     evidence = opp.verification.field_evidence
 
     if "title" not in evidence:

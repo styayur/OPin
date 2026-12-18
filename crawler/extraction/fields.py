@@ -360,6 +360,22 @@ def _clean_org(raw: str) -> str | None:
         return None
     if re.search(r"(费|奖金|日期|时间|地址|邮箱)$", name):
         return None
+    if re.search(r"[\u3400-\u9fff]", name):
+        if re.search(
+            "享有|有权|负责|解释|组织开展|参会|授权|不得|要求|应当|联系|费用|版权|。", name
+        ):
+            return None
+        if not re.search(
+            r"(大学|学院|协会|学会|联合会|委员会|公司|集团|"
+            r"中心|研究院|研究所|出版社|杂志社|报社|基金会|文联|作协|政府|"
+            r"教育厅|局|馆|学校|分会|团委|组委会|办公室|团体|实验室)(?:\([^()]{2,24}\))?$",
+            name,
+        ):
+            return None
+    elif not re.fullmatch(r"[A-Z][A-Za-z0-9-]{2,35}", name) and not re.search(
+        r"\b(University|Association|Institute|Society|Foundation|College|Inc|Lab)\b", name, re.I
+    ):
+        return None
     return name
 
 
@@ -379,6 +395,10 @@ def extract_organizations(text: str) -> tuple[list[Organization], list[Organizat
         matches = list(_LABEL_SCAN.finditer(folded))
         for index, m in enumerate(matches):
             role = _ROLE_OF.get(m.group(0).lower(), "organizer")
+            if re.search("[主承协]办", m.group()) and not re.match(
+                r"\s*(?:[:为是]|$|\s)", folded[m.end() :]
+            ):
+                continue
             boundary = matches[index + 1].start() if index + 1 < len(matches) else m.end() + 120
             tail = _LABEL_SUFFIX.sub("", folded[m.end() : boundary])
             stop = _LABEL_STOP.search(tail)
@@ -437,7 +457,10 @@ _REGION_LIMIT = re.compile(
 
 
 def extract_eligibility(text: str) -> Hit:
-    folded = squash(text)
+    section = re.search(
+        r"(?:征集对象|参赛对象|报名条件|参赛资格|申请资格)[:：\s]+([^。；]{4,180})", text
+    )
+    folded = squash(section[0] if section else text)
     student = "unknown"
     if _STUDENT_YES.search(folded) and not _STUDENT_NO.search(folded):
         student = "yes"
@@ -552,11 +575,31 @@ def extract_copyright(text: str) -> Hit:
 # ------------------------------------------------------- categories ----
 
 _CATEGORY_KEYWORDS: dict[str, tuple[str, ...]] = {
-    "design": ("设计", "征集", "logo", "文创", "标识", "外观", "design", "branding"),
-    "literature": ("征文", "文学", "诗歌", "散文", "小说", "征稿", "essay", "poetry", "writing"),
+    "design": ("设计竞赛", "设计大赛", "logo", "文创", "标识", "外观", "design", "branding"),
+    "literature": (
+        "剧本",
+        "征诗",
+        "征文",
+        "文学",
+        "诗歌",
+        "散文",
+        "小说",
+        "征稿",
+        "essay",
+        "poetry",
+        "writing",
+    ),
     "photography": ("摄影", "影像", "照片", "photograph"),
-    "academic_competition": ("学科竞赛", "竞赛", "大赛", "olympiad", "数学建模", "挑战杯"),
-    "engineering_competition": ("工程", "机器人", "智能车", "电子设计", "航天", "无人机", "robot"),
+    "academic_competition": ("学科竞赛", "数学竞赛", "olympiad", "数学建模", "挑战杯"),
+    "engineering_competition": (
+        "工程竞赛",
+        "机器人",
+        "智能车",
+        "电子设计",
+        "航天",
+        "无人机",
+        "robot",
+    ),
     "ai_competition": (
         "人工智能",
         "机器学习",
@@ -578,6 +621,7 @@ _CATEGORY_KEYWORDS: dict[str, tuple[str, ...]] = {
     ),
     "open_source": ("开源", "open source", "summer of code", "hacktoberfest"),
     "research_academic": (
+        "科普作品",
         "科研",
         "学术",
         "论坛",
@@ -605,7 +649,9 @@ _LEAD_NOISE = re.compile(r"^(?:各|关于|为贯彻|为深入|根据|依据|为�
 def classify_categories(title: str, body: str) -> Hit:
     """Keyword scoring over the title (weighted) and the body. ``other`` if nothing matches."""
     title_fold = squash(title).lower()
-    body_fold = squash(body[:20_000]).lower()
+    body_fold = squash(body[:2000]).lower()
+    if re.search(r"hackathon|黑客松", title_fold):
+        return Hit(value=["hackathon"], excerpt=title[:EXCERPT_MAX], method="regex:keywords")
     scores: dict[str, int] = {}
     matched: dict[str, str] = {}
     for category, words in _CATEGORY_KEYWORDS.items():
@@ -618,7 +664,7 @@ def classify_categories(title: str, body: str) -> Hit:
                 score += 4
                 matched.setdefault(category, needle.strip())
             occurrences = body_fold.count(needle)
-            if occurrences:
+            if occurrences and needle in title_fold:
                 score += 1 + min(occurrences, 3)
                 matched.setdefault(category, needle.strip())
         if score:
@@ -635,7 +681,7 @@ def classify_categories(title: str, body: str) -> Hit:
     keep = [c for c, score in ranked if score >= threshold][:3] or [ranked[0][0]]
     return Hit(
         value=keep,
-        excerpt="matched: " + ", ".join(f"{c}<-{matched[c]}" for c in keep)[:EXCERPT_MAX],
+        excerpt=title[:EXCERPT_MAX],
         method="regex:keywords",
         warnings=[
             (

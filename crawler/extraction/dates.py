@@ -171,7 +171,7 @@ def _finish(
             "time stated but zone unknown, kept as a date",
         )
     try:
-        moment = datetime(day.year, day.month, day.day, min(hour, 23), minute, second, tzinfo=zone)
+        moment = datetime(day.year, day.month, day.day, hour, minute, second, tzinfo=zone)
     except ValueError:
         return ParsedDate(None, "unknown", raw, None, "impossible_time", None)
     label = _offset_label(offset) or valid_zone(default_tz)
@@ -413,9 +413,16 @@ def find_labeled_date(
             window = m.start() - lookback
             line_start = folded.rfind("\n", 0, m.start()) + 1
             span_text = folded[max(max(window, line_start), 0) : m.start()]
+            if re.search(
+                r"(?:开票|发票|报销|退款|退费|住宿|签证|退款|证书|复议|申诉)\s*$", span_text
+            ):
+                continue
             if any(x in span_text for x in exclude):
                 continue
             tail = folded[m.end() : m.end() + after]
+            if re.match(r"\s*(后|前将|之后)", tail):
+                continue
+            tail = re.split(r"[。;；!?]|评审|颁奖|公示|获奖|活动时间", tail)[0]
             hit = _first_date_in(tail, m.end(), default_tz)
             if hit:
                 return DateHit(hit[0], label, m.start(), hit[1], 0)

@@ -369,6 +369,9 @@ class Database:
                 if _as_scalar(getattr(existing, f)) != _as_scalar(getattr(opp, f))
             ]
             kind = "updated" if changes else "unchanged"
+            if not changes:
+                opp.updated_at = existing.updated_at
+                incoming = canonical_json(opp)
 
         deadline, deadline_kind = effective_deadline(opp)
         values = {

@@ -19,7 +19,7 @@ from crawler.brand import user_agent as brand_user_agent
 from crawler.config import EVIDENCE_DIR, FIXTURES_DIR
 from crawler.models.opportunity import Opportunity
 from crawler.models.source import SourceSpec
-from crawler.record import RecordError, build_record
+from crawler.record import RecordError, build_record, stable_id
 from crawler.security.client import RestrictedClient
 from crawler.sources import source_path_prefixes
 from crawler.storage.db import Database, canonical_json
@@ -309,13 +309,45 @@ def _collect_entry(spec, adapter, db, entry, listing_url, today, outcome, client
         )
         if text is None:
             outcome.notes.append(f"{state} for {entry.url}")
+    if not text and db.get_opportunity(stable_id(spec.id, entry.url)) is not None:
+        outcome.rejected += 1
+        return
     parsed = adapter.detail(spec, text, entry.url) if text else None
     if parsed is not None and not parsed.body.strip():
         # The page was reachable but yielded nothing to read from: treat the row as
         # listing-only rather than inventing fields from an unusable document.
         parsed = None
     try:
-        record = build_record(spec, entry, parsed, fetched_at=_now(), health="fresh", today=today)
+        offline = base is not None
+        record = build_record(
+            spec,
+            entry,
+            parsed,
+            fetched_at=_now(),
+            health="unknown" if offline else "fresh",
+            today=today,
+        )
+        prior = db.get_opportunity(record.id)
+        if offline:
+            record.source.last_seen_at = None
+            record.source.first_seen_at = None
+            record.verification.reviewed_at = None
+            if prior and prior.verification.reviewed_at:
+                outcome.unchanged += 1
+                return
+        if prior:
+            record.alternates = prior.alternates
+            record.created_at = prior.created_at
+            record.source.first_seen_at = prior.source.first_seen_at or record.source.first_seen_at
+        if not parsed:
+            record.verification.reviewed_at = None
+        if cached and not offline:
+            observed = datetime.fromisoformat(db.document_state(entry.url)["fetched_at"])
+            record.verification.reviewed_at = observed
+            for proof in record.verification.field_evidence.values():
+                if proof.source_url == entry.url:
+                    proof.observed_at = observed
+
     except (RecordError, ValueError) as exc:
         outcome.rejected += 1
         outcome.notes.append(f"rejected {entry.url}: {exc}")
@@ -339,6 +371,9 @@ def _write(
 ) -> None:
     duplicate = find_existing_duplicate(db, opp)
     if duplicate is not None:
+        if not publishable and duplicate.verification.review_note == "all checks passed":
+            outcome.rejected += 1
+            return
         merged = merge_alternate(duplicate, opp)
         db.upsert_opportunity(
             merged,
@@ -400,7 +435,11 @@ def run(
             if own is not None:
                 outcome.egress_mode = own.egress_mode()
                 own.close()
-        _mark_source(db, spec, outcome)
+        if not offline:
+            _mark_source(db, spec, outcome)
+        elif not db.source_row(spec.id):
+            db.upsert_source(spec.as_row(health="unknown"))
+
         report.outcomes.append(outcome)
     seen = {o.egress_mode for o in report.outcomes if o.egress_mode}
     if seen:
@@ -419,6 +458,10 @@ def run(
         status="failed" if report.failed else "ok",
         notes="; ".join(f"{o.source_id}: {o.error}" for o in report.outcomes if o.error)[:500],
     )
+    if offline:
+        db.set_meta("last_replay_at", _now().isoformat())
+    elif totals["discovered"] and not report.failed:
+        db.set_meta("last_live_at", _now().isoformat())
     db.set_meta("last_run_at", _now().isoformat())
     report.finished_at = _now().isoformat()
     return report

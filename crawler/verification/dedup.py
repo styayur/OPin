@@ -26,7 +26,16 @@ def effective_day(opp: Opportunity) -> date | None:
 
 
 def is_duplicate(new: Opportunity, other: Opportunity) -> bool:
-    if new.id == other.id or new.source.source_id == other.source.source_id:
+    if new.id == other.id:
+        return False
+    if new.source.source_id == other.source.source_id:
+        return bool(
+            new.title_norm == other.title_norm
+            and new.submission_deadline
+            and new.submission_deadline == other.submission_deadline
+            and new.registration_deadline == other.registration_deadline
+        )
+    if new.status == "cancelled" or other.status == "cancelled":
         return False
     if dedup_key(new) != dedup_key(other):
         return False
@@ -37,7 +46,7 @@ def is_duplicate(new: Opportunity, other: Opportunity) -> bool:
 
 
 def find_existing_duplicate(db, opp: Opportunity) -> Opportunity | None:
-    """The stored record this one republishes, if any. Same-source copies don't count."""
+    """Find a duplicate. Same-source copies require a matching cutoff."""
     for other in db.iter_opportunities():
         if is_duplicate(opp, other):
             return other

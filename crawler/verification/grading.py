@@ -8,6 +8,7 @@ silently publishing a weak record is not an option here.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from datetime import date
 
@@ -66,14 +67,31 @@ def decide(
     blocked = sorted({w.code for w in warnings if w.code in BLOCKING})
     if blocked:
         reasons.extend(blocked)
+    if "deadline_conflict" in opp.verification.field_evidence:
+        reasons.append("conflicting_deadlines")
     if grade == "D":
         reasons.append("grade_d_source")
     if opp.source.canonical_url.lower().startswith("http://"):
         reasons.append("insecure_origin")
     if not opp.categories:
         reasons.append("no_category")
-    if opp.status == "cancelled":
-        reasons.append("cancelled")
+    if re.search(
+        r"名单|评审结果|评选结果|获奖公告|颁奖典礼|回顾|圆满|公示|"
+        r"决赛结果|议程发布|获奖情况|获奖作品展|winners announced|recap",
+        opp.title,
+        re.I,
+    ):
+        reasons.append("non_opportunity")
+    for field in ("title", "registration_deadline", "submission_deadline", "registration_opens_at"):
+        proof = opp.verification.field_evidence.get(field)
+        if getattr(opp, field) and not (proof and proof.excerpt):
+            reasons.append("missing_proof_" + field)
+    if opp.status == "open" and not (
+        opp.registration_deadline
+        or opp.submission_deadline
+        or "status" in opp.verification.field_evidence
+    ):
+        reasons.append("unproven_open")
     undated = not value_is_set(opp.submission_deadline) and not value_is_set(
         opp.registration_deadline
     )
