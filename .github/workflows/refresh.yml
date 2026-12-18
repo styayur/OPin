@@ -1,0 +1,30 @@
+name: Verify refresh candidate
+on:
+  schedule:
+    # Longest reviewed minimum interval is 168 h. Skip sources not yet due.
+    - cron: '37 4 * * 2'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: discovery-refresh
+  cancel-in-progress: false
+jobs:
+  candidate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          enable-cache: false
+      - run: uv sync --locked
+      - run: uv run --no-sync opindex validate --registry-only
+      - run: uv run --no-sync python -m tools.refresh
+      - run: uv run --no-sync python tools/check_site.py

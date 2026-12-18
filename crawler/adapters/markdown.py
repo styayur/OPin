@@ -56,7 +56,7 @@ class MarkdownTableAdapter:
             entry = Entry(
                 url=url,
                 title=clean(link.group(1)) or "",
-                published=fields.get("dates"),
+                published=fields.get("published"),
                 fields=_shape(fields, cfg),
                 listing_url=base_url,
             )

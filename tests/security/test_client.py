@@ -327,3 +327,19 @@ def httpx_connect_error():
     import httpx
 
     return httpx.ConnectError("connection refused")
+
+
+def test_live_policy_blocks_detail_before_request():
+    client = make_client(
+        [(200, {"content-type": "text/plain"}, b"User-agent: *\nDisallow: /private")]
+    )
+    client.enforce_robots = True
+    assert client.get("https://www.mlh.com/private/page").error == FetchError.BLOCKED_POLICY
+    assert len(client._client.calls) == 1
+
+
+def test_ci_never_uses_local_tunnel(monkeypatch):
+    from crawler.config import load_egress
+
+    monkeypatch.setenv("CI", "true")
+    assert load_egress()["tunnel_ranges"] == []

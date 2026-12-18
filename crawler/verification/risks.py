@@ -86,7 +86,10 @@ def detect_risks(opp, *, today: date, detail_fetched: bool = True) -> list[RiskW
                 )
             )
 
-    reg, sub = _day(opp.registration_deadline), _day(opp.submission_deadline)
+    reg, sub = (
+        _day(getattr(opp, k)) if opp.date_precision.get(k) in {"date", "datetime"} else None
+        for k in ("registration_deadline", "submission_deadline")
+    )
     if reg and sub and sub < reg:
         out.append(
             RiskWarning(

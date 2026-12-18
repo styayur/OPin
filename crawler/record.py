@@ -13,7 +13,7 @@ import re
 from datetime import date, datetime
 
 from crawler.adapters.base import Entry, Parsed
-from crawler.extraction.dates import find_labeled_date, find_range, parse_date_token
+from crawler.extraction.dates import find_labeled_date, find_range, parse_date_token, scan_dates
 from crawler.extraction.fields import (
     classify_categories,
     extract_copyright,
@@ -241,6 +241,15 @@ def build_record(
             match = find_labeled_date(part, labels, default_tz=default_tz, before=24, after=44)
             if match and match.parsed.value:
                 claims.append((match.parsed, part[match.start : match.end]))
+                extension = re.match(
+                    r"[\s，,]*(延期至|延长至|顺延至|extended to)\s*", part[match.end :], re.I
+                )
+                if extension:
+                    tail = part[match.end + extension.end() :]
+                    dates = scan_dates(tail, default_tz=default_tz)
+                    if dates and dates[0].start < 4:
+                        end = match.end + extension.end() + dates[0].end
+                        claims.append((dates[0].parsed, part[match.start : end]))
         if len({c.value for c, _ in claims} | {values[field]}) > 1:
             last, quote = claims[-1]
             if re.search("延期至|延长至|顺延至|extended to", quote, re.I):
@@ -305,6 +314,14 @@ def build_record(
 
     declared = hints.get("status", "")
     rolling = re.search(r"长期(?:有效|征集|接受投稿)|滚动申请|rolling applications", body, re.I)
+    cancelled = re.search(
+        r"(?:活动|赛事|大赛|征集|比赛)(?:已|正式|宣布)?取消|event cancelled",
+        title + "\n" + body,
+        re.I,
+    )
+    if cancelled:
+        declared = "cancelled"
+        evidence["status"] = _evidence(document.url, fetched_at, cancelled[0])
     if rolling and not declared:
         declared = "rolling"
         evidence["status"] = _evidence(document.url, fetched_at, rolling[0])
@@ -336,7 +353,11 @@ def build_record(
         body,
         re.I,
     )
-    if mode:
+    if hints.get("format", "").lower() in {"digital", "online", "in-person", "hybrid"}:
+        evidence["format"] = _evidence(
+            entry.listing_url or document.url, fetched_at, hints["format"]
+        )
+    elif mode:
         evidence["format"] = _evidence(document.url, fetched_at, mode[0])
     status = derive_status(
         today,
@@ -355,6 +376,14 @@ def build_record(
             for k in ("registration_deadline", "submission_deadline")
         ):
             status = "unknown"
+    cutoff = precise("registration_deadline") or precise("submission_deadline")
+    if (
+        status == "open"
+        and isinstance(cutoff, datetime)
+        and today == fetched_at.date()
+        and cutoff <= fetched_at
+    ):
+        status = "closed"
     if declared and "status" not in evidence:
         evidence["status"] = _evidence(entry.listing_url or document.url, fetched_at, declared)
     apply_url = hints.get("apply_url") or document.apply_url
@@ -457,7 +486,22 @@ def _deadline_from_window(body: str, name: str, default_tz: str | None):
         return None
     window = tail[: marker.end() + 32]
     span = find_range(window, default_tz=default_tz)
-    closing = span[1] if span else _first_date(window, default_tz)
+    closing = span[1] if span else None
+    if not span:
+        before = scan_dates(tail[: marker.start()], default_tz=default_tz)
+        after = tail[marker.end() :].lstrip()
+        if before and marker[0] in ("至", "到"):
+            start = before[0].parsed.value
+            short = re.match(r"(次年|翌年)?(\d{1,2})月(\d{1,2})日", after)
+            if short and start:
+                year = start.year + int(bool(short[1]) or int(short[2]) < start.month)
+                after = f"{year}年{short[2]}月{short[3]}日"
+            closing = parse_date_token(after[:24], default_tz=default_tz)
+            if closing.precision not in {"date", "datetime"}:
+                return None
+        else:
+            hits = scan_dates(window, default_tz=default_tz)
+            closing = hits[0].parsed if hits else None
     if closing is None or closing.value is None:
         return None
     raw = (hit.label + " " + window).strip()

@@ -95,7 +95,7 @@ def decide(
     undated = not value_is_set(opp.submission_deadline) and not value_is_set(
         opp.registration_deadline
     )
-    if not reasons and grade == "C" and undated:
+    if not reasons and grade == "C" and undated and opp.status not in {"rolling", "cancelled"}:
         # A C-grade record nobody can time is a news item, not an opportunity.
         reasons.append("unactionable_c_grade")
     return GateDecision(publishable=not reasons, reasons=reasons)

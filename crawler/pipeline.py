@@ -94,7 +94,9 @@ class RunReport:
     @property
     def failed(self) -> bool:
         """Failed means nothing usable was written *and* at least one source broke."""
-        return bool(any(o.error for o in self.outcomes)) and self.totals["inserted"] == 0
+        return bool(self.outcomes) and not any(
+            o.inserted + o.updated + o.unchanged + o.merged for o in self.outcomes
+        )
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -158,6 +160,10 @@ def read_document(
         etag=(prior or {}).get("etag"),
         last_modified=(prior or {}).get("last_modified"),
     )
+    if result.status in {500, 502, 503, 504} and client.requests_left:
+        result = client.get(
+            url, etag=(prior or {}).get("etag"), last_modified=(prior or {}).get("last_modified")
+        )
     if result.not_modified:
         return load_page((prior or {}).get("local_path")), "unchanged"
     if not result.ok:
@@ -309,6 +315,8 @@ def _collect_entry(spec, adapter, db, entry, listing_url, today, outcome, client
         )
         if text is None:
             outcome.notes.append(f"{state} for {entry.url}")
+            if client and state.startswith("fetch_error:"):
+                outcome.error = state
     if not text and db.get_opportunity(stable_id(spec.id, entry.url)) is not None:
         outcome.rejected += 1
         return
@@ -328,6 +336,9 @@ def _collect_entry(spec, adapter, db, entry, listing_url, today, outcome, client
             today=today,
         )
         prior = db.get_opportunity(record.id)
+        if prior and prior.verification.reviewed_at and not parsed:
+            outcome.rejected += 1
+            return
         if offline:
             record.source.last_seen_at = None
             record.source.first_seen_at = None
@@ -341,7 +352,7 @@ def _collect_entry(spec, adapter, db, entry, listing_url, today, outcome, client
             record.source.first_seen_at = prior.source.first_seen_at or record.source.first_seen_at
         if not parsed:
             record.verification.reviewed_at = None
-        if cached and not offline:
+        if cached and parsed and not offline:
             observed = datetime.fromisoformat(db.document_state(entry.url)["fetched_at"])
             record.verification.reviewed_at = observed
             for proof in record.verification.field_evidence.values():
@@ -371,7 +382,7 @@ def _write(
 ) -> None:
     duplicate = find_existing_duplicate(db, opp)
     if duplicate is not None:
-        if not publishable and duplicate.verification.review_note == "all checks passed":
+        if publishable != db.is_publishable(duplicate.id):
             outcome.rejected += 1
             return
         merged = merge_alternate(duplicate, opp)
@@ -385,6 +396,8 @@ def _write(
         db.store_evidence(merged)
         outcome.merged += 1
         return
+    if publishable:
+        db.release_quarantine(opp.id)
     state = db.upsert_opportunity(
         opp, publishable=publishable, source_id=source_id, content_hash=_hash(canonical_json(opp))
     )
@@ -401,8 +414,6 @@ def _write(
         db.quarantine(
             opp.id, reasons[0] if reasons else "gate_rejected", "; ".join(reasons), source_id
         )
-    else:
-        db.release_quarantine(opp.id)
 
 
 def run(
@@ -416,6 +427,8 @@ def run(
 ) -> RunReport:
     """Crawl every source in turn; one broken source never stops the others."""
     started = _now()
+    if db.count() == 0:
+        db.set_meta("extraction_version", "discovery")
     report = RunReport(
         run_id=db.start_run(mode, [s.id for s in specs]),
         mode=mode,
@@ -426,15 +439,18 @@ def run(
     for spec in specs:
         # Each source gets its own client, so its own request budget is the limit.
         own = None if offline or client is not None else client_for(spec)
-        active = client if own is None else own
+        active = None if offline else client if own is None else own
         try:
             outcome = collect_source(
                 spec, db, client=active, today=today, limit=limit, offline=offline
             )
+        except (ValueError, UnicodeError) as exc:
+            outcome = SourceOutcome(spec.id, error=type(exc).__name__)
         finally:
             if own is not None:
-                outcome.egress_mode = own.egress_mode()
                 own.close()
+        if own is not None:
+            outcome.egress_mode = own.egress_mode()
         if not offline:
             _mark_source(db, spec, outcome)
         elif not db.source_row(spec.id):
@@ -455,7 +471,9 @@ def run(
         requests=totals["requests"],
         bytes_read=report.bytes_read,
         egress_mode=report.egress_mode,
-        status="failed" if report.failed else "ok",
+        status="failed"
+        if report.failed
+        else ("partial" if any(o.error or o.rejected for o in report.outcomes) else "ok"),
         notes="; ".join(f"{o.source_id}: {o.error}" for o in report.outcomes if o.error)[:500],
     )
     if offline:
@@ -486,13 +504,15 @@ def client_for(spec: SourceSpec) -> RestrictedClient:
         allowed_paths=source_path_prefixes(spec),
         egress=load_egress(),
     )
-    return RestrictedClient(
+    client = RestrictedClient(
         policy,
         max_requests=spec.max_requests_per_run,
         requests_per_second=spec.requests_per_second,
         max_bytes=spec.max_bytes_per_response,
         user_agent=brand_user_agent(),
     )
+    client.enforce_robots = True
+    return client
 
 
 __all__ = [

@@ -368,7 +368,8 @@ def _clean_org(raw: str) -> str | None:
         if not re.search(
             r"(大学|学院|协会|学会|联合会|委员会|公司|集团|"
             r"中心|研究院|研究所|出版社|杂志社|报社|基金会|文联|作协|政府|"
-            r"教育厅|局|馆|学校|分会|团委|组委会|办公室|团体|实验室)(?:\([^()]{2,24}\))?$",
+            r"教育厅|局|馆|学校|分会|团委|组委会|办公室|"
+            r"团体|实验室|总社|宣传部|诗刊社)(?:\([^()]{2,24}\))?$",
             name,
         ):
             return None
@@ -388,8 +389,14 @@ def extract_organizations(text: str) -> tuple[list[Organization], list[Organizat
 
     # Each source line is its own label run: "承办单位:X" must not extend into
     # the following "报名费:200元".
-    for line in re.split(r"[\r\n]+", text or ""):
-        folded = squash(line)
+    lines = re.split(r"[\r\n]+", text or "")
+    for pos, line in enumerate(lines):
+        folded = re.sub(r"([主承协])\s+办", r"\1办", squash(line))
+        if re.match(r"^[主承协]办(?:单位|方)?:", folded):
+            for following in lines[pos + 1 : pos + 7]:
+                if _LABEL_SCAN.search(following) or not _clean_org(following):
+                    break
+                folded += ("、" if not folded.endswith(":") else "") + squash(following)
         if not folded:
             continue
         matches = list(_LABEL_SCAN.finditer(folded))
@@ -419,6 +426,17 @@ def extract_organizations(text: str) -> tuple[list[Organization], list[Organizat
         if len(primary) + len(others) >= 10:
             break
 
+    if not primary:
+        for m in re.finditer(
+            r"(?:^|[，,。\n])(?:由)?([^，,。；;\n]{3,110}?)(?:联合举办|共同举办|联合开展|现组织开展)",
+            (text or "")[:1200],
+        ):
+            parts = re.split(r"、|(?<=[会社局院学])(?:与|和)", m[1])
+            names = [_clean_org(part) for part in parts]
+            if 0 < len(names) <= 6 and all(names):
+                primary = [Organization(name=n, role="organizer") for n in names]
+                evidence.insert(0, m[0])
+                break
     hit = Hit(
         value=(primary, others),
         excerpt=" | ".join(evidence[:3])[:EXCERPT_MAX],
@@ -458,7 +476,14 @@ _REGION_LIMIT = re.compile(
 
 def extract_eligibility(text: str) -> Hit:
     section = re.search(
-        r"(?:征集对象|参赛对象|报名条件|参赛资格|申请资格)[:：\s]+([^。；]{4,180})", text
+        r"(?:征集对象|征稿对象|参赛对象|报名条件|参赛资格|申请资格)[:：\s]+"
+        r"(.{4,220}?)(?=\s+[二三四五六]、|$)",
+        text,
+        re.S,
+    ) or re.search(
+        r"(?:征集对象|征稿对象|参赛对象|报名条件|参赛资格|申请资格)[:：\s]+[^。]{4,180}"
+        r"|欢迎[^。]{2,50}踊跃(?:参与|投稿)|面向学术界公开征集[^。，]{2,45}",
+        text,
     )
     folded = squash(section[0] if section else text)
     student = "unknown"
@@ -467,6 +492,8 @@ def extract_eligibility(text: str) -> Hit:
     elif _STUDENT_NO.search(folded):
         student = "no"
 
+    if "成人组" in folded and "校园组" in folded:
+        student = "no"
     team_forced = bool(_NO_INDIVIDUAL.search(folded))
     individual = "no" if team_forced else ("yes" if _INDIVIDUAL.search(folded) else "unknown")
     team = "yes" if (_TEAM.search(folded) or team_forced) else "unknown"
@@ -496,6 +523,8 @@ def extract_eligibility(text: str) -> Hit:
         None,
     )
     note = window(folded, anchor.start(), anchor.end(), pad=30, limit=240) if anchor else None
+    if section:
+        note = folded[:240]
     hit = Hit(
         value=Eligibility(
             student_only=student,
@@ -521,8 +550,14 @@ def extract_eligibility(text: str) -> Hit:
 def _sentences(text: str, *, min_len: int = 8) -> list[str]:
     """Line- and punctuation-bounded plain sentences, for quotable evidence."""
     out: list[str] = []
-    for line in re.split(r"[\r\n]+", text or ""):
-        folded = squash(line)
+    lines = re.split(r"[\r\n]+", text or "")
+    for pos, line in enumerate(lines):
+        folded = re.sub(r"([主承协])\s+办", r"\1办", squash(line))
+        if re.match(r"^[主承协]办(?:单位|方)?:", folded):
+            for following in lines[pos + 1 : pos + 7]:
+                if _LABEL_SCAN.search(following) or not _clean_org(following):
+                    break
+                folded += ("、" if not folded.endswith(":") else "") + squash(following)
         if not folded:
             continue
         for part in re.split(r"(?<=[.;:!?])\s+", folded):
@@ -579,6 +614,7 @@ _CATEGORY_KEYWORDS: dict[str, tuple[str, ...]] = {
     "literature": (
         "剧本",
         "征诗",
+        "写作大会",
         "征文",
         "文学",
         "诗歌",
@@ -650,6 +686,8 @@ def classify_categories(title: str, body: str) -> Hit:
     """Keyword scoring over the title (weighted) and the body. ``other`` if nothing matches."""
     title_fold = squash(title).lower()
     body_fold = squash(body[:2000]).lower()
+    if re.search("学科建设|学术会议|论文征集|论文征稿|教育征文", title_fold):
+        return Hit(value=["research_academic"], excerpt=title[:280], method="regex:keywords")
     if re.search(r"hackathon|黑客松", title_fold):
         return Hit(value=["hackathon"], excerpt=title[:EXCERPT_MAX], method="regex:keywords")
     scores: dict[str, int] = {}

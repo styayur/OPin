@@ -321,6 +321,15 @@ class Database:
         return bool(row and row["content_hash"] == content_hash)
 
     # -- opportunities -----------------------------------------------------
+    def is_publishable(self, opp_id: str) -> bool:
+        return bool(
+            self._conn.execute(
+                "SELECT 1 FROM opportunities WHERE id=? AND publishable=1 "
+                "AND NOT EXISTS (SELECT 1 FROM quarantine WHERE opportunity_id=?)",
+                (opp_id, opp_id),
+            ).fetchone()
+        )
+
     def get_opportunity(self, opp_id: str) -> Opportunity | None:
         row = self._conn.execute(
             "SELECT canonical_json FROM opportunities WHERE id = ?", (opp_id,)

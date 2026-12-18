@@ -58,3 +58,71 @@ def test_conflict_and_extension():
     assert "conflicting_deadlines" in verify(o, spec_grade="A", today=TODAY, detail_fetched=True)[3]
     extended = notice("报名截止：2027年1月3日。报名截止延期至2027年2月3日。")
     assert extended.registration_deadline == date(2027, 2, 3)
+
+
+def test_short_cross_year_and_extension():
+    assert notice("征稿时间：2026年12月1日至次年1月20日。").submission_deadline == date(2027, 1, 20)
+    o = notice("报名时间：2026年12月15日至1月20日")
+    assert o.registration_opens_at == date(2026, 12, 15)
+    assert o.registration_deadline == date(2027, 1, 20)
+    assert notice("投稿截止：2026年12月31日，延期至2027年1月20日").submission_deadline == date(
+        2027, 1, 20
+    )
+
+
+def test_ics_update_and_cancellation():
+    o = notice("活动已取消，报名截止：2027年1月3日")
+    assert o.status == "cancelled"
+    original = build_ics([o], generated_at=GENERATED)
+    assert "STATUS:CANCELLED" in original
+    changed = notice("报名截止：2027年1月5日。投稿截止：2027年2月8日")
+    text = build_ics([changed], generated_at=GENERATED)
+    assert next(line for line in original.splitlines() if line.startswith("UID:")) in text
+    assert "20270105" in text
+    assert all(len(line.encode()) <= 75 for line in text.splitlines())
+
+
+def test_timed_cutoff():
+    from crawler.adapters.base import Entry, Parsed
+    from crawler.record import build_record
+    from tests.unit.test_pipeline import NOW, spec
+
+    entry = Entry("https://demo.example.org/list/9.html", "报名活动")
+    parsed = Parsed(url=entry.url, body="报名截止：2026年12月13日09:00")
+    o = build_record(spec(timezone="Asia/Shanghai"), entry, parsed, fetched_at=NOW)
+    assert o.status == "closed"
+    assert "DTSTART:20261213T010000Z" in build_ics([o], generated_at=GENERATED)
+
+
+def test_multiline_eligibility():
+    o = notice("征集对象\n成人组\n年满18周岁。\n校园组\n在校学生。\n二、报名")
+    assert "18" in o.eligibility.note and o.eligibility.student_only == "no"
+    names, _, _ = extract_organizations("主 办：中国校园文学杂志社\n温州大学人文学院\n二、征稿对象")
+    assert [i.name for i in names] == ["中国校园文学杂志社", "温州大学人文学院"]
+
+
+def test_empty_rebuild_retains_site(tmp_path):
+    from crawler.site import build
+    from crawler.storage.db import Database
+
+    db = Database(tmp_path / "test.db")
+    page = tmp_path / "index.html"
+    page.write_text("previous")
+    with pytest.raises(ValueError, match="empty"):
+        build(db, tmp_path)
+    assert page.read_text() == "previous"
+    db.close()
+
+
+def test_alternate_cannot_promote_quarantine(tmp_path):
+    from crawler.pipeline import SourceOutcome, _write
+    from crawler.storage.db import Database
+
+    db = Database(tmp_path / "test.db")
+    bad = notice("投稿截止：2027年2月1日")
+    db.upsert_opportunity(bad, publishable=False, source_id="demo")
+    db.quarantine(bad.id, "conflict")
+    good = bad.model_copy(update={"id": "demo-second"})
+    _write(db, good, "demo", True, [], SourceOutcome("demo"))
+    assert not db.is_publishable(bad.id)
+    db.close()

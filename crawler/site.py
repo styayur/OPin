@@ -8,6 +8,7 @@ the only script on the site is a filter that runs over markup already in the pag
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from html import escape
@@ -21,6 +22,8 @@ from crawler.storage.db import Database, effective_deadline
 
 MAX_CARDS = 400
 _STATUS_LABEL = {
+    "rolling": "Rolling",
+    "archived": "Archived",
     "open": "Open",
     "upcoming": "Announced",
     "closed": "Closed",
@@ -68,16 +71,20 @@ def _stated(opp: Opportunity, field: str) -> str:
     if precision == "year":
         return _day(value)[:4] + " (year only)"
     if precision == "unknown":
-        return _day(value) + " (precision not stated)"
+        return "Unknown"
     return _day(value)
 
 
 def _deadline_text(opp: Opportunity) -> str:
-    deadline, kind = effective_deadline(opp)
+    deadline, kind = (
+        (opp.registration_deadline, "registration")
+        if opp.registration_deadline
+        else effective_deadline(opp)
+    )
     if deadline is None:
         return "deadline not stated" if opp.status != "unknown" else "no date stated"
     label = "Submissions close" if kind == "submission" else "Registration closes"
-    return f"{label} {_day(deadline)}"
+    return f"{label} {_stated(opp, kind + '_deadline')}"
 
 
 @dataclass(slots=True)
@@ -97,10 +104,10 @@ def _shell(
 ) -> str:
     up = "../" * depth
     nav = [
-        ("index", "All notices", f"{up}index.html"),
+        ("index", "Discover", f"{up}index.html"),
         ("open", "Open now", f"{up}open.html"),
         ("categories", "Categories", f"{up}categories.html"),
-        ("method", "How this is built", f"{up}method.html"),
+        ("method", "Data status", f"{up}method.html"),
     ]
     links = "".join(
         f'<a href="{esc(href)}"{' aria-current="page"' if key == active else ""}>{esc(text)}</a>'
@@ -125,56 +132,92 @@ def _shell(
 <a class="skip" href="#content">Skip to content</a>
 <header class="site">
   <div class="brand">
-    <a href="{up}index.html"><strong>{esc(BRAND.product_name)}</strong></a>
-    <span class="tag">{esc(BRAND.tagline)}</span>
+    <a href="{up}index.html"><strong>OPin</strong></a>
+    <span class="tag">Open Opportunity Index</span>
   </div>
   <nav aria-label="Sections">{links}</nav>
+<div class="prefs"><button id="lang">简体中文</button>
+<select id="theme" aria-label="Theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
 </header>
 <main id="content">
 {body}
 </main>
 <footer class="site">
-  <p>Every field links back to the sentence it came from. Values the source does not state
-  stay empty — an unstated fee is never shown as free.</p>
+  <p>OPin · Discovery · <span>Check eligibility and dates at the source.</span></p>
   <p><a href="{esc(BRAND.repo_url)}">source</a> · <a href="{esc(BRAND.repo_url)}/security/policy">security policy</a> ·
   <a href="{up}data/opportunities.json">dataset (JSON)</a> · <a href="{up}feed.xml">RSS</a> ·
   <a href="{up}calendar.ics">calendar (ICS)</a> · {esc(BRAND.license_id)}</p>
 </footer>
+<script src="{up}assets/locale.js" defer></script>
 <script src="{up}assets/app.js" defer></script>
 </body>
 </html>
 """
 
 
-def _card(opp: Opportunity, *, depth: int = 0) -> str:
+def _key_date(o):
+    for k in ("registration_deadline", "submission_deadline"):
+        if getattr(o, k):
+            return _day(getattr(o, k)) if o.date_precision.get(k) in {"date", "datetime"} else ""
+    return ""
+
+
+def _format(o):
+    proof = o.verification.field_evidence.get("format")
+    if not proof:
+        return "unknown"
+    text = (proof.excerpt or "").lower()
+    if "线上线下" in text or "hybrid" in text:
+        return "hybrid"
+    return "online" if "线上" in text or "online" in text or "digital" in text else "offline"
+
+
+def _save(o):
+    return f'<button class="save" data-id="{esc(o.id)}" data-state="{esc(o.status)}|{esc(_key_date(o))}" aria-pressed="false">☆ Save</button>'
+
+
+def _freshness(o):
+    checked = o.verification.reviewed_at
+    if not checked:
+        return '<span class="warn">No live verification</span>'
+    if (datetime.now(UTC) - checked).days >= 7:
+        return '<span class="warn">Verification over a week old</span>'
+    return ""
+
+
+def _card(opp: Opportunity, *, depth: int = 0, hidden=False) -> str:
     up = "../" * depth
-    organizers = ", ".join(o.name for o in opp.organizers) or "organiser not stated"
-    cats = " ".join(f'<span class="chip">{esc(c)}</span>' for c in opp.categories)
-    warning = ""
-    if opp.verification.warnings:
-        codes = {w.code for w in opp.verification.warnings}
-        note = next((_WARN_LABEL[c] for c in codes if c in _WARN_LABEL), "")
-        if note:
-            warning = f'<p class="warn">{esc(note)}</p>'
-    return f"""<article class="card" data-status="{esc(opp.status)}" data-source="{esc(opp.source.source_id)}"
-  data-cats="{esc(" ".join(opp.categories))}" data-deadline="{esc(_day(effective_deadline(opp)[0]))}"
-  data-text="{esc((opp.title + " " + organizers + " " + (opp.summary or "")).lower())}">
-  <h3><a href="{up}opportunity/{esc(opp.id)}/">{esc(opp.title)}</a></h3>
-  <p class="meta">
-    <span class="badge {_esc_class(opp.status)}">{esc(_STATUS_LABEL[opp.status])}</span>
-    <span class="grade">grade {esc(opp.verification.source_grade)}</span>
-    <span>{esc(_deadline_text(opp))}</span>
-  </p>
-  <p class="sub">{esc(organizers)} · <a href="{up}source/{esc(opp.source.source_id)}/">{esc(opp.source.source_id)}</a>
-    · {_FEE_LABEL[opp.entry_fee.status]}</p>
-  <p class="sum">{esc((opp.summary or "")[:220])}</p>
-  <p class="cats">{cats}</p>
-  {warning}
-</article>"""
-
-
-def _esc_class(value: str) -> str:
-    return "".join(ch for ch in value if ch.isalnum())
+    org = ", ".join(o.name for o in opp.organizers) or "Organiser unknown"
+    e = opp.eligibility
+    participation = (
+        " ".join(
+            k
+            for k, v in (("individual", e.individual_allowed), ("team", e.team_allowed))
+            if v == "yes"
+        )
+        or "unknown"
+    )
+    attrs = {
+        "status": opp.status,
+        "source": opp.source.source_id,
+        "category": " ".join(opp.categories),
+        "deadline": _key_date(opp),
+        "fee": opp.entry_fee.status,
+        "format": _format(opp),
+        "student": e.student_only,
+        "entry": participation,
+        "region": " ".join(e.regions) or "unknown",
+        "text": " ".join([opp.title, org, e.note or "", opp.summary or ""]).lower(),
+    }
+    data = " ".join(f'data-{k}="{esc(v)}"' for k, v in attrs.items())
+    cats = "".join(f'<span class="chip">{esc(c)}</span>' for c in opp.categories)
+    return f"""<article class="card" {data} {"hidden" if hidden else ""}>
+    <div class="meta"><span class="badge badge-{esc(opp.status)}">{esc(_STATUS_LABEL[opp.status])}</span>
+    <strong class="cutoff">{esc(_deadline_text(opp))}</strong><span class="remaining"></span>{_freshness(opp)}</div>
+    <h3><a href="{up}opportunity/{esc(opp.id)}/">{esc(opp.title)}</a></h3>
+    <p class="sub"><span>{esc(org)}</span> · <a href="{up}source/{esc(opp.source.source_id)}/">{esc(opp.source.source_id)}</a></p>
+    <p class="sub"><span>{esc((e.note or "Eligibility unknown")[:75])}</span> · <span>{_FEE_LABEL[opp.entry_fee.status]}</span> · <span>{_format(opp) if _format(opp) != "unknown" else "Format unknown"}</span></p>
+    <div class="bottom"><div>{cats}</div>{_save(opp)}</div></article>"""
 
 
 def _list_page(
@@ -187,28 +230,22 @@ def _list_page(
     description: str,
     filters: bool = False,
 ) -> Page:
-    cards = "\n".join(_card(o, depth=depth) for o in records[:MAX_CARDS])
-    controls = ""
-    if filters:
-        controls = """<div class="tools">
-  <label>Search <input type="search" id="q" placeholder="title, organiser, summary"></label>
-  <label>Status <select id="status">
-    <option value="">any</option><option value="open">open</option>
-    <option value="upcoming">announced</option><option value="closed">closed</option>
-    <option value="unknown">not stated</option></select></label>
-  <label>Sort <select id="sort">
-    <option value="deadline">deadline</option><option value="title">title</option>
-    <option value="source">source</option></select></label>
-</div>"""
-    shown = len(records)
+    home = active == "index"
+
+    def hidden(o):
+        return home and o.status not in {"open", "rolling", "upcoming"}
+
+    cards = "\n".join(_card(o, depth=depth, hidden=hidden(o)) for o in records)
+    controls = f'<form class="filters" data-home="{int(home)}"></form>' if filters else ""
+    shown = sum(not hidden(o) for o in records)
     body = f"""<section>
 <h1>{esc(title)}</h1>
 <p class="lead">{intro}</p>
 {controls}
-<p class="count" aria-live="polite"><span id="visible">{shown}</span> record(s) listed.</p>
+<p class="count" aria-live="polite"><span id="visible">{shown}</span> <span>results</span></p>
 <div id="results">
-{cards or '<p class="empty">Nothing matched.</p>'}
-</div>
+{cards}
+</div><p id="empty" hidden>Nothing matched. Try fewer filters.</p>
 </section>"""
     return Page(
         "", _shell(title=title, body=body, description=description, depth=depth, active=active)
@@ -221,6 +258,7 @@ def detail_page(opp: Opportunity, *, depth: int = 2) -> Page:
     rows = []
     labels = (
         ("Published", "published_at"),
+        ("Registration opens", "registration_opens_at"),
         ("Registration closes", "registration_deadline"),
         ("Submissions close", "submission_deadline"),
         ("Event starts", "event_start"),
@@ -287,27 +325,30 @@ def detail_page(opp: Opportunity, *, depth: int = 2) -> Page:
         else ""
     )
     body = f"""<article class="detail">
-  <p class="crumbs"><a href="{up}index.html">All notices</a> / {esc(opp.source.source_id)}</p>
+  <p class="crumbs"><a href="{up}index.html">Discover</a> / {esc(opp.source.source_id)}</p>
   <h1>{esc(opp.title)}</h1>
-  <p class="meta"><span class="badge {_esc_class(opp.status)}">{esc(_STATUS_LABEL[opp.status])}</span>
+  <p class="meta"><span class="badge badge-{esc(opp.status)}">{esc(_STATUS_LABEL[opp.status])}</span>
     <span class="grade">grade {esc(opp.verification.source_grade)}</span>
     <span>{esc(_deadline_text(opp))}</span></p>
-  <p class="sub">{esc((opp.summary or "")[:400])}</p>
+  {_freshness(opp)} {_save(opp)}
+  <p><strong>Eligibility</strong> · <span>{esc(opp.eligibility.note or "Eligibility unknown")}</span></p>
+  <p class="sub">{esc((opp.summary or "")[:220])}</p>
+  <a href="calendar.ics">ICS</a><ul>{app}</ul>
   <p><a class="cta" href="{esc(opp.source.canonical_url)}" rel="external nofollow noopener">Read the notice at the source</a></p>
   <table class="fields">
 {chr(10).join(rows)}
   </table>
-  <h2>What the source says</h2>
+  <details><summary>ⓘ Evidence and limitations</summary><p>{esc(opp.source.health)} · {esc(str(opp.date_precision))}</p>
   <table class="fields">
 {evidence_rows}
   </table>
   <h2>What a reader should doubt</h2>
   <ul class="warnings">{warnings or "<li>No risk flags were raised for this record.</li>"}</ul>
   <h2>Where else it appears</h2>
-  <ul>{alternates or app or "<li>This index knows one origin.</li>"}</ul>
+  <ul>{alternates or "<li>This index knows one origin.</li>"}</ul>
   <p class="hint">Record <code>{esc(opp.id)}</code> · first seen {esc(str(opp.source.first_seen_at)[:16])}
     · last seen {esc(str(opp.source.last_seen_at)[:16])} · schema v{esc(opp.schema_version)}</p>
-  <p class="hint">Review note: {esc(opp.verification.review_note or "all checks passed")}</p>
+  <p class="hint">Review note: {esc(opp.verification.review_note or "all checks passed")}</p></details>
 </article>"""
     title = opp.title[:110] + " — " + BRAND.product_name
     return Page(
@@ -326,12 +367,39 @@ def build(
     db: Database, out_dir: Path, *, today: date | None = None, site_url: str = ""
 ) -> dict[str, Any]:
     """Write the portal and the open feeds. Returns what was published."""
+    now = datetime.now(UTC)
     today = today or date.today()
     generated = datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
     records = order_for_feed(list(db.iter_opportunities(publishable_only=True)), today=today)
+    if not records:
+        raise ValueError("Refusing to replace the portal with an empty dataset")
+    prior = out_dir / "data" / "opportunities.json"
+    if prior.exists():
+        previous = json.loads(prior.read_text(encoding="utf-8"))
+        if len(records) * 2 < len(previous["items"]):
+            raise ValueError("Unexpected loss of over half the dataset")
+    if db.last_run() and db.get_meta("extraction_version") != "discovery":
+        raise ValueError("Legacy database: rebuild in a fresh database before export")
+    for o in records:
+        if not db.is_publishable(o.id):
+            raise ValueError("Quarantine and published flags disagree")
+        if o.status not in {"closed", "cancelled", "archived"}:
+            cutoff = o.registration_deadline or o.submission_deadline
+            if isinstance(cutoff, datetime) and today == now.date() and cutoff <= now:
+                o.status = "closed"
+            elif _key_date(o) and _key_date(o) < today.isoformat():
+                o.status = "closed"
+            elif (
+                o.status == "upcoming"
+                and o.registration_opens_at
+                and _day(o.registration_opens_at) <= today.isoformat()
+                and _key_date(o)
+            ):
+                o.status = "open"
+    records.sort(key=lambda o: (_key_date(o) or "9999", o.id))
     by_source = _group(records, lambda o: o.source.source_id)
-    by_cat = _group(records, lambda o: o.categories[0] if o.categories else "other")
-    live = [o for o in records if o.status in ("open", "upcoming")]
+    by_cat = _group(records, lambda o: o.categories)
+    live = [o for o in records if o.status in ("open", "upcoming", "rolling")]
     counts = {
         "publishable": len(records),
         "open_or_upcoming": len(live),
@@ -339,19 +407,28 @@ def build(
         "sources": len(by_source),
         "quarantined": len(list(db.quarantined())),
     }
-    intro = (
-        f"{counts['publishable']} notices from {counts['sources']} approved sources. "
-        f"{counts['with_stated_deadline']} carry a deadline this index could read; the rest say "
-        "nothing the index will invent. "
-        f"{counts['quarantined']} records were held back by the publication gate."
+    checked = max(
+        (o.verification.reviewed_at for o in records if o.verification.reviewed_at), default=None
     )
-
+    counts.update(
+        {
+            "registered": len(db.source_rows()),
+            "verified_open": sum(
+                o.status == "open" and bool(o.verification.reviewed_at) for o in live
+            ),
+            "organizers": sum(bool(o.organizers) for o in records),
+            "exact_deadlines": sum(bool(_key_date(o)) for o in records),
+            "eligibility": sum(bool(o.eligibility.note) for o in records),
+            "open": sum(o.status == "open" for o in records),
+        }
+    )
+    intro = f"<b>{len(live)}</b> <span>active opportunities</span> · <span>Latest verification</span> {esc(str(checked or '—')[:16])} UTC"
     pages: list[tuple[str, Page]] = []
     pages.append(
         (
             "index.html",
             _list_page(
-                BRAND.product_name,
+                "Discover opportunities",
                 records,
                 intro=intro,
                 depth=0,
@@ -403,7 +480,7 @@ def build(
             Page(
                 "",
                 _shell(
-                    title="How this is built",
+                    title="Data status",
                     body=_method(db),
                     description="Method, sources and limits.",
                     active="method",
@@ -419,7 +496,7 @@ def build(
                 _list_page(
                     f"Category: {cat}",
                     items,
-                    intro=f"{len(items)} records classified as <code>{esc(cat)}</code>.",
+                    intro=f'{len(items)} · <a href="feed.xml">RSS</a> · <a href="calendar.ics">ICS</a>',
                     depth=_depth(path),
                     active="categories",
                     description=f"{BRAND.product_name} notices tagged {cat}.",
@@ -461,6 +538,25 @@ def build(
 
     data_dir = out_dir / "data"
     data_dir.mkdir(parents=True, exist_ok=True)
+    for cat, items in by_cat.items():
+        folder = out_dir / "category" / cat
+        _atomic(
+            folder / "feed.xml",
+            build_rss(items, site_url=site_url or BRAND.site_url, generated_at=generated),
+        )
+        _atomic(folder / "calendar.ics", build_ics(items, generated_at=generated))
+    for o in records:
+        _atomic(
+            out_dir / "opportunity" / o.id / "calendar.ics", build_ics([o], generated_at=generated)
+        )
+    _atomic(data_dir / "schema.json", json.dumps(Opportunity.model_json_schema(), indent=2))
+    ids = {o.id for o in records}
+    changes = [
+        {k: r[k] for k in ("opportunity_id", "kind", "field", "detected_at")}
+        for r in db.recent_changes(500)
+        if r["opportunity_id"] in ids
+    ]
+    _atomic(data_dir / "changes.json", json.dumps(changes, indent=2))
     _atomic(
         data_dir / "opportunities.json",
         build_dataset(records, generated_at=generated, counts=counts),
@@ -483,6 +579,7 @@ def build(
     assets = out_dir / "assets"
     assets.mkdir(parents=True, exist_ok=True)
     _copy_asset(assets / "style.css", "style.css")
+    _copy_asset(assets / "locale.js", "locale.js")
     _copy_asset(assets / "app.js", "app.js")
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
     return {"generated_at": generated, "pages": written, "records": len(records), "counts": counts}
@@ -504,6 +601,10 @@ def _prune_generated(out_dir: Path, keep: set[Path]) -> None:
         out_dir / name for name in ("index.html", "open.html", "categories.html", "method.html")
     }
     for root in owned_dirs:
+        for feed in ("calendar.ics", "feed.xml"):
+            for file in root.glob("*/" + feed):
+                if file.parent / "index.html" not in keep:
+                    file.unlink()
         if not root.exists():
             continue
         for stale in sorted(root.rglob("*.html"), reverse=True):
@@ -544,7 +645,12 @@ def _copy_asset(target: Path, name: str) -> None:
 
 def _last_run(db: Database) -> dict[str, Any]:
     row = db.last_run()
-    return {k: row[k] for k in row.keys()} if row else {}
+    return {
+        **({k: row[k] for k in row.keys() if k != "notes"} if row else {}),
+        "last_live_at": db.get_meta("last_live_at"),
+        "last_replay_at": db.get_meta("last_replay_at"),
+        "published_at": None,
+    }
 
 
 def _source_rows(db: Database) -> list[dict[str, Any]]:
@@ -556,7 +662,7 @@ def _source_rows(db: Database) -> list[dict[str, Any]]:
             "review_status": r["review_status"],
             "last_run_at": r["last_run_at"],
             "consecutive_failures": r["consecutive_failures"],
-            "last_error": r["last_error"],
+            "last_error": str(r["last_error"]).split(":")[0][:30] if r["last_error"] else None,
         }
         for r in db.source_rows()
     ]
@@ -564,50 +670,28 @@ def _source_rows(db: Database) -> list[dict[str, Any]]:
 
 def _limits(counts: dict[str, Any]) -> list[str]:
     return [
-        f"{counts['publishable'] - counts['with_stated_deadline']} publishable records state no deadline; "
+        f"{counts['publishable'] - counts['with_stated_deadline']} records have no extracted deadline; "
         "they stay undated rather than receiving an invented cutoff.",
         "GitHub Pages cannot send the security headers this project documents; the portal ships them as "
         "<meta> tags where the platform honours them, and frame protection relies on the origin's own policy.",
         "Egress protection is host allowlisting plus TLS plus a resolver check; on this development "
         "machine a fake-IP tunnel narrows the IP-range defence, which is declared in sources/egress.json.",
-        "Six source families are covered. Sites that need JavaScript to list their notices are marked "
+        "Sites that need JavaScript to list their notices are marked "
         "unsupported rather than scraped around.",
     ]
 
 
 def _method(db: Database) -> str:
     rows = "".join(
-        f"<tr><td><a href='source/{esc(r['id'])}/'>{esc(r['id'])}</a></td>"
-        f"<td>{esc(r['grade'])}</td><td>{esc(r['health'])}</td><td>{esc(r['review_status'])}</td></tr>"
+        f"<tr><td>{esc(r['id'])}</td><td>{esc(r['grade'])}</td><td>{esc(r['health'])}</td><td>{esc(r['last_error'] or '—')}</td></tr>"
         for r in _source_rows(db)
     )
-    body = f"""<section>
-<h1>How this is built</h1>
-<p class="lead">A crawler reads the notice, a schema refuses to guess, and a gate decides what may be
-published. Nothing here is generated by a model.</p>
-<h2>Provenance</h2>
-<p>Each field stores the URL it was read from and a short quote from that page. A record whose title has no
-quote is quarantined instead of published, so the index cannot present a paraphrase as a source statement.</p>
-<h2>What silence means</h2>
-<p>An unstated fee is <em>not stated</em>, never “free”. A total prize pool is never shown as a single award.
-A registration deadline is never used as a submission deadline. A page that fails to load does not cancel an
-event. Where a notice states a deadline but not which gate it closes, the wording is quoted verbatim and no
-field is filled.</p>
-<h2>Sources</h2>
-<table class="fields"><thead><tr><th>Source</th><th>Expected grade</th><th>Health</th><th>Policy review</th></tr></thead>
-<tbody>{rows}</tbody></table>
-<p>Every source is approved by hand: robots.txt read and recorded, the entry path scoped, the publisher
-identity noted. Adding one is a pull request, not a config toggle.</p>
-<h2>Re-running it</h2>
-<pre><code>opindex crawl                     # read the approved sources
-opindex export --out docs         # rewrite this site and the feeds
-python tools/check_site.py        # gate the folder before it is committed</code></pre>
-<p class="hint">The dataset, RSS and calendar are projections of the same validated rows, published by
-rename so a failed build leaves the last good snapshot in place. What was checked before this release,
-and what was not, is recorded in
-<a href="{esc(BRAND.repo_url)}/blob/main/ACCEPTANCE.md">the acceptance log</a>.</p>
-</section>"""
-    return body
+    return f"""<section><h1>Data status</h1>
+<p><a href="data/status.json">Status JSON</a> · <a href="data/changes.json">Changes</a> · <a href="data/schema.json">Schema</a></p>
+<div id="metrics"></div>
+<table class="fields"><thead><tr><th>Source</th><th>Grade</th><th>Health</th><th>Error</th></tr></thead><tbody>{rows}</tbody></table>
+<p>Offline replay never verifies an announcement. Unknown fees may apply.</p>
+<p>Rules extract short quotes. Check the original notice for changes.</p></section>"""
 
 
 __all__ = [

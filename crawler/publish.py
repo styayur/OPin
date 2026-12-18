@@ -196,7 +196,7 @@ def build_ics(records: list[Opportunity], *, generated_at: str) -> str:
                     f"DTSTART;VALUE=DATE:{value:%Y%m%d}",
                     f"DTEND;VALUE=DATE:{value + timedelta(days=1):%Y%m%d}",
                 ]
-            suffix = "-registration" if kind == "registration" and opp.submission_deadline else ""
+            suffix = "-registration" if kind == "registration" else ""
             lines.extend(
                 [
                     "BEGIN:VEVENT",
