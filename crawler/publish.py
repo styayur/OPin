@@ -278,6 +278,8 @@ def build_status(
 
 def write_atomic(path: Path, content: str) -> Path:
     """Write beside the target, then rename. A crash leaves the previous file intact."""
+    if path.is_file() and path.read_bytes() == content.encode("utf-8"):
+        return path
     path.parent.mkdir(parents=True, exist_ok=True)
     handle, temp = tempfile.mkstemp(dir=str(path.parent), prefix=path.name + ".", suffix=".tmp")
     try:

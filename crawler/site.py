@@ -550,7 +550,7 @@ def build(
         target = out_dir / path
         target.parent.mkdir(parents=True, exist_ok=True)
         body = page.html
-        target.write_text(body, encoding="utf-8")
+        _atomic(target, body)
         written += 1
 
     data_dir = out_dir / "data"
@@ -657,7 +657,7 @@ def _atomic(path: Path, content: str) -> None:
 
 def _copy_asset(target: Path, name: str) -> None:
     source = Path(__file__).resolve().parent / "static" / name
-    target.write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
+    _atomic(target, source.read_text(encoding="utf-8"))
 
 
 def _last_run(db: Database) -> dict[str, Any]:

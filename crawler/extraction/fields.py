@@ -482,9 +482,10 @@ def extract_eligibility(text: str) -> Hit:
         re.S,
     ) or re.search(
         r"(?:征集对象|征稿对象|参赛对象|报名条件|参赛资格|申请资格)[:：\s]+[^。]{4,180}"
-        r"|欢迎[^。]{2,50}踊跃(?:参与|投稿)|面向学术界公开征集[^。，]{2,45}",
+        r"|(?:欢迎|诚邀)[^。]{2,70}踊跃(?:参与|投稿)",
         text,
     )
+    section = section or re.search(r"面向学术界公开征集[^。，,]{2,45}", text)
     folded = squash(section[0] if section else text)
     student = "unknown"
     if _STUDENT_YES.search(folded) and not _STUDENT_NO.search(folded):

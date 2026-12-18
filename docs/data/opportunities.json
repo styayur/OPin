@@ -1,9 +1,9 @@
 {
   "dataset": "openopportunityindex",
   "schema_version": 1,
-  "dataset_version": "2026-12-18T07:54:57Z",
+  "dataset_version": "2026-12-18T07:59:25Z",
   "software_version": "0.2.0.dev0",
-  "generated_at": "2026-12-18T07:54:57Z",
+  "generated_at": "2026-12-18T07:59:25Z",
   "license": "AGPL-3.0-only",
   "attribution": "Open Opportunity Index v0.2.0.dev0 — https://github.com/styayur/OPin",
   "counts": {
@@ -2745,9 +2745,9 @@
       "deadline_note": null,
       "eligibility": {
         "individual_allowed": "unknown",
-        "note": "面向学术界公开征集教育管理和教育教学研究类稿件,文章内容建议聚焦战略新兴领域与未来产业的人才培养,或围绕教育",
+        "note": "诚邀全国高等院校的教育管理和教育教学工作者、行政工作者踊跃投稿",
         "regions": [],
-        "student_only": "no",
+        "student_only": "unknown",
         "team_allowed": "unknown"
       },
       "entry_fee": {
@@ -2802,7 +2802,7 @@
           "eligibility": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "面向学术界公开征集教育管理和教育教学研究类稿件,文章内容建议聚焦战略新兴领域与未来产业的人才培养,或围绕教育",
+            "excerpt": "诚邀全国高等院校的教育管理和教育教学工作者、行政工作者踊跃投稿",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:55Z",
             "source_url": "https://www.cie.org.cn/list_43/17105.html",

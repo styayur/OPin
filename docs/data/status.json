@@ -1,9 +1,9 @@
 {
   "dataset": "openopportunityindex",
   "schema_version": 1,
-  "dataset_version": "2026-12-18T07:54:57Z",
+  "dataset_version": "2026-12-18T07:59:25Z",
   "software_version": "0.2.0.dev0",
-  "generated_at": "2026-12-18T07:54:57Z",
+  "generated_at": "2026-12-18T07:59:25Z",
   "last_run": {
     "id": 2,
     "started_at": "2026-12-18T07:34:24Z",
@@ -20,7 +20,7 @@
     "egress_mode": "tunnel",
     "status": "partial",
     "last_live_at": "2026-12-18T07:36:04+00:00",
-    "last_replay_at": "2026-12-18T07:54:30.466545+00:00",
+    "last_replay_at": "2026-12-18T07:59:24.517876+00:00",
     "published_at": null
   },
   "counts": {
