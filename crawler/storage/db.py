@@ -280,6 +280,12 @@ class Database:
             row,
         )
 
+    def document_errors(self) -> dict[str, str]:
+        rows = self._conn.execute(
+            "SELECT source_id,error FROM documents WHERE error IS NOT NULL ORDER BY fetched_at"
+        )
+        return {row["source_id"]: row["error"].split(":")[0] for row in rows}
+
     def source_rows(self) -> list[sqlite3.Row]:
         return list(self._conn.execute("SELECT * FROM sources ORDER BY id"))
 

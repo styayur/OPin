@@ -1,9 +1,9 @@
 {
   "dataset": "openopportunityindex",
   "schema_version": 1,
-  "dataset_version": "2026-12-18T07:48:09Z",
+  "dataset_version": "2026-12-18T07:54:57Z",
   "software_version": "0.2.0.dev0",
-  "generated_at": "2026-12-18T07:48:09Z",
+  "generated_at": "2026-12-18T07:54:57Z",
   "license": "AGPL-3.0-only",
   "attribution": "Open Opportunity Index v0.2.0.dev0 — https://github.com/styayur/OPin",
   "counts": {
@@ -17,21 +17,22 @@
     "organizers": 12,
     "exact_deadlines": 17,
     "eligibility": 12,
-    "open": 6
+    "open": 6,
+    "change_since_prior": {
+      "publishable": 0,
+      "open_or_upcoming": 0,
+      "with_stated_deadline": 0,
+      "sources": 0,
+      "quarantined": 0,
+      "registered": 0,
+      "verified_open": 0,
+      "organizers": 0,
+      "exact_deadlines": 0,
+      "eligibility": 0,
+      "open": 0
+    }
   },
   "coarse_dates": {
-    "chinawriter-25ee9ef0d8ba50cd": {
-      "published_at": "2026"
-    },
-    "chinawriter-1846b59286acd17d": {
-      "published_at": "2026"
-    },
-    "chinawriter-509b88311781d8d3": {
-      "published_at": "2026"
-    },
-    "chinawriter-f7bfbef5fe316a79": {
-      "published_at": "2019"
-    },
     "chinawriter-fd015bcbf4ebe6f9": {
       "submission_deadline": "2026-12"
     },
@@ -52,7 +53,6 @@
       "last_verified": null,
       "evidenced_fields": 8,
       "risk_codes": [
-        "coarse_published_at",
         "deadline_passed",
         "fee_not_stated"
       ]
@@ -86,7 +86,6 @@
       "last_verified": null,
       "evidenced_fields": 7,
       "risk_codes": [
-        "coarse_published_at",
         "deadline_passed",
         "fee_not_stated",
         "organizer_absent"
@@ -105,7 +104,6 @@
       "last_verified": "2026-12-18T07:35:37+00:00",
       "evidenced_fields": 8,
       "risk_codes": [
-        "coarse_published_at",
         "deadline_passed",
         "organizer_absent"
       ]
@@ -180,7 +178,6 @@
       "last_verified": null,
       "evidenced_fields": 7,
       "risk_codes": [
-        "coarse_published_at",
         "fee_not_stated"
       ]
     },
@@ -242,7 +239,7 @@
     },
     "mlh-0293406e6bfdaf9a": {
       "last_verified": "2026-12-18T07:34:30+00:00",
-      "evidenced_fields": 6,
+      "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -250,7 +247,7 @@
     },
     "mlh-1d2d34d15b80e11c": {
       "last_verified": "2026-12-18T07:34:49+00:00",
-      "evidenced_fields": 6,
+      "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -258,7 +255,7 @@
     },
     "mlh-2aff81017aebcf19": {
       "last_verified": "2026-12-18T07:34:45+00:00",
-      "evidenced_fields": 6,
+      "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -266,7 +263,7 @@
     },
     "mlh-2d77a0a4bc305a44": {
       "last_verified": null,
-      "evidenced_fields": 6,
+      "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -274,7 +271,7 @@
     },
     "mlh-3a48961f61afa398": {
       "last_verified": null,
-      "evidenced_fields": 6,
+      "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -282,7 +279,7 @@
     },
     "mlh-3b163d09c596f7b3": {
       "last_verified": "2026-12-18T07:34:37+00:00",
-      "evidenced_fields": 6,
+      "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -290,7 +287,7 @@
     },
     "mlh-3b9a2e98f4fe4476": {
       "last_verified": null,
-      "evidenced_fields": 6,
+      "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -298,7 +295,7 @@
     },
     "mlh-42118df883a92b03": {
       "last_verified": null,
-      "evidenced_fields": 6,
+      "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -306,7 +303,7 @@
     },
     "mlh-42da79510a8d6c7a": {
       "last_verified": null,
-      "evidenced_fields": 6,
+      "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -314,7 +311,7 @@
     },
     "mlh-478d90752f31ae09": {
       "last_verified": null,
-      "evidenced_fields": 6,
+      "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -322,7 +319,7 @@
     },
     "mlh-47fd5b82746e16f1": {
       "last_verified": null,
-      "evidenced_fields": 6,
+      "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -330,7 +327,7 @@
     },
     "mlh-57efd65d05565405": {
       "last_verified": null,
-      "evidenced_fields": 6,
+      "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -338,7 +335,7 @@
     },
     "mlh-60577a56d1e04b59": {
       "last_verified": "2026-12-18T07:34:40+00:00",
-      "evidenced_fields": 6,
+      "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -346,7 +343,7 @@
     },
     "mlh-69b7499fba5ef2c4": {
       "last_verified": null,
-      "evidenced_fields": 6,
+      "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -354,7 +351,7 @@
     },
     "mlh-6b34e5a90b6800bd": {
       "last_verified": "2026-12-18T07:34:47+00:00",
-      "evidenced_fields": 6,
+      "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -362,7 +359,7 @@
     },
     "mlh-7c084731e147954d": {
       "last_verified": null,
-      "evidenced_fields": 6,
+      "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -370,7 +367,7 @@
     },
     "mlh-81f339c5487bbf43": {
       "last_verified": null,
-      "evidenced_fields": 6,
+      "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -378,7 +375,7 @@
     },
     "mlh-8a6e5bfb37161265": {
       "last_verified": null,
-      "evidenced_fields": 6,
+      "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -386,7 +383,7 @@
     },
     "mlh-8b798d7f7b2e01a4": {
       "last_verified": null,
-      "evidenced_fields": 6,
+      "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -394,7 +391,7 @@
     },
     "mlh-8c2c68a8a902441c": {
       "last_verified": "2026-12-18T07:34:39+00:00",
-      "evidenced_fields": 6,
+      "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -402,7 +399,7 @@
     },
     "mlh-97263ec75599703d": {
       "last_verified": null,
-      "evidenced_fields": 6,
+      "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -410,7 +407,7 @@
     },
     "mlh-a45b9540984bab23": {
       "last_verified": null,
-      "evidenced_fields": 6,
+      "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -418,7 +415,7 @@
     },
     "mlh-af36b3eaac857092": {
       "last_verified": "2026-12-18T07:34:41+00:00",
-      "evidenced_fields": 6,
+      "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -426,7 +423,7 @@
     },
     "mlh-b2c41bf74df58f94": {
       "last_verified": null,
-      "evidenced_fields": 6,
+      "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -434,7 +431,7 @@
     },
     "mlh-b4f59b6ecd6753c5": {
       "last_verified": null,
-      "evidenced_fields": 6,
+      "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -442,7 +439,7 @@
     },
     "mlh-d12a45d3c407ffc7": {
       "last_verified": null,
-      "evidenced_fields": 6,
+      "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -450,7 +447,7 @@
     },
     "mlh-d446a75d71fb0307": {
       "last_verified": null,
-      "evidenced_fields": 6,
+      "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -458,7 +455,7 @@
     },
     "mlh-d91c96b725576f4a": {
       "last_verified": null,
-      "evidenced_fields": 6,
+      "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -466,7 +463,7 @@
     },
     "mlh-de60ee3b0b3ecba1": {
       "last_verified": null,
-      "evidenced_fields": 6,
+      "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -482,7 +479,7 @@
     },
     "mlh-dee189ab3417478c": {
       "last_verified": null,
-      "evidenced_fields": 6,
+      "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -490,7 +487,7 @@
     },
     "mlh-df4498683615d6da": {
       "last_verified": "2026-12-18T07:34:43+00:00",
-      "evidenced_fields": 6,
+      "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -498,7 +495,7 @@
     },
     "mlh-e794606b66d1afd1": {
       "last_verified": null,
-      "evidenced_fields": 6,
+      "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -506,7 +503,7 @@
     },
     "mlh-ebe72c1c9b574f1f": {
       "last_verified": null,
-      "evidenced_fields": 6,
+      "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -514,7 +511,7 @@
     },
     "mlh-f8d9640078ce77f6": {
       "last_verified": "2026-12-18T07:34:48+00:00",
-      "evidenced_fields": 6,
+      "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -522,7 +519,7 @@
     },
     "mlh-fda8d5c49dcdad2f": {
       "last_verified": "2026-12-18T07:34:29+00:00",
-      "evidenced_fields": 6,
+      "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -530,7 +527,7 @@
     },
     "mlh-fdb0f748a7717fae": {
       "last_verified": null,
-      "evidenced_fields": 6,
+      "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -555,7 +552,7 @@
       "copyright_terms": "1.主办方对所有参赛作品拥有非商业性使用权(包括但不限于展示、汇编、宣传、转载等),作者享有作品署名权,主办方在使用作品时将注明作者姓名,无需另行支付稿酬.",
       "created_at": "2026-12-18T07:34:20Z",
       "date_precision": {
-        "published_at": "date",
+        "published_at": "datetime",
         "submission_deadline": "date"
       },
       "deadline_note": null,
@@ -582,7 +579,7 @@
         "currency": null,
         "description": null
       },
-      "published_at": "2026-04-24",
+      "published_at": "2026-04-24T15:19:00+08:00",
       "registration_deadline": null,
       "registration_opens_at": null,
       "schema_version": 1,
@@ -636,16 +633,16 @@
           "published_at": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "2026-04-24",
+            "excerpt": "2026年04月24日15:19",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:20Z",
-            "source_url": "https://www.chinawriter.com.cn/403982/403988/index.html",
+            "source_url": "https://www.chinawriter.com.cn/n1/2026/0424/c403988-40708202.html",
             "state": "observed"
           },
           "submission_deadline": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "征稿时间 自征稿通知发布之日起，至2026年5月31日24时截止，以邮件发送时间为准，逾期投稿视为",
+            "excerpt": "征稿时间 自征稿通知发布之日起,至2026年5月31日24时截止,以邮件发送时间为准,逾期投稿视为",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:20Z",
             "source_url": "https://www.chinawriter.com.cn/n1/2026/0424/c403988-40708202.html",
@@ -713,7 +710,7 @@
       "copyright_terms": "(五)版权说明:投稿后即视为作者同意主办方拥有作品的宣传、展示、汇编等非商业性使用权,作者享有署名权,主办方不再另行支付稿酬.凡投稿者,均视为认同并遵守本征稿通知的所有规定.主办方对本次大赛拥有最终解释权.",
       "created_at": "2026-12-18T07:34:20Z",
       "date_precision": {
-        "published_at": "year",
+        "published_at": "datetime",
         "submission_deadline": "date"
       },
       "deadline_note": null,
@@ -745,7 +742,7 @@
         "currency": null,
         "description": null
       },
-      "published_at": null,
+      "published_at": "2026-04-16T09:37:00+08:00",
       "registration_deadline": null,
       "registration_opens_at": null,
       "schema_version": 1,
@@ -808,7 +805,7 @@
           "published_at": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "2026年，是中国共产党成立105周年，习近平总书记作出“大力弘扬以‘苦干实干’‘三老四严’为核心的石油精神”重要批示1",
+            "excerpt": "2026年04月16日09:37",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:20Z",
             "source_url": "https://www.chinawriter.com.cn/n1/2026/0416/c403988-40702628.html",
@@ -817,7 +814,7 @@
           "submission_deadline": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "征稿时间 ：2026年4月15日至2026年6月15日（以邮件发送时间为准，逾期不予受理）",
+            "excerpt": "征稿时间 :2026年4月15日至2026年6月15日(以邮件发送时间为准,逾期不予受理)",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:20Z",
             "source_url": "https://www.chinawriter.com.cn/n1/2026/0416/c403988-40702628.html",
@@ -847,11 +844,6 @@
         "source_grade": "B",
         "warnings": [
           {
-            "code": "coarse_published_at",
-            "detail": "published_at is stated only to year precision",
-            "field": "published_at"
-          },
-          {
             "code": "deadline_passed",
             "detail": "the effective deadline has already gone by",
             "field": "submission_deadline"
@@ -873,7 +865,7 @@
       "copyright_terms": "(二)本次征稿不收取任何费用,主办方对获奖作品有使用权(包括但不限于出版、演出、播放、宣传等),不再另付稿酬,作者享有署名权.",
       "created_at": "2026-12-18T07:34:20Z",
       "date_precision": {
-        "published_at": "date",
+        "published_at": "datetime",
         "submission_deadline": "date"
       },
       "deadline_note": null,
@@ -900,7 +892,7 @@
         "currency": null,
         "description": "奖金含税): 一等奖3名 各奖励10000元"
       },
-      "published_at": "2026-05-25",
+      "published_at": "2026-05-25T13:54:00+08:00",
       "registration_deadline": null,
       "registration_opens_at": null,
       "schema_version": 1,
@@ -963,16 +955,16 @@
           "published_at": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "2026-05-25",
+            "excerpt": "2026年05月25日13:54",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:20Z",
-            "source_url": "https://www.chinawriter.com.cn/403982/403988/index.html",
+            "source_url": "https://www.chinawriter.com.cn/n1/2026/0525/c403988-40726903.html",
             "state": "observed"
           },
           "submission_deadline": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "征稿时间 即日起至2026年8月31日止 （二）投稿渠道 请将作品电子版（Word",
+            "excerpt": "征稿时间 即日起至2026年8月31日止 (二)投稿渠道 请将作品电子版(Word",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:20Z",
             "source_url": "https://www.chinawriter.com.cn/n1/2026/0525/c403988-40726903.html",
@@ -1023,7 +1015,7 @@
       "copyright_terms": "2.包头市《鹿鸣》杂志社对所有入选刊发作品拥有编辑、刊发、推送、汇编出版等非商业性使用权.",
       "created_at": "2026-12-18T07:34:19Z",
       "date_precision": {
-        "published_at": "date",
+        "published_at": "datetime",
         "submission_deadline": "date"
       },
       "deadline_note": null,
@@ -1052,7 +1044,7 @@
         "currency": null,
         "description": null
       },
-      "published_at": "2026-08-10",
+      "published_at": "2026-08-10T09:42:00+08:00",
       "registration_deadline": null,
       "registration_opens_at": null,
       "schema_version": 1,
@@ -1073,7 +1065,7 @@
       "timezone": "Asia/Shanghai",
       "title": "《鹿鸣》创刊600期全国征文启事",
       "title_norm": "《鹿鸣》创刊600期全国征文启事",
-      "updated_at": "2026-12-18T07:34:19Z",
+      "updated_at": "2026-12-18T07:35:41Z",
       "verification": {
         "field_evidence": {
           "categories": {
@@ -1115,16 +1107,16 @@
           "published_at": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "1959年，伴随着包头钢城建设的时代轰鸣，《鹿鸣》前身《钢城火花》应运而生，由郭沫若先生题写刊名，在内蒙古大地播撒下文学",
+            "excerpt": "2026年08月10日09:42",
             "method": "regex",
             "observed_at": "2026-12-18T07:35:41Z",
-            "source_url": "https://www.chinawriter.com.cn/403982/403988/index.html",
+            "source_url": "https://www.chinawriter.com.cn/n1/2026/0810/c403988-40776857.html",
             "state": "observed"
           },
           "submission_deadline": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "征稿时间 ：自启事发布之日起，至2026年9月15日截止（以邮件发送时间为准）",
+            "excerpt": "征稿时间 :自启事发布之日起,至2026年9月15日截止(以邮件发送时间为准)",
             "method": "regex",
             "observed_at": "2026-12-18T07:35:41Z",
             "source_url": "https://www.chinawriter.com.cn/n1/2026/0810/c403988-40776857.html",
@@ -1169,7 +1161,7 @@
     {
       "alternates": [],
       "categories": [
-        "literature"
+        "photography"
       ],
       "co_organizers": [],
       "copyright_terms": "l 必须是您的原创:请确保您拥有作品的完整著作权,照片上不要有任何水印或版权标记.",
@@ -1231,7 +1223,7 @@
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "“‘一带一路’的星空”特别展示单元征稿即将结束-北京天文馆",
+            "excerpt": "天文摄影",
             "method": "regex",
             "observed_at": "2026-12-18T07:35:59Z",
             "source_url": "https://www.bjp.org.cn/kphd/sy/4028c136a0cfe3f301a0d276fa47000a.shtml",
@@ -1258,7 +1250,7 @@
           "submission_deadline": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "：2026年9月30日。 l",
+            "excerpt": "征稿截止:2026年9月30日",
             "method": "regex",
             "observed_at": "2026-12-18T07:35:59Z",
             "source_url": "https://www.bjp.org.cn/kphd/sy/4028c136a0cfe3f301a0d276fa47000a.shtml",
@@ -1314,7 +1306,7 @@
       "copyright_terms": "8.获奖作品知识产权归贵州茅台酱香酒营销有限公司所有,并有权对作品进行相关宣传、出版推广、改编使用等,不再另外支付稿酬.",
       "created_at": "2026-12-18T07:34:20Z",
       "date_precision": {
-        "published_at": "year",
+        "published_at": "datetime",
         "submission_deadline": "date"
       },
       "deadline_note": null,
@@ -1343,7 +1335,7 @@
         "currency": null,
         "description": "奖品(2名):每名税后奖金3万元"
       },
-      "published_at": null,
+      "published_at": "2026-05-20T11:33:00+08:00",
       "registration_deadline": null,
       "registration_opens_at": null,
       "schema_version": 1,
@@ -1397,7 +1389,7 @@
           "published_at": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "一、 征文概况 2026年贵州茅台酱香酒营销有限公司继续联合《中国作家》杂志社，以文学为媒介，深挖贵州大曲与消费者之间的",
+            "excerpt": "2026年05月20日11:33",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:20Z",
             "source_url": "https://www.chinawriter.com.cn/n1/2026/0520/c403988-40723802.html",
@@ -1406,7 +1398,7 @@
           "submission_deadline": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "投稿时间 （一）征文时间：2026年5月20日至2026年10月8日 （二）投稿方式： 1、投稿人请将参赛稿件",
+            "excerpt": "投稿时间 (一)征文时间:2026年5月20日至2026年10月8日 (二)投稿方式: 1、投稿人请将参赛稿件",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:20Z",
             "source_url": "https://www.chinawriter.com.cn/n1/2026/0520/c403988-40723802.html",
@@ -1436,11 +1428,6 @@
         "source_grade": "C",
         "warnings": [
           {
-            "code": "coarse_published_at",
-            "detail": "published_at is stated only to year precision",
-            "field": "published_at"
-          },
-          {
             "code": "deadline_passed",
             "detail": "the effective deadline has already gone by",
             "field": "submission_deadline"
@@ -1467,7 +1454,7 @@
       "copyright_terms": "漓江出版社一直以来重视培养文学新人,将为获奖者提供更广阔的创作平台和发展空间,包括获奖作品的出版与推广,版权合作与推介等.第三届漓江文学奖将于2027年上半年举行颁奖典礼,届时还将同步启动\"2026-2027漓江文学奖文学节\",通过\"奖项+节日\"的双轨模式,构建专业与大众共鸣的文化生态.",
       "created_at": "2026-12-18T07:34:19Z",
       "date_precision": {
-        "published_at": "date",
+        "published_at": "datetime",
         "submission_deadline": "date"
       },
       "deadline_note": null,
@@ -1496,7 +1483,7 @@
         "currency": "CNY",
         "description": "奖金总额达100万元"
       },
-      "published_at": "2026-06-30",
+      "published_at": "2026-06-30T11:26:00+08:00",
       "registration_deadline": null,
       "registration_opens_at": null,
       "schema_version": 1,
@@ -1517,7 +1504,7 @@
       "timezone": "Asia/Shanghai",
       "title": "第三届漓江文学奖全球征稿正式启动",
       "title_norm": "第三届漓江文学奖全球征稿正式启动",
-      "updated_at": "2026-12-18T07:34:19Z",
+      "updated_at": "2026-12-18T07:35:43Z",
       "verification": {
         "field_evidence": {
           "categories": {
@@ -1550,7 +1537,7 @@
           "published_at": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "2026年6月30日，第三届漓江文学奖面向全球正式发布征稿公告。本届文学奖由广西出版传媒集团主办，漓江出版社承办，延续虚",
+            "excerpt": "2026年06月30日11:26",
             "method": "regex",
             "observed_at": "2026-12-18T07:35:43Z",
             "source_url": "https://www.chinawriter.com.cn/n1/2026/0630/c403988-40750801.html",
@@ -1559,7 +1546,7 @@
           "submission_deadline": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "征稿时间 为2026年6月30日至2026年10月11日， 获奖名单将在“第三届漓江文学奖",
+            "excerpt": "征稿时间 为2026年6月30日至2026年10月11日, 获奖名单将在“第三届漓江文学奖",
             "method": "regex",
             "observed_at": "2026-12-18T07:35:43Z",
             "source_url": "https://www.chinawriter.com.cn/n1/2026/0630/c403988-40750801.html",
@@ -1615,7 +1602,7 @@
       "copyright_terms": "其他事项.本次征稿不收取任何费用.来稿请自留底稿,恕不退稿.主办方有权对拟刊发作品进行必要的编辑加工,并与作者沟通重大修改事项.",
       "created_at": "2026-12-18T07:34:19Z",
       "date_precision": {
-        "published_at": "year",
+        "published_at": "datetime",
         "submission_deadline": "date"
       },
       "deadline_note": null,
@@ -1642,7 +1629,7 @@
         "currency": null,
         "description": null
       },
-      "published_at": null,
+      "published_at": "2026-10-26T14:14:00+08:00",
       "registration_deadline": null,
       "registration_opens_at": null,
       "schema_version": 1,
@@ -1663,7 +1650,7 @@
       "timezone": "Asia/Shanghai",
       "title": "纪念《鸭绿江》创刊80周年征稿启事",
       "title_norm": "纪念《鸭绿江》创刊80周年征稿启事",
-      "updated_at": "2026-12-18T07:34:19Z",
+      "updated_at": "2026-12-18T07:35:37Z",
       "verification": {
         "field_evidence": {
           "categories": {
@@ -1705,7 +1692,7 @@
           "published_at": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "广大作家、文学爱好者及社会各界朋友： 2026年，《鸭绿江》迎来创刊80周年。1946年底，《鸭绿江》诞生于东北大地，承",
+            "excerpt": "2026年10月26日14:14",
             "method": "regex",
             "observed_at": "2026-12-18T07:35:37Z",
             "source_url": "https://www.chinawriter.com.cn/n1/2026/1026/c403988-40821768.html",
@@ -1743,11 +1730,6 @@
         "reviewed_at": "2026-12-18T07:35:37Z",
         "source_grade": "C",
         "warnings": [
-          {
-            "code": "coarse_published_at",
-            "detail": "published_at is stated only to year precision",
-            "field": "published_at"
-          },
           {
             "code": "deadline_passed",
             "detail": "the effective deadline has already gone by",
@@ -1787,7 +1769,7 @@
       "copyright_terms": "1.作品主题积极向上,体现新时代文学风貌与个人创作追求;2.所有投稿作品须为作者本人原创,非AI创作,严禁抄袭、剽窃,不涉及著作权纠纷,且未在任何正式报刊、网络平台、出版社公开发表、出版;3.每位作者限投两件作品.",
       "created_at": "2026-12-18T07:34:19Z",
       "date_precision": {
-        "published_at": "date",
+        "published_at": "datetime",
         "submission_deadline": "date"
       },
       "deadline_note": null,
@@ -1819,7 +1801,7 @@
         "currency": null,
         "description": null
       },
-      "published_at": "2026-11-13",
+      "published_at": "2026-11-13T16:08:00+08:00",
       "registration_deadline": null,
       "registration_opens_at": null,
       "schema_version": 1,
@@ -1840,7 +1822,7 @@
       "timezone": "Asia/Shanghai",
       "title": "2026年赣州“新实力”文学提升计划暨 《今朝》改稿系列活动征稿公告",
       "title_norm": "2026年赣州 新实力 文学提升计划暨 《今朝》改稿系列活动征稿公告",
-      "updated_at": "2026-12-18T07:34:19Z",
+      "updated_at": "2026-12-18T07:35:35Z",
       "verification": {
         "field_evidence": {
           "categories": {
@@ -1882,10 +1864,10 @@
           "published_at": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "2026-11-13",
+            "excerpt": "2026年11月13日16:08",
             "method": "regex",
             "observed_at": "2026-12-18T07:35:35Z",
-            "source_url": "https://www.chinawriter.com.cn/403982/403988/index.html",
+            "source_url": "https://www.chinawriter.com.cn/n1/2026/1113/c403988-40833532.html",
             "state": "observed"
           },
           "submission_deadline": {
@@ -1942,7 +1924,7 @@
       "copyright_terms": "2.主办方拥有入选作品的汇编、出版、公益宣传、线上线下展播使用权,作者享有著作权.凡投稿即视为同意本约定.",
       "created_at": "2026-12-18T07:34:19Z",
       "date_precision": {
-        "published_at": "date",
+        "published_at": "datetime",
         "submission_deadline": "date"
       },
       "deadline_note": null,
@@ -1980,7 +1962,7 @@
         "currency": null,
         "description": null
       },
-      "published_at": "2026-11-18",
+      "published_at": "2026-11-18T21:38:00+08:00",
       "registration_deadline": null,
       "registration_opens_at": null,
       "schema_version": 1,
@@ -2001,7 +1983,7 @@
       "timezone": "Asia/Shanghai",
       "title": "“心归大理”主题征文启事",
       "title_norm": "心归大理 主题征文启事",
-      "updated_at": "2026-12-18T07:34:19Z",
+      "updated_at": "2026-12-18T07:35:31Z",
       "verification": {
         "field_evidence": {
           "categories": {
@@ -2034,7 +2016,7 @@
           "organizers": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "，中国艺术报社与大理州文学艺术界联合会联合举办",
+            "excerpt": ",中国艺术报社与大理州文学艺术界联合会联合举办",
             "method": "regex",
             "observed_at": "2026-12-18T07:35:31Z",
             "source_url": "https://www.chinawriter.com.cn/n1/2026/1118/c403988-40836546.html",
@@ -2043,16 +2025,16 @@
           "published_at": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "2026-11-18",
+            "excerpt": "2026年11月18日21:38",
             "method": "regex",
             "observed_at": "2026-12-18T07:35:31Z",
-            "source_url": "https://www.chinawriter.com.cn/403982/403988/index.html",
+            "source_url": "https://www.chinawriter.com.cn/n1/2026/1118/c403988-40836546.html",
             "state": "observed"
           },
           "submission_deadline": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "征集时间 自本启事发布之日起至2026年12月5日止，以邮件接收时间为准，逾期不再受理",
+            "excerpt": "征集时间 自本启事发布之日起至2026年12月5日止,以邮件接收时间为准,逾期不再受理",
             "method": "regex",
             "observed_at": "2026-12-18T07:35:31Z",
             "source_url": "https://www.chinawriter.com.cn/n1/2026/1118/c403988-40836546.html",
@@ -2103,7 +2085,7 @@
       "copyright_terms": null,
       "created_at": "2026-12-18T07:34:19Z",
       "date_precision": {
-        "published_at": "date",
+        "published_at": "datetime",
         "submission_deadline": "date"
       },
       "deadline_note": null,
@@ -2139,7 +2121,7 @@
         "currency": null,
         "description": "奖金每人2000元"
       },
-      "published_at": "2026-08-21",
+      "published_at": "2026-08-21T15:21:00+08:00",
       "registration_deadline": null,
       "registration_opens_at": null,
       "schema_version": 1,
@@ -2160,7 +2142,7 @@
       "timezone": "Asia/Shanghai",
       "title": "第二届“你好青春·华语大学生诗歌大赛”征稿启事",
       "title_norm": "第二届 你好青春 华语大学生诗歌大赛 征稿启事",
-      "updated_at": "2026-12-18T07:34:19Z",
+      "updated_at": "2026-12-18T07:35:40Z",
       "verification": {
         "field_evidence": {
           "categories": {
@@ -2202,10 +2184,10 @@
           "published_at": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "2026-08-21",
+            "excerpt": "2026年08月21日15:21",
             "method": "regex",
             "observed_at": "2026-12-18T07:35:40Z",
-            "source_url": "https://www.chinawriter.com.cn/403982/403988/index.html",
+            "source_url": "https://www.chinawriter.com.cn/n1/2026/0821/c403988-40783999.html",
             "state": "observed"
           },
           "submission_deadline": {
@@ -2275,7 +2257,7 @@
       "copyright_terms": "1.参赛作品须为作者独立原创,未在纸质媒体、网络自媒体等各类平台公开发表,不存在版权纠纷;严禁抄袭剽窃、文稿搬运、AI批量生成稿件.涉及历史人物、历史事件须忠于史实.一经查实违规,立即取消参赛资格,由此产生的全部法律责任由投稿作者自行承担.",
       "created_at": "2026-12-18T07:34:19Z",
       "date_precision": {
-        "published_at": "date",
+        "published_at": "datetime",
         "submission_deadline": "date"
       },
       "deadline_note": null,
@@ -2307,7 +2289,7 @@
         "currency": null,
         "description": null
       },
-      "published_at": "2026-09-23",
+      "published_at": "2026-09-23T14:50:00+08:00",
       "registration_deadline": null,
       "registration_opens_at": null,
       "schema_version": 1,
@@ -2328,7 +2310,7 @@
       "timezone": "Asia/Shanghai",
       "title": "第一届麒麟山文学大赛征稿启事",
       "title_norm": "第一届麒麟山文学大赛征稿启事",
-      "updated_at": "2026-12-18T07:34:19Z",
+      "updated_at": "2026-12-18T07:35:38Z",
       "verification": {
         "field_evidence": {
           "categories": {
@@ -2370,16 +2352,16 @@
           "published_at": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "2026-09-23",
+            "excerpt": "2026年09月23日14:50",
             "method": "regex",
             "observed_at": "2026-12-18T07:35:38Z",
-            "source_url": "https://www.chinawriter.com.cn/403982/403988/index.html",
+            "source_url": "https://www.chinawriter.com.cn/n1/2026/0923/c403988-40804437.html",
             "state": "observed"
           },
           "submission_deadline": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "征集时间 ：自本征稿启事正式发布之日起至2026年12月31日（以邮件接收时间为准）",
+            "excerpt": "征集时间 :自本征稿启事正式发布之日起至2026年12月31日(以邮件接收时间为准)",
             "method": "regex",
             "observed_at": "2026-12-18T07:35:38Z",
             "source_url": "https://www.chinawriter.com.cn/n1/2026/0923/c403988-40804437.html",
@@ -2425,7 +2407,7 @@
       "copyright_terms": "1.参赛作品必须为原创完稿,且未在线上线下公开发表或出版,作者保证对其拥有完整、独立的著作权.",
       "created_at": "2026-12-18T07:34:19Z",
       "date_precision": {
-        "published_at": "date",
+        "published_at": "datetime",
         "submission_deadline": "date"
       },
       "deadline_note": null,
@@ -2452,7 +2434,7 @@
         "currency": null,
         "description": null
       },
-      "published_at": "2026-07-17",
+      "published_at": "2026-07-17T11:11:00+08:00",
       "registration_deadline": null,
       "registration_opens_at": null,
       "schema_version": 1,
@@ -2473,7 +2455,7 @@
       "timezone": "Asia/Shanghai",
       "title": "笔落惊风，文启新程：“中文写作大会”来了！",
       "title_norm": "笔落惊风 文启新程 中文写作大会 来了",
-      "updated_at": "2026-12-18T07:34:19Z",
+      "updated_at": "2026-12-18T07:35:42Z",
       "verification": {
         "field_evidence": {
           "categories": {
@@ -2506,10 +2488,10 @@
           "published_at": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "2026-07-17",
+            "excerpt": "2026年07月17日11:11",
             "method": "regex",
             "observed_at": "2026-12-18T07:35:42Z",
-            "source_url": "https://www.chinawriter.com.cn/403982/403988/index.html",
+            "source_url": "https://www.chinawriter.com.cn/n1/2026/0717/c403988-40762743.html",
             "state": "observed"
           },
           "submission_deadline": {
@@ -2587,7 +2569,7 @@
       "copyright_terms": "活动组委会对本次征集拥有最终解释权.",
       "created_at": "2026-12-18T07:34:19Z",
       "date_precision": {
-        "published_at": "date",
+        "published_at": "datetime",
         "submission_deadline": "date"
       },
       "deadline_note": null,
@@ -2627,7 +2609,7 @@
         "currency": null,
         "description": "奖金各人民币"
       },
-      "published_at": "2026-11-17",
+      "published_at": "2026-11-17T08:36:00+08:00",
       "registration_deadline": null,
       "registration_opens_at": null,
       "schema_version": 1,
@@ -2648,7 +2630,7 @@
       "timezone": "Asia/Shanghai",
       "title": "“长城诗会”全球诗歌征集启事",
       "title_norm": "长城诗会 全球诗歌征集启事",
-      "updated_at": "2026-12-18T07:34:19Z",
+      "updated_at": "2026-12-18T07:35:34Z",
       "verification": {
         "field_evidence": {
           "categories": {
@@ -2708,16 +2690,16 @@
           "published_at": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "2026-11-17",
+            "excerpt": "2026年11月17日08:36",
             "method": "regex",
             "observed_at": "2026-12-18T07:35:34Z",
-            "source_url": "https://www.chinawriter.com.cn/403982/403988/index.html",
+            "source_url": "https://www.chinawriter.com.cn/n1/2026/1117/c403988-40835261.html",
             "state": "observed"
           },
           "submission_deadline": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "征稿时间 自本启事发布之日起至2027年3月31日（以投稿系统/邮箱接收时间为准） 四、征稿要",
+            "excerpt": "征稿时间 自本启事发布之日起至2027年3月31日(以投稿系统/邮箱接收时间为准) 四、征稿要",
             "method": "regex",
             "observed_at": "2026-12-18T07:35:34Z",
             "source_url": "https://www.chinawriter.com.cn/n1/2026/1117/c403988-40835261.html",
@@ -2763,7 +2745,7 @@
       "deadline_note": null,
       "eligibility": {
         "individual_allowed": "unknown",
-        "note": "面向学术界公开征集教育管理和教育教学研究类稿件",
+        "note": "面向学术界公开征集教育管理和教育教学研究类稿件,文章内容建议聚焦战略新兴领域与未来产业的人才培养,或围绕教育",
         "regions": [],
         "student_only": "no",
         "team_allowed": "unknown"
@@ -2820,7 +2802,7 @@
           "eligibility": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "面向学术界公开征集教育管理和教育教学研究类稿件",
+            "excerpt": "面向学术界公开征集教育管理和教育教学研究类稿件,文章内容建议聚焦战略新兴领域与未来产业的人才培养,或围绕教育",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:55Z",
             "source_url": "https://www.cie.org.cn/list_43/17105.html",
@@ -2838,7 +2820,7 @@
           "submission_deadline": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "投稿截止日期： 2027年4月30日",
+            "excerpt": "投稿截止日期: 2027年4月30日",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:55Z",
             "source_url": "https://www.cie.org.cn/list_43/17105.html",
@@ -2976,7 +2958,7 @@
           "organizers": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "，中国电子学会现组织开展",
+            "excerpt": ",中国电子学会现组织开展",
             "method": "regex",
             "observed_at": "2026-12-18T07:35:01Z",
             "source_url": "https://www.cie.org.cn/list_43/17086.html",
@@ -2994,7 +2976,7 @@
           "registration_deadline": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "申报时间 为2026年11月27日至2027年5月7日，逾期不再受理",
+            "excerpt": "申报时间 为2026年11月27日至2027年5月7日,逾期不再受理",
             "method": "regex",
             "observed_at": "2026-12-18T07:35:01Z",
             "source_url": "https://www.cie.org.cn/list_43/17086.html",
@@ -3049,7 +3031,7 @@
       "copyright_terms": "作品保证不侵犯任何第三方的著作权、肖像权、名誉权、隐私权等合法权益,作品如涉及真实案件及地名、人名及内部素材的,须经相关单位按程序审核确认,投稿时须附审核意见.因作品内容引发的任何法律责任由投稿者本人承担.",
       "created_at": "2026-12-18T07:34:19Z",
       "date_precision": {
-        "published_at": "date",
+        "published_at": "datetime",
         "submission_deadline": "date"
       },
       "deadline_note": null,
@@ -3085,7 +3067,7 @@
         "currency": null,
         "description": null
       },
-      "published_at": "2026-11-18",
+      "published_at": "2026-11-18T08:56:00+08:00",
       "registration_deadline": null,
       "registration_opens_at": null,
       "schema_version": 1,
@@ -3106,7 +3088,7 @@
       "timezone": "Asia/Shanghai",
       "title": "“天平阳光杯·人民法院纪事”文学作品征文启事",
       "title_norm": "天平阳光杯 人民法院纪事 文学作品征文启事",
-      "updated_at": "2026-12-18T07:34:19Z",
+      "updated_at": "2026-12-18T07:35:32Z",
       "verification": {
         "field_evidence": {
           "categories": {
@@ -3148,16 +3130,16 @@
           "published_at": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "2026-11-18",
+            "excerpt": "2026年11月18日08:56",
             "method": "regex",
             "observed_at": "2026-12-18T07:35:32Z",
-            "source_url": "https://www.chinawriter.com.cn/403982/403988/index.html",
+            "source_url": "https://www.chinawriter.com.cn/n1/2026/1118/c403988-40836321.html",
             "state": "observed"
           },
           "submission_deadline": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "征稿时间 及投稿方式 1.征稿时间：自征文启事发布之日起至2027年6月30日",
+            "excerpt": "征稿时间 及投稿方式 1.征稿时间:自征文启事发布之日起至2027年6月30日",
             "method": "regex",
             "observed_at": "2026-12-18T07:35:32Z",
             "source_url": "https://www.chinawriter.com.cn/n1/2026/1118/c403988-40836321.html",
@@ -3203,7 +3185,7 @@
       "copyright_terms": "作品必须本人原创,拒绝AI制作.无著作权异议.未在报刊、图书、网络等媒体发表过.每人限投现代诗1首(章),诗歌40行以内,散文诗500字以内.多投(包括组诗)视为无效稿,不予考虑.作品符合中华文化审美观、社会主义核心价值观,切忌故弄玄虚、虚张声势、假大空.注重点面结合.兼顾适合朗诵.",
       "created_at": "2026-12-18T07:34:20Z",
       "date_precision": {
-        "published_at": "year"
+        "published_at": "datetime"
       },
       "deadline_note": null,
       "eligibility": {
@@ -3240,7 +3222,7 @@
         "currency": null,
         "description": "奖金各8000元"
       },
-      "published_at": null,
+      "published_at": "2026-06-11T15:16:00+08:00",
       "registration_deadline": null,
       "registration_opens_at": null,
       "schema_version": 1,
@@ -3303,7 +3285,7 @@
           "published_at": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "“新疆是个好地方”全国征诗暨诗歌朗诵会于2019年发起，每两年举办一届，2026年继续面向全国开展第五届“新疆是个好地方",
+            "excerpt": "2026年06月11日15:16",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:20Z",
             "source_url": "https://www.chinawriter.com.cn/n1/2026/0611/c403988-40738627.html",
@@ -3333,11 +3315,6 @@
         "source_grade": "B",
         "warnings": [
           {
-            "code": "coarse_published_at",
-            "detail": "published_at is stated only to year precision",
-            "field": "published_at"
-          },
-          {
             "code": "fee_not_stated",
             "detail": "the source does not say whether entry costs anything; not treated as free",
             "field": "entry_fee"
@@ -3354,7 +3331,7 @@
       "copyright_terms": "2.参评作品应为尚未进入电视剧(网络剧)备案公示阶段的剧本;参评人或机构须拥有参评剧本的完整著作权;改编作品须出具该作品著作权所有者授权改编的有效文字材料.参评剧本凡被认定属于抄袭、剽窃的,将取消参评资格.",
       "created_at": "2026-12-18T07:34:21Z",
       "date_precision": {
-        "published_at": "date",
+        "published_at": "datetime",
         "submission_deadline": "month"
       },
       "deadline_note": null,
@@ -3390,7 +3367,7 @@
         "currency": null,
         "description": null
       },
-      "published_at": "2026-04-10",
+      "published_at": "2026-04-10T10:57:00+08:00",
       "registration_deadline": null,
       "registration_opens_at": null,
       "schema_version": 1,
@@ -3435,7 +3412,7 @@
           "organizers": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "，国家广播电视总局和中国作家协会联合开展",
+            "excerpt": ",国家广播电视总局和中国作家协会联合开展",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:21Z",
             "source_url": "https://www.chinawriter.com.cn/n1/2026/0410/c403988-40698949.html",
@@ -3444,16 +3421,16 @@
           "published_at": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "2026-04-10",
+            "excerpt": "2026年04月10日10:57",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:21Z",
-            "source_url": "https://www.chinawriter.com.cn/403982/403988/index.html",
+            "source_url": "https://www.chinawriter.com.cn/n1/2026/0410/c403988-40698949.html",
             "state": "observed"
           },
           "submission_deadline": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "征集时间 ：2026年4月至2026年12月",
+            "excerpt": "征集时间 :2026年4月至2026年12月",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:21Z",
             "source_url": "https://www.chinawriter.com.cn/n1/2026/0410/c403988-40698949.html",
@@ -3506,7 +3483,7 @@
       "date_precision": {
         "published_at": "date"
       },
-      "deadline_note": "2026年第四季度评定，受理截止时间为12月31日。",
+      "deadline_note": "2026年第四季度评定,受理截止时间为12月31日。",
       "eligibility": {
         "individual_allowed": "unknown",
         "note": null,
@@ -3652,7 +3629,7 @@
       "date_precision": {
         "published_at": "date"
       },
-      "deadline_note": "用户可在系统中自主申请开具发票，一个订单只能开具一张发票，开票申请截止日期为2026年12月25日，逾期将无法开票；",
+      "deadline_note": "用户可在系统中自主申请开具发票,一个订单只能开具一张发票,开票申请截止日期为2026年12月25日,逾期将无法开票;",
       "eligibility": {
         "individual_allowed": "unknown",
         "note": null,
@@ -4186,7 +4163,7 @@
         "source_id": "drivendata",
         "type": "organizer_official"
       },
-      "status": "unknown",
+      "status": "closed",
       "submission_deadline": null,
       "summary": "Data science competition for social good: Pose Bowl: Spacecraft Detection and Pose Estimation Challenge. Join now and compete!",
       "timezone": "UTC",
@@ -4262,7 +4239,7 @@
     {
       "alternates": [],
       "categories": [
-        "other"
+        "hackathon"
       ],
       "co_organizers": [],
       "copyright_terms": null,
@@ -4322,11 +4299,11 @@
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": null,
+            "excerpt": "jamhacks 10 status: ended dates: jun 12 - 14, 2026 location: waterloo, ontario format: in person links registration and check-in on the event website https://jamhacks.ca prizes https://www.mlh.com/events/jamhacks-10/prizes prize categories best use of elevenlabs https://www.mlh.c",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:30Z",
             "source_url": "https://www.mlh.com/events/jamhacks-10.md",
-            "state": "needs_review"
+            "state": "observed"
           },
           "event_end": {
             "conflict": false,
@@ -4341,6 +4318,15 @@
             "conflict": false,
             "conflict_note": null,
             "excerpt": "Jun 12 – 14, 2026",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:30Z",
+            "source_url": "https://www.mlh.com/seasons/2026/events.md",
+            "state": "observed"
+          },
+          "format": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "In Person",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:30Z",
             "source_url": "https://www.mlh.com/seasons/2026/events.md",
@@ -4454,7 +4440,7 @@
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "HackDavis 2026 Hackathon",
+            "excerpt": "hackdavis 2026 hackathon status: ended dates: may 9 - 10, 2026 location: davis, california format: in person links registration and check-in on the event website https://hackdavis.io/ prizes https://www.mlh.com/events/hackdavis-2026-hackathon/prizes prize categories best use of e",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:49Z",
             "source_url": "https://www.mlh.com/events/hackdavis-2026-hackathon.md",
@@ -4473,6 +4459,15 @@
             "conflict": false,
             "conflict_note": null,
             "excerpt": "May 9 – 10, 2026",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:49Z",
+            "source_url": "https://www.mlh.com/seasons/2026/events.md",
+            "state": "observed"
+          },
+          "format": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "In Person",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:49Z",
             "source_url": "https://www.mlh.com/seasons/2026/events.md",
@@ -4526,7 +4521,7 @@
     {
       "alternates": [],
       "categories": [
-        "other"
+        "hackathon"
       ],
       "co_organizers": [],
       "copyright_terms": null,
@@ -4586,11 +4581,11 @@
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": null,
+            "excerpt": "kenthackit status: ended dates: may 9 - 10, 2026 location: canterbury, kent format: in person links registration and check-in on the event website https://www.kenthackit.co.uk/ prizes https://www.mlh.com/events/kenthackit/prizes prize categories best use of elevenlabs https://www",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:45Z",
             "source_url": "https://www.mlh.com/events/kenthackit.md",
-            "state": "needs_review"
+            "state": "observed"
           },
           "event_end": {
             "conflict": false,
@@ -4605,6 +4600,15 @@
             "conflict": false,
             "conflict_note": null,
             "excerpt": "May 9 – 10, 2026",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:45Z",
+            "source_url": "https://www.mlh.com/seasons/2026/events.md",
+            "state": "observed"
+          },
+          "format": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "In Person",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:45Z",
             "source_url": "https://www.mlh.com/seasons/2026/events.md",
@@ -4718,7 +4722,7 @@
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "George Hacks Health Hackathon 2026",
+            "excerpt": "george hacks health hackathon 2026 status: ended dates: apr 18 - 19, 2026 location: washington dc, dmv format: in person links registration and check-in on the event website https://georgehacks.org/ prizes https://www.mlh.com/events/george-hacks-health-hackathon-2026/prizes prize",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:11Z",
             "source_url": "https://www.mlh.com/events/george-hacks-health-hackathon-2026.md",
@@ -4737,6 +4741,15 @@
             "conflict": false,
             "conflict_note": null,
             "excerpt": "Apr 18 – 19, 2026",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:11Z",
+            "source_url": "https://www.mlh.com/seasons/2026/events.md",
+            "state": "observed"
+          },
+          "format": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "In Person",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:11Z",
             "source_url": "https://www.mlh.com/seasons/2026/events.md",
@@ -4790,7 +4803,7 @@
     {
       "alternates": [],
       "categories": [
-        "other"
+        "hackathon"
       ],
       "co_organizers": [],
       "copyright_terms": null,
@@ -4850,11 +4863,11 @@
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": null,
+            "excerpt": "hack kosice status: ended dates: apr 18 - 19, 2026 location: košice, košice region format: in person links registration and check-in on the event website https://hackkosice.com/ prizes https://www.mlh.com/events/hack-kosice-22/prizes prize categories best use of elevenlabs https:",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:11Z",
             "source_url": "https://www.mlh.com/events/hack-kosice-22.md",
-            "state": "needs_review"
+            "state": "observed"
           },
           "event_end": {
             "conflict": false,
@@ -4869,6 +4882,15 @@
             "conflict": false,
             "conflict_note": null,
             "excerpt": "Apr 18 – 19, 2026",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:11Z",
+            "source_url": "https://www.mlh.com/seasons/2026/events.md",
+            "state": "observed"
+          },
+          "format": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "In Person",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:11Z",
             "source_url": "https://www.mlh.com/seasons/2026/events.md",
@@ -4922,7 +4944,7 @@
     {
       "alternates": [],
       "categories": [
-        "other"
+        "hackathon"
       ],
       "co_organizers": [],
       "copyright_terms": null,
@@ -4982,11 +5004,11 @@
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": null,
+            "excerpt": "hack4her status: ended dates: jun 6 - 7, 2026 location: monterrey, nuevo leon format: in person links registration and check-in on the event website https://www.hack4her.com/ prizes https://www.mlh.com/events/hack4her/prizes prize categories best use of elevenlabs https://www.mlh",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:37Z",
             "source_url": "https://www.mlh.com/events/hack4her.md",
-            "state": "needs_review"
+            "state": "observed"
           },
           "event_end": {
             "conflict": false,
@@ -5001,6 +5023,15 @@
             "conflict": false,
             "conflict_note": null,
             "excerpt": "Jun 6 – 7, 2026",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:37Z",
+            "source_url": "https://www.mlh.com/seasons/2026/events.md",
+            "state": "observed"
+          },
+          "format": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "In Person",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:37Z",
             "source_url": "https://www.mlh.com/seasons/2026/events.md",
@@ -5054,7 +5085,7 @@
     {
       "alternates": [],
       "categories": [
-        "other"
+        "hackathon"
       ],
       "co_organizers": [],
       "copyright_terms": null,
@@ -5114,11 +5145,11 @@
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": null,
+            "excerpt": "uwb hacks 26: the future! status: ended dates: apr 24 - 26, 2026 location: bothell, wa format: in person links registration and check-in on the event website https://uwbhacks.com prizes https://www.mlh.com/events/uwb-hacks-26-the-future/prizes prize categories best use of elevenl",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:11Z",
             "source_url": "https://www.mlh.com/events/uwb-hacks-26-the-future.md",
-            "state": "needs_review"
+            "state": "observed"
           },
           "event_end": {
             "conflict": false,
@@ -5133,6 +5164,15 @@
             "conflict": false,
             "conflict_note": null,
             "excerpt": "Apr 24 – 26, 2026",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:11Z",
+            "source_url": "https://www.mlh.com/seasons/2026/events.md",
+            "state": "observed"
+          },
+          "format": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "In Person",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:11Z",
             "source_url": "https://www.mlh.com/seasons/2026/events.md",
@@ -5186,7 +5226,7 @@
     {
       "alternates": [],
       "categories": [
-        "other"
+        "hackathon"
       ],
       "co_organizers": [],
       "copyright_terms": null,
@@ -5246,11 +5286,11 @@
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": null,
+            "excerpt": "victor hacks status: ended dates: apr 18 - 19, 2026 location: highland heights, ky format: in person links registration and check-in on the event website https://victorhacks.com/ prizes https://www.mlh.com/events/victor-hacks-11/prizes prize categories best use of elevenlabs http",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:11Z",
             "source_url": "https://www.mlh.com/events/victor-hacks-11.md",
-            "state": "needs_review"
+            "state": "observed"
           },
           "event_end": {
             "conflict": false,
@@ -5265,6 +5305,15 @@
             "conflict": false,
             "conflict_note": null,
             "excerpt": "Apr 18 – 19, 2026",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:11Z",
+            "source_url": "https://www.mlh.com/seasons/2026/events.md",
+            "state": "observed"
+          },
+          "format": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "In Person",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:11Z",
             "source_url": "https://www.mlh.com/seasons/2026/events.md",
@@ -5318,7 +5367,7 @@
     {
       "alternates": [],
       "categories": [
-        "other"
+        "hackathon"
       ],
       "co_organizers": [],
       "copyright_terms": null,
@@ -5378,11 +5427,11 @@
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": null,
+            "excerpt": "conhacks 2026 status: ended dates: apr 28 - 30, 2026 location: waterloo, ontario format: in person links registration and check-in on the event website https://conhacks.io prizes https://www.mlh.com/events/conhacks-2026-a1/prizes prize categories best use of elevenlabs https://ww",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:10Z",
             "source_url": "https://www.mlh.com/events/conhacks-2026-a1.md",
-            "state": "needs_review"
+            "state": "observed"
           },
           "event_end": {
             "conflict": false,
@@ -5397,6 +5446,15 @@
             "conflict": false,
             "conflict_note": null,
             "excerpt": "Apr 28 – 30, 2026",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:10Z",
+            "source_url": "https://www.mlh.com/seasons/2026/events.md",
+            "state": "observed"
+          },
+          "format": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "In Person",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:10Z",
             "source_url": "https://www.mlh.com/seasons/2026/events.md",
@@ -5450,7 +5508,7 @@
     {
       "alternates": [],
       "categories": [
-        "other"
+        "hackathon"
       ],
       "co_organizers": [],
       "copyright_terms": null,
@@ -5510,11 +5568,11 @@
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": null,
+            "excerpt": "la hacks status: ended dates: apr 24 - 26, 2026 location: los angeles, california format: in person links registration and check-in on the event website https://lahacks.com/ prizes https://www.mlh.com/events/la-hacks-b3/prizes prize categories best use of elevenlabs https://www.m",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:11Z",
             "source_url": "https://www.mlh.com/events/la-hacks-b3.md",
-            "state": "needs_review"
+            "state": "observed"
           },
           "event_end": {
             "conflict": false,
@@ -5529,6 +5587,15 @@
             "conflict": false,
             "conflict_note": null,
             "excerpt": "Apr 24 – 26, 2026",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:11Z",
+            "source_url": "https://www.mlh.com/seasons/2026/events.md",
+            "state": "observed"
+          },
+          "format": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "In Person",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:11Z",
             "source_url": "https://www.mlh.com/seasons/2026/events.md",
@@ -5582,7 +5649,7 @@
     {
       "alternates": [],
       "categories": [
-        "other"
+        "hackathon"
       ],
       "co_organizers": [],
       "copyright_terms": null,
@@ -5642,11 +5709,11 @@
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": null,
+            "excerpt": "datahacks status: ended dates: apr 18 - 19, 2026 location: la jolla, ca format: in person links registration and check-in on the event website https://datahacks.ds3ucsd.com/ prizes https://www.mlh.com/events/datahacks/prizes prize categories best use of elevenlabs https://www.mlh",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:11Z",
             "source_url": "https://www.mlh.com/events/datahacks.md",
-            "state": "needs_review"
+            "state": "observed"
           },
           "event_end": {
             "conflict": false,
@@ -5661,6 +5728,15 @@
             "conflict": false,
             "conflict_note": null,
             "excerpt": "Apr 18 – 19, 2026",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:11Z",
+            "source_url": "https://www.mlh.com/seasons/2026/events.md",
+            "state": "observed"
+          },
+          "format": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "In Person",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:11Z",
             "source_url": "https://www.mlh.com/seasons/2026/events.md",
@@ -5714,7 +5790,7 @@
     {
       "alternates": [],
       "categories": [
-        "other"
+        "hackathon"
       ],
       "co_organizers": [],
       "copyright_terms": null,
@@ -5774,11 +5850,11 @@
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": null,
+            "excerpt": "fullyhacks status: ended dates: apr 18 - 19, 2026 location: fullerton, california format: in person links registration and check-in on the event website https://fullyhacks.acmcsuf.com/ prizes https://www.mlh.com/events/fullyhacks/prizes prize categories best use of elevenlabs htt",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:11Z",
             "source_url": "https://www.mlh.com/events/fullyhacks.md",
-            "state": "needs_review"
+            "state": "observed"
           },
           "event_end": {
             "conflict": false,
@@ -5793,6 +5869,15 @@
             "conflict": false,
             "conflict_note": null,
             "excerpt": "Apr 18 – 19, 2026",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:11Z",
+            "source_url": "https://www.mlh.com/seasons/2026/events.md",
+            "state": "observed"
+          },
+          "format": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "In Person",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:11Z",
             "source_url": "https://www.mlh.com/seasons/2026/events.md",
@@ -5846,7 +5931,7 @@
     {
       "alternates": [],
       "categories": [
-        "other"
+        "hackathon"
       ],
       "co_organizers": [],
       "copyright_terms": null,
@@ -5906,11 +5991,11 @@
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": null,
+            "excerpt": "quackhacks 3 status: ended dates: may 30 - 31, 2026 location: eugene, oregon format: in person links registration and check-in on the event website https://www.quackhacks.org/ prizes https://www.mlh.com/events/quackhacks-3/prizes prize categories best use of elevenlabs https://ww",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:40Z",
             "source_url": "https://www.mlh.com/events/quackhacks-3.md",
-            "state": "needs_review"
+            "state": "observed"
           },
           "event_end": {
             "conflict": false,
@@ -5925,6 +6010,15 @@
             "conflict": false,
             "conflict_note": null,
             "excerpt": "May 30 – 31, 2026",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:40Z",
+            "source_url": "https://www.mlh.com/seasons/2026/events.md",
+            "state": "observed"
+          },
+          "format": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "In Person",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:40Z",
             "source_url": "https://www.mlh.com/seasons/2026/events.md",
@@ -5978,7 +6072,7 @@
     {
       "alternates": [],
       "categories": [
-        "other"
+        "hackathon"
       ],
       "co_organizers": [],
       "copyright_terms": null,
@@ -6038,11 +6132,11 @@
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": null,
+            "excerpt": "bearhacks 2026 status: ended dates: apr 24 - 26, 2026 location: mississauga, ontario format: in person links registration and check-in on the event website https://www.bearhacks.com/ prizes https://www.mlh.com/events/bearhacks-2026/prizes prize categories best use of elevenlabs h",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:11Z",
             "source_url": "https://www.mlh.com/events/bearhacks-2026.md",
-            "state": "needs_review"
+            "state": "observed"
           },
           "event_end": {
             "conflict": false,
@@ -6057,6 +6151,15 @@
             "conflict": false,
             "conflict_note": null,
             "excerpt": "Apr 24 – 26, 2026",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:11Z",
+            "source_url": "https://www.mlh.com/seasons/2026/events.md",
+            "state": "observed"
+          },
+          "format": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "In Person",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:11Z",
             "source_url": "https://www.mlh.com/seasons/2026/events.md",
@@ -6110,7 +6213,7 @@
     {
       "alternates": [],
       "categories": [
-        "other"
+        "hackathon"
       ],
       "co_organizers": [],
       "copyright_terms": null,
@@ -6170,11 +6273,11 @@
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": null,
+            "excerpt": "masseyhacks status: ended dates: may 9 - 10, 2026 location: windsor, ontario format: in person links registration and check-in on the event website https://masseyhacks.ca prizes https://www.mlh.com/events/masseyhacks-c5/prizes prize categories best use of elevenlabs https://www.m",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:47Z",
             "source_url": "https://www.mlh.com/events/masseyhacks-c5.md",
-            "state": "needs_review"
+            "state": "observed"
           },
           "event_end": {
             "conflict": false,
@@ -6189,6 +6292,15 @@
             "conflict": false,
             "conflict_note": null,
             "excerpt": "May 9 – 10, 2026",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:47Z",
+            "source_url": "https://www.mlh.com/seasons/2026/events.md",
+            "state": "observed"
+          },
+          "format": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "In Person",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:47Z",
             "source_url": "https://www.mlh.com/seasons/2026/events.md",
@@ -6242,7 +6354,7 @@
     {
       "alternates": [],
       "categories": [
-        "other"
+        "hackathon"
       ],
       "co_organizers": [],
       "copyright_terms": null,
@@ -6302,11 +6414,11 @@
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": null,
+            "excerpt": "hook 'em hacks status: ended dates: apr 18 - 19, 2026 location: austin, tx format: in person links registration and check-in on the event website https://www.hookemhacks.com prizes https://www.mlh.com/events/hook-em-hacks/prizes prize categories best use of elevenlabs https://www",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:11Z",
             "source_url": "https://www.mlh.com/events/hook-em-hacks.md",
-            "state": "needs_review"
+            "state": "observed"
           },
           "event_end": {
             "conflict": false,
@@ -6321,6 +6433,15 @@
             "conflict": false,
             "conflict_note": null,
             "excerpt": "Apr 18 – 19, 2026",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:11Z",
+            "source_url": "https://www.mlh.com/seasons/2026/events.md",
+            "state": "observed"
+          },
+          "format": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "In Person",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:11Z",
             "source_url": "https://www.mlh.com/seasons/2026/events.md",
@@ -6374,7 +6495,7 @@
     {
       "alternates": [],
       "categories": [
-        "other"
+        "hackathon"
       ],
       "co_organizers": [],
       "copyright_terms": null,
@@ -6434,11 +6555,11 @@
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": null,
+            "excerpt": "citrus hack status: ended dates: apr 18 - 19, 2026 location: riverside, california format: in person links registration and check-in on the event website https://www.citrushack.com prizes https://www.mlh.com/events/citrus-hack-02/prizes prize categories best use of elevenlabs htt",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:11Z",
             "source_url": "https://www.mlh.com/events/citrus-hack-02.md",
-            "state": "needs_review"
+            "state": "observed"
           },
           "event_end": {
             "conflict": false,
@@ -6453,6 +6574,15 @@
             "conflict": false,
             "conflict_note": null,
             "excerpt": "Apr 18 – 19, 2026",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:11Z",
+            "source_url": "https://www.mlh.com/seasons/2026/events.md",
+            "state": "observed"
+          },
+          "format": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "In Person",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:11Z",
             "source_url": "https://www.mlh.com/seasons/2026/events.md",
@@ -6506,7 +6636,7 @@
     {
       "alternates": [],
       "categories": [
-        "other"
+        "hackathon"
       ],
       "co_organizers": [],
       "copyright_terms": null,
@@ -6566,11 +6696,11 @@
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": null,
+            "excerpt": "hack arizona status: ended dates: apr 25 - 26, 2026 location: tucson, arizona format: in person links registration and check-in on the event website https://hack.arizona.edu/ prizes https://www.mlh.com/events/hack-arizona-b3/prizes prize categories best use of elevenlabs https://",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:10Z",
             "source_url": "https://www.mlh.com/events/hack-arizona-b3.md",
-            "state": "needs_review"
+            "state": "observed"
           },
           "event_end": {
             "conflict": false,
@@ -6585,6 +6715,15 @@
             "conflict": false,
             "conflict_note": null,
             "excerpt": "Apr 25 – 26, 2026",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:10Z",
+            "source_url": "https://www.mlh.com/seasons/2026/events.md",
+            "state": "observed"
+          },
+          "format": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "In Person",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:10Z",
             "source_url": "https://www.mlh.com/seasons/2026/events.md",
@@ -6638,7 +6777,7 @@
     {
       "alternates": [],
       "categories": [
-        "other"
+        "hackathon"
       ],
       "co_organizers": [],
       "copyright_terms": null,
@@ -6698,11 +6837,11 @@
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": null,
+            "excerpt": "hackprinceton spring 2026 status: ended dates: apr 17 - 19, 2026 location: princeton, new jersey format: in person links registration and check-in on the event website https://www.hackprinceton.com/ prizes https://www.mlh.com/events/hackprinceton-spring-2026/prizes prize categori",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:11Z",
             "source_url": "https://www.mlh.com/events/hackprinceton-spring-2026.md",
-            "state": "needs_review"
+            "state": "observed"
           },
           "event_end": {
             "conflict": false,
@@ -6717,6 +6856,15 @@
             "conflict": false,
             "conflict_note": null,
             "excerpt": "Apr 17 – 19, 2026",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:11Z",
+            "source_url": "https://www.mlh.com/seasons/2026/events.md",
+            "state": "observed"
+          },
+          "format": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "In Person",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:11Z",
             "source_url": "https://www.mlh.com/seasons/2026/events.md",
@@ -6770,7 +6918,7 @@
     {
       "alternates": [],
       "categories": [
-        "other"
+        "hackathon"
       ],
       "co_organizers": [],
       "copyright_terms": null,
@@ -6830,11 +6978,11 @@
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": null,
+            "excerpt": "mpc hacks status: ended dates: may 30 - 31, 2026 location: montreal, quebec format: in person links registration and check-in on the event website https://mpchacks.com prizes https://www.mlh.com/events/mpc-hacks/prizes prize categories best use of elevenlabs https://www.mlh.com/e",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:39Z",
             "source_url": "https://www.mlh.com/events/mpc-hacks.md",
-            "state": "needs_review"
+            "state": "observed"
           },
           "event_end": {
             "conflict": false,
@@ -6849,6 +6997,15 @@
             "conflict": false,
             "conflict_note": null,
             "excerpt": "May 30 – 31, 2026",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:39Z",
+            "source_url": "https://www.mlh.com/seasons/2026/events.md",
+            "state": "observed"
+          },
+          "format": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "In Person",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:39Z",
             "source_url": "https://www.mlh.com/seasons/2026/events.md",
@@ -6902,7 +7059,7 @@
     {
       "alternates": [],
       "categories": [
-        "other"
+        "hackathon"
       ],
       "co_organizers": [],
       "copyright_terms": null,
@@ -6962,11 +7119,11 @@
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": null,
+            "excerpt": "dragonhack 2026 status: ended dates: apr 18 - 19, 2026 location: ljubljana, osrednjeslovenska format: in person links registration and check-in on the event website https://dragonhack.si/ prizes https://www.mlh.com/events/dragonhack-2026/prizes prize categories best use of eleven",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:11Z",
             "source_url": "https://www.mlh.com/events/dragonhack-2026.md",
-            "state": "needs_review"
+            "state": "observed"
           },
           "event_end": {
             "conflict": false,
@@ -6981,6 +7138,15 @@
             "conflict": false,
             "conflict_note": null,
             "excerpt": "Apr 18 – 19, 2026",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:11Z",
+            "source_url": "https://www.mlh.com/seasons/2026/events.md",
+            "state": "observed"
+          },
+          "format": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "In Person",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:11Z",
             "source_url": "https://www.mlh.com/seasons/2026/events.md",
@@ -7034,7 +7200,7 @@
     {
       "alternates": [],
       "categories": [
-        "other"
+        "hackathon"
       ],
       "co_organizers": [],
       "copyright_terms": null,
@@ -7094,11 +7260,11 @@
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": null,
+            "excerpt": "hackmesa 2.0 status: ended dates: apr 17 - 18, 2026 location: los angeles, california format: in person links registration and check-in on the event website https://hackmesa.com/ prizes https://www.mlh.com/events/hackmesa-2-0/prizes prize categories best use of elevenlabs https:/",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:12Z",
             "source_url": "https://www.mlh.com/events/hackmesa-2-0.md",
-            "state": "needs_review"
+            "state": "observed"
           },
           "event_end": {
             "conflict": false,
@@ -7113,6 +7279,15 @@
             "conflict": false,
             "conflict_note": null,
             "excerpt": "Apr 17 – 18, 2026",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:12Z",
+            "source_url": "https://www.mlh.com/seasons/2026/events.md",
+            "state": "observed"
+          },
+          "format": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "In Person",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:12Z",
             "source_url": "https://www.mlh.com/seasons/2026/events.md",
@@ -7166,7 +7341,7 @@
     {
       "alternates": [],
       "categories": [
-        "other"
+        "hackathon"
       ],
       "co_organizers": [],
       "copyright_terms": null,
@@ -7226,11 +7401,11 @@
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": null,
+            "excerpt": "hackhcc status: ended dates: may 22 - 23, 2026 location: houston, tx format: in person links registration and check-in on the event website https://hackhcc.org/ prizes https://www.mlh.com/events/hackhcc/prizes prize categories best use of elevenlabs https://www.mlh.com/events/hac",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:41Z",
             "source_url": "https://www.mlh.com/events/hackhcc.md",
-            "state": "needs_review"
+            "state": "observed"
           },
           "event_end": {
             "conflict": false,
@@ -7245,6 +7420,15 @@
             "conflict": false,
             "conflict_note": null,
             "excerpt": "May 22 – 23, 2026",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:41Z",
+            "source_url": "https://www.mlh.com/seasons/2026/events.md",
+            "state": "observed"
+          },
+          "format": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "In Person",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:41Z",
             "source_url": "https://www.mlh.com/seasons/2026/events.md",
@@ -7298,7 +7482,7 @@
     {
       "alternates": [],
       "categories": [
-        "other"
+        "hackathon"
       ],
       "co_organizers": [],
       "copyright_terms": null,
@@ -7358,11 +7542,11 @@
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": null,
+            "excerpt": "marihacks status: ended dates: apr 17 - 18, 2026 location: westmount, quebec format: in person links registration and check-in on the event website https://www.marihacks.com/ prizes https://www.mlh.com/events/marihacks-c5/prizes prize categories best use of elevenlabs https://www",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:12Z",
             "source_url": "https://www.mlh.com/events/marihacks-c5.md",
-            "state": "needs_review"
+            "state": "observed"
           },
           "event_end": {
             "conflict": false,
@@ -7377,6 +7561,15 @@
             "conflict": false,
             "conflict_note": null,
             "excerpt": "Apr 17 – 18, 2026",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:12Z",
+            "source_url": "https://www.mlh.com/seasons/2026/events.md",
+            "state": "observed"
+          },
+          "format": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "In Person",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:12Z",
             "source_url": "https://www.mlh.com/seasons/2026/events.md",
@@ -7430,7 +7623,7 @@
     {
       "alternates": [],
       "categories": [
-        "other"
+        "hackathon"
       ],
       "co_organizers": [],
       "copyright_terms": null,
@@ -7490,11 +7683,11 @@
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": null,
+            "excerpt": "hackabull vii status: ended dates: apr 25 - 26, 2026 location: tampa, florida format: in person links registration and check-in on the event website https://www.hackabull.com prizes https://www.mlh.com/events/hackabull-vii/prizes prize categories best use of elevenlabs https://ww",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:11Z",
             "source_url": "https://www.mlh.com/events/hackabull-vii.md",
-            "state": "needs_review"
+            "state": "observed"
           },
           "event_end": {
             "conflict": false,
@@ -7509,6 +7702,15 @@
             "conflict": false,
             "conflict_note": null,
             "excerpt": "Apr 25 – 26, 2026",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:11Z",
+            "source_url": "https://www.mlh.com/seasons/2026/events.md",
+            "state": "observed"
+          },
+          "format": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "In Person",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:11Z",
             "source_url": "https://www.mlh.com/seasons/2026/events.md",
@@ -7562,7 +7764,7 @@
     {
       "alternates": [],
       "categories": [
-        "other"
+        "hackathon"
       ],
       "co_organizers": [],
       "copyright_terms": null,
@@ -7622,11 +7824,11 @@
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": null,
+            "excerpt": "broncohacks 2026 status: ended dates: apr 25 - 26, 2026 location: pomona, california format: in person links registration and check-in on the event website https://www.broncohacks.org/ prizes https://www.mlh.com/events/broncohacks-2026/prizes prize categories best use of elevenla",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:10Z",
             "source_url": "https://www.mlh.com/events/broncohacks-2026.md",
-            "state": "needs_review"
+            "state": "observed"
           },
           "event_end": {
             "conflict": false,
@@ -7641,6 +7843,15 @@
             "conflict": false,
             "conflict_note": null,
             "excerpt": "Apr 25 – 26, 2026",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:10Z",
+            "source_url": "https://www.mlh.com/seasons/2026/events.md",
+            "state": "observed"
+          },
+          "format": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "In Person",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:10Z",
             "source_url": "https://www.mlh.com/seasons/2026/events.md",
@@ -7694,7 +7905,7 @@
     {
       "alternates": [],
       "categories": [
-        "other"
+        "hackathon"
       ],
       "co_organizers": [],
       "copyright_terms": null,
@@ -7754,11 +7965,11 @@
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": null,
+            "excerpt": "hacktech status: ended dates: apr 24 - 26, 2026 location: pasadena, california format: in person links registration and check-in on the event website https://hack.caltech.edu prizes https://www.mlh.com/events/hacktech-7d/prizes prize categories best use of elevenlabs https://www.",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:11Z",
             "source_url": "https://www.mlh.com/events/hacktech-7d.md",
-            "state": "needs_review"
+            "state": "observed"
           },
           "event_end": {
             "conflict": false,
@@ -7773,6 +7984,15 @@
             "conflict": false,
             "conflict_note": null,
             "excerpt": "Apr 24 – 26, 2026",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:11Z",
+            "source_url": "https://www.mlh.com/seasons/2026/events.md",
+            "state": "observed"
+          },
+          "format": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "In Person",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:11Z",
             "source_url": "https://www.mlh.com/seasons/2026/events.md",
@@ -7826,7 +8046,7 @@
     {
       "alternates": [],
       "categories": [
-        "other"
+        "hackathon"
       ],
       "co_organizers": [],
       "copyright_terms": null,
@@ -7886,11 +8106,11 @@
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": null,
+            "excerpt": "nmit hacks status: ended dates: may 8 - 10, 2026 location: bengaluru, karnataka format: in person links registration and check-in on the event website https://nmithacks.com prizes https://www.mlh.com/events/nmit-hacks-99/prizes prize categories best use of elevenlabs https://www.",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:10Z",
             "source_url": "https://www.mlh.com/events/nmit-hacks-99.md",
-            "state": "needs_review"
+            "state": "observed"
           },
           "event_end": {
             "conflict": false,
@@ -7905,6 +8125,15 @@
             "conflict": false,
             "conflict_note": null,
             "excerpt": "May 8 – 10, 2026",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:10Z",
+            "source_url": "https://www.mlh.com/seasons/2026/events.md",
+            "state": "observed"
+          },
+          "format": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "In Person",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:10Z",
             "source_url": "https://www.mlh.com/seasons/2026/events.md",
@@ -7958,7 +8187,7 @@
     {
       "alternates": [],
       "categories": [
-        "other"
+        "hackathon"
       ],
       "co_organizers": [],
       "copyright_terms": null,
@@ -8018,11 +8247,11 @@
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": null,
+            "excerpt": "lakerhacks status: ended dates: apr 18 - 19, 2026 location: oswego, new york format: in person links registration and check-in on the event website https://www.cs.oswego.edu/lakerhacks/ prizes https://www.mlh.com/events/lakerhacks/prizes prize categories best use of elevenlabs ht",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:11Z",
             "source_url": "https://www.mlh.com/events/lakerhacks.md",
-            "state": "needs_review"
+            "state": "observed"
           },
           "event_end": {
             "conflict": false,
@@ -8037,6 +8266,15 @@
             "conflict": false,
             "conflict_note": null,
             "excerpt": "Apr 18 – 19, 2026",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:11Z",
+            "source_url": "https://www.mlh.com/seasons/2026/events.md",
+            "state": "observed"
+          },
+          "format": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "In Person",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:11Z",
             "source_url": "https://www.mlh.com/seasons/2026/events.md",
@@ -8233,7 +8471,7 @@
     {
       "alternates": [],
       "categories": [
-        "other"
+        "hackathon"
       ],
       "co_organizers": [],
       "copyright_terms": null,
@@ -8293,11 +8531,11 @@
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": null,
+            "excerpt": "hackku status: ended dates: apr 17 - 19, 2026 location: lawrence, ks format: in person links registration and check-in on the event website https://the-hackku.github.io/hackku26_website/ prizes https://www.mlh.com/events/hackku-e5/prizes prize categories best use of elevenlabs ht",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:11Z",
             "source_url": "https://www.mlh.com/events/hackku-e5.md",
-            "state": "needs_review"
+            "state": "observed"
           },
           "event_end": {
             "conflict": false,
@@ -8312,6 +8550,15 @@
             "conflict": false,
             "conflict_note": null,
             "excerpt": "Apr 17 – 19, 2026",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:11Z",
+            "source_url": "https://www.mlh.com/seasons/2026/events.md",
+            "state": "observed"
+          },
+          "format": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "In Person",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:11Z",
             "source_url": "https://www.mlh.com/seasons/2026/events.md",
@@ -8449,6 +8696,15 @@
             "source_url": "https://www.mlh.com/seasons/2026/events.md",
             "state": "observed"
           },
+          "format": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "In Person",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:43Z",
+            "source_url": "https://www.mlh.com/seasons/2026/events.md",
+            "state": "observed"
+          },
           "status": {
             "conflict": false,
             "conflict_note": null,
@@ -8497,7 +8753,7 @@
     {
       "alternates": [],
       "categories": [
-        "other"
+        "hackathon"
       ],
       "co_organizers": [],
       "copyright_terms": null,
@@ -8557,11 +8813,11 @@
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": null,
+            "excerpt": "keanuhackthis status: ended dates: apr 25 - 26, 2026 location: union, 1075 morris ave, union, nj 07083 format: in person links registration and check-in on the event website https://www.keanuhackthis.com/ prizes https://www.mlh.com/events/keanuhackthis/prizes prize categories bes",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:11Z",
             "source_url": "https://www.mlh.com/events/keanuhackthis.md",
-            "state": "needs_review"
+            "state": "observed"
           },
           "event_end": {
             "conflict": false,
@@ -8576,6 +8832,15 @@
             "conflict": false,
             "conflict_note": null,
             "excerpt": "Apr 25 – 26, 2026",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:11Z",
+            "source_url": "https://www.mlh.com/seasons/2026/events.md",
+            "state": "observed"
+          },
+          "format": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "In Person",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:11Z",
             "source_url": "https://www.mlh.com/seasons/2026/events.md",
@@ -8629,7 +8894,7 @@
     {
       "alternates": [],
       "categories": [
-        "other"
+        "hackathon"
       ],
       "co_organizers": [],
       "copyright_terms": null,
@@ -8689,11 +8954,11 @@
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": null,
+            "excerpt": "starkhacks status: ended dates: apr 17 - 19, 2026 location: west lafayette, indiana format: in person links registration and check-in on the event website https://www.starkhacks.com/ prizes https://www.mlh.com/events/starkhacks/prizes prize categories best use of elevenlabs https",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:12Z",
             "source_url": "https://www.mlh.com/events/starkhacks.md",
-            "state": "needs_review"
+            "state": "observed"
           },
           "event_end": {
             "conflict": false,
@@ -8708,6 +8973,15 @@
             "conflict": false,
             "conflict_note": null,
             "excerpt": "Apr 17 – 19, 2026",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:12Z",
+            "source_url": "https://www.mlh.com/seasons/2026/events.md",
+            "state": "observed"
+          },
+          "format": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "In Person",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:12Z",
             "source_url": "https://www.mlh.com/seasons/2026/events.md",
@@ -8761,7 +9035,7 @@
     {
       "alternates": [],
       "categories": [
-        "other"
+        "hackathon"
       ],
       "co_organizers": [],
       "copyright_terms": null,
@@ -8821,11 +9095,11 @@
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": null,
+            "excerpt": "interhack bcn status: ended dates: may 9 - 10, 2026 location: barcelona, barcelona format: in person links registration and check-in on the event website https://www.interhackbcn.com prizes https://www.mlh.com/events/interhack-bcn/prizes prize categories best use of elevenlabs ht",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:48Z",
             "source_url": "https://www.mlh.com/events/interhack-bcn.md",
-            "state": "needs_review"
+            "state": "observed"
           },
           "event_end": {
             "conflict": false,
@@ -8840,6 +9114,15 @@
             "conflict": false,
             "conflict_note": null,
             "excerpt": "May 9 – 10, 2026",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:48Z",
+            "source_url": "https://www.mlh.com/seasons/2026/events.md",
+            "state": "observed"
+          },
+          "format": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "In Person",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:48Z",
             "source_url": "https://www.mlh.com/seasons/2026/events.md",
@@ -8893,7 +9176,7 @@
     {
       "alternates": [],
       "categories": [
-        "other"
+        "hackathon"
       ],
       "co_organizers": [],
       "copyright_terms": null,
@@ -8953,11 +9236,11 @@
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": null,
+            "excerpt": "hackprix season 3 status: ended dates: jun 13 - 14, 2026 location: hyderabad, telangana format: in person links registration and check-in on the event website https://s3.hackprix.tech/ prizes https://www.mlh.com/events/hackprix-season-3/prizes prize categories best use of elevenl",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:29Z",
             "source_url": "https://www.mlh.com/events/hackprix-season-3.md",
-            "state": "needs_review"
+            "state": "observed"
           },
           "event_end": {
             "conflict": false,
@@ -8972,6 +9255,15 @@
             "conflict": false,
             "conflict_note": null,
             "excerpt": "Jun 13 – 14, 2026",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:29Z",
+            "source_url": "https://www.mlh.com/seasons/2026/events.md",
+            "state": "observed"
+          },
+          "format": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "In Person",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:29Z",
             "source_url": "https://www.mlh.com/seasons/2026/events.md",
@@ -9025,7 +9317,7 @@
     {
       "alternates": [],
       "categories": [
-        "other"
+        "hackathon"
       ],
       "co_organizers": [],
       "copyright_terms": null,
@@ -9085,11 +9377,11 @@
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": null,
+            "excerpt": "hackupc status: ended dates: apr 24 - 26, 2026 location: barcelona, catalonia format: in person links registration and check-in on the event website https://hackupc.com prizes https://www.mlh.com/events/hackupc-31/prizes prize categories best use of elevenlabs https://www.mlh.com",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:11Z",
             "source_url": "https://www.mlh.com/events/hackupc-31.md",
-            "state": "needs_review"
+            "state": "observed"
           },
           "event_end": {
             "conflict": false,
@@ -9104,6 +9396,15 @@
             "conflict": false,
             "conflict_note": null,
             "excerpt": "Apr 24 – 26, 2026",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:11Z",
+            "source_url": "https://www.mlh.com/seasons/2026/events.md",
+            "state": "observed"
+          },
+          "format": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "In Person",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:11Z",
             "source_url": "https://www.mlh.com/seasons/2026/events.md",
@@ -9157,7 +9458,7 @@
     {
       "alternates": [],
       "categories": [
-        "other"
+        "hackathon"
       ],
       "co_organizers": [],
       "copyright_terms": null,
@@ -9219,11 +9520,11 @@
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": null,
+            "excerpt": "ai hackfest status: ended dates: apr 17 - 19, 2026 location: everywhere, worldwide format: digital links registration and check-in on the event website https://events.mlh.io/events/13503-ai-hackfest prizes https://www.mlh.com/events/ai-hackfest-e3/prizes prize categories best use",
             "method": "regex",
             "observed_at": "2026-12-18T07:34:12Z",
             "source_url": "https://www.mlh.com/events/ai-hackfest-e3.md",
-            "state": "needs_review"
+            "state": "observed"
           },
           "event_end": {
             "conflict": false,

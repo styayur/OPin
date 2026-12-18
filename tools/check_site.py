@@ -116,6 +116,44 @@ def check_status(problems: list[str], payload: dict) -> None:
         fail(problems, "status.json and the dataset disagree on the record count")
 
 
+def check_deadlines(problems: list[str], payload: dict) -> None:
+    """Every exact cutoff has one event. Coarse dates have none."""
+    from datetime import UTC, datetime
+
+    from crawler.models.opportunity import Opportunity
+    from crawler.publish import build_ics
+
+    events = (SITE / "calendar.ics").read_bytes().decode().replace("\r\n ", "")
+    expected = 0
+    for row in payload["items"]:
+        record = Opportunity.model_validate(row)
+        if record.status == "open" and record.verification.reviewed_at is None:
+            fail(problems, f"{record.id}: open without live verification")
+        for field in ("registration_deadline", "submission_deadline"):
+            precision = record.date_precision.get(field)
+            value = getattr(record, field)
+            if precision in {"month", "year"}:
+                if value or not payload["coarse_dates"].get(record.id, {}).get(field):
+                    fail(problems, f"{record.id}: invalid coarse date")
+            elif value:
+                expected += 1
+                stamp = (
+                    value.astimezone(UTC).strftime("%Y%m%dT%H%M%SZ")
+                    if isinstance(value, datetime)
+                    else value.strftime("%Y%m%d")
+                )
+                if stamp not in events:
+                    fail(problems, f"{record.id}: calendar time missing")
+        single = SITE / "opportunity" / record.id / "calendar.ics"
+        if (
+            single.read_bytes()
+            != build_ics([record], generated_at=payload["generated_at"]).encode()
+        ):
+            fail(problems, f"{record.id}: stale single-event calendar")
+    if expected != events.count("BEGIN:VEVENT"):
+        fail(problems, "dataset and calendar disagree on exact cutoff count")
+
+
 def main() -> int:
     problems: list[str] = []
     if not SITE.exists():
@@ -130,6 +168,7 @@ def main() -> int:
     check_rss(problems, expected)
     check_ics(problems)
     check_pages(problems)
+    check_deadlines(problems, payload)
     check_status(problems, payload)
     for problem in problems:
         print(f"! {problem}")

@@ -5,21 +5,7 @@
     <link>https://styayur.github.io/OPin/</link>
     <description>Public calls, competitions and funding — with the evidence attached.</description>
     <language>zh-CN,en</language>
-    <lastBuildDate>Fri, 18 Dec 2026 07:48:09 GMT</lastBuildDate>
-    <item>
-      <title>纪念《鸭绿江》创刊80周年征稿启事</title>
-      <link>https://styayur.github.io/OPin/opportunity/chinawriter-509b88311781d8d3/</link>
-      <guid isPermaLink="false">chinawriter-509b88311781d8d3</guid>
-      <description>广大作家、文学爱好者及社会各界朋友:2026年,《鸭绿江》迎来创刊80周年.1946年底,《鸭绿江》诞生于东北大地,承续延安鲁艺的红色文艺传统,走过了中国当代文学发展的漫长历程,成为中国文学事业的参与</description>
-      <opind:sourceId>chinawriter</opind:sourceId>
-      <opind:canonicalUrl>https://www.chinawriter.com.cn/n1/2026/1026/c403988-40821768.html</opind:canonicalUrl>
-      <opind:grade>C</opind:grade>
-      <opind:updated>2026-12-18T07:34:19+00:00</opind:updated>
-      <opind:status>closed</opind:status>
-      <pubDate>Fri, 18 Dec 2026 07:35:37 GMT</pubDate>
-      <category>literature</category>
-      <opind:submission>2026-11-20</opind:submission>
-    </item>
+    <lastBuildDate>Fri, 18 Dec 2026 07:54:57 GMT</lastBuildDate>
     <item>
       <title>HackDavis 2026 Hackathon</title>
       <link>https://styayur.github.io/OPin/opportunity/mlh-1d2d34d15b80e11c/</link>
@@ -44,7 +30,7 @@
       <opind:updated>2026-12-18T07:34:10+00:00</opind:updated>
       <opind:status>closed</opind:status>
       <pubDate>Fri, 18 Dec 2026 07:34:48 GMT</pubDate>
-      <category>other</category>
+      <category>hackathon</category>
     </item>
     <item>
       <title>MasseyHacks</title>
@@ -57,7 +43,7 @@
       <opind:updated>2026-12-18T07:34:10+00:00</opind:updated>
       <opind:status>closed</opind:status>
       <pubDate>Fri, 18 Dec 2026 07:34:47 GMT</pubDate>
-      <category>other</category>
+      <category>hackathon</category>
     </item>
     <item>
       <title>KentHackIt</title>
@@ -70,7 +56,7 @@
       <opind:updated>2026-12-18T07:34:10+00:00</opind:updated>
       <opind:status>closed</opind:status>
       <pubDate>Fri, 18 Dec 2026 07:34:45 GMT</pubDate>
-      <category>other</category>
+      <category>hackathon</category>
     </item>
     <item>
       <title>Midnight Hackathon</title>
@@ -109,7 +95,7 @@
       <opind:updated>2026-12-18T07:34:10+00:00</opind:updated>
       <opind:status>closed</opind:status>
       <pubDate>Fri, 18 Dec 2026 07:34:41 GMT</pubDate>
-      <category>other</category>
+      <category>hackathon</category>
     </item>
     <item>
       <title>Quackhacks 3</title>
@@ -122,7 +108,7 @@
       <opind:updated>2026-12-18T07:34:10+00:00</opind:updated>
       <opind:status>closed</opind:status>
       <pubDate>Fri, 18 Dec 2026 07:34:40 GMT</pubDate>
-      <category>other</category>
+      <category>hackathon</category>
     </item>
     <item>
       <title>MPC Hacks</title>
@@ -135,7 +121,7 @@
       <opind:updated>2026-12-18T07:34:10+00:00</opind:updated>
       <opind:status>closed</opind:status>
       <pubDate>Fri, 18 Dec 2026 07:34:39 GMT</pubDate>
-      <category>other</category>
+      <category>hackathon</category>
     </item>
     <item>
       <title>Hack4Her</title>
@@ -148,7 +134,7 @@
       <opind:updated>2026-12-18T07:34:10+00:00</opind:updated>
       <opind:status>closed</opind:status>
       <pubDate>Fri, 18 Dec 2026 07:34:37 GMT</pubDate>
-      <category>other</category>
+      <category>hackathon</category>
     </item>
     <item>
       <title>JAMHacks 10</title>
@@ -161,7 +147,7 @@
       <opind:updated>2026-12-18T07:34:10+00:00</opind:updated>
       <opind:status>closed</opind:status>
       <pubDate>Fri, 18 Dec 2026 07:34:30 GMT</pubDate>
-      <category>other</category>
+      <category>hackathon</category>
     </item>
     <item>
       <title>HackPrix Season 3</title>
@@ -174,7 +160,7 @@
       <opind:updated>2026-12-18T07:34:10+00:00</opind:updated>
       <opind:status>closed</opind:status>
       <pubDate>Fri, 18 Dec 2026 07:34:29 GMT</pubDate>
-      <category>other</category>
+      <category>hackathon</category>
     </item>
     <item>
       <title>中国电子学会关于2026年第四季度高级会员评定的通知</title>
@@ -270,20 +256,6 @@
       <category>research_academic</category>
     </item>
     <item>
-      <title>“天平阳光杯·人民法院纪事”文学作品征文启事</title>
-      <link>https://styayur.github.io/OPin/opportunity/chinawriter-cb1b0229c3803367/</link>
-      <guid isPermaLink="false">chinawriter-cb1b0229c3803367</guid>
-      <description>法徽之下,有万千人间烟火;方寸法庭,藏着最动人的法治故事.人民法院新闻传媒总社与《中国作家》杂志社联合举办&quot;天平阳光杯-人民法院纪事&quot;文学作品征文活动.欢迎全国作家和文学爱好者踊跃参与,用你们的作品,</description>
-      <opind:sourceId>chinawriter</opind:sourceId>
-      <opind:canonicalUrl>https://www.chinawriter.com.cn/n1/2026/1118/c403988-40836321.html</opind:canonicalUrl>
-      <opind:grade>B</opind:grade>
-      <opind:updated>2026-12-18T07:34:19+00:00</opind:updated>
-      <opind:status>open</opind:status>
-      <pubDate>Wed, 18 Nov 2026 12:00:00 GMT</pubDate>
-      <category>literature</category>
-      <opind:submission>2027-06-30</opind:submission>
-    </item>
-    <item>
       <title>“心归大理”主题征文启事</title>
       <link>https://styayur.github.io/OPin/opportunity/chinawriter-38dc73ba6dd18bba/</link>
       <guid isPermaLink="false">chinawriter-38dc73ba6dd18bba</guid>
@@ -291,11 +263,25 @@
       <opind:sourceId>chinawriter</opind:sourceId>
       <opind:canonicalUrl>https://www.chinawriter.com.cn/n1/2026/1118/c403988-40836546.html</opind:canonicalUrl>
       <opind:grade>B</opind:grade>
-      <opind:updated>2026-12-18T07:34:19+00:00</opind:updated>
+      <opind:updated>2026-12-18T07:35:31+00:00</opind:updated>
       <opind:status>closed</opind:status>
-      <pubDate>Wed, 18 Nov 2026 12:00:00 GMT</pubDate>
+      <pubDate>Wed, 18 Nov 2026 13:38:00 GMT</pubDate>
       <category>literature</category>
       <opind:submission>2026-12-05</opind:submission>
+    </item>
+    <item>
+      <title>“天平阳光杯·人民法院纪事”文学作品征文启事</title>
+      <link>https://styayur.github.io/OPin/opportunity/chinawriter-cb1b0229c3803367/</link>
+      <guid isPermaLink="false">chinawriter-cb1b0229c3803367</guid>
+      <description>法徽之下,有万千人间烟火;方寸法庭,藏着最动人的法治故事.人民法院新闻传媒总社与《中国作家》杂志社联合举办&quot;天平阳光杯-人民法院纪事&quot;文学作品征文活动.欢迎全国作家和文学爱好者踊跃参与,用你们的作品,</description>
+      <opind:sourceId>chinawriter</opind:sourceId>
+      <opind:canonicalUrl>https://www.chinawriter.com.cn/n1/2026/1118/c403988-40836321.html</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:35:32+00:00</opind:updated>
+      <opind:status>open</opind:status>
+      <pubDate>Wed, 18 Nov 2026 00:56:00 GMT</pubDate>
+      <category>literature</category>
+      <opind:submission>2027-06-30</opind:submission>
     </item>
     <item>
       <title>“长城诗会”全球诗歌征集启事</title>
@@ -305,9 +291,9 @@
       <opind:sourceId>chinawriter</opind:sourceId>
       <opind:canonicalUrl>https://www.chinawriter.com.cn/n1/2026/1117/c403988-40835261.html</opind:canonicalUrl>
       <opind:grade>B</opind:grade>
-      <opind:updated>2026-12-18T07:34:19+00:00</opind:updated>
+      <opind:updated>2026-12-18T07:35:34+00:00</opind:updated>
       <opind:status>open</opind:status>
-      <pubDate>Tue, 17 Nov 2026 12:00:00 GMT</pubDate>
+      <pubDate>Tue, 17 Nov 2026 00:36:00 GMT</pubDate>
       <category>literature</category>
       <opind:submission>2027-03-31</opind:submission>
     </item>
@@ -319,11 +305,25 @@
       <opind:sourceId>chinawriter</opind:sourceId>
       <opind:canonicalUrl>https://www.chinawriter.com.cn/n1/2026/1113/c403988-40833532.html</opind:canonicalUrl>
       <opind:grade>B</opind:grade>
-      <opind:updated>2026-12-18T07:34:19+00:00</opind:updated>
+      <opind:updated>2026-12-18T07:35:35+00:00</opind:updated>
       <opind:status>closed</opind:status>
-      <pubDate>Fri, 13 Nov 2026 12:00:00 GMT</pubDate>
+      <pubDate>Fri, 13 Nov 2026 08:08:00 GMT</pubDate>
       <category>literature</category>
       <opind:submission>2026-11-25</opind:submission>
+    </item>
+    <item>
+      <title>纪念《鸭绿江》创刊80周年征稿启事</title>
+      <link>https://styayur.github.io/OPin/opportunity/chinawriter-509b88311781d8d3/</link>
+      <guid isPermaLink="false">chinawriter-509b88311781d8d3</guid>
+      <description>广大作家、文学爱好者及社会各界朋友:2026年,《鸭绿江》迎来创刊80周年.1946年底,《鸭绿江》诞生于东北大地,承续延安鲁艺的红色文艺传统,走过了中国当代文学发展的漫长历程,成为中国文学事业的参与</description>
+      <opind:sourceId>chinawriter</opind:sourceId>
+      <opind:canonicalUrl>https://www.chinawriter.com.cn/n1/2026/1026/c403988-40821768.html</opind:canonicalUrl>
+      <opind:grade>C</opind:grade>
+      <opind:updated>2026-12-18T07:35:37+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <pubDate>Mon, 26 Oct 2026 06:14:00 GMT</pubDate>
+      <category>literature</category>
+      <opind:submission>2026-11-20</opind:submission>
     </item>
     <item>
       <title>“‘一带一路’的星空”特别展示单元征稿即将结束-北京天文馆</title>
@@ -336,7 +336,7 @@
       <opind:updated>2026-12-18T07:34:23+00:00</opind:updated>
       <opind:status>closed</opind:status>
       <pubDate>Sat, 26 Sep 2026 12:00:00 GMT</pubDate>
-      <category>literature</category>
+      <category>photography</category>
       <opind:submission>2026-09-30</opind:submission>
     </item>
     <item>
@@ -347,9 +347,9 @@
       <opind:sourceId>chinawriter</opind:sourceId>
       <opind:canonicalUrl>https://www.chinawriter.com.cn/n1/2026/0923/c403988-40804437.html</opind:canonicalUrl>
       <opind:grade>B</opind:grade>
-      <opind:updated>2026-12-18T07:34:19+00:00</opind:updated>
+      <opind:updated>2026-12-18T07:35:38+00:00</opind:updated>
       <opind:status>open</opind:status>
-      <pubDate>Wed, 23 Sep 2026 12:00:00 GMT</pubDate>
+      <pubDate>Wed, 23 Sep 2026 06:50:00 GMT</pubDate>
       <category>literature</category>
       <opind:submission>2026-12-31</opind:submission>
     </item>
@@ -361,9 +361,9 @@
       <opind:sourceId>chinawriter</opind:sourceId>
       <opind:canonicalUrl>https://www.chinawriter.com.cn/n1/2026/0821/c403988-40783999.html</opind:canonicalUrl>
       <opind:grade>B</opind:grade>
-      <opind:updated>2026-12-18T07:34:19+00:00</opind:updated>
+      <opind:updated>2026-12-18T07:35:40+00:00</opind:updated>
       <opind:status>closed</opind:status>
-      <pubDate>Fri, 21 Aug 2026 12:00:00 GMT</pubDate>
+      <pubDate>Fri, 21 Aug 2026 07:21:00 GMT</pubDate>
       <category>literature</category>
       <opind:submission>2026-12-15</opind:submission>
     </item>
@@ -375,9 +375,9 @@
       <opind:sourceId>chinawriter</opind:sourceId>
       <opind:canonicalUrl>https://www.chinawriter.com.cn/n1/2026/0810/c403988-40776857.html</opind:canonicalUrl>
       <opind:grade>C</opind:grade>
-      <opind:updated>2026-12-18T07:34:19+00:00</opind:updated>
+      <opind:updated>2026-12-18T07:35:41+00:00</opind:updated>
       <opind:status>closed</opind:status>
-      <pubDate>Mon, 10 Aug 2026 12:00:00 GMT</pubDate>
+      <pubDate>Mon, 10 Aug 2026 01:42:00 GMT</pubDate>
       <category>literature</category>
       <opind:submission>2026-09-15</opind:submission>
     </item>
@@ -389,9 +389,9 @@
       <opind:sourceId>chinawriter</opind:sourceId>
       <opind:canonicalUrl>https://www.chinawriter.com.cn/n1/2026/0717/c403988-40762743.html</opind:canonicalUrl>
       <opind:grade>C</opind:grade>
-      <opind:updated>2026-12-18T07:34:19+00:00</opind:updated>
+      <opind:updated>2026-12-18T07:35:42+00:00</opind:updated>
       <opind:status>open</opind:status>
-      <pubDate>Fri, 17 Jul 2026 12:00:00 GMT</pubDate>
+      <pubDate>Fri, 17 Jul 2026 03:11:00 GMT</pubDate>
       <category>literature</category>
       <opind:submission>2026-12-31</opind:submission>
     </item>
@@ -403,11 +403,24 @@
       <opind:sourceId>chinawriter</opind:sourceId>
       <opind:canonicalUrl>https://www.chinawriter.com.cn/n1/2026/0630/c403988-40750801.html</opind:canonicalUrl>
       <opind:grade>C</opind:grade>
-      <opind:updated>2026-12-18T07:34:19+00:00</opind:updated>
+      <opind:updated>2026-12-18T07:35:43+00:00</opind:updated>
       <opind:status>closed</opind:status>
-      <pubDate>Tue, 30 Jun 2026 12:00:00 GMT</pubDate>
+      <pubDate>Tue, 30 Jun 2026 03:26:00 GMT</pubDate>
       <category>literature</category>
       <opind:submission>2026-10-11</opind:submission>
+    </item>
+    <item>
+      <title>第五届“新疆是个好地方”全国征诗启事</title>
+      <link>https://styayur.github.io/OPin/opportunity/chinawriter-f7bfbef5fe316a79/</link>
+      <guid isPermaLink="false">chinawriter-f7bfbef5fe316a79</guid>
+      <description>&quot;新疆是个好地方&quot;全国征诗暨诗歌朗诵会于2019年发起,每两年举办一届,2026年继续面向全国开展第五届&quot;新疆是个好地方&quot;征诗活动,2027年拟举办第五届&quot;新疆是个好地方&quot;诗歌音乐朗诵会,持续唱响&quot;新</description>
+      <opind:sourceId>chinawriter</opind:sourceId>
+      <opind:canonicalUrl>https://www.chinawriter.com.cn/n1/2026/0611/c403988-40738627.html</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:20+00:00</opind:updated>
+      <opind:status>unknown</opind:status>
+      <pubDate>Thu, 11 Jun 2026 07:16:00 GMT</pubDate>
+      <category>literature</category>
     </item>
     <item>
       <title>“新时代儿歌创作与传播工程”征稿启事</title>
@@ -419,9 +432,23 @@
       <opind:grade>C</opind:grade>
       <opind:updated>2026-12-18T07:34:20+00:00</opind:updated>
       <opind:status>closed</opind:status>
-      <pubDate>Mon, 25 May 2026 12:00:00 GMT</pubDate>
+      <pubDate>Mon, 25 May 2026 05:54:00 GMT</pubDate>
       <category>literature</category>
       <opind:submission>2026-08-31</opind:submission>
+    </item>
+    <item>
+      <title>第九届“贵州大曲杯·记忆里的味道”全国征文大赛启事</title>
+      <link>https://styayur.github.io/OPin/opportunity/chinawriter-1846b59286acd17d/</link>
+      <guid isPermaLink="false">chinawriter-1846b59286acd17d</guid>
+      <description>一、征文概况2026年贵州茅台酱香酒营销有限公司继续联合《中国作家》杂志社,以文学为媒介,深挖贵州大曲与消费者之间的情感故事,决定面向全国茅台酱香酒粉丝及文学爱好者以&quot;记忆里的味道&quot;为主题,讲述一段与</description>
+      <opind:sourceId>chinawriter</opind:sourceId>
+      <opind:canonicalUrl>https://www.chinawriter.com.cn/n1/2026/0520/c403988-40723802.html</opind:canonicalUrl>
+      <opind:grade>C</opind:grade>
+      <opind:updated>2026-12-18T07:34:20+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <pubDate>Wed, 20 May 2026 03:33:00 GMT</pubDate>
+      <category>literature</category>
+      <opind:submission>2026-10-08</opind:submission>
     </item>
     <item>
       <title>“东北超酷——我与足球的故事”主题征文活动通知</title>
@@ -433,9 +460,23 @@
       <opind:grade>C</opind:grade>
       <opind:updated>2026-12-18T07:34:20+00:00</opind:updated>
       <opind:status>closed</opind:status>
-      <pubDate>Fri, 24 Apr 2026 12:00:00 GMT</pubDate>
+      <pubDate>Fri, 24 Apr 2026 07:19:00 GMT</pubDate>
       <category>literature</category>
       <opind:submission>2026-05-31</opind:submission>
+    </item>
+    <item>
+      <title>全国石油职工诗歌创作大赛征稿启事</title>
+      <link>https://styayur.github.io/OPin/opportunity/chinawriter-25ee9ef0d8ba50cd/</link>
+      <guid isPermaLink="false">chinawriter-25ee9ef0d8ba50cd</guid>
+      <description>2026年,是中国共产党成立105周年,习近平总书记作出&quot;大力弘扬以&apos;苦干实干&apos;&apos;三老四严&apos;为核心的石油精神&quot;重要批示10周年.为大力弘扬石油精神,深情讴歌石油职工在国家经济建设与社会发展中的卓越贡献</description>
+      <opind:sourceId>chinawriter</opind:sourceId>
+      <opind:canonicalUrl>https://www.chinawriter.com.cn/n1/2026/0416/c403988-40702628.html</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:20+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <pubDate>Thu, 16 Apr 2026 01:37:00 GMT</pubDate>
+      <category>literature</category>
+      <opind:submission>2026-06-15</opind:submission>
     </item>
     <item>
       <title>国家广播电视总局 中国作家协会关于开展“剧美中国”优秀剧本征集推荐活动的通知</title>
@@ -447,7 +488,7 @@
       <opind:grade>B</opind:grade>
       <opind:updated>2026-12-18T07:34:21+00:00</opind:updated>
       <opind:status>unknown</opind:status>
-      <pubDate>Fri, 10 Apr 2026 12:00:00 GMT</pubDate>
+      <pubDate>Fri, 10 Apr 2026 02:57:00 GMT</pubDate>
       <category>literature</category>
     </item>
     <item>
@@ -460,7 +501,7 @@
       <opind:grade>B</opind:grade>
       <opind:updated>2026-12-18T07:34:12+00:00</opind:updated>
       <opind:status>closed</opind:status>
-      <category>other</category>
+      <category>hackathon</category>
     </item>
     <item>
       <title>HackUPC</title>
@@ -472,7 +513,7 @@
       <opind:grade>B</opind:grade>
       <opind:updated>2026-12-18T07:34:11+00:00</opind:updated>
       <opind:status>closed</opind:status>
-      <category>other</category>
+      <category>hackathon</category>
     </item>
     <item>
       <title>StarkHacks</title>
@@ -484,7 +525,7 @@
       <opind:grade>B</opind:grade>
       <opind:updated>2026-12-18T07:34:12+00:00</opind:updated>
       <opind:status>closed</opind:status>
-      <category>other</category>
+      <category>hackathon</category>
     </item>
     <item>
       <title>KeanUHackThis</title>
@@ -496,7 +537,7 @@
       <opind:grade>B</opind:grade>
       <opind:updated>2026-12-18T07:34:11+00:00</opind:updated>
       <opind:status>closed</opind:status>
-      <category>other</category>
+      <category>hackathon</category>
     </item>
     <item>
       <title>HackKU</title>
@@ -508,7 +549,7 @@
       <opind:grade>B</opind:grade>
       <opind:updated>2026-12-18T07:34:11+00:00</opind:updated>
       <opind:status>closed</opind:status>
-      <category>other</category>
+      <category>hackathon</category>
     </item>
     <item>
       <title>LakerHacks</title>
@@ -520,7 +561,7 @@
       <opind:grade>B</opind:grade>
       <opind:updated>2026-12-18T07:34:11+00:00</opind:updated>
       <opind:status>closed</opind:status>
-      <category>other</category>
+      <category>hackathon</category>
     </item>
     <item>
       <title>NMIT Hacks</title>
@@ -532,7 +573,7 @@
       <opind:grade>B</opind:grade>
       <opind:updated>2026-12-18T07:34:10+00:00</opind:updated>
       <opind:status>closed</opind:status>
-      <category>other</category>
+      <category>hackathon</category>
     </item>
     <item>
       <title>Hacktech</title>
@@ -544,7 +585,7 @@
       <opind:grade>B</opind:grade>
       <opind:updated>2026-12-18T07:34:11+00:00</opind:updated>
       <opind:status>closed</opind:status>
-      <category>other</category>
+      <category>hackathon</category>
     </item>
     <item>
       <title>BroncoHacks 2026</title>
@@ -556,7 +597,7 @@
       <opind:grade>B</opind:grade>
       <opind:updated>2026-12-18T07:34:10+00:00</opind:updated>
       <opind:status>closed</opind:status>
-      <category>other</category>
+      <category>hackathon</category>
     </item>
     <item>
       <title>Hackabull VII</title>
@@ -568,7 +609,7 @@
       <opind:grade>B</opind:grade>
       <opind:updated>2026-12-18T07:34:11+00:00</opind:updated>
       <opind:status>closed</opind:status>
-      <category>other</category>
+      <category>hackathon</category>
     </item>
     <item>
       <title>MariHacks</title>
@@ -580,7 +621,7 @@
       <opind:grade>B</opind:grade>
       <opind:updated>2026-12-18T07:34:12+00:00</opind:updated>
       <opind:status>closed</opind:status>
-      <category>other</category>
+      <category>hackathon</category>
     </item>
     <item>
       <title>HACKMESA 2.0</title>
@@ -592,7 +633,7 @@
       <opind:grade>B</opind:grade>
       <opind:updated>2026-12-18T07:34:12+00:00</opind:updated>
       <opind:status>closed</opind:status>
-      <category>other</category>
+      <category>hackathon</category>
     </item>
     <item>
       <title>Dragonhack 2026</title>
@@ -604,7 +645,7 @@
       <opind:grade>B</opind:grade>
       <opind:updated>2026-12-18T07:34:11+00:00</opind:updated>
       <opind:status>closed</opind:status>
-      <category>other</category>
+      <category>hackathon</category>
     </item>
     <item>
       <title>HackPrinceton Spring 2026</title>
@@ -616,7 +657,7 @@
       <opind:grade>B</opind:grade>
       <opind:updated>2026-12-18T07:34:11+00:00</opind:updated>
       <opind:status>closed</opind:status>
-      <category>other</category>
+      <category>hackathon</category>
     </item>
     <item>
       <title>Hack Arizona</title>
@@ -628,7 +669,7 @@
       <opind:grade>B</opind:grade>
       <opind:updated>2026-12-18T07:34:10+00:00</opind:updated>
       <opind:status>closed</opind:status>
-      <category>other</category>
+      <category>hackathon</category>
     </item>
     <item>
       <title>Citrus Hack</title>
@@ -640,7 +681,7 @@
       <opind:grade>B</opind:grade>
       <opind:updated>2026-12-18T07:34:11+00:00</opind:updated>
       <opind:status>closed</opind:status>
-      <category>other</category>
+      <category>hackathon</category>
     </item>
     <item>
       <title>Hook &apos;Em Hacks</title>
@@ -652,7 +693,7 @@
       <opind:grade>B</opind:grade>
       <opind:updated>2026-12-18T07:34:11+00:00</opind:updated>
       <opind:status>closed</opind:status>
-      <category>other</category>
+      <category>hackathon</category>
     </item>
     <item>
       <title>BearHacks 2026</title>
@@ -664,7 +705,7 @@
       <opind:grade>B</opind:grade>
       <opind:updated>2026-12-18T07:34:11+00:00</opind:updated>
       <opind:status>closed</opind:status>
-      <category>other</category>
+      <category>hackathon</category>
     </item>
     <item>
       <title>FullyHacks</title>
@@ -676,7 +717,7 @@
       <opind:grade>B</opind:grade>
       <opind:updated>2026-12-18T07:34:11+00:00</opind:updated>
       <opind:status>closed</opind:status>
-      <category>other</category>
+      <category>hackathon</category>
     </item>
     <item>
       <title>DataHacks</title>
@@ -688,7 +729,7 @@
       <opind:grade>B</opind:grade>
       <opind:updated>2026-12-18T07:34:11+00:00</opind:updated>
       <opind:status>closed</opind:status>
-      <category>other</category>
+      <category>hackathon</category>
     </item>
     <item>
       <title>LA Hacks</title>
@@ -700,7 +741,7 @@
       <opind:grade>B</opind:grade>
       <opind:updated>2026-12-18T07:34:11+00:00</opind:updated>
       <opind:status>closed</opind:status>
-      <category>other</category>
+      <category>hackathon</category>
     </item>
     <item>
       <title>ConHacks 2026</title>
@@ -712,7 +753,7 @@
       <opind:grade>B</opind:grade>
       <opind:updated>2026-12-18T07:34:10+00:00</opind:updated>
       <opind:status>closed</opind:status>
-      <category>other</category>
+      <category>hackathon</category>
     </item>
     <item>
       <title>Victor Hacks</title>
@@ -724,7 +765,7 @@
       <opind:grade>B</opind:grade>
       <opind:updated>2026-12-18T07:34:11+00:00</opind:updated>
       <opind:status>closed</opind:status>
-      <category>other</category>
+      <category>hackathon</category>
     </item>
     <item>
       <title>UWB Hacks 26: The Future!</title>
@@ -736,7 +777,7 @@
       <opind:grade>B</opind:grade>
       <opind:updated>2026-12-18T07:34:11+00:00</opind:updated>
       <opind:status>closed</opind:status>
-      <category>other</category>
+      <category>hackathon</category>
     </item>
     <item>
       <title>Hack Kosice</title>
@@ -748,7 +789,7 @@
       <opind:grade>B</opind:grade>
       <opind:updated>2026-12-18T07:34:11+00:00</opind:updated>
       <opind:status>closed</opind:status>
-      <category>other</category>
+      <category>hackathon</category>
     </item>
     <item>
       <title>George Hacks Health Hackathon 2026</title>
@@ -771,46 +812,8 @@
       <opind:canonicalUrl>https://www.drivendata.org/competitions/group/competition-nasa-spacecraft</opind:canonicalUrl>
       <opind:grade>B</opind:grade>
       <opind:updated>2026-12-18T07:34:16+00:00</opind:updated>
-      <opind:status>unknown</opind:status>
+      <opind:status>closed</opind:status>
       <category>other</category>
-    </item>
-    <item>
-      <title>第五届“新疆是个好地方”全国征诗启事</title>
-      <link>https://styayur.github.io/OPin/opportunity/chinawriter-f7bfbef5fe316a79/</link>
-      <guid isPermaLink="false">chinawriter-f7bfbef5fe316a79</guid>
-      <description>&quot;新疆是个好地方&quot;全国征诗暨诗歌朗诵会于2019年发起,每两年举办一届,2026年继续面向全国开展第五届&quot;新疆是个好地方&quot;征诗活动,2027年拟举办第五届&quot;新疆是个好地方&quot;诗歌音乐朗诵会,持续唱响&quot;新</description>
-      <opind:sourceId>chinawriter</opind:sourceId>
-      <opind:canonicalUrl>https://www.chinawriter.com.cn/n1/2026/0611/c403988-40738627.html</opind:canonicalUrl>
-      <opind:grade>B</opind:grade>
-      <opind:updated>2026-12-18T07:34:20+00:00</opind:updated>
-      <opind:status>unknown</opind:status>
-      <category>literature</category>
-    </item>
-    <item>
-      <title>全国石油职工诗歌创作大赛征稿启事</title>
-      <link>https://styayur.github.io/OPin/opportunity/chinawriter-25ee9ef0d8ba50cd/</link>
-      <guid isPermaLink="false">chinawriter-25ee9ef0d8ba50cd</guid>
-      <description>2026年,是中国共产党成立105周年,习近平总书记作出&quot;大力弘扬以&apos;苦干实干&apos;&apos;三老四严&apos;为核心的石油精神&quot;重要批示10周年.为大力弘扬石油精神,深情讴歌石油职工在国家经济建设与社会发展中的卓越贡献</description>
-      <opind:sourceId>chinawriter</opind:sourceId>
-      <opind:canonicalUrl>https://www.chinawriter.com.cn/n1/2026/0416/c403988-40702628.html</opind:canonicalUrl>
-      <opind:grade>B</opind:grade>
-      <opind:updated>2026-12-18T07:34:20+00:00</opind:updated>
-      <opind:status>closed</opind:status>
-      <category>literature</category>
-      <opind:submission>2026-06-15</opind:submission>
-    </item>
-    <item>
-      <title>第九届“贵州大曲杯·记忆里的味道”全国征文大赛启事</title>
-      <link>https://styayur.github.io/OPin/opportunity/chinawriter-1846b59286acd17d/</link>
-      <guid isPermaLink="false">chinawriter-1846b59286acd17d</guid>
-      <description>一、征文概况2026年贵州茅台酱香酒营销有限公司继续联合《中国作家》杂志社,以文学为媒介,深挖贵州大曲与消费者之间的情感故事,决定面向全国茅台酱香酒粉丝及文学爱好者以&quot;记忆里的味道&quot;为主题,讲述一段与</description>
-      <opind:sourceId>chinawriter</opind:sourceId>
-      <opind:canonicalUrl>https://www.chinawriter.com.cn/n1/2026/0520/c403988-40723802.html</opind:canonicalUrl>
-      <opind:grade>C</opind:grade>
-      <opind:updated>2026-12-18T07:34:20+00:00</opind:updated>
-      <opind:status>closed</opind:status>
-      <category>literature</category>
-      <opind:submission>2026-10-08</opind:submission>
     </item>
   </channel>
 </rss>

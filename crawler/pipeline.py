@@ -17,6 +17,7 @@ from typing import Any
 from crawler.adapters import UnknownAdapter, get_adapter
 from crawler.brand import user_agent as brand_user_agent
 from crawler.config import EVIDENCE_DIR, FIXTURES_DIR
+from crawler.extraction.dates import source_day
 from crawler.models.opportunity import Opportunity
 from crawler.models.source import SourceSpec
 from crawler.record import RecordError, build_record, stable_id
@@ -250,7 +251,7 @@ def collect_source(
     offline: bool = False,
 ) -> SourceOutcome:
     """Walk one source: the listing pages, then the detail page behind each row."""
-    today = today or date.today()
+    today = today or source_day(_now(), spec.timezone)
     outcome = SourceOutcome(source_id=spec.id)
     try:
         adapter = get_adapter(spec.adapter)

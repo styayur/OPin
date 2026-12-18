@@ -33,6 +33,15 @@ with sync_playwright() as engine:
                     page.reload()
                     page.click("#saved")
                     assert page.locator(".card:visible").count() == 1
+                    page.click(".actions summary")
+                    with page.expect_download() as download:
+                        page.click("#download")
+                    page.locator(".card:visible .save").first.click()
+                    assert page.is_visible("#empty")
+                    page.set_input_files("#upload", download.value.path())
+                    page.wait_for_selector(".card:visible")
+                    page.click("#grid")
+                    assert page.locator("#results.grid").count() == 1
                     page.click("#reset")
                     page.fill("#q", "NO_RESULT_123")
                     assert page.is_visible("#empty")

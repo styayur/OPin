@@ -126,3 +126,20 @@ def test_alternate_cannot_promote_quarantine(tmp_path):
     _write(db, good, "demo", True, [], SourceOutcome("demo"))
     assert not db.is_publishable(bad.id)
     db.close()
+
+
+def test_source_zone_and_next_year():
+    from crawler.adapters.base import Entry, Parsed
+    from crawler.record import build_record
+    from tests.unit.test_pipeline import NOW, spec
+
+    entry = Entry("https://demo.example.org/list/9.html", "活动")
+    body = Parsed(url=entry.url, body="报名截止：2026年12月13日")
+    o = build_record(
+        spec(timezone="Asia/Shanghai"), entry, body, fetched_at=NOW.replace(hour=17, minute=30)
+    )
+    assert o.status == "closed"
+    extended = notice("报名截止：2026年12月13日，延期至次年1月20日")
+    assert extended.registration_deadline == date(2027, 1, 20)
+    invalid = notice("报名截止：2027年2月30日")
+    assert not verify(invalid, spec_grade="A", today=TODAY, detail_fetched=True)[2]

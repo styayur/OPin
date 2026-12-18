@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from crawler.brand import BRAND
+from crawler.extraction.dates import source_day
 from crawler.models.opportunity import Opportunity
 from crawler.publish import build_dataset, build_ics, build_rss, build_status, order_for_feed
 from crawler.storage.db import Database, effective_deadline
@@ -143,7 +144,7 @@ def _shell(
 {body}
 </main>
 <footer class="site">
-  <p>OPin · Discovery · <span>Check eligibility and dates at the source.</span></p>
+  <p>OPin · Discovery {esc(BRAND.version)} · <span>Check eligibility and dates at the source.</span></p>
   <p><a href="{esc(BRAND.repo_url)}">source</a> · <a href="{esc(BRAND.repo_url)}/security/policy">security policy</a> ·
   <a href="{up}data/opportunities.json">dataset (JSON)</a> · <a href="{up}feed.xml">RSS</a> ·
   <a href="{up}calendar.ics">calendar (ICS)</a> · {esc(BRAND.license_id)}</p>
@@ -216,7 +217,7 @@ def _card(opp: Opportunity, *, depth: int = 0, hidden=False) -> str:
     <strong class="cutoff">{esc(_deadline_text(opp))}</strong><span class="remaining"></span>{_freshness(opp)}</div>
     <h3><a href="{up}opportunity/{esc(opp.id)}/">{esc(opp.title)}</a></h3>
     <p class="sub"><span>{esc(org)}</span> · <a href="{up}source/{esc(opp.source.source_id)}/">{esc(opp.source.source_id)}</a></p>
-    <p class="sub"><span>{esc((e.note or "Eligibility unknown")[:75])}</span> · <span>{_FEE_LABEL[opp.entry_fee.status]}</span> · <span>{_format(opp) if _format(opp) != "unknown" else "Format unknown"}</span></p>
+    <p class="sub"><span>{esc((e.note or "Eligibility unknown")[:75])}{"…" if len(e.note or "") > 75 else ""}</span> · <span>{_FEE_LABEL[opp.entry_fee.status]}</span> · <span>{_format(opp) if _format(opp) != "unknown" else "Format unknown"}</span></p>
     <div class="bottom"><div>{cats}</div>{_save(opp)}</div></article>"""
 
 
@@ -309,7 +310,7 @@ def detail_page(opp: Opportunity, *, depth: int = 2) -> Page:
         for field, item in sorted(opp.verification.field_evidence.items())
     )
     warnings = "".join(
-        f"<li><code>{esc(w.code)}</code> — {esc(w.detail)}"
+        f"<li><code>{esc(w.code)}</code> — <span>{esc(w.detail)}</span>"
         + (f" <span class='hint'>({esc(w.field)})</span>" if w.field else "")
         + "</li>"
         for w in opp.verification.warnings
@@ -328,7 +329,7 @@ def detail_page(opp: Opportunity, *, depth: int = 2) -> Page:
   <p class="crumbs"><a href="{up}index.html">Discover</a> / {esc(opp.source.source_id)}</p>
   <h1>{esc(opp.title)}</h1>
   <p class="meta"><span class="badge badge-{esc(opp.status)}">{esc(_STATUS_LABEL[opp.status])}</span>
-    <span class="grade">grade {esc(opp.verification.source_grade)}</span>
+    <span class="grade"><span>Grade</span> {esc(opp.verification.source_grade)}</span>
     <span>{esc(_deadline_text(opp))}</span></p>
   {_freshness(opp)} {_save(opp)}
   <p><strong>Eligibility</strong> · <span>{esc(opp.eligibility.note or "Eligibility unknown")}</span></p>
@@ -346,9 +347,9 @@ def detail_page(opp: Opportunity, *, depth: int = 2) -> Page:
   <ul class="warnings">{warnings or "<li>No risk flags were raised for this record.</li>"}</ul>
   <h2>Where else it appears</h2>
   <ul>{alternates or "<li>This index knows one origin.</li>"}</ul>
-  <p class="hint">Record <code>{esc(opp.id)}</code> · first seen {esc(str(opp.source.first_seen_at)[:16])}
-    · last seen {esc(str(opp.source.last_seen_at)[:16])} · schema v{esc(opp.schema_version)}</p>
-  <p class="hint">Review note: {esc(opp.verification.review_note or "all checks passed")}</p></details>
+  <p class="hint">Record <code>{esc(opp.id)}</code> · <span>First seen</span> {esc(str(opp.source.first_seen_at or "—")[:16])}
+    · <span>Last seen</span> {esc(str(opp.source.last_seen_at or "—")[:16])} · schema v{esc(opp.schema_version)}</p>
+  <p class="hint"><span>Review note</span> · <span>{esc(opp.verification.review_note or "all checks passed")}</span></p></details>
 </article>"""
     title = opp.title[:110] + " — " + BRAND.product_name
     return Page(
@@ -368,31 +369,45 @@ def build(
 ) -> dict[str, Any]:
     """Write the portal and the open feeds. Returns what was published."""
     now = datetime.now(UTC)
+    override = today
     today = today or date.today()
     generated = datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
     records = order_for_feed(list(db.iter_opportunities(publishable_only=True)), today=today)
     if not records:
         raise ValueError("Refusing to replace the portal with an empty dataset")
+    prior_counts = {}
     prior = out_dir / "data" / "opportunities.json"
     if prior.exists():
         previous = json.loads(prior.read_text(encoding="utf-8"))
+        prior_counts = previous["counts"]
         if len(records) * 2 < len(previous["items"]):
             raise ValueError("Unexpected loss of over half the dataset")
     if db.last_run() and db.get_meta("extraction_version") != "discovery":
         raise ValueError("Legacy database: rebuild in a fresh database before export")
     for o in records:
+        local_day = override or source_day(now, o.timezone)
         if not db.is_publishable(o.id):
             raise ValueError("Quarantine and published flags disagree")
         if o.status not in {"closed", "cancelled", "archived"}:
             cutoff = o.registration_deadline or o.submission_deadline
-            if isinstance(cutoff, datetime) and today == now.date() and cutoff <= now:
+            if cutoff and not _key_date(o):
+                field = (
+                    "registration_deadline" if o.registration_deadline else "submission_deadline"
+                )
+                n = 4 if o.date_precision[field] == "year" else 7
+                o.status = "closed" if _day(cutoff)[:n] < local_day.isoformat()[:n] else "unknown"
+            if (
+                isinstance(cutoff, datetime)
+                and (override is None or today == now.date())
+                and cutoff <= now
+            ):
                 o.status = "closed"
-            elif _key_date(o) and _key_date(o) < today.isoformat():
+            elif _key_date(o) and _key_date(o) < local_day.isoformat():
                 o.status = "closed"
             elif (
                 o.status == "upcoming"
                 and o.registration_opens_at
-                and _day(o.registration_opens_at) <= today.isoformat()
+                and _day(o.registration_opens_at) <= local_day.isoformat()
                 and _key_date(o)
             ):
                 o.status = "open"
@@ -422,6 +437,11 @@ def build(
             "open": sum(o.status == "open" for o in records),
         }
     )
+    counts["change_since_prior"] = {
+        k: v - prior_counts[k]
+        for k, v in counts.items()
+        if k in prior_counts and isinstance(prior_counts[k], int)
+    }
     intro = f"<b>{len(live)}</b> <span>active opportunities</span> · <span>Latest verification</span> {esc(str(checked or '—')[:16])} UTC"
     pages: list[tuple[str, Page]] = []
     pages.append(
@@ -444,10 +464,7 @@ def build(
             _list_page(
                 "Open now",
                 live,
-                intro=(
-                    f"{len(live)} notices are open or announced as of {today.isoformat()}. "
-                    "A record disappears here when its stated deadline passes; the notice stays in the index."
-                ),
+                intro=intro,
                 depth=0,
                 active="open",
                 description="Opportunities whose stated deadline has not passed.",
@@ -512,7 +529,7 @@ def build(
                 _list_page(
                     f"Source: {source}",
                     items,
-                    intro=f"{len(items)} records from this source. The registry entry explains the review.",
+                    intro=f"{len(items)} <span>results</span>",
                     depth=_depth(path),
                     active="",
                     description=f"{BRAND.product_name} notices from {source}.",
@@ -647,6 +664,11 @@ def _last_run(db: Database) -> dict[str, Any]:
     row = db.last_run()
     return {
         **({k: row[k] for k in row.keys() if k != "notes"} if row else {}),
+        "status": "partial"
+        if row and row["status"] == "ok" and row["rejected"]
+        else row["status"]
+        if row
+        else "unknown",
         "last_live_at": db.get_meta("last_live_at"),
         "last_replay_at": db.get_meta("last_replay_at"),
         "published_at": None,
@@ -654,6 +676,7 @@ def _last_run(db: Database) -> dict[str, Any]:
 
 
 def _source_rows(db: Database) -> list[dict[str, Any]]:
+    errors = db.document_errors()
     return [
         {
             "id": r["id"],
@@ -662,7 +685,7 @@ def _source_rows(db: Database) -> list[dict[str, Any]]:
             "review_status": r["review_status"],
             "last_run_at": r["last_run_at"],
             "consecutive_failures": r["consecutive_failures"],
-            "last_error": str(r["last_error"]).split(":")[0][:30] if r["last_error"] else None,
+            "last_error": errors.get(r["id"]) or ("source_failure" if r["last_error"] else None),
         }
         for r in db.source_rows()
     ]

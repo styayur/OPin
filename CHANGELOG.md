@@ -3,6 +3,13 @@
 All dates are the date the work landed. Format follows Keep a Changelog; the project follows
 semantic versioning.
 
+## Unreleased • Discovery
+
+- Separate actionable dates from event dates, reject result pages and retain coarse precision.
+- Add combined search, local saves, bilingual controls, themes, category feeds and per-record calendars.
+- Preserve live verification across offline replay and refuse empty exports. Add a read-only scheduled candidate check.
+- See [migration notes and limitations](DISCOVERY.md). Production still serves the previous snapshot.
+
 ## v0.1.0 “Genesis” — 2026-12-13
 
 First runnable release: seven approved sources, 137 stored records (139 discoveries before dedup),

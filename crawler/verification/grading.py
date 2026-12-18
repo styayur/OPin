@@ -86,6 +86,11 @@ def decide(
         proof = opp.verification.field_evidence.get(field)
         if getattr(opp, field) and not (proof and proof.excerpt):
             reasons.append("missing_proof_" + field)
+    if opp.status == "open" and any(
+        opp.date_precision.get(field) in {"month", "year"}
+        for field in ("registration_deadline", "submission_deadline")
+    ):
+        reasons.append("coarse_active_date")
     if opp.status == "open" and not (
         opp.registration_deadline
         or opp.submission_deadline

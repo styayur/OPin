@@ -13,7 +13,13 @@ import re
 from datetime import date, datetime
 
 from crawler.adapters.base import Entry, Parsed
-from crawler.extraction.dates import find_labeled_date, find_range, parse_date_token, scan_dates
+from crawler.extraction.dates import (
+    find_labeled_date,
+    find_range,
+    parse_date_token,
+    scan_dates,
+    source_day,
+)
 from crawler.extraction.fields import (
     classify_categories,
     extract_copyright,
@@ -23,7 +29,7 @@ from crawler.extraction.fields import (
     extract_prize,
     extract_summary,
 )
-from crawler.extraction.textnorm import normalize_title
+from crawler.extraction.textnorm import nfkc, normalize_title
 from crawler.models.opportunity import (
     DATE_FIELDS,
     Eligibility,
@@ -187,10 +193,11 @@ def build_record(
     today: date | None = None,
 ) -> Opportunity:
     """Merge listing hints with the detail document; the detail document wins."""
-    today = today or fetched_at.date()
+    local_day = source_day(fetched_at, spec.timezone)
+    today = today or local_day
     default_tz = spec.timezone
     document = parsed or Parsed(url=entry.url)
-    body = document.body or ""
+    body = nfkc(document.body or "")
     hints = {**entry.fields, **document.fields}
 
     title = (document.title or entry.title or "").strip()[:_TITLE_MAX]
@@ -246,7 +253,20 @@ def build_record(
                 )
                 if extension:
                     tail = part[match.end + extension.end() :]
+                    relative = re.match(r"(次年|翌年)(\d{1,2})月(\d{1,2})日", tail)
+                    if relative:
+                        year = match.parsed.value.year + 1
+                        parsed_end = parse_date_token(
+                            f"{year}年{relative[2]}月{relative[3]}日", default_tz=default_tz
+                        )
+                        if parsed_end.precision == "date":
+                            claims.append((parsed_end, part[match.start :][:240]))
+                            continue
                     dates = scan_dates(tail, default_tz=default_tz)
+                    if not dates or dates[0].start >= 4:
+                        evidence["deadline_conflict"] = _evidence(
+                            document.url, fetched_at, part[match.start :]
+                        )
                     if dates and dates[0].start < 4:
                         end = match.end + extension.end() + dates[0].end
                         claims.append((dates[0].parsed, part[match.start : end]))
@@ -263,6 +283,15 @@ def build_record(
                     document.url, fetched_at, values["deadline_note"]
                 )
 
+    for raw_date in re.finditer(
+        r"(?:截止|截稿|延期至|报名时间|征稿时间)[^。；\n]{0,18}?"
+        r"(\d{4})[年./-](\d{1,2})[月./-](\d{1,2})(?!\d)",
+        body,
+    ):
+        try:
+            date(*map(int, raw_date.groups()))
+        except ValueError:
+            evidence["deadline_conflict"] = _evidence(document.url, fetched_at, raw_date[0])
     if "event_start" in hints or "date_range" in hints:
         _apply_range(hints, values, precision, evidence, fetched_at, default_tz, document, entry)
 
@@ -353,7 +382,7 @@ def build_record(
         body,
         re.I,
     )
-    if hints.get("format", "").lower() in {"digital", "online", "in-person", "hybrid"}:
+    if hints.get("format", "").lower() in {"digital", "online", "in-person", "in person", "hybrid"}:
         evidence["format"] = _evidence(
             entry.listing_url or document.url, fetched_at, hints["format"]
         )
@@ -369,7 +398,18 @@ def build_record(
     )
 
     if status not in {"closed", "cancelled", "archived"}:
-        if precise("registration_opens_at") and _day(precise("registration_opens_at")) > today:
+        coarse = [
+            k
+            for k in ("registration_deadline", "submission_deadline")
+            if precision.get(k) in {"month", "year"}
+        ]
+        if any(
+            str(values[k])[: 4 if precision[k] == "year" else 7]
+            < today.isoformat()[: 4 if precision[k] == "year" else 7]
+            for k in coarse
+        ):
+            status = "closed"
+        elif precise("registration_opens_at") and _day(precise("registration_opens_at")) > today:
             status = "upcoming"
         elif any(
             precision.get(k) in ("month", "year")
@@ -380,7 +420,7 @@ def build_record(
     if (
         status == "open"
         and isinstance(cutoff, datetime)
-        and today == fetched_at.date()
+        and today == local_day
         and cutoff <= fetched_at
     ):
         status = "closed"

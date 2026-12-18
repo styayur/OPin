@@ -1,9 +1,9 @@
 {
   "dataset": "openopportunityindex",
   "schema_version": 1,
-  "dataset_version": "2026-12-18T07:48:09Z",
+  "dataset_version": "2026-12-18T07:54:57Z",
   "software_version": "0.2.0.dev0",
-  "generated_at": "2026-12-18T07:48:09Z",
+  "generated_at": "2026-12-18T07:54:57Z",
   "last_run": {
     "id": 2,
     "started_at": "2026-12-18T07:34:24Z",
@@ -18,9 +18,9 @@
     "requests": 77,
     "bytes_read": 2815717,
     "egress_mode": "tunnel",
-    "status": "ok",
+    "status": "partial",
     "last_live_at": "2026-12-18T07:36:04+00:00",
-    "last_replay_at": "2026-12-18T07:48:08.589107+00:00",
+    "last_replay_at": "2026-12-18T07:54:30.466545+00:00",
     "published_at": null
   },
   "counts": {
@@ -34,7 +34,20 @@
     "organizers": 12,
     "exact_deadlines": 17,
     "eligibility": 12,
-    "open": 6
+    "open": 6,
+    "change_since_prior": {
+      "publishable": 0,
+      "open_or_upcoming": 0,
+      "with_stated_deadline": 0,
+      "sources": 0,
+      "quarantined": 0,
+      "registered": 0,
+      "verified_open": 0,
+      "organizers": 0,
+      "exact_deadlines": 0,
+      "eligibility": 0,
+      "open": 0
+    }
   },
   "sources": [
     {
@@ -80,7 +93,7 @@
       "review_status": "approved",
       "last_run_at": "2026-12-18T07:35:18+00:00",
       "consecutive_failures": 0,
-      "last_error": null
+      "last_error": "blocked_policy"
     },
     {
       "id": "mlh",

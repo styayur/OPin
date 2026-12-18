@@ -122,12 +122,19 @@ def _zone(name: str | None) -> tzinfo | None:
         return UTC
     fixed = re.fullmatch(r"([+-])(\d{2}):?(\d{2})", name)
     if fixed:
+        if int(fixed.group(2)) > 23 or int(fixed.group(3)) > 59:
+            return None
         delta = timedelta(hours=int(fixed.group(2)), minutes=int(fixed.group(3)))
         return timezone(-delta if fixed.group(1) == "-" else delta)
     try:
         return ZoneInfo(name)
     except (KeyError, ValueError):
         return None
+
+
+def source_day(now: datetime, name: str | None) -> date:
+    zone = _zone(name)
+    return now.astimezone(zone).date() if zone else now.date()
 
 
 def _date_or_none(year: int, month: int, day: int) -> date | None:

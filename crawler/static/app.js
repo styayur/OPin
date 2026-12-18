@@ -10,12 +10,18 @@
   const storage=document.createElement("p");
   storage.id="storage"; storage.hidden=true; storage.className="warn";
   document.querySelector("header").after(storage);
-  const zh=(read("lang") || navigator.language).startsWith("zh");
+  const zh=(new URLSearchParams(location.search).get("lang")||read("lang") || navigator.language).startsWith("zh");
   root.lang=zh?"zh-CN":"en";
   const tr=s=>zh && Object.hasOwn(OPIN_ZH,s)?OPIN_ZH[s]:s;
   storage.textContent=tr("Storage unavailable. Changes last for this page only.");
   $("lang").textContent=zh?"English":"简体中文";
-  $("lang").onclick=()=>{write("lang",zh?"en":"zh"); if(storage.hidden)location.reload()};
+  $("lang").onclick=()=>{
+    const next=zh?"en":"zh";
+    write("lang",next);
+    const url=new URL(location.href);
+    if(storage.hidden) url.searchParams.set("lang",next); else url.searchParams.delete("lang");
+    location.assign(url);
+  };
   root.dataset.theme=$("theme").value=read("theme")||"system";
   $("theme").onchange=e=>{root.dataset.theme=e.target.value;write("theme",e.target.value)};
   if(zh) {
@@ -26,12 +32,20 @@
       let out=tr(s);
       for(const prefix of ["Registration closes","Submissions close","Category:","Source:"])
         if(s.startsWith(prefix+" ")) out=tr(prefix)+" "+tr(s.slice(prefix.length+1));
+      if(node.parentElement.tagName==="TH") out=({organizers:"主办方",eligibility:"参与资格",published_at:"公告日期"})[s]||tr(s);
+      out=out.replace("(month only)","（仅精确到月）").replace("(year only)","（仅精确到年）");
       node.data=node.data.replace(s,out);
     }
   }
   if($("metrics")) fetch("data/status.json").then(r=>r.json()).then(d=>{
     for(const [key,val] of Object.entries({...d.counts, ...Object.fromEntries(
       ["last_live_at","last_replay_at","status","published_at"].map(k=>[k,d.last_run[k]])),generated_at:d.generated_at})){
+      if(key==="change_since_prior") {
+        const line=document.createElement("p");
+        line.textContent=tr("Change since previous build")+" · "+Object.entries(val).filter(([,n])=>n!==0).map(([k,n])=>tr(k)+" "+(n>0?"+":"")+n).join(" / ");
+        if(Object.values(val).some(n=>n!==0)) $("metrics").append(line);
+        continue;
+      }
       const p=document.createElement("p");
       p.textContent=tr(key)+" · "+(val??"—"); $("metrics").append(p);
     }
@@ -95,7 +109,7 @@
       else query.delete(el.id);
     }
     if(only) query.set("saved","1"); else query.delete("saved");
-    if(location.protocol!=="file:") history.replaceState(null,"",url);
+    if(location.protocol!=="file:" && location.href!==url.href) history.replaceState(null,"",url);
     $("saved").setAttribute("aria-pressed",String(only));
     const key=$("sort").value;
     const value=c=>key==="title"?c.querySelector("h3").textContent:c.dataset[key]||"9999";

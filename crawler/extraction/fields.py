@@ -688,6 +688,16 @@ def classify_categories(title: str, body: str) -> Hit:
     body_fold = squash(body[:2000]).lower()
     if re.search("学科建设|学术会议|论文征集|论文征稿|教育征文", title_fold):
         return Hit(value=["research_academic"], excerpt=title[:280], method="regex:keywords")
+    if re.search("征稿|作品征集", title_fold):
+        photo = re.search(r"天文摄影|摄影作品征集|摄影比赛", body_fold)
+        if photo:
+            return Hit(value=["photography"], excerpt=photo[0], method="regex:keywords")
+    if (
+        re.search("hack", title_fold)
+        and "prize categories" in body_fold
+        and "registration" in body_fold
+    ):
+        return Hit(value=["hackathon"], excerpt=body_fold[:280], method="regex:keywords")
     if re.search(r"hackathon|黑客松", title_fold):
         return Hit(value=["hackathon"], excerpt=title[:EXCERPT_MAX], method="regex:keywords")
     scores: dict[str, int] = {}

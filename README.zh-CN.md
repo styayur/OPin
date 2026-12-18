@@ -4,6 +4,12 @@
 
 [浏览公告](https://styayur.github.io/OPin/) · [数据集](docs/data/opportunities.json) · [RSS](https://styayur.github.io/OPin/feed.xml) · [日历](https://styayur.github.io/OPin/calendar.ics) · [English](README.md)
 
+## Discovery 开发版
+
+开发分支默认展示开放及即将开放的机会。切换状态可查看历史与未知记录。筛选条件保存在网址中。
+收藏只保存在本机浏览器，可导出 JSON 备份。界面支持中英文与浅色、深色和系统主题，公告保留原文。
+切换数据库前请阅读[数据接口与部署说明](DISCOVERY.md)和[变更记录](CHANGELOG.md)。
+
 ## 本地检查
 
 使用 Python 3.12–3.15 与 uv。在仓库根目录完成安装后，下列检查无需访问公告来源。

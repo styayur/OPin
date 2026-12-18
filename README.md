@@ -9,6 +9,14 @@
 
 Find competitions, grants, hackathons and calls for submissions. Follow the source link beside each extracted field to check its wording. An unstated fee is unknown. A prize pool may cover several awards. Verify deadlines with the organizer.
 
+## Discovery development build
+
+The development branch adds active opportunities, combined filters, local saves with JSON
+backup, Chinese and English controls, and light, dark and system themes. Original notices
+stay in their published language. Use the status filter to include closed or undated notices.
+Check [data contracts and deployment](DISCOVERY.md) before switching databases.
+[Change history](CHANGELOG.md) distinguishes this candidate from released builds.
+
 ## What it does
 
 1. **Collect** from sources a human approved in [`sources/registry.json`](sources/registry.json). One
@@ -48,8 +56,7 @@ opindex validate                  # registry gate + every stored record re-parse
 python -m pytest                  # no network access required
 ```
 
-`crawl` needs outbound HTTPS to registered hosts. `export` works from whatever the local
-database holds, and `tools/check_site.py` then verifies the folder that gets published. Page snapshots
+`crawl` needs outbound HTTPS to registered hosts. `export` requires a nonempty database built with the current rules, and `tools/check_site.py` then verifies the folder that gets published. Page snapshots
 stay out of git (they are third-party documents), so a fresh clone replays from its own crawl: run
 `opindex crawl` once, and `scripts/capture_fixtures.py` if you want `--offline` runs afterwards.
 
@@ -75,7 +82,7 @@ applies to this workstation — are in [SECURITY.md](SECURITY.md).
 - **No new crawl targets discovered at run time.** Links are read to resolve detail pages on the same
   approved host; a page's suggestion is not an authorisation.
 - **Sources that need JS rendering or sit behind a WAF challenge are marked unsupported,** not bypassed.
-  Seven sources qualified; nine did not — see [docs/source-research.md](docs/source-research.md).
+  See the current screen and earlier reviews — see [docs/source-research.md](docs/source-research.md).
 - **Static by design.** No server, no accounts, no comments, no ads, no tracking, no third-party
   assets, no cookies.
 - **GitHub Pages cannot set the response headers this site would prefer.** CSP, `Referrer-Policy` and

@@ -277,7 +277,7 @@
         "link_selector": "a",
         "date_selector": "em",
         "title_split": "--",
-        "date_meta_selector": "h3, .end_article",
+        "date_meta_selector": ".end_info em",
         "body_selector": "div.end_article",
         "pagination_pattern": "index{n}.html",
         "max_pages": 2,

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:opind="https://opendata.org/schemas/opindex/1">
+  <channel>
+    <title>Open Opportunity Index</title>
+    <link>https://styayur.github.io/OPin/</link>
+    <description>Public calls, competitions and funding — with the evidence attached.</description>
+    <language>zh-CN,en</language>
+    <lastBuildDate>Fri, 18 Dec 2026 07:54:57 GMT</lastBuildDate>
+    <item>
+      <title>“‘一带一路’的星空”特别展示单元征稿即将结束-北京天文馆</title>
+      <link>https://styayur.github.io/OPin/opportunity/bjp-astro-a624332918c2c4ba/</link>
+      <guid isPermaLink="false">bjp-astro-a624332918c2c4ba</guid>
+      <description>&quot;&apos;一带一路&apos;的星空&quot;特别展示单元征稿即将结束 发布时间:2026年09月26日 &quot;&apos;一带一路&apos;的星空&quot;特别展示单元征稿将于9月30日截止,尚未投稿的天文摄影爱好者请抓紧时间踊跃投稿! 一场流星雨、一次月食、一幕极光......无论身处地球的哪个角落,我们仰望的是同一片星空.以此为初心,北京天文馆2026优秀天文摄影师作品征集活动,特开设&quot;&apos;一带一路&apos;的星空&quot;特别展示单元,现正式向全球天文、摄影爱好者发出征稿邀请! 本次征稿以&quot;一带一路&quot;倡议为纽带,面向全球创作者征集天文摄影作品,定格夜空之美的同时,记录下&quot;一带一路&quot;沿线国家和地区的自然风光与人文印记.我们希望通过这些影像,将散落在不同经纬度的星光汇聚成一幅有温度的全球图景,让星空成为联结不同文明的共同语言. 不限设备,不拼器材.哪怕是用手机随手拍下的星空,只要你觉得好看、有故事,我们都欢迎! 若您的作品入选,您将获得: l 媒体展示:您的作品和创作故事纳入北京天文馆官网专题页面、北京天文馆&quot;大美星空地图&quot;微信小程序,长期展示,并在北京天文馆、相关合作平台的新媒体进行专题推送展示; l 证书:一</description>
+      <opind:sourceId>bjp-astro</opind:sourceId>
+      <opind:canonicalUrl>https://www.bjp.org.cn/kphd/sy/4028c136a0cfe3f301a0d276fa47000a.shtml</opind:canonicalUrl>
+      <opind:grade>C</opind:grade>
+      <opind:updated>2026-12-18T07:34:23+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <pubDate>Sat, 26 Sep 2026 12:00:00 GMT</pubDate>
+      <category>photography</category>
+      <opind:submission>2026-09-30</opind:submission>
+    </item>
+  </channel>
+</rss>

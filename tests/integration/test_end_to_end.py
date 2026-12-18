@@ -151,3 +151,34 @@ def test_rerunning_the_same_documents_changes_nothing(world):
     assert second["inserted"] == 0
     assert second["updated"] == 0
     assert second["unchanged"] + second["merged"] == first["discovered"], (first, second)
+
+
+def test_live_empty_failure_and_offline_replay_preserve_verified_record(world, monkeypatch):
+    from tests.security.test_client import make_client
+
+    db, tmp = world
+    monkeypatch.setattr(pipeline, "EVIDENCE_DIR", tmp / "private")
+    host = "poetry.example.org"
+    specs = [_spec("poetry", host)]
+    page = (200, {"content-type": "text/html"}, LISTING.encode())
+    for detail in [DATED, "<div class='article'></div>"]:
+        client = make_client(
+            [page, (200, {"content-type": "text/html"}, detail.encode())], hosts={host}
+        )
+        run(specs, db, client=client, limit=1, today=TODAY)
+        current = next(db.iter_opportunities(publishable_only=True))
+        assert current.registration_deadline == date(2026, 12, 18)
+        if detail == DATED:
+            first = current
+            assert first.verification.reviewed_at
+        else:
+            assert current == first
+    stamp = db.get_meta("last_live_at")
+    client = make_client([(503, {}, b"")] * 2, hosts={host})
+    failed = run(specs, db, client=client, today=TODAY)
+    assert failed.failed and failed.totals["requests"] == 2
+    assert db.get_opportunity(first.id) == first
+    report = run(specs, db, mode="offline", limit=1, today=TODAY)
+    assert report.totals["requests"] == 0
+    assert db.get_meta("last_live_at") == stamp
+    assert db.get_opportunity(first.id) == first

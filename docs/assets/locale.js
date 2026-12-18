@@ -1,4 +1,12 @@
 const OPIN_ZH = {
+  "Change since previous build":"与前次构建相比",
+  Free:"免费",Paid:"付费","No entry fee":"无报名费", "First seen":"首次发现","Last seen":"最近发现","Review note":"审核说明","all checks passed":"已通过规则检查",
+  "the effective deadline has already gone by":"截止日期已过","the source does not say whether entry costs anything; not treated as free":"费用未知，请向主办方核实",
+  "the notice does not name its organiser in a labelled position":"未从原文确认主办方","published_at is stated only to year precision":"公告发布日期仅精确到年",
+  "submission_deadline is stated only to month precision":"投稿截止日期仅精确到月","Open Status JSON":"请查看状态 JSON",
+  registration_deadline:"报名截止",submission_deadline:"投稿截止",registration_opens_at:"报名开始",entry_fee:"费用",
+  categories:"分类",event_start:"活动开始",event_end:"活动结束",summary:"摘要",copyright_terms:"权利声明",prize:"奖金",format:"形式",
+
   "Discover":"发现","Skip to content":"跳至正文","Open now":"开放中","Categories":"分类","Data status":"数据状态",
   System:"跟随系统",Light:"浅色",Dark:"深色","Discover opportunities":"发现机会","active opportunities":"项活跃机会","Latest verification":"最近核验",
   Search:"搜索",Category:"分类",Status:"状态",Sort:"排序",any:"全部",active:"开放及即将开放",open:"开放中",rolling:"滚动开放",upcoming:"即将开放",
