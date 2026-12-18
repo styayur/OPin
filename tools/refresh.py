@@ -30,7 +30,10 @@ def restore(db, site, specs):
                 raise ValueError("Unknown date field")
             item[field] = value + ("-01-01" if len(value) == 4 else "-01")
         record = Opportunity.model_validate(item)
-        db.upsert_opportunity(record, publishable=True, source_id=record.source.source_id)
+        # The reviewed site's changes.json already contains its discovery history.
+        db.upsert_opportunity(
+            record, publishable=True, source_id=record.source.source_id, log_discovery=False
+        )
     return prior
 
 

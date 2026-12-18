@@ -368,6 +368,7 @@ class Database:
         publishable: bool,
         source_id: str,
         content_hash: str | None = None,
+        log_discovery: bool = True,
     ) -> str:
         """Store a record and log what changed. Returns new / updated / unchanged."""
         stamp = now_iso()
@@ -435,7 +436,7 @@ class Database:
                     stamp,
                 ),
             )
-        if kind == "new":
+        if kind == "new" and log_discovery:
             self._conn.execute(
                 "INSERT INTO change_log(opportunity_id, kind, field, before, after, "
                 "source_id, detected_at) "

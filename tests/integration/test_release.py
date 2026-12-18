@@ -231,6 +231,12 @@ def test_missing_checkpoint_defers_even_overdue_sources(tmp_path, monkeypatch):
     state = tmp_path / "state.json"
     refresh(Path("docs"), tmp_path / "check", state, now=later)
     assert len(json.loads(state.read_text())["attempts"]) == len(load_registry().enabled_sources())
+    from zipfile import ZipFile
+
+    with ZipFile(tmp_path / "check/candidate.zip") as bundle:
+        assert json.loads(bundle.read("data/changes.json")) == json.loads(
+            Path("docs/data/changes.json").read_bytes()
+        )
 
 
 def test_failed_collection_reserves_only_due_sources(tmp_path, monkeypatch):
