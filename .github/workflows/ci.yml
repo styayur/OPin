@@ -10,6 +10,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      intake:
+        description: Run a single strict review of the fixed shortlist
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -68,3 +73,13 @@ jobs:
         run: uv run --no-sync python -m crawler.cli validate --registry-only
       - name: published site gate
         run: uv run --no-sync python tools/check_site.py
+
+      - name: Review candidate official pages
+        if: github.event_name == 'workflow_dispatch' && inputs.intake
+        run: uv run --no-sync python -m tools.intake
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: github.event_name == 'workflow_dispatch' && inputs.intake
+        with:
+          name: strict-review
+          path: review.json
+          retention-days: 7
