@@ -6,7 +6,7 @@ import re
 import shutil
 import subprocess
 from http.client import HTTPConnection
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Thread
@@ -14,9 +14,16 @@ from threading import Thread
 from tools.bundle import stage
 
 
-class Handler(SimpleHTTPRequestHandler):
-    def __init__(self, request, address, server):
-        super().__init__(request, address, server, directory=str(server.active))
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        content = self.server.active.get(self.path)
+        if content is None:
+            self.send_error(404)
+            return
+        self.send_response(200)
+        self.send_header("Content-Length", str(len(content)))
+        self.end_headers()
+        self.wfile.write(content)
 
     def log_message(self, *args):
         pass
@@ -55,31 +62,32 @@ def rehearse(bundle, sha, prior, candidate):
     trusted = tree(prior)
     target = tree(candidate)
     with TemporaryDirectory() as folder:
-        old = Path(folder) / "old"
-        for name, content in trusted.items():
-            path = old / name
-            path.parent.mkdir(exist_ok=True, parents=True)
-            path.write_bytes(content)
         new = Path(folder) / "candidate"
         stage(bundle, sha, new)
-        if {
+        staged = {
             p.relative_to(new).as_posix(): p.read_bytes() for p in new.rglob("*") if p.is_file()
-        } != target:
+        }
+        if staged != target:
             raise ValueError("Bundle differs from reviewed Git tree")
         if missing := trusted.keys() - target.keys():
             raise ValueError(f"Missing legacy routes {sorted(missing)}")
         with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
             Thread(target=server.serve_forever, daemon=True).start()
             try:
-                for path, expected in [(old, trusted), (new, target), (old, trusted)]:
-                    server.active = path
-                    for name in (
+                for label, active, expected in [
+                    ("old", trusted, trusted),
+                    ("candidate", staged, target),
+                    ("rollback", trusted, trusted),
+                ]:
+                    endpoints = (
                         "index.html",
                         "data/opportunities.json",
                         "data/status.json",
                         "calendar.ics",
                         "feed.xml",
-                    ):
+                    )
+                    server.active = {"/" + key: active[key] for key in endpoints}
+                    for name in endpoints:
                         conn = HTTPConnection(*server.server_address, timeout=5)
                         conn.request("GET", "/" + name)
                         response = conn.getresponse()
@@ -87,7 +95,7 @@ def rehearse(bundle, sha, prior, candidate):
                             raise ValueError(name)
                         conn.close()
                     print(
-                        path.name,
+                        label,
                         len(json.loads(expected["data/opportunities.json"])["items"]),
                         "records",
                         len(expected),
