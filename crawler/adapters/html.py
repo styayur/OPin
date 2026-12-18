@@ -53,6 +53,12 @@ class HtmlAdapter:
             url = resolve(link.get("href"), base_url, spec)
             if not url or url in seen:
                 continue
+            from urllib.parse import urlsplit
+
+            if spec.detail_path_prefixes and not urlsplit(url).path.startswith(
+                tuple(spec.detail_path_prefixes)
+            ):
+                continue
             title = self._row_title(row, link, cfg)
             if not title or len(title) < 4:
                 continue

@@ -21,6 +21,20 @@ def facts(key, text, url):
     result = {"title": clean(main.find("h1") or soup.title or main)[:160]}
     if re.search(r"applications (?:are )?(?:closed|suspended)|programme cancelled", body, re.I):
         raise ValueError("Programme status requires review")
+    if key in {"amgen", "cern"}:
+        markers = re.findall(
+            r"applications? (?:will )?(?:open(?:s)?|begin(?:s)?|start(?:s)?)\b(?! now)", body, re.I
+        )
+        if markers:
+            matches = re.findall(
+                r"applications? (?:will )?(?:open(?:s)?|begin(?:s)?|start(?:s)?)\b"
+                r"(?: on)?\s+(\d{1,2} [A-Za-z]+ 20\d\d)(?! at|, \d)",
+                body,
+                re.I,
+            )
+            if len(matches) != 1 or len(markers) != 1:
+                raise ValueError("Ambiguous opening date")
+            result["opening"] = matches[0]
     if key == "cern":
         result["dates"] = re.findall(r"Before.{0,58}", body, re.I)
         result["criteria"] = [
@@ -61,9 +75,11 @@ def entries_from(key, url, data):
             "category": category,
             "criteria": eligibility,
         }
+        if data.get("opening"):
+            start = datetime.strptime(data["opening"], "%d %B %Y").date()
         if start:
             values["opens"] = start.isoformat()
-            values["start_quote"] = begin if key == "gsoc" else opens[-1]
+            values["start_quote"] = data.get("opening") or (begin if key == "gsoc" else opens[-1])
         return Entry(link, title, fields=values, listing_url=url)
 
     if key == "cern":

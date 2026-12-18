@@ -72,7 +72,37 @@ def expected(status, item, payload):
     return "upcoming" if start and not passed(start, False) else "open"
 
 
+def proof_digest(o):
+    from hashlib import sha256
+
+    evidence = {
+        k: [v["source_url"], v.get("excerpt")]
+        for k, v in o["verification"]["field_evidence"].items()
+        if k
+        in {
+            "title",
+            "registration_deadline",
+            "registration_opens_at",
+            "submission_deadline",
+            "organizers",
+            "eligibility",
+            "status",
+            "event_end",
+        }
+    }
+    return sha256(
+        json.dumps([evidence, o["date_precision"], o["event_end"]], sort_keys=True).encode()
+    ).hexdigest()
+
+
 def regressions(payload):
+    from urllib.parse import urlsplit
+
+    from crawler.models.opportunity import Opportunity
+    from crawler.record import stable_id
+    from crawler.sources import load_registry
+
+    sources = {s.id: s for s in load_registry().enabled_sources()}
     items = {o["id"]: o for o in payload["items"]}
     if len(items) != len(payload["items"]) or not items:
         yield "duplicate or empty records"
@@ -85,6 +115,8 @@ def regressions(payload):
                 continue
             actual = dict(
                 o,
+                proof=proof_digest(o),
+                categories="|".join(o["categories"]),
                 organizers="|".join(x["name"] for x in o["organizers"]),
                 eligibility=o["eligibility"]["note"],
                 url=o["source"]["canonical_url"],
@@ -98,6 +130,22 @@ def regressions(payload):
             if label["opportunity"] == "no" and label["id"] in items:
                 yield label["id"] + " non-opportunity"
     for uid, o in items.items():
+        try:
+            record = Opportunity.model_validate(o)
+        except ValueError:
+            yield uid + " invalid schema"
+            continue
+        source = record.source
+        spec = sources.get(source.source_id)
+        urls = [source.canonical_url] + [
+            p.source_url for p in record.verification.field_evidence.values()
+        ]
+        if (
+            not spec
+            or stable_id(source.source_id, source.canonical_url) != uid
+            or any(urlsplit(u).hostname not in spec.allowed_hosts for u in urls)
+        ):
+            yield uid + " unapproved origin"
         v = o["verification"]
         verified = v["reviewed_at"]
         if (

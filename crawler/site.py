@@ -552,6 +552,30 @@ def build(
         if any(o.id in EVENTS for o in records)
         else []
     )
+    if retired:
+        for group, names in (
+            (
+                "category",
+                {"ai_competition", "academic_competition", "engineering_competition"}
+                - by_cat.keys(),
+            ),
+            ("source", {"datafountain"} - by_source.keys()),
+        ):
+            for name in sorted(names):
+                path = f"{group}/{name}/index.html"
+                pages.append(
+                    (
+                        path,
+                        _list_page(
+                            name,
+                            [],
+                            intro="暂无可核验记录 · No verified records",
+                            depth=2,
+                            active="",
+                            description="No current records",
+                        ),
+                    )
+                )
     for uid in retired:
         path = f"opportunity/{uid}/index.html"
         body = f'<h1>已撤回 · Withdrawn</h1><p>{uid}</p><p>旧索引条目未通过复核，不能据此判断活动已取消。</p><a href="../../index.html">返回发现页 · Discover</a>'

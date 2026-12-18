@@ -1,9 +1,9 @@
 {
   "dataset": "openopportunityindex",
   "schema_version": 1,
-  "dataset_version": "2026-12-18T08:30:20Z",
+  "dataset_version": "2026-12-18T08:34:43Z",
   "software_version": "0.2.0rc1",
-  "generated_at": "2026-12-18T08:30:20Z",
+  "generated_at": "2026-12-18T08:34:43Z",
   "license": "AGPL-3.0-only",
   "attribution": "Open Opportunity Index v0.2.0rc1 — https://github.com/styayur/OPin",
   "counts": {

@@ -1,6 +1,7 @@
 """Build an isolated candidate in a disposable CI checkout. Never push or deploy."""
 
 import json
+import os
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -114,6 +115,14 @@ def refresh(site, output, checkpoint, *, now=None):
         db = Database(Path(folder) / "candidate.sqlite3")
         try:
             prior = restore(db, site, specs)
+            if fallback := os.environ.get("OPIN_HOLD_FROM"):
+                # A lost artifact could conceal any attempt up to that run's completion.
+                attempts = state.setdefault("attempts", {})
+                for spec in specs:
+                    if spec.id not in attempts or datetime.fromisoformat(
+                        attempts[spec.id]
+                    ) < datetime.fromisoformat(fallback):
+                        attempts[spec.id] = fallback
             due = due_sources(specs, prior, state, now)
             print("Due", [s.id for s in due])
             if due and load_egress()["tunnel_ranges"]:

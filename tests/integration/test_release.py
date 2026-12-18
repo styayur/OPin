@@ -155,3 +155,56 @@ def test_cycles_with_304_and_withdrawal(note, status, tmp_path, monkeypatch):
     assert last.id == first.id and last.submission_deadline == extended.submission_deadline
     assert "STATUS:CANCELLED" in build_ics([last], generated_at=NOW.isoformat())
     db.close()
+
+
+def test_programme_explicit_future_opening():
+    from crawler.adapters.programmes import programme_detail
+
+    s = next(s for s in load_registry().enabled_sources() if s.id == "amgen")
+    html = (
+        "<main><h1>Kyoto</h1>Applications open on 15 January 2027. "
+        + PROGRAMMES["amgen"]
+        + "</main>"
+    )
+    (row,) = ProgrammeAdapter().entries(s, html, s.entry_urls[0])
+    o = build_record(s, row, programme_detail(row), fetched_at=NOW)
+    assert o.status == "upcoming"
+    assert o.registration_opens_at.isoformat() == "2027-01-15"
+
+
+def test_out_of_scope_drivendata_card():
+    from crawler.adapters import get_adapter
+
+    s = next(s for s in load_registry().enabled_sources() if s.id == "drivendata")
+    card = (
+        '<div class="panel-container"><a class="image" href="/benchmarks/310/" '
+        'title="Medical benchmark"></a></div>'
+    )
+    adapter = get_adapter(s.adapter)
+    assert not adapter.entries(s, card, s.entry_urls[0])
+    assert adapter.entries(s, card.replace("benchmarks", "competitions"), s.entry_urls[0])
+
+
+@pytest.mark.parametrize("key", ["title", "categories", "date_precision", "excerpt"])
+def test_tampered_fields(key):
+    payload = json.loads(Path("docs/data/opportunities.json").read_text(encoding="utf8"))
+    row = next(o for o in payload["items"] if o["id"].startswith("cern-"))
+    if key == "excerpt":
+        row["verification"]["field_evidence"]["registration_deadline"][key] = "Not a deadline"
+    elif key == "date_precision":
+        row[key]["registration_deadline"] = "year"
+    else:
+        row[key] = ["literature"] if key == "categories" else "Retrospective award ceremony"
+    assert list(regressions(payload))
+
+
+def test_missing_checkpoint_defers_even_overdue_sources(tmp_path, monkeypatch):
+    from tools import refresh as module
+    from tools.refresh import refresh
+
+    monkeypatch.setattr(module, "run", lambda *args: pytest.fail("network attempted"))
+    later = NOW + timedelta(days=10)
+    monkeypatch.setenv("OPIN_HOLD_FROM", later.isoformat())
+    state = tmp_path / "state.json"
+    refresh(Path("docs"), tmp_path / "check", state, now=later)
+    assert len(json.loads(state.read_text())["attempts"]) == len(load_registry().enabled_sources())
