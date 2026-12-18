@@ -1,35 +1,35 @@
 {
   "dataset": "openopportunityindex",
   "schema_version": 1,
-  "dataset_version": "2026-12-18T07:59:25Z",
-  "software_version": "0.2.0.dev0",
-  "generated_at": "2026-12-18T07:59:25Z",
+  "dataset_version": "2026-12-18T08:30:20Z",
+  "software_version": "0.2.0rc1",
+  "generated_at": "2026-12-18T08:30:20Z",
   "license": "AGPL-3.0-only",
-  "attribution": "Open Opportunity Index v0.2.0.dev0 — https://github.com/styayur/OPin",
+  "attribution": "Open Opportunity Index v0.2.0rc1 — https://github.com/styayur/OPin",
   "counts": {
-    "publishable": 63,
-    "open_or_upcoming": 6,
-    "with_stated_deadline": 19,
-    "sources": 5,
-    "quarantined": 78,
-    "registered": 7,
-    "verified_open": 6,
+    "publishable": 87,
+    "open_or_upcoming": 33,
+    "with_stated_deadline": 47,
+    "sources": 11,
+    "quarantined": 70,
+    "registered": 12,
+    "verified_open": 31,
     "organizers": 12,
-    "exact_deadlines": 17,
-    "eligibility": 12,
-    "open": 6,
+    "exact_deadlines": 45,
+    "eligibility": 22,
+    "open": 31,
     "change_since_prior": {
-      "publishable": 0,
-      "open_or_upcoming": 0,
-      "with_stated_deadline": 0,
-      "sources": 0,
-      "quarantined": 0,
-      "registered": 0,
-      "verified_open": 0,
+      "publishable": 24,
+      "open_or_upcoming": 27,
+      "with_stated_deadline": 28,
+      "sources": 6,
+      "quarantined": -8,
+      "registered": 5,
+      "verified_open": 25,
       "organizers": 0,
-      "exact_deadlines": 0,
-      "eligibility": 0,
-      "open": 0
+      "exact_deadlines": 28,
+      "eligibility": 10,
+      "open": 25
     }
   },
   "coarse_dates": {
@@ -57,6 +57,14 @@
         "fee_not_stated"
       ]
     },
+    "chinawriter-f7bfbef5fe316a79": {
+      "last_verified": null,
+      "evidenced_fields": 8,
+      "risk_codes": [
+        "deadline_passed",
+        "fee_not_stated"
+      ]
+    },
     "chinawriter-227c54e772c72a9d": {
       "last_verified": null,
       "evidenced_fields": 8,
@@ -66,7 +74,7 @@
       ]
     },
     "chinawriter-7fbb49fe7136f114": {
-      "last_verified": "2026-12-18T07:35:41+00:00",
+      "last_verified": "2026-12-18T07:35:41Z",
       "evidenced_fields": 8,
       "risk_codes": [
         "deadline_passed",
@@ -74,7 +82,7 @@
       ]
     },
     "bjp-astro-a624332918c2c4ba": {
-      "last_verified": "2026-12-18T07:35:59+00:00",
+      "last_verified": "2026-12-18T07:35:59Z",
       "evidenced_fields": 6,
       "risk_codes": [
         "deadline_passed",
@@ -92,7 +100,7 @@
       ]
     },
     "chinawriter-f0dcf0f1262e9c49": {
-      "last_verified": "2026-12-18T07:35:43+00:00",
+      "last_verified": "2026-12-18T07:35:43Z",
       "evidenced_fields": 7,
       "risk_codes": [
         "deadline_passed",
@@ -101,7 +109,7 @@
       ]
     },
     "chinawriter-509b88311781d8d3": {
-      "last_verified": "2026-12-18T07:35:37+00:00",
+      "last_verified": "2026-12-18T07:35:37Z",
       "evidenced_fields": 8,
       "risk_codes": [
         "deadline_passed",
@@ -109,7 +117,7 @@
       ]
     },
     "chinawriter-c62b9e2d482963e4": {
-      "last_verified": "2026-12-18T07:35:35+00:00",
+      "last_verified": "2026-12-18T07:35:35Z",
       "evidenced_fields": 8,
       "risk_codes": [
         "deadline_passed",
@@ -117,7 +125,7 @@
       ]
     },
     "chinawriter-38dc73ba6dd18bba": {
-      "last_verified": "2026-12-18T07:35:31+00:00",
+      "last_verified": "2026-12-18T07:35:31Z",
       "evidenced_fields": 8,
       "risk_codes": [
         "deadline_passed",
@@ -125,35 +133,186 @@
       ]
     },
     "chinawriter-16b9d53142c153cf": {
-      "last_verified": "2026-12-18T07:35:40+00:00",
+      "last_verified": "2026-12-18T07:35:40Z",
       "evidenced_fields": 8,
       "risk_codes": [
         "deadline_passed",
         "fee_not_stated"
       ]
     },
+    "esa-2e910add32beef5a": {
+      "last_verified": "2026-12-18T08:16:03.528934Z",
+      "evidenced_fields": 4,
+      "risk_codes": [
+        "fee_not_stated",
+        "organizer_absent"
+      ]
+    },
     "chinawriter-0878dd3023195393": {
-      "last_verified": "2026-12-18T07:35:38+00:00",
+      "last_verified": "2026-12-18T07:35:38Z",
       "evidenced_fields": 8,
       "risk_codes": [
         "fee_not_stated"
       ]
     },
     "chinawriter-e6facdb04a4a4830": {
-      "last_verified": "2026-12-18T07:35:42+00:00",
+      "last_verified": "2026-12-18T07:35:42Z",
       "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
       ]
     },
+    "cie-7828eddade8b2a32": {
+      "last_verified": "2026-12-18T07:34:52Z",
+      "evidenced_fields": 6,
+      "risk_codes": [
+        "fee_not_stated",
+        "organizer_absent"
+      ]
+    },
+    "doe-8123d48396431274": {
+      "last_verified": "2026-12-18T08:16:01.483684Z",
+      "evidenced_fields": 5,
+      "risk_codes": [
+        "fee_not_stated",
+        "organizer_absent"
+      ]
+    },
+    "doe-87074c05f6c2410b": {
+      "last_verified": "2026-12-18T08:15:59.546586Z",
+      "evidenced_fields": 5,
+      "risk_codes": [
+        "fee_not_stated",
+        "organizer_absent"
+      ]
+    },
+    "cie-f35833a718634b53": {
+      "last_verified": "2026-12-18T07:34:57Z",
+      "evidenced_fields": 6,
+      "risk_codes": [
+        "fee_not_stated",
+        "organizer_absent"
+      ]
+    },
+    "cern-16dd63d83502f19f": {
+      "last_verified": "2026-12-18T08:15:48.820099Z",
+      "evidenced_fields": 4,
+      "risk_codes": [
+        "fee_not_stated",
+        "organizer_absent"
+      ]
+    },
+    "cern-30daccdf20b26f2e": {
+      "last_verified": "2026-12-18T08:15:50.819497Z",
+      "evidenced_fields": 4,
+      "risk_codes": [
+        "fee_not_stated",
+        "organizer_absent"
+      ]
+    },
+    "esa-148121b4c44a5c48": {
+      "last_verified": "2026-12-18T08:16:03.528934Z",
+      "evidenced_fields": 4,
+      "risk_codes": [
+        "fee_not_stated",
+        "organizer_absent"
+      ]
+    },
+    "amgen-4a8cb4ba67e9d1a0": {
+      "last_verified": "2026-12-18T08:20:05.992153Z",
+      "evidenced_fields": 4,
+      "risk_codes": [
+        "fee_not_stated",
+        "organizer_absent"
+      ]
+    },
+    "amgen-6588440a3498f4ba": {
+      "last_verified": "2026-12-18T08:20:04.088095Z",
+      "evidenced_fields": 4,
+      "risk_codes": [
+        "fee_not_stated",
+        "organizer_absent"
+      ]
+    },
+    "amgen-bf2e2650d31a4579": {
+      "last_verified": "2026-12-18T08:20:02.430876Z",
+      "evidenced_fields": 4,
+      "risk_codes": [
+        "fee_not_stated",
+        "organizer_absent"
+      ]
+    },
+    "cie-ea378b1e052b1d59": {
+      "last_verified": null,
+      "evidenced_fields": 6,
+      "risk_codes": [
+        "fee_not_stated",
+        "organizer_absent"
+      ]
+    },
+    "drivendata-d5a21b78fd043be0": {
+      "last_verified": "2026-12-18T07:35:05Z",
+      "evidenced_fields": 6,
+      "risk_codes": [
+        "fee_not_stated",
+        "organizer_absent"
+      ]
+    },
+    "esa-af9b479c7aa5b31c": {
+      "last_verified": "2026-12-18T08:16:03.528934Z",
+      "evidenced_fields": 4,
+      "risk_codes": [
+        "fee_not_stated",
+        "organizer_absent"
+      ]
+    },
+    "cern-5c663e4313a36f9d": {
+      "last_verified": "2026-12-18T08:15:46.820103Z",
+      "evidenced_fields": 5,
+      "risk_codes": [
+        "fee_not_stated",
+        "organizer_absent"
+      ]
+    },
+    "cern-732b3ebcde600732": {
+      "last_verified": "2026-12-18T08:15:42.820369Z",
+      "evidenced_fields": 5,
+      "risk_codes": [
+        "fee_not_stated",
+        "organizer_absent"
+      ]
+    },
+    "cern-cd015f8a1f4c2dd3": {
+      "last_verified": "2026-12-18T08:15:44.819969Z",
+      "evidenced_fields": 5,
+      "risk_codes": [
+        "fee_not_stated",
+        "organizer_absent"
+      ]
+    },
+    "cie-b54ffff576d5d866": {
+      "last_verified": "2026-12-18T07:34:56Z",
+      "evidenced_fields": 7,
+      "risk_codes": [
+        "fee_not_stated"
+      ]
+    },
+    "gsoc-41f4f8ba98405a8f": {
+      "last_verified": "2026-12-18T08:15:57.083574Z",
+      "evidenced_fields": 5,
+      "risk_codes": [
+        "fee_not_stated",
+        "organizer_absent"
+      ]
+    },
     "chinawriter-cc7f8781f8f55493": {
-      "last_verified": "2026-12-18T07:35:34+00:00",
+      "last_verified": "2026-12-18T07:35:34Z",
       "evidenced_fields": 10,
       "risk_codes": []
     },
     "cie-b94d031bb7005574": {
-      "last_verified": "2026-12-18T07:34:55+00:00",
+      "last_verified": "2026-12-18T07:34:55Z",
       "evidenced_fields": 6,
       "risk_codes": [
         "fee_not_stated",
@@ -161,24 +320,81 @@
       ]
     },
     "cie-357d82a4ef642be4": {
-      "last_verified": "2026-12-18T07:35:01+00:00",
+      "last_verified": "2026-12-18T07:35:01Z",
       "evidenced_fields": 9,
       "risk_codes": [
         "fee_not_stated"
       ]
     },
     "chinawriter-cb1b0229c3803367": {
-      "last_verified": "2026-12-18T07:35:32+00:00",
+      "last_verified": "2026-12-18T07:35:32Z",
       "evidenced_fields": 8,
       "risk_codes": [
         "fee_not_stated"
       ]
     },
-    "chinawriter-f7bfbef5fe316a79": {
-      "last_verified": null,
-      "evidenced_fields": 7,
+    "cern-f84184bc14e5e57a": {
+      "last_verified": "2026-12-18T08:15:54.819980Z",
+      "evidenced_fields": 5,
       "risk_codes": [
-        "fee_not_stated"
+        "fee_not_stated",
+        "organizer_absent"
+      ]
+    },
+    "cern-fdef4d81d06c57e4": {
+      "last_verified": "2026-12-18T08:15:52.820291Z",
+      "evidenced_fields": 5,
+      "risk_codes": [
+        "fee_not_stated",
+        "organizer_absent"
+      ]
+    },
+    "drivendata-03191c9d2dde1594": {
+      "last_verified": "2026-12-18T07:35:07Z",
+      "evidenced_fields": 5,
+      "risk_codes": [
+        "fee_not_stated",
+        "organizer_absent"
+      ]
+    },
+    "drivendata-cb6bd5f9bbbe86e1": {
+      "last_verified": "2026-12-18T07:35:08Z",
+      "evidenced_fields": 5,
+      "risk_codes": [
+        "fee_not_stated",
+        "organizer_absent"
+      ]
+    },
+    "drivendata-4e0e7da8b7f28ba8": {
+      "last_verified": "2026-12-18T07:35:10Z",
+      "evidenced_fields": 5,
+      "risk_codes": [
+        "fee_not_stated",
+        "organizer_absent"
+      ]
+    },
+    "drivendata-a781fc2c0793fa48": {
+      "last_verified": "2026-12-18T07:35:09Z",
+      "evidenced_fields": 5,
+      "risk_codes": [
+        "fee_not_stated",
+        "organizer_absent"
+      ]
+    },
+    "drivendata-c3b292fd42dffdf2": {
+      "last_verified": "2026-12-18T07:35:12Z",
+      "evidenced_fields": 5,
+      "risk_codes": [
+        "fee_not_stated",
+        "organizer_absent"
+      ]
+    },
+    "drivendata-e6c9e5e1ce22c27f": {
+      "last_verified": "2026-12-18T07:35:13Z",
+      "evidenced_fields": 5,
+      "risk_codes": [
+        "fee_not_stated",
+        "organizer_absent"
       ]
     },
     "chinawriter-fd015bcbf4ebe6f9": {
@@ -189,56 +405,24 @@
         "fee_not_stated"
       ]
     },
-    "cie-7828eddade8b2a32": {
-      "last_verified": "2026-12-18T07:34:52+00:00",
-      "evidenced_fields": 4,
-      "risk_codes": [
-        "fee_not_stated",
-        "organizer_absent"
-      ]
-    },
     "cie-a0f46df45ee1d5f7": {
-      "last_verified": "2026-12-18T07:35:02+00:00",
-      "evidenced_fields": 5,
+      "last_verified": "2026-12-18T07:35:02Z",
+      "evidenced_fields": 6,
       "risk_codes": [
         "fee_not_stated"
-      ]
-    },
-    "cie-b54ffff576d5d866": {
-      "last_verified": "2026-12-18T07:34:56+00:00",
-      "evidenced_fields": 5,
-      "risk_codes": [
-        "fee_not_stated"
-      ]
-    },
-    "cie-ea378b1e052b1d59": {
-      "last_verified": null,
-      "evidenced_fields": 4,
-      "risk_codes": [
-        "fee_not_stated",
-        "organizer_absent"
-      ]
-    },
-    "cie-f35833a718634b53": {
-      "last_verified": "2026-12-18T07:34:57+00:00",
-      "evidenced_fields": 4,
-      "risk_codes": [
-        "fee_not_stated",
-        "organizer_absent"
       ]
     },
     "drivendata-78ec621c09c24c38": {
       "last_verified": null,
-      "evidenced_fields": 4,
+      "evidenced_fields": 5,
       "risk_codes": [
         "coarse_submission_deadline",
-        "deadline_passed",
         "fee_not_stated",
         "organizer_absent"
       ]
     },
     "mlh-0293406e6bfdaf9a": {
-      "last_verified": "2026-12-18T07:34:30+00:00",
+      "last_verified": "2026-12-18T07:34:30Z",
       "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
@@ -246,7 +430,7 @@
       ]
     },
     "mlh-1d2d34d15b80e11c": {
-      "last_verified": "2026-12-18T07:34:49+00:00",
+      "last_verified": "2026-12-18T07:34:49Z",
       "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
@@ -254,7 +438,7 @@
       ]
     },
     "mlh-2aff81017aebcf19": {
-      "last_verified": "2026-12-18T07:34:45+00:00",
+      "last_verified": "2026-12-18T07:34:45Z",
       "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
@@ -278,7 +462,7 @@
       ]
     },
     "mlh-3b163d09c596f7b3": {
-      "last_verified": "2026-12-18T07:34:37+00:00",
+      "last_verified": "2026-12-18T07:34:37Z",
       "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
@@ -334,7 +518,7 @@
       ]
     },
     "mlh-60577a56d1e04b59": {
-      "last_verified": "2026-12-18T07:34:40+00:00",
+      "last_verified": "2026-12-18T07:34:40Z",
       "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
@@ -350,7 +534,7 @@
       ]
     },
     "mlh-6b34e5a90b6800bd": {
-      "last_verified": "2026-12-18T07:34:47+00:00",
+      "last_verified": "2026-12-18T07:34:47Z",
       "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
@@ -390,7 +574,7 @@
       ]
     },
     "mlh-8c2c68a8a902441c": {
-      "last_verified": "2026-12-18T07:34:39+00:00",
+      "last_verified": "2026-12-18T07:34:39Z",
       "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
@@ -414,7 +598,7 @@
       ]
     },
     "mlh-af36b3eaac857092": {
-      "last_verified": "2026-12-18T07:34:41+00:00",
+      "last_verified": "2026-12-18T07:34:41Z",
       "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
@@ -470,7 +654,7 @@
       ]
     },
     "mlh-de7e1f807b976d66": {
-      "last_verified": "2026-12-18T07:34:44+00:00",
+      "last_verified": "2026-12-18T07:34:44Z",
       "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
@@ -486,7 +670,7 @@
       ]
     },
     "mlh-df4498683615d6da": {
-      "last_verified": "2026-12-18T07:34:43+00:00",
+      "last_verified": "2026-12-18T07:34:43Z",
       "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
@@ -510,7 +694,7 @@
       ]
     },
     "mlh-f8d9640078ce77f6": {
-      "last_verified": "2026-12-18T07:34:48+00:00",
+      "last_verified": "2026-12-18T07:34:48Z",
       "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
@@ -518,7 +702,7 @@
       ]
     },
     "mlh-fda8d5c49dcdad2f": {
-      "last_verified": "2026-12-18T07:34:29+00:00",
+      "last_verified": "2026-12-18T07:34:29Z",
       "evidenced_fields": 7,
       "risk_codes": [
         "fee_not_stated",
@@ -536,6 +720,14 @@
     "mlh-ff8ddd13ac767d93": {
       "last_verified": null,
       "evidenced_fields": 7,
+      "risk_codes": [
+        "fee_not_stated",
+        "organizer_absent"
+      ]
+    },
+    "pku-iie-4bfdcf465463e0b3": {
+      "last_verified": "2026-12-18T07:35:19Z",
+      "evidenced_fields": 6,
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -862,6 +1054,167 @@
         "literature"
       ],
       "co_organizers": [],
+      "copyright_terms": "作品必须本人原创,拒绝AI制作.无著作权异议.未在报刊、图书、网络等媒体发表过.每人限投现代诗1首(章),诗歌40行以内,散文诗500字以内.多投(包括组诗)视为无效稿,不予考虑.作品符合中华文化审美观、社会主义核心价值观,切忌故弄玄虚、虚张声势、假大空.注重点面结合.兼顾适合朗诵.",
+      "created_at": "2026-12-18T07:34:20Z",
+      "date_precision": {
+        "published_at": "datetime",
+        "submission_deadline": "date"
+      },
+      "deadline_note": null,
+      "eligibility": {
+        "individual_allowed": "unknown",
+        "note": null,
+        "regions": [
+          "CN"
+        ],
+        "student_only": "unknown",
+        "team_allowed": "unknown"
+      },
+      "entry_fee": {
+        "amount": null,
+        "currency": null,
+        "note": null,
+        "status": "unknown"
+      },
+      "event_end": null,
+      "event_start": null,
+      "id": "chinawriter-f7bfbef5fe316a79",
+      "organizers": [
+        {
+          "name": "新疆文联",
+          "role": "organizer"
+        },
+        {
+          "name": "新疆昌吉州文联",
+          "role": "organizer"
+        }
+      ],
+      "prize": {
+        "amount": null,
+        "amount_basis": "unknown",
+        "currency": null,
+        "description": "奖金各8000元"
+      },
+      "published_at": "2026-06-11T15:16:00+08:00",
+      "registration_deadline": null,
+      "registration_opens_at": null,
+      "schema_version": 1,
+      "source": {
+        "application_url": null,
+        "canonical_url": "https://www.chinawriter.com.cn/n1/2026/0611/c403988-40738627.html",
+        "content_hash": null,
+        "first_seen_at": null,
+        "health": "unknown",
+        "last_seen_at": null,
+        "last_verified_at": null,
+        "source_id": "chinawriter",
+        "type": "authorized_republisher"
+      },
+      "status": "closed",
+      "submission_deadline": "2026-07-31",
+      "summary": "\"新疆是个好地方\"全国征诗暨诗歌朗诵会于2019年发起,每两年举办一届,2026年继续面向全国开展第五届\"新疆是个好地方\"征诗活动,2027年拟举办第五届\"新疆是个好地方\"诗歌音乐朗诵会,持续唱响\"新",
+      "timezone": "Asia/Shanghai",
+      "title": "第五届“新疆是个好地方”全国征诗启事",
+      "title_norm": "第五届 新疆是个好地方 全国征诗启事",
+      "updated_at": "2026-12-18T07:34:20Z",
+      "verification": {
+        "field_evidence": {
+          "categories": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "第五届“新疆是个好地方”全国征诗启事",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:20Z",
+            "source_url": "https://www.chinawriter.com.cn/n1/2026/0611/c403988-40738627.html",
+            "state": "observed"
+          },
+          "copyright_terms": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "作品必须本人原创,拒绝AI制作.无著作权异议.未在报刊、图书、网络等媒体发表过.每人限投现代诗1首(章),诗歌40行以内,散文诗500字以内.多投(包括组诗)视为无效稿,不予考虑.作品符合中华文化审美观、社会主义核心价值观,切忌故弄玄虚、虚张声势、假大空.注重点面结合.兼顾适合朗诵.",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:20Z",
+            "source_url": "https://www.chinawriter.com.cn/n1/2026/0611/c403988-40738627.html",
+            "state": "needs_review"
+          },
+          "organizers": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "主办单位: 新疆文联、新疆昌吉州文联",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:20Z",
+            "source_url": "https://www.chinawriter.com.cn/n1/2026/0611/c403988-40738627.html",
+            "state": "observed"
+          },
+          "prize": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "奖金各8000元",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:20Z",
+            "source_url": "https://www.chinawriter.com.cn/n1/2026/0611/c403988-40738627.html",
+            "state": "needs_review"
+          },
+          "published_at": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "2026年06月11日15:16",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:20Z",
+            "source_url": "https://www.chinawriter.com.cn/n1/2026/0611/c403988-40738627.html",
+            "state": "observed"
+          },
+          "submission_deadline": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "征诗时间 2026年3月6日至2026年7月31日",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:20Z",
+            "source_url": "https://www.chinawriter.com.cn/n1/2026/0611/c403988-40738627.html",
+            "state": "observed"
+          },
+          "summary": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "\"新疆是个好地方\"全国征诗暨诗歌朗诵会于2019年发起,每两年举办一届,2026年继续面向全国开展第五届\"新疆是个好地方\"征诗活动,2027年拟举办第五届\"新疆是个好地方\"诗歌音乐朗诵会,持续唱响\"新",
+            "method": "feed_field",
+            "observed_at": "2026-12-18T07:34:20Z",
+            "source_url": "https://www.chinawriter.com.cn/n1/2026/0611/c403988-40738627.html",
+            "state": "observed"
+          },
+          "title": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "第五届“新疆是个好地方”全国征诗启事",
+            "method": "selector",
+            "observed_at": "2026-12-18T07:34:20Z",
+            "source_url": "https://www.chinawriter.com.cn/n1/2026/0611/c403988-40738627.html",
+            "state": "observed"
+          }
+        },
+        "review_note": "all checks passed",
+        "reviewed_at": null,
+        "source_grade": "B",
+        "warnings": [
+          {
+            "code": "deadline_passed",
+            "detail": "the effective deadline has already gone by",
+            "field": "submission_deadline"
+          },
+          {
+            "code": "fee_not_stated",
+            "detail": "the source does not say whether entry costs anything; not treated as free",
+            "field": "entry_fee"
+          }
+        ]
+      }
+    },
+    {
+      "alternates": [],
+      "categories": [
+        "literature"
+      ],
+      "co_organizers": [],
       "copyright_terms": "(二)本次征稿不收取任何费用,主办方对获奖作品有使用权(包括但不限于出版、演出、播放、宣传等),不再另付稿酬,作者享有署名权.",
       "created_at": "2026-12-18T07:34:20Z",
       "date_precision": {
@@ -1020,11 +1373,9 @@
       },
       "deadline_note": null,
       "eligibility": {
-        "individual_allowed": "yes",
-        "note": "变迁,亦可抒写包头的山河风物、市井烟火、人文底蕴、时代新风,以个人视角描摹这座城市的温度与风骨. 3.我与内蒙古的同心叙事(铸",
-        "regions": [
-          "CN"
-        ],
+        "individual_allowed": "unknown",
+        "note": "面向全国老、中、青作家与热心读者",
+        "regions": [],
         "student_only": "unknown",
         "team_allowed": "unknown"
       },
@@ -1055,7 +1406,7 @@
         "first_seen_at": "2026-12-18T07:35:41Z",
         "health": "fresh",
         "last_seen_at": "2026-12-18T07:35:41Z",
-        "last_verified_at": null,
+        "last_verified_at": "2026-12-18T07:35:41Z",
         "source_id": "chinawriter",
         "type": "authorized_republisher"
       },
@@ -1089,7 +1440,7 @@
           "eligibility": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "变迁,亦可抒写包头的山河风物、市井烟火、人文底蕴、时代新风,以个人视角描摹这座城市的温度与风骨. 3.我与内蒙古的同心叙事(铸",
+            "excerpt": "面向全国老、中、青作家与热心读者",
             "method": "regex",
             "observed_at": "2026-12-18T07:35:41Z",
             "source_url": "https://www.chinawriter.com.cn/n1/2026/0810/c403988-40776857.html",
@@ -1207,7 +1558,7 @@
         "first_seen_at": "2026-12-18T07:35:59Z",
         "health": "fresh",
         "last_seen_at": "2026-12-18T07:35:59Z",
-        "last_verified_at": null,
+        "last_verified_at": "2026-12-18T07:35:59Z",
         "source_id": "bjp-astro",
         "type": "organizer_official"
       },
@@ -1494,7 +1845,7 @@
         "first_seen_at": "2026-12-18T07:35:43Z",
         "health": "fresh",
         "last_seen_at": "2026-12-18T07:35:43Z",
-        "last_verified_at": null,
+        "last_verified_at": "2026-12-18T07:35:43Z",
         "source_id": "chinawriter",
         "type": "authorized_republisher"
       },
@@ -1607,10 +1958,10 @@
       },
       "deadline_note": null,
       "eligibility": {
-        "individual_allowed": "yes",
-        "note": "性、真实性及相关权利承担责任. 3. 投稿方式.本次征稿接受个人投稿,鼓励基层创作者、一线工作者及文学新人积极参与,也欢迎各级作",
+        "individual_allowed": "unknown",
+        "note": "广大作家、文学爱好者及社会各界朋友",
         "regions": [],
-        "student_only": "no",
+        "student_only": "unknown",
         "team_allowed": "unknown"
       },
       "entry_fee": {
@@ -1640,7 +1991,7 @@
         "first_seen_at": "2026-12-18T07:35:37Z",
         "health": "fresh",
         "last_seen_at": "2026-12-18T07:35:37Z",
-        "last_verified_at": null,
+        "last_verified_at": "2026-12-18T07:35:37Z",
         "source_id": "chinawriter",
         "type": "authorized_republisher"
       },
@@ -1674,7 +2025,7 @@
           "eligibility": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "性、真实性及相关权利承担责任. 3. 投稿方式.本次征稿接受个人投稿,鼓励基层创作者、一线工作者及文学新人积极参与,也欢迎各级作",
+            "excerpt": "广大作家、文学爱好者及社会各界朋友",
             "method": "regex",
             "observed_at": "2026-12-18T07:35:37Z",
             "source_url": "https://www.chinawriter.com.cn/n1/2026/1026/c403988-40821768.html",
@@ -1812,7 +2163,7 @@
         "first_seen_at": "2026-12-18T07:35:35Z",
         "health": "fresh",
         "last_seen_at": "2026-12-18T07:35:35Z",
-        "last_verified_at": null,
+        "last_verified_at": "2026-12-18T07:35:35Z",
         "source_id": "chinawriter",
         "type": "authorized_republisher"
       },
@@ -1973,7 +2324,7 @@
         "first_seen_at": "2026-12-18T07:35:31Z",
         "health": "fresh",
         "last_seen_at": "2026-12-18T07:35:31Z",
-        "last_verified_at": null,
+        "last_verified_at": "2026-12-18T07:35:31Z",
         "source_id": "chinawriter",
         "type": "authorized_republisher"
       },
@@ -2132,7 +2483,7 @@
         "first_seen_at": "2026-12-18T07:35:40Z",
         "health": "fresh",
         "last_seen_at": "2026-12-18T07:35:40Z",
-        "last_verified_at": null,
+        "last_verified_at": "2026-12-18T07:35:40Z",
         "source_id": "chinawriter",
         "type": "authorized_republisher"
       },
@@ -2238,6 +2589,119 @@
     {
       "alternates": [],
       "categories": [
+        "research_academic"
+      ],
+      "co_organizers": [],
+      "copyright_terms": null,
+      "created_at": "2026-12-18T08:16:03.528934Z",
+      "date_precision": {
+        "registration_deadline": "datetime"
+      },
+      "deadline_note": null,
+      "eligibility": {
+        "individual_allowed": "unknown",
+        "note": null,
+        "regions": [],
+        "student_only": "unknown",
+        "team_allowed": "unknown"
+      },
+      "entry_fee": {
+        "amount": null,
+        "currency": null,
+        "note": null,
+        "status": "unknown"
+      },
+      "event_end": null,
+      "event_start": null,
+      "id": "esa-2e910add32beef5a",
+      "organizers": [],
+      "prize": {
+        "amount": null,
+        "amount_basis": "unknown",
+        "currency": null,
+        "description": null
+      },
+      "published_at": null,
+      "registration_deadline": "2026-12-27T23:55:00+01:00",
+      "registration_opens_at": null,
+      "schema_version": 1,
+      "source": {
+        "application_url": null,
+        "canonical_url": "https://education.esa.int/apply-for-the-space-weather-training-course-2027",
+        "content_hash": null,
+        "first_seen_at": "2026-12-18T08:16:03.528934Z",
+        "health": "fresh",
+        "last_seen_at": "2026-12-18T08:16:03.528934Z",
+        "last_verified_at": "2026-12-18T08:16:03.528934Z",
+        "source_id": "esa",
+        "type": "organizer_official"
+      },
+      "status": "open",
+      "submission_deadline": null,
+      "summary": "27 December 2026, 23:55 CET",
+      "timezone": "Europe/Paris",
+      "title": "Space Weather Training Course 2027",
+      "title_norm": "space weather training course 2027",
+      "updated_at": "2026-12-18T08:16:03.528934Z",
+      "verification": {
+        "field_evidence": {
+          "categories": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Space Weather Training Course 2027",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:16:03.528934Z",
+            "source_url": "https://education.esa.int/training_current_opportunities/",
+            "state": "observed"
+          },
+          "registration_deadline": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "27 December 2026, 23:55 CET",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:16:03.528934Z",
+            "source_url": "https://education.esa.int/training_current_opportunities/",
+            "state": "observed"
+          },
+          "summary": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "27 December 2026, 23:55 CET",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:16:03.528934Z",
+            "source_url": "https://education.esa.int/training_current_opportunities/",
+            "state": "needs_review"
+          },
+          "title": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Space Weather Training Course 2027",
+            "method": "selector",
+            "observed_at": "2026-12-18T08:16:03.528934Z",
+            "source_url": "https://education.esa.int/training_current_opportunities/",
+            "state": "observed"
+          }
+        },
+        "review_note": "all checks passed",
+        "reviewed_at": "2026-12-18T08:16:03.528934Z",
+        "source_grade": "B",
+        "warnings": [
+          {
+            "code": "fee_not_stated",
+            "detail": "the source does not say whether entry costs anything; not treated as free",
+            "field": "entry_fee"
+          },
+          {
+            "code": "organizer_absent",
+            "detail": "the notice does not name its organiser in a labelled position",
+            "field": "organizers"
+          }
+        ]
+      }
+    },
+    {
+      "alternates": [],
+      "categories": [
         "literature"
       ],
       "co_organizers": [
@@ -2300,7 +2764,7 @@
         "first_seen_at": "2026-12-18T07:35:38Z",
         "health": "fresh",
         "last_seen_at": "2026-12-18T07:35:38Z",
-        "last_verified_at": null,
+        "last_verified_at": "2026-12-18T07:35:38Z",
         "source_id": "chinawriter",
         "type": "authorized_republisher"
       },
@@ -2445,7 +2909,7 @@
         "first_seen_at": "2026-12-18T07:35:42Z",
         "health": "fresh",
         "last_seen_at": "2026-12-18T07:35:42Z",
-        "last_verified_at": null,
+        "last_verified_at": "2026-12-18T07:35:42Z",
         "source_id": "chinawriter",
         "type": "authorized_republisher"
       },
@@ -2525,6 +2989,2215 @@
         "review_note": "all checks passed",
         "reviewed_at": "2026-12-18T07:35:42Z",
         "source_grade": "C",
+        "warnings": [
+          {
+            "code": "fee_not_stated",
+            "detail": "the source does not say whether entry costs anything; not treated as free",
+            "field": "entry_fee"
+          },
+          {
+            "code": "organizer_absent",
+            "detail": "the notice does not name its organiser in a labelled position",
+            "field": "organizers"
+          }
+        ]
+      }
+    },
+    {
+      "alternates": [],
+      "categories": [
+        "other"
+      ],
+      "co_organizers": [],
+      "copyright_terms": null,
+      "created_at": "2026-12-18T07:34:52Z",
+      "date_precision": {
+        "published_at": "date",
+        "registration_deadline": "date"
+      },
+      "deadline_note": null,
+      "eligibility": {
+        "individual_allowed": "unknown",
+        "note": "原则上会龄满2年,具有副高级及以上职称(或在电子信息科技领域从业8年以上并有显著成绩),对学会事业发展有一定贡献的个人会员,经评定,可晋级高级会员",
+        "regions": [],
+        "student_only": "unknown",
+        "team_allowed": "unknown"
+      },
+      "entry_fee": {
+        "amount": null,
+        "currency": null,
+        "note": null,
+        "status": "unknown"
+      },
+      "event_end": null,
+      "event_start": null,
+      "id": "cie-7828eddade8b2a32",
+      "organizers": [],
+      "prize": {
+        "amount": null,
+        "amount_basis": "unknown",
+        "currency": null,
+        "description": null
+      },
+      "published_at": "2026-12-14",
+      "registration_deadline": "2026-12-31",
+      "registration_opens_at": null,
+      "schema_version": 1,
+      "source": {
+        "application_url": "https://member.cie.org.cn/",
+        "canonical_url": "https://www.cie.org.cn/list_43/17108.html",
+        "content_hash": null,
+        "first_seen_at": "2026-12-18T07:34:52Z",
+        "health": "fresh",
+        "last_seen_at": "2026-12-18T07:34:52Z",
+        "last_verified_at": "2026-12-18T07:34:52Z",
+        "source_id": "cie",
+        "type": "organizer_official"
+      },
+      "status": "open",
+      "submission_deadline": null,
+      "summary": "中国电子学会高级会员,是为彰显在电子信息领域取得显著成绩,并对中国电子学会事业发展作出一定贡献的会员而设置的会员等级.根据有关工作安排,现将2026年度第四季度高级会员评定工作事项通知如下.一、评定时间符合条件的本学会普通会员常年可申请晋级高级会员,每季度评定一次.2026年第四季度评定,受理截止时间为12月",
+      "timezone": "Asia/Shanghai",
+      "title": "中国电子学会关于2026年第四季度高级会员评定的通知",
+      "title_norm": "中国电子学会关于2026年第四季度高级会员评定的通知",
+      "updated_at": "2026-12-18T07:34:52Z",
+      "verification": {
+        "field_evidence": {
+          "categories": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": null,
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:52Z",
+            "source_url": "https://www.cie.org.cn/list_43/17108.html",
+            "state": "needs_review"
+          },
+          "eligibility": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "原则上会龄满2年,具有副高级及以上职称(或在电子信息科技领域从业8年以上并有显著成绩),对学会事业发展有一定贡献的个人会员,经评定,可晋级高级会员",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:52Z",
+            "source_url": "https://www.cie.org.cn/list_43/17108.html",
+            "state": "observed"
+          },
+          "published_at": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "2026-12-14",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:52Z",
+            "source_url": "https://www.cie.org.cn/list_43/17108.html",
+            "state": "observed"
+          },
+          "registration_deadline": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "四季度评定,受理截止时间为12月31日",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:52Z",
+            "source_url": "https://www.cie.org.cn/list_43/17108.html",
+            "state": "observed"
+          },
+          "summary": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "中国电子学会高级会员,是为彰显在电子信息领域取得显著成绩,并对中国电子学会事业发展作出一定贡献的会员而设置的会员等级.根据有关工作安排,现将2026年度第四季度高级会员评定工作事项通知如下.一、评定时间符合条件的本学会普通会员常年可申请晋级高级会员,每季度评定一次.2026年第四季度评定,受理截止时间为12月",
+            "method": "feed_field",
+            "observed_at": "2026-12-18T07:34:52Z",
+            "source_url": "https://www.cie.org.cn/list_43/17108.html",
+            "state": "observed"
+          },
+          "title": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "中国电子学会关于2026年第四季度高级会员评定的通知",
+            "method": "selector",
+            "observed_at": "2026-12-18T07:34:52Z",
+            "source_url": "https://www.cie.org.cn/list_43/17108.html",
+            "state": "observed"
+          }
+        },
+        "review_note": "all checks passed",
+        "reviewed_at": "2026-12-18T07:34:52Z",
+        "source_grade": "B",
+        "warnings": [
+          {
+            "code": "fee_not_stated",
+            "detail": "the source does not say whether entry costs anything; not treated as free",
+            "field": "entry_fee"
+          },
+          {
+            "code": "organizer_absent",
+            "detail": "the notice does not name its organiser in a labelled position",
+            "field": "organizers"
+          }
+        ]
+      }
+    },
+    {
+      "alternates": [],
+      "categories": [
+        "research_academic"
+      ],
+      "co_organizers": [],
+      "copyright_terms": null,
+      "created_at": "2026-12-18T08:16:01.483684Z",
+      "date_precision": {
+        "registration_deadline": "datetime",
+        "registration_opens_at": "date"
+      },
+      "deadline_note": null,
+      "eligibility": {
+        "individual_allowed": "unknown",
+        "note": null,
+        "regions": [],
+        "student_only": "unknown",
+        "team_allowed": "unknown"
+      },
+      "entry_fee": {
+        "amount": null,
+        "currency": null,
+        "note": null,
+        "status": "unknown"
+      },
+      "event_end": null,
+      "event_start": null,
+      "id": "doe-8123d48396431274",
+      "organizers": [],
+      "prize": {
+        "amount": null,
+        "amount_basis": "unknown",
+        "currency": null,
+        "description": null
+      },
+      "published_at": null,
+      "registration_deadline": "2027-01-06T17:00:00-05:00",
+      "registration_opens_at": "2026-10-14",
+      "schema_version": 1,
+      "source": {
+        "application_url": null,
+        "canonical_url": "https://science.osti.gov/wdts/cci/Key-Dates",
+        "content_hash": null,
+        "first_seen_at": "2026-12-18T08:16:01.483684Z",
+        "health": "fresh",
+        "last_seen_at": "2026-12-18T08:16:01.483684Z",
+        "last_verified_at": "2026-12-18T08:16:01.483684Z",
+        "source_id": "doe",
+        "type": "organizer_official"
+      },
+      "status": "open",
+      "submission_deadline": null,
+      "summary": "January 6, 2027 5:00 PM ET",
+      "timezone": "America/New_York",
+      "title": "DOE CCI Internship — Summer 2027",
+      "title_norm": "doe cci internship summer 2027",
+      "updated_at": "2026-12-18T08:16:01.483684Z",
+      "verification": {
+        "field_evidence": {
+          "categories": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "DOE CCI Internship — Summer 2027",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:16:01.483684Z",
+            "source_url": "https://science.osti.gov/wdts/cci/Key-Dates",
+            "state": "observed"
+          },
+          "registration_deadline": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "January 6, 2027 5:00 PM ET",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:16:01.483684Z",
+            "source_url": "https://science.osti.gov/wdts/cci/Key-Dates",
+            "state": "observed"
+          },
+          "registration_opens_at": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "October 14, 2026",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:16:01.483684Z",
+            "source_url": "https://science.osti.gov/wdts/cci/Key-Dates",
+            "state": "observed"
+          },
+          "summary": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "January 6, 2027 5:00 PM ET",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:16:01.483684Z",
+            "source_url": "https://science.osti.gov/wdts/cci/Key-Dates",
+            "state": "needs_review"
+          },
+          "title": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "DOE CCI Internship — Summer 2027",
+            "method": "selector",
+            "observed_at": "2026-12-18T08:16:01.483684Z",
+            "source_url": "https://science.osti.gov/wdts/cci/Key-Dates",
+            "state": "observed"
+          }
+        },
+        "review_note": "all checks passed",
+        "reviewed_at": "2026-12-18T08:16:01.483684Z",
+        "source_grade": "B",
+        "warnings": [
+          {
+            "code": "fee_not_stated",
+            "detail": "the source does not say whether entry costs anything; not treated as free",
+            "field": "entry_fee"
+          },
+          {
+            "code": "organizer_absent",
+            "detail": "the notice does not name its organiser in a labelled position",
+            "field": "organizers"
+          }
+        ]
+      }
+    },
+    {
+      "alternates": [],
+      "categories": [
+        "research_academic"
+      ],
+      "co_organizers": [],
+      "copyright_terms": null,
+      "created_at": "2026-12-18T08:15:59.546586Z",
+      "date_precision": {
+        "registration_deadline": "datetime",
+        "registration_opens_at": "date"
+      },
+      "deadline_note": null,
+      "eligibility": {
+        "individual_allowed": "unknown",
+        "note": null,
+        "regions": [],
+        "student_only": "unknown",
+        "team_allowed": "unknown"
+      },
+      "entry_fee": {
+        "amount": null,
+        "currency": null,
+        "note": null,
+        "status": "unknown"
+      },
+      "event_end": null,
+      "event_start": null,
+      "id": "doe-87074c05f6c2410b",
+      "organizers": [],
+      "prize": {
+        "amount": null,
+        "amount_basis": "unknown",
+        "currency": null,
+        "description": null
+      },
+      "published_at": null,
+      "registration_deadline": "2027-01-06T17:00:00-05:00",
+      "registration_opens_at": "2026-10-14",
+      "schema_version": 1,
+      "source": {
+        "application_url": null,
+        "canonical_url": "https://science.osti.gov/wdts/suli/Key-Dates",
+        "content_hash": null,
+        "first_seen_at": "2026-12-18T08:15:59.546586Z",
+        "health": "fresh",
+        "last_seen_at": "2026-12-18T08:15:59.546586Z",
+        "last_verified_at": "2026-12-18T08:15:59.546586Z",
+        "source_id": "doe",
+        "type": "organizer_official"
+      },
+      "status": "open",
+      "submission_deadline": null,
+      "summary": "January 6, 2027 5:00 PM ET",
+      "timezone": "America/New_York",
+      "title": "DOE SULI Internship — Summer 2027",
+      "title_norm": "doe suli internship summer 2027",
+      "updated_at": "2026-12-18T08:15:59.546586Z",
+      "verification": {
+        "field_evidence": {
+          "categories": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "DOE SULI Internship — Summer 2027",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:15:59.546586Z",
+            "source_url": "https://science.osti.gov/wdts/suli/Key-Dates",
+            "state": "observed"
+          },
+          "registration_deadline": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "January 6, 2027 5:00 PM ET",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:15:59.546586Z",
+            "source_url": "https://science.osti.gov/wdts/suli/Key-Dates",
+            "state": "observed"
+          },
+          "registration_opens_at": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "October 14, 2026",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:15:59.546586Z",
+            "source_url": "https://science.osti.gov/wdts/suli/Key-Dates",
+            "state": "observed"
+          },
+          "summary": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "January 6, 2027 5:00 PM ET",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:15:59.546586Z",
+            "source_url": "https://science.osti.gov/wdts/suli/Key-Dates",
+            "state": "needs_review"
+          },
+          "title": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "DOE SULI Internship — Summer 2027",
+            "method": "selector",
+            "observed_at": "2026-12-18T08:15:59.546586Z",
+            "source_url": "https://science.osti.gov/wdts/suli/Key-Dates",
+            "state": "observed"
+          }
+        },
+        "review_note": "all checks passed",
+        "reviewed_at": "2026-12-18T08:15:59.546586Z",
+        "source_grade": "B",
+        "warnings": [
+          {
+            "code": "fee_not_stated",
+            "detail": "the source does not say whether entry costs anything; not treated as free",
+            "field": "entry_fee"
+          },
+          {
+            "code": "organizer_absent",
+            "detail": "the notice does not name its organiser in a labelled position",
+            "field": "organizers"
+          }
+        ]
+      }
+    },
+    {
+      "alternates": [],
+      "categories": [
+        "other"
+      ],
+      "co_organizers": [],
+      "copyright_terms": null,
+      "created_at": "2026-12-18T07:34:57Z",
+      "date_precision": {
+        "published_at": "date",
+        "submission_deadline": "datetime"
+      },
+      "deadline_note": null,
+      "eligibility": {
+        "individual_allowed": "unknown",
+        "note": "具有3年以上高级会员会龄的电子学会会员(即2023年12月31日前成为高级会员),无学术失信、违纪违法记录,同时符合下列条件之一:\n1. 在电子信息及相关领域取得创造性或创新性研究成果,代表性成果为推动行业发展作出重要贡献;\n2. 为电子信息及相关领域技术创新与产业实践中作出重要贡献。如在技术岗位主导取得系统性或创新性贡献;在领导岗位为推动行业或单位发展起到不可替代作用等。\n注:中国科学院和中国工程院院士不受会龄和会员级别限制",
+        "regions": [],
+        "student_only": "unknown",
+        "team_allowed": "unknown"
+      },
+      "entry_fee": {
+        "amount": null,
+        "currency": null,
+        "note": null,
+        "status": "unknown"
+      },
+      "event_end": null,
+      "event_start": null,
+      "id": "cie-f35833a718634b53",
+      "organizers": [],
+      "prize": {
+        "amount": null,
+        "amount_basis": "unknown",
+        "currency": null,
+        "description": null
+      },
+      "published_at": "2026-12-10",
+      "registration_deadline": null,
+      "registration_opens_at": null,
+      "schema_version": 1,
+      "source": {
+        "application_url": "https://member.cie.org.cn/",
+        "canonical_url": "https://www.cie.org.cn/list_43/17107.html",
+        "content_hash": null,
+        "first_seen_at": "2026-12-18T07:34:57Z",
+        "health": "fresh",
+        "last_seen_at": "2026-12-18T07:34:57Z",
+        "last_verified_at": "2026-12-18T07:34:57Z",
+        "source_id": "cie",
+        "type": "organizer_official"
+      },
+      "status": "open",
+      "submission_deadline": "2027-01-20T17:00:00+08:00",
+      "summary": "中国电子学会会士,各分支机构、单位会员:中国电子学会会士(Fellow of the Chinese Institute of Electronics),是会员在中国电子学会的最高学术称号,每年遴选一次.根据《中国电子学会会员条例》,现启动2026年度中国电子学会会士候选人提名工作.具体事项通知如下.一、会士候选人基本条件具有3年以上高级会员会龄的电",
+      "timezone": "Asia/Shanghai",
+      "title": "中国电子学会关于提名2026年度会士候选人的通知",
+      "title_norm": "中国电子学会关于提名2026年度会士候选人的通知",
+      "updated_at": "2026-12-18T07:34:57Z",
+      "verification": {
+        "field_evidence": {
+          "categories": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": null,
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:57Z",
+            "source_url": "https://www.cie.org.cn/list_43/17107.html",
+            "state": "needs_review"
+          },
+          "eligibility": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "具有3年以上高级会员会龄的电子学会会员(即2023年12月31日前成为高级会员),无学术失信、违纪违法记录,同时符合下列条件之一: 1. 在电子信息及相关领域取得创造性或创新性研究成果,代表性成果为推动行业发展作出重要贡献; 2. 为电子信息及相关领域技术创新与产业实践中作出重要贡献。如在技术岗位主导取得系统性或创新性贡献;在领导岗位为推动行业或单位发展起到不可替代作用等。 注:中国科学院和中国工程院院士不受会龄和会员级别限制",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:57Z",
+            "source_url": "https://www.cie.org.cn/list_43/17107.html",
+            "state": "observed"
+          },
+          "published_at": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "2026-12-10",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:57Z",
+            "source_url": "https://www.cie.org.cn/list_43/17107.html",
+            "state": "observed"
+          },
+          "submission_deadline": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "于2027年1月20日17:00前,将签字、盖章的提名表",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:57Z",
+            "source_url": "https://www.cie.org.cn/list_43/17107.html",
+            "state": "observed"
+          },
+          "summary": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "中国电子学会会士,各分支机构、单位会员:中国电子学会会士(Fellow of the Chinese Institute of Electronics),是会员在中国电子学会的最高学术称号,每年遴选一次.根据《中国电子学会会员条例》,现启动2026年度中国电子学会会士候选人提名工作.具体事项通知如下.一、会士候选人基本条件具有3年以上高级会员会龄的电",
+            "method": "feed_field",
+            "observed_at": "2026-12-18T07:34:57Z",
+            "source_url": "https://www.cie.org.cn/list_43/17107.html",
+            "state": "observed"
+          },
+          "title": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "中国电子学会关于提名2026年度会士候选人的通知",
+            "method": "selector",
+            "observed_at": "2026-12-18T07:34:57Z",
+            "source_url": "https://www.cie.org.cn/list_43/17107.html",
+            "state": "observed"
+          }
+        },
+        "review_note": "all checks passed",
+        "reviewed_at": "2026-12-18T07:34:57Z",
+        "source_grade": "B",
+        "warnings": [
+          {
+            "code": "fee_not_stated",
+            "detail": "the source does not say whether entry costs anything; not treated as free",
+            "field": "entry_fee"
+          },
+          {
+            "code": "organizer_absent",
+            "detail": "the notice does not name its organiser in a labelled position",
+            "field": "organizers"
+          }
+        ]
+      }
+    },
+    {
+      "alternates": [],
+      "categories": [
+        "research_academic"
+      ],
+      "co_organizers": [],
+      "copyright_terms": null,
+      "created_at": "2026-12-18T08:15:48.820099Z",
+      "date_precision": {
+        "registration_deadline": "datetime"
+      },
+      "deadline_note": null,
+      "eligibility": {
+        "individual_allowed": "unknown",
+        "note": null,
+        "regions": [],
+        "student_only": "unknown",
+        "team_allowed": "unknown"
+      },
+      "entry_fee": {
+        "amount": null,
+        "currency": null,
+        "note": null,
+        "status": "unknown"
+      },
+      "event_end": null,
+      "event_start": null,
+      "id": "cern-16dd63d83502f19f",
+      "organizers": [],
+      "prize": {
+        "amount": null,
+        "amount_basis": "unknown",
+        "currency": null,
+        "description": null
+      },
+      "published_at": null,
+      "registration_deadline": "2027-01-21T23:59:00+01:00",
+      "registration_opens_at": null,
+      "schema_version": 1,
+      "source": {
+        "application_url": null,
+        "canonical_url": "https://careers.cern/jobs/cern-openlab-summer-student-programme-2027",
+        "content_hash": null,
+        "first_seen_at": "2026-12-18T08:15:48.820099Z",
+        "health": "fresh",
+        "last_seen_at": "2026-12-18T08:15:48.820099Z",
+        "last_verified_at": "2026-12-18T08:15:48.820099Z",
+        "source_id": "cern",
+        "type": "organizer_official"
+      },
+      "status": "open",
+      "submission_deadline": null,
+      "summary": "Before 21/01/2027 at 23:59 (Geneva Time)",
+      "timezone": "Europe/Zurich",
+      "title": "CERN OPENLAB Summer Student Programme 2027",
+      "title_norm": "cern openlab summer student programme 2027",
+      "updated_at": "2026-12-18T08:15:48.820099Z",
+      "verification": {
+        "field_evidence": {
+          "categories": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "CERN OPENLAB Summer Student Programme 2027",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:15:48.820099Z",
+            "source_url": "https://careers.cern/jobs/cern-openlab-summer-student-programme-2027/",
+            "state": "observed"
+          },
+          "registration_deadline": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Before 21/01/2027 at 23:59 (Geneva Time)",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:15:48.820099Z",
+            "source_url": "https://careers.cern/jobs/cern-openlab-summer-student-programme-2027/",
+            "state": "observed"
+          },
+          "summary": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Before 21/01/2027 at 23:59 (Geneva Time)",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:15:48.820099Z",
+            "source_url": "https://careers.cern/jobs/cern-openlab-summer-student-programme-2027/",
+            "state": "observed"
+          },
+          "title": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "CERN OPENLAB Summer Student Programme 2027",
+            "method": "selector",
+            "observed_at": "2026-12-18T08:15:48.820099Z",
+            "source_url": "https://careers.cern/jobs/cern-openlab-summer-student-programme-2027/",
+            "state": "observed"
+          }
+        },
+        "review_note": "all checks passed",
+        "reviewed_at": "2026-12-18T08:15:48.820099Z",
+        "source_grade": "B",
+        "warnings": [
+          {
+            "code": "fee_not_stated",
+            "detail": "the source does not say whether entry costs anything; not treated as free",
+            "field": "entry_fee"
+          },
+          {
+            "code": "organizer_absent",
+            "detail": "the notice does not name its organiser in a labelled position",
+            "field": "organizers"
+          }
+        ]
+      }
+    },
+    {
+      "alternates": [],
+      "categories": [
+        "research_academic"
+      ],
+      "co_organizers": [],
+      "copyright_terms": null,
+      "created_at": "2026-12-18T08:15:50.819497Z",
+      "date_precision": {
+        "registration_deadline": "datetime"
+      },
+      "deadline_note": null,
+      "eligibility": {
+        "individual_allowed": "unknown",
+        "note": null,
+        "regions": [],
+        "student_only": "unknown",
+        "team_allowed": "unknown"
+      },
+      "entry_fee": {
+        "amount": null,
+        "currency": null,
+        "note": null,
+        "status": "unknown"
+      },
+      "event_end": null,
+      "event_start": null,
+      "id": "cern-30daccdf20b26f2e",
+      "organizers": [],
+      "prize": {
+        "amount": null,
+        "amount_basis": "unknown",
+        "currency": null,
+        "description": null
+      },
+      "published_at": null,
+      "registration_deadline": "2027-01-21T23:59:00+01:00",
+      "registration_opens_at": null,
+      "schema_version": 1,
+      "source": {
+        "application_url": null,
+        "canonical_url": "https://careers.cern/jobs/cern-summer-student-programme-2026-member-and-non-member-state",
+        "content_hash": null,
+        "first_seen_at": "2026-12-18T08:15:50.819497Z",
+        "health": "fresh",
+        "last_seen_at": "2026-12-18T08:15:50.819497Z",
+        "last_verified_at": "2026-12-18T08:15:50.819497Z",
+        "source_id": "cern",
+        "type": "organizer_official"
+      },
+      "status": "open",
+      "submission_deadline": null,
+      "summary": "Before 21/01/2027 at 23:59 (Geneva Time)",
+      "timezone": "Europe/Zurich",
+      "title": "CERN Summer Student Programme 2027 (Member and Non-Member State)",
+      "title_norm": "cern summer student programme 2027 (member and non member state)",
+      "updated_at": "2026-12-18T08:15:50.819497Z",
+      "verification": {
+        "field_evidence": {
+          "categories": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "CERN Summer Student Programme 2027 (Member and Non-Member State)",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:15:50.819497Z",
+            "source_url": "https://careers.cern/jobs/cern-summer-student-programme-2026-member-and-non-member-state/",
+            "state": "observed"
+          },
+          "registration_deadline": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Before 21/01/2027 at 23:59 (Geneva Time)",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:15:50.819497Z",
+            "source_url": "https://careers.cern/jobs/cern-summer-student-programme-2026-member-and-non-member-state/",
+            "state": "observed"
+          },
+          "summary": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Before 21/01/2027 at 23:59 (Geneva Time)",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:15:50.819497Z",
+            "source_url": "https://careers.cern/jobs/cern-summer-student-programme-2026-member-and-non-member-state/",
+            "state": "observed"
+          },
+          "title": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "CERN Summer Student Programme 2027 (Member and Non-Member State)",
+            "method": "selector",
+            "observed_at": "2026-12-18T08:15:50.819497Z",
+            "source_url": "https://careers.cern/jobs/cern-summer-student-programme-2026-member-and-non-member-state/",
+            "state": "observed"
+          }
+        },
+        "review_note": "all checks passed",
+        "reviewed_at": "2026-12-18T08:15:50.819497Z",
+        "source_grade": "B",
+        "warnings": [
+          {
+            "code": "fee_not_stated",
+            "detail": "the source does not say whether entry costs anything; not treated as free",
+            "field": "entry_fee"
+          },
+          {
+            "code": "organizer_absent",
+            "detail": "the notice does not name its organiser in a labelled position",
+            "field": "organizers"
+          }
+        ]
+      }
+    },
+    {
+      "alternates": [],
+      "categories": [
+        "research_academic"
+      ],
+      "co_organizers": [],
+      "copyright_terms": null,
+      "created_at": "2026-12-18T08:16:03.528934Z",
+      "date_precision": {
+        "registration_deadline": "datetime"
+      },
+      "deadline_note": null,
+      "eligibility": {
+        "individual_allowed": "unknown",
+        "note": null,
+        "regions": [],
+        "student_only": "unknown",
+        "team_allowed": "unknown"
+      },
+      "entry_fee": {
+        "amount": null,
+        "currency": null,
+        "note": null,
+        "status": "unknown"
+      },
+      "event_end": null,
+      "event_start": null,
+      "id": "esa-148121b4c44a5c48",
+      "organizers": [],
+      "prize": {
+        "amount": null,
+        "amount_basis": "unknown",
+        "currency": null,
+        "description": null
+      },
+      "published_at": null,
+      "registration_deadline": "2027-01-24T23:55:00+01:00",
+      "registration_opens_at": null,
+      "schema_version": 1,
+      "source": {
+        "application_url": null,
+        "canonical_url": "https://education.esa.int/apply-for-the-first-edition-of-the-climate-action-training-course",
+        "content_hash": null,
+        "first_seen_at": "2026-12-18T08:16:03.528934Z",
+        "health": "fresh",
+        "last_seen_at": "2026-12-18T08:16:03.528934Z",
+        "last_verified_at": "2026-12-18T08:16:03.528934Z",
+        "source_id": "esa",
+        "type": "organizer_official"
+      },
+      "status": "open",
+      "submission_deadline": null,
+      "summary": "24 January 2027, 23:55 CET",
+      "timezone": "Europe/Paris",
+      "title": "Climate Action Training Course 2027",
+      "title_norm": "climate action training course 2027",
+      "updated_at": "2026-12-18T08:16:03.528934Z",
+      "verification": {
+        "field_evidence": {
+          "categories": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Climate Action Training Course 2027",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:16:03.528934Z",
+            "source_url": "https://education.esa.int/training_current_opportunities/",
+            "state": "observed"
+          },
+          "registration_deadline": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "24 January 2027, 23:55 CET",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:16:03.528934Z",
+            "source_url": "https://education.esa.int/training_current_opportunities/",
+            "state": "observed"
+          },
+          "summary": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "24 January 2027, 23:55 CET",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:16:03.528934Z",
+            "source_url": "https://education.esa.int/training_current_opportunities/",
+            "state": "needs_review"
+          },
+          "title": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Climate Action Training Course 2027",
+            "method": "selector",
+            "observed_at": "2026-12-18T08:16:03.528934Z",
+            "source_url": "https://education.esa.int/training_current_opportunities/",
+            "state": "observed"
+          }
+        },
+        "review_note": "all checks passed",
+        "reviewed_at": "2026-12-18T08:16:03.528934Z",
+        "source_grade": "B",
+        "warnings": [
+          {
+            "code": "fee_not_stated",
+            "detail": "the source does not say whether entry costs anything; not treated as free",
+            "field": "entry_fee"
+          },
+          {
+            "code": "organizer_absent",
+            "detail": "the notice does not name its organiser in a labelled position",
+            "field": "organizers"
+          }
+        ]
+      }
+    },
+    {
+      "alternates": [],
+      "categories": [
+        "scholarship_grant"
+      ],
+      "co_organizers": [],
+      "copyright_terms": null,
+      "created_at": "2026-12-18T08:20:05.992153Z",
+      "date_precision": {
+        "registration_deadline": "date"
+      },
+      "deadline_note": null,
+      "eligibility": {
+        "individual_allowed": "unknown",
+        "note": null,
+        "regions": [],
+        "student_only": "unknown",
+        "team_allowed": "unknown"
+      },
+      "entry_fee": {
+        "amount": null,
+        "currency": null,
+        "note": null,
+        "status": "unknown"
+      },
+      "event_end": null,
+      "event_start": null,
+      "id": "amgen-4a8cb4ba67e9d1a0",
+      "organizers": [],
+      "prize": {
+        "amount": null,
+        "amount_basis": "unknown",
+        "currency": null,
+        "description": null
+      },
+      "published_at": null,
+      "registration_deadline": "2027-02-01",
+      "registration_opens_at": null,
+      "schema_version": 1,
+      "source": {
+        "application_url": null,
+        "canonical_url": "https://amgenscholars.com/university/international-institution-of-information-technology-hyderabad",
+        "content_hash": null,
+        "first_seen_at": "2026-12-18T08:20:05.992153Z",
+        "health": "fresh",
+        "last_seen_at": "2026-12-18T08:20:05.992153Z",
+        "last_verified_at": "2026-12-18T08:20:05.992153Z",
+        "source_id": "amgen",
+        "type": "organizer_official"
+      },
+      "status": "open",
+      "submission_deadline": null,
+      "summary": "APPLICATION DEADLINE: 1 February 2027",
+      "timezone": "Asia/Tokyo",
+      "title": "Amgen Scholars 2027 — International Institution of Information Technology, Hyderabad (India)",
+      "title_norm": "amgen scholars 2027 international institution of information technology hyderabad (india)",
+      "updated_at": "2026-12-18T08:20:05.992153Z",
+      "verification": {
+        "field_evidence": {
+          "categories": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Amgen Scholars 2027 — International Institution of Information Technology, Hyderabad (India)",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:20:05.992153Z",
+            "source_url": "https://amgenscholars.com/university/international-institution-of-information-technology-hyderabad/",
+            "state": "observed"
+          },
+          "registration_deadline": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "APPLICATION DEADLINE: 1 February 2027",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:20:05.992153Z",
+            "source_url": "https://amgenscholars.com/university/international-institution-of-information-technology-hyderabad/",
+            "state": "observed"
+          },
+          "summary": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "APPLICATION DEADLINE: 1 February 2027",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:20:05.992153Z",
+            "source_url": "https://amgenscholars.com/university/international-institution-of-information-technology-hyderabad/",
+            "state": "needs_review"
+          },
+          "title": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Amgen Scholars 2027 — International Institution of Information Technology, Hyderabad (India)",
+            "method": "selector",
+            "observed_at": "2026-12-18T08:20:05.992153Z",
+            "source_url": "https://amgenscholars.com/university/international-institution-of-information-technology-hyderabad/",
+            "state": "observed"
+          }
+        },
+        "review_note": "all checks passed",
+        "reviewed_at": "2026-12-18T08:20:05.992153Z",
+        "source_grade": "B",
+        "warnings": [
+          {
+            "code": "fee_not_stated",
+            "detail": "the source does not say whether entry costs anything; not treated as free",
+            "field": "entry_fee"
+          },
+          {
+            "code": "organizer_absent",
+            "detail": "the notice does not name its organiser in a labelled position",
+            "field": "organizers"
+          }
+        ]
+      }
+    },
+    {
+      "alternates": [],
+      "categories": [
+        "scholarship_grant"
+      ],
+      "co_organizers": [],
+      "copyright_terms": null,
+      "created_at": "2026-12-18T08:20:04.088095Z",
+      "date_precision": {
+        "registration_deadline": "date"
+      },
+      "deadline_note": null,
+      "eligibility": {
+        "individual_allowed": "unknown",
+        "note": null,
+        "regions": [],
+        "student_only": "unknown",
+        "team_allowed": "unknown"
+      },
+      "entry_fee": {
+        "amount": null,
+        "currency": null,
+        "note": null,
+        "status": "unknown"
+      },
+      "event_end": null,
+      "event_start": null,
+      "id": "amgen-6588440a3498f4ba",
+      "organizers": [],
+      "prize": {
+        "amount": null,
+        "amount_basis": "unknown",
+        "currency": null,
+        "description": null
+      },
+      "published_at": null,
+      "registration_deadline": "2027-02-01",
+      "registration_opens_at": null,
+      "schema_version": 1,
+      "source": {
+        "application_url": null,
+        "canonical_url": "https://amgenscholars.com/university/kyoto-university",
+        "content_hash": null,
+        "first_seen_at": "2026-12-18T08:20:04.088095Z",
+        "health": "fresh",
+        "last_seen_at": "2026-12-18T08:20:04.088095Z",
+        "last_verified_at": "2026-12-18T08:20:04.088095Z",
+        "source_id": "amgen",
+        "type": "organizer_official"
+      },
+      "status": "open",
+      "submission_deadline": null,
+      "summary": "APPLICATION DEADLINE: 1 February 2027",
+      "timezone": "Asia/Tokyo",
+      "title": "Amgen Scholars 2027 — Kyoto University (Japan)",
+      "title_norm": "amgen scholars 2027 kyoto university (japan)",
+      "updated_at": "2026-12-18T08:20:04.088095Z",
+      "verification": {
+        "field_evidence": {
+          "categories": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Amgen Scholars 2027 — Kyoto University (Japan)",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:20:04.088095Z",
+            "source_url": "https://amgenscholars.com/university/kyoto-university/",
+            "state": "observed"
+          },
+          "registration_deadline": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "APPLICATION DEADLINE: 1 February 2027",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:20:04.088095Z",
+            "source_url": "https://amgenscholars.com/university/kyoto-university/",
+            "state": "observed"
+          },
+          "summary": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "APPLICATION DEADLINE: 1 February 2027",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:20:04.088095Z",
+            "source_url": "https://amgenscholars.com/university/kyoto-university/",
+            "state": "needs_review"
+          },
+          "title": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Amgen Scholars 2027 — Kyoto University (Japan)",
+            "method": "selector",
+            "observed_at": "2026-12-18T08:20:04.088095Z",
+            "source_url": "https://amgenscholars.com/university/kyoto-university/",
+            "state": "observed"
+          }
+        },
+        "review_note": "all checks passed",
+        "reviewed_at": "2026-12-18T08:20:04.088095Z",
+        "source_grade": "B",
+        "warnings": [
+          {
+            "code": "fee_not_stated",
+            "detail": "the source does not say whether entry costs anything; not treated as free",
+            "field": "entry_fee"
+          },
+          {
+            "code": "organizer_absent",
+            "detail": "the notice does not name its organiser in a labelled position",
+            "field": "organizers"
+          }
+        ]
+      }
+    },
+    {
+      "alternates": [],
+      "categories": [
+        "scholarship_grant"
+      ],
+      "co_organizers": [],
+      "copyright_terms": null,
+      "created_at": "2026-12-18T08:20:02.430876Z",
+      "date_precision": {
+        "registration_deadline": "date"
+      },
+      "deadline_note": null,
+      "eligibility": {
+        "individual_allowed": "unknown",
+        "note": null,
+        "regions": [],
+        "student_only": "unknown",
+        "team_allowed": "unknown"
+      },
+      "entry_fee": {
+        "amount": null,
+        "currency": null,
+        "note": null,
+        "status": "unknown"
+      },
+      "event_end": null,
+      "event_start": null,
+      "id": "amgen-bf2e2650d31a4579",
+      "organizers": [],
+      "prize": {
+        "amount": null,
+        "amount_basis": "unknown",
+        "currency": null,
+        "description": null
+      },
+      "published_at": null,
+      "registration_deadline": "2027-02-01",
+      "registration_opens_at": null,
+      "schema_version": 1,
+      "source": {
+        "application_url": null,
+        "canonical_url": "https://amgenscholars.com/university/the-university-of-tokyo",
+        "content_hash": null,
+        "first_seen_at": "2026-12-18T08:20:02.430876Z",
+        "health": "fresh",
+        "last_seen_at": "2026-12-18T08:20:02.430876Z",
+        "last_verified_at": "2026-12-18T08:20:02.430876Z",
+        "source_id": "amgen",
+        "type": "organizer_official"
+      },
+      "status": "open",
+      "submission_deadline": null,
+      "summary": "APPLICATION DEADLINE: 1 February 2027",
+      "timezone": "Asia/Tokyo",
+      "title": "Amgen Scholars 2027 — The University of Tokyo (Japan)",
+      "title_norm": "amgen scholars 2027 the university of tokyo (japan)",
+      "updated_at": "2026-12-18T08:20:02.430876Z",
+      "verification": {
+        "field_evidence": {
+          "categories": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Amgen Scholars 2027 — The University of Tokyo (Japan)",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:20:02.430876Z",
+            "source_url": "https://amgenscholars.com/university/the-university-of-tokyo/",
+            "state": "observed"
+          },
+          "registration_deadline": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "APPLICATION DEADLINE: 1 February 2027",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:20:02.430876Z",
+            "source_url": "https://amgenscholars.com/university/the-university-of-tokyo/",
+            "state": "observed"
+          },
+          "summary": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "APPLICATION DEADLINE: 1 February 2027",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:20:02.430876Z",
+            "source_url": "https://amgenscholars.com/university/the-university-of-tokyo/",
+            "state": "needs_review"
+          },
+          "title": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Amgen Scholars 2027 — The University of Tokyo (Japan)",
+            "method": "selector",
+            "observed_at": "2026-12-18T08:20:02.430876Z",
+            "source_url": "https://amgenscholars.com/university/the-university-of-tokyo/",
+            "state": "observed"
+          }
+        },
+        "review_note": "all checks passed",
+        "reviewed_at": "2026-12-18T08:20:02.430876Z",
+        "source_grade": "B",
+        "warnings": [
+          {
+            "code": "fee_not_stated",
+            "detail": "the source does not say whether entry costs anything; not treated as free",
+            "field": "entry_fee"
+          },
+          {
+            "code": "organizer_absent",
+            "detail": "the notice does not name its organiser in a labelled position",
+            "field": "organizers"
+          }
+        ]
+      }
+    },
+    {
+      "alternates": [],
+      "categories": [
+        "other"
+      ],
+      "co_organizers": [],
+      "copyright_terms": null,
+      "created_at": "2026-12-18T07:34:12Z",
+      "date_precision": {
+        "published_at": "date",
+        "registration_deadline": "date"
+      },
+      "deadline_note": null,
+      "eligibility": {
+        "individual_allowed": "unknown",
+        "note": "各分支机构、会员单位,各有关单位",
+        "regions": [],
+        "student_only": "unknown",
+        "team_allowed": "unknown"
+      },
+      "entry_fee": {
+        "amount": null,
+        "currency": null,
+        "note": null,
+        "status": "unknown"
+      },
+      "event_end": null,
+      "event_start": null,
+      "id": "cie-ea378b1e052b1d59",
+      "organizers": [],
+      "prize": {
+        "amount": null,
+        "amount_basis": "unknown",
+        "currency": null,
+        "description": null
+      },
+      "published_at": "2026-12-04",
+      "registration_deadline": "2027-02-22",
+      "registration_opens_at": null,
+      "schema_version": 1,
+      "source": {
+        "application_url": "https://member.cie.org.cn/",
+        "canonical_url": "https://www.cie.org.cn/list_43/17101.html",
+        "content_hash": null,
+        "first_seen_at": null,
+        "health": "unknown",
+        "last_seen_at": null,
+        "last_verified_at": null,
+        "source_id": "cie",
+        "type": "organizer_official"
+      },
+      "status": "unknown",
+      "submission_deadline": null,
+      "summary": "各分支机构、会员单位,各有关单位:为深入贯彻《国家标准化发展纲要》《关于促进团体标准规范优质发展的意见》等文件精神,充分发挥中国电子学会(以下简称学会)团体标准为市场服务、为创新驱动发展服务的能动作用,助力产业高质量发展,促进科技成果转化,根据《中国电子学会标准化工作管理办法》,现公开征集2027年度第",
+      "timezone": "Asia/Shanghai",
+      "title": "关于公开征集2027年度第一批中国电子学会标准制修订项目提案的通知",
+      "title_norm": "关于公开征集2027年度第一批中国电子学会标准制修订项目提案的通知",
+      "updated_at": "2026-12-18T07:34:12Z",
+      "verification": {
+        "field_evidence": {
+          "categories": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": null,
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:12Z",
+            "source_url": "https://www.cie.org.cn/list_43/17101.html",
+            "state": "needs_review"
+          },
+          "eligibility": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "各分支机构、会员单位,各有关单位",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:12Z",
+            "source_url": "https://www.cie.org.cn/list_43/17101.html",
+            "state": "observed"
+          },
+          "published_at": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "2026-12-04",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:12Z",
+            "source_url": "https://www.cie.org.cn/list_43/17101.html",
+            "state": "observed"
+          },
+          "registration_deadline": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "标准申报日期截至2027年2月22日",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:12Z",
+            "source_url": "https://www.cie.org.cn/list_43/17101.html",
+            "state": "observed"
+          },
+          "summary": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "各分支机构、会员单位,各有关单位:为深入贯彻《国家标准化发展纲要》《关于促进团体标准规范优质发展的意见》等文件精神,充分发挥中国电子学会(以下简称学会)团体标准为市场服务、为创新驱动发展服务的能动作用,助力产业高质量发展,促进科技成果转化,根据《中国电子学会标准化工作管理办法》,现公开征集2027年度第",
+            "method": "feed_field",
+            "observed_at": "2026-12-18T07:34:12Z",
+            "source_url": "https://www.cie.org.cn/list_43/17101.html",
+            "state": "observed"
+          },
+          "title": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "关于公开征集2027年度第一批中国电子学会标准制修订项目提案的通知",
+            "method": "selector",
+            "observed_at": "2026-12-18T07:34:12Z",
+            "source_url": "https://www.cie.org.cn/list_43/17101.html",
+            "state": "observed"
+          }
+        },
+        "review_note": "all checks passed",
+        "reviewed_at": null,
+        "source_grade": "B",
+        "warnings": [
+          {
+            "code": "fee_not_stated",
+            "detail": "the source does not say whether entry costs anything; not treated as free",
+            "field": "entry_fee"
+          },
+          {
+            "code": "organizer_absent",
+            "detail": "the notice does not name its organiser in a labelled position",
+            "field": "organizers"
+          }
+        ]
+      }
+    },
+    {
+      "alternates": [],
+      "categories": [
+        "other"
+      ],
+      "co_organizers": [],
+      "copyright_terms": "Participant represents and warrants that any use of any external data in connection with participation in this Competition is pursuant to and in accordance with a valid license that permits use of the external data in this Competition without the need for additional approvals fro",
+      "created_at": "2026-12-18T07:34:13Z",
+      "date_precision": {
+        "submission_deadline": "datetime"
+      },
+      "deadline_note": null,
+      "eligibility": {
+        "individual_allowed": "unknown",
+        "note": null,
+        "regions": [
+          "worldwide"
+        ],
+        "student_only": "unknown",
+        "team_allowed": "unknown"
+      },
+      "entry_fee": {
+        "amount": null,
+        "currency": null,
+        "note": null,
+        "status": "unknown"
+      },
+      "event_end": null,
+      "event_start": null,
+      "id": "drivendata-d5a21b78fd043be0",
+      "organizers": [],
+      "prize": {
+        "amount": null,
+        "amount_basis": "unknown",
+        "currency": null,
+        "description": "prize At least $"
+      },
+      "published_at": null,
+      "registration_deadline": null,
+      "registration_opens_at": null,
+      "schema_version": 1,
+      "source": {
+        "application_url": null,
+        "canonical_url": "https://www.drivendata.org/competitions/314/data-to-discovery-propose",
+        "content_hash": null,
+        "first_seen_at": "2026-12-18T07:35:05Z",
+        "health": "fresh",
+        "last_seen_at": "2026-12-18T07:35:05Z",
+        "last_verified_at": "2026-12-18T07:35:05Z",
+        "source_id": "drivendata",
+        "type": "organizer_official"
+      },
+      "status": "open",
+      "submission_deadline": "2027-02-23T23:59:00Z",
+      "summary": "Data science competition for social good: Data to Discovery: Advancing Space Crops & Astronaut Health. Join now and compete!",
+      "timezone": "UTC",
+      "title": "Competition: Data to Discovery: Advancing Space Crops & Astronaut Health",
+      "title_norm": "competition data to discovery advancing space crops & astronaut health",
+      "updated_at": "2026-12-18T07:35:05Z",
+      "verification": {
+        "field_evidence": {
+          "categories": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": null,
+            "method": "regex",
+            "observed_at": "2026-12-18T07:35:05Z",
+            "source_url": "https://www.drivendata.org/competitions/314/data-to-discovery-propose/",
+            "state": "needs_review"
+          },
+          "copyright_terms": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Participant represents and warrants that any use of any external data in connection with participation in this Competition is pursuant to and in accordance with a valid license that permits use of the external data in this Competition without the need for additional approvals fro",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:35:05Z",
+            "source_url": "https://www.drivendata.org/competitions/314/data-to-discovery-propose/",
+            "state": "observed"
+          },
+          "prize": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "prize At least $",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:35:05Z",
+            "source_url": "https://www.drivendata.org/competitions/314/data-to-discovery-propose/",
+            "state": "needs_review"
+          },
+          "submission_deadline": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Final proposal deadline – February 23, 2027 at 11:59 p.m. UTC",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:35:05Z",
+            "source_url": "https://www.drivendata.org/competitions/314/data-to-discovery-propose/",
+            "state": "observed"
+          },
+          "summary": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Data science competition for social good: Data to Discovery: Advancing Space Crops & Astronaut Health. Join now and compete!",
+            "method": "feed_field",
+            "observed_at": "2026-12-18T07:35:05Z",
+            "source_url": "https://www.drivendata.org/competitions/314/data-to-discovery-propose/",
+            "state": "observed"
+          },
+          "title": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Competition: Data to Discovery: Advancing Space Crops & Astronaut Health",
+            "method": "selector",
+            "observed_at": "2026-12-18T07:35:05Z",
+            "source_url": "https://www.drivendata.org/competitions/314/data-to-discovery-propose/",
+            "state": "observed"
+          }
+        },
+        "review_note": "all checks passed",
+        "reviewed_at": "2026-12-18T07:35:05Z",
+        "source_grade": "B",
+        "warnings": [
+          {
+            "code": "fee_not_stated",
+            "detail": "the source does not say whether entry costs anything; not treated as free",
+            "field": "entry_fee"
+          },
+          {
+            "code": "organizer_absent",
+            "detail": "the notice does not name its organiser in a labelled position",
+            "field": "organizers"
+          }
+        ]
+      }
+    },
+    {
+      "alternates": [],
+      "categories": [
+        "research_academic"
+      ],
+      "co_organizers": [],
+      "copyright_terms": null,
+      "created_at": "2026-12-18T08:16:03.528934Z",
+      "date_precision": {
+        "registration_deadline": "datetime"
+      },
+      "deadline_note": null,
+      "eligibility": {
+        "individual_allowed": "unknown",
+        "note": null,
+        "regions": [],
+        "student_only": "unknown",
+        "team_allowed": "unknown"
+      },
+      "entry_fee": {
+        "amount": null,
+        "currency": null,
+        "note": null,
+        "status": "unknown"
+      },
+      "event_end": null,
+      "event_start": null,
+      "id": "esa-af9b479c7aa5b31c",
+      "organizers": [],
+      "prize": {
+        "amount": null,
+        "amount_basis": "unknown",
+        "currency": null,
+        "description": null
+      },
+      "published_at": null,
+      "registration_deadline": "2027-02-28T23:55:00+01:00",
+      "registration_opens_at": null,
+      "schema_version": 1,
+      "source": {
+        "application_url": null,
+        "canonical_url": "https://education.esa.int/apply-for-the-space-standards-training-course-2027",
+        "content_hash": null,
+        "first_seen_at": "2026-12-18T08:16:03.528934Z",
+        "health": "fresh",
+        "last_seen_at": "2026-12-18T08:16:03.528934Z",
+        "last_verified_at": "2026-12-18T08:16:03.528934Z",
+        "source_id": "esa",
+        "type": "organizer_official"
+      },
+      "status": "open",
+      "submission_deadline": null,
+      "summary": "28 February 2027, 23:55 CET",
+      "timezone": "Europe/Paris",
+      "title": "Space Standards Training Course 2027",
+      "title_norm": "space standards training course 2027",
+      "updated_at": "2026-12-18T08:16:03.528934Z",
+      "verification": {
+        "field_evidence": {
+          "categories": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Space Standards Training Course 2027",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:16:03.528934Z",
+            "source_url": "https://education.esa.int/training_current_opportunities/",
+            "state": "observed"
+          },
+          "registration_deadline": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "28 February 2027, 23:55 CET",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:16:03.528934Z",
+            "source_url": "https://education.esa.int/training_current_opportunities/",
+            "state": "observed"
+          },
+          "summary": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "28 February 2027, 23:55 CET",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:16:03.528934Z",
+            "source_url": "https://education.esa.int/training_current_opportunities/",
+            "state": "needs_review"
+          },
+          "title": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Space Standards Training Course 2027",
+            "method": "selector",
+            "observed_at": "2026-12-18T08:16:03.528934Z",
+            "source_url": "https://education.esa.int/training_current_opportunities/",
+            "state": "observed"
+          }
+        },
+        "review_note": "all checks passed",
+        "reviewed_at": "2026-12-18T08:16:03.528934Z",
+        "source_grade": "B",
+        "warnings": [
+          {
+            "code": "fee_not_stated",
+            "detail": "the source does not say whether entry costs anything; not treated as free",
+            "field": "entry_fee"
+          },
+          {
+            "code": "organizer_absent",
+            "detail": "the notice does not name its organiser in a labelled position",
+            "field": "organizers"
+          }
+        ]
+      }
+    },
+    {
+      "alternates": [],
+      "categories": [
+        "research_academic"
+      ],
+      "co_organizers": [],
+      "copyright_terms": null,
+      "created_at": "2026-12-18T08:15:46.820103Z",
+      "date_precision": {
+        "registration_deadline": "datetime"
+      },
+      "deadline_note": null,
+      "eligibility": {
+        "individual_allowed": "unknown",
+        "note": "You have completed at least 18 months of your studies (3 semesters) in the respective field at the time of the selection. PhD students or holders are not eligible.",
+        "regions": [],
+        "student_only": "unknown",
+        "team_allowed": "unknown"
+      },
+      "entry_fee": {
+        "amount": null,
+        "currency": null,
+        "note": null,
+        "status": "unknown"
+      },
+      "event_end": null,
+      "event_start": null,
+      "id": "cern-5c663e4313a36f9d",
+      "organizers": [],
+      "prize": {
+        "amount": null,
+        "amount_basis": "unknown",
+        "currency": null,
+        "description": null
+      },
+      "published_at": null,
+      "registration_deadline": "2027-03-03T23:59:00+01:00",
+      "registration_opens_at": null,
+      "schema_version": 1,
+      "source": {
+        "application_url": null,
+        "canonical_url": "https://careers.cern/jobs/tsc-admin",
+        "content_hash": null,
+        "first_seen_at": "2026-12-18T08:15:46.820103Z",
+        "health": "fresh",
+        "last_seen_at": "2026-12-18T08:15:46.820103Z",
+        "last_verified_at": "2026-12-18T08:15:46.820103Z",
+        "source_id": "cern",
+        "type": "organizer_official"
+      },
+      "status": "open",
+      "submission_deadline": null,
+      "summary": "Before 03/03/2027 at 23:59 (Geneva Time)",
+      "timezone": "Europe/Zurich",
+      "title": "Administrative Student Programme 2027-2",
+      "title_norm": "administrative student programme 2027 2",
+      "updated_at": "2026-12-18T08:15:46.820103Z",
+      "verification": {
+        "field_evidence": {
+          "categories": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Administrative Student Programme 2027-2",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:15:46.820103Z",
+            "source_url": "https://careers.cern/jobs/tsc-admin/",
+            "state": "observed"
+          },
+          "eligibility": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "You have completed at least 18 months of your studies (3 semesters) in the respective field at the time of the selection. PhD students or holders are not eligible.",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:15:46.820103Z",
+            "source_url": "https://careers.cern/jobs/tsc-admin/",
+            "state": "observed"
+          },
+          "registration_deadline": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Before 03/03/2027 at 23:59 (Geneva Time)",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:15:46.820103Z",
+            "source_url": "https://careers.cern/jobs/tsc-admin/",
+            "state": "observed"
+          },
+          "summary": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Before 03/03/2027 at 23:59 (Geneva Time)",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:15:46.820103Z",
+            "source_url": "https://careers.cern/jobs/tsc-admin/",
+            "state": "observed"
+          },
+          "title": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Administrative Student Programme 2027-2",
+            "method": "selector",
+            "observed_at": "2026-12-18T08:15:46.820103Z",
+            "source_url": "https://careers.cern/jobs/tsc-admin/",
+            "state": "observed"
+          }
+        },
+        "review_note": "all checks passed",
+        "reviewed_at": "2026-12-18T08:15:46.820103Z",
+        "source_grade": "B",
+        "warnings": [
+          {
+            "code": "fee_not_stated",
+            "detail": "the source does not say whether entry costs anything; not treated as free",
+            "field": "entry_fee"
+          },
+          {
+            "code": "organizer_absent",
+            "detail": "the notice does not name its organiser in a labelled position",
+            "field": "organizers"
+          }
+        ]
+      }
+    },
+    {
+      "alternates": [],
+      "categories": [
+        "research_academic"
+      ],
+      "co_organizers": [],
+      "copyright_terms": null,
+      "created_at": "2026-12-18T08:15:42.820369Z",
+      "date_precision": {
+        "registration_deadline": "datetime"
+      },
+      "deadline_note": null,
+      "eligibility": {
+        "individual_allowed": "unknown",
+        "note": "You have completed at least 18 months of your studies (3 semesters) in the respective field at the time of the selection. PhD students or holders are not eligible.",
+        "regions": [],
+        "student_only": "unknown",
+        "team_allowed": "unknown"
+      },
+      "entry_fee": {
+        "amount": null,
+        "currency": null,
+        "note": null,
+        "status": "unknown"
+      },
+      "event_end": null,
+      "event_start": null,
+      "id": "cern-732b3ebcde600732",
+      "organizers": [],
+      "prize": {
+        "amount": null,
+        "amount_basis": "unknown",
+        "currency": null,
+        "description": null
+      },
+      "published_at": null,
+      "registration_deadline": "2027-03-03T23:59:00+01:00",
+      "registration_opens_at": null,
+      "schema_version": 1,
+      "source": {
+        "application_url": null,
+        "canonical_url": "https://careers.cern/jobs/tsc-me",
+        "content_hash": null,
+        "first_seen_at": "2026-12-18T08:15:42.820369Z",
+        "health": "fresh",
+        "last_seen_at": "2026-12-18T08:15:42.820369Z",
+        "last_verified_at": "2026-12-18T08:15:42.820369Z",
+        "source_id": "cern",
+        "type": "organizer_official"
+      },
+      "status": "open",
+      "submission_deadline": null,
+      "summary": "Before 03/03/2027 at 23:59 (Geneva Time)",
+      "timezone": "Europe/Zurich",
+      "title": "Technical Studentship - Mechanical Engineering 2027-2",
+      "title_norm": "technical studentship mechanical engineering 2027 2",
+      "updated_at": "2026-12-18T08:15:42.820369Z",
+      "verification": {
+        "field_evidence": {
+          "categories": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Technical Studentship - Mechanical Engineering 2027-2",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:15:42.820369Z",
+            "source_url": "https://careers.cern/jobs/tsc-me/",
+            "state": "observed"
+          },
+          "eligibility": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "You have completed at least 18 months of your studies (3 semesters) in the respective field at the time of the selection. PhD students or holders are not eligible.",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:15:42.820369Z",
+            "source_url": "https://careers.cern/jobs/tsc-me/",
+            "state": "observed"
+          },
+          "registration_deadline": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Before 03/03/2027 at 23:59 (Geneva Time)",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:15:42.820369Z",
+            "source_url": "https://careers.cern/jobs/tsc-me/",
+            "state": "observed"
+          },
+          "summary": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Before 03/03/2027 at 23:59 (Geneva Time)",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:15:42.820369Z",
+            "source_url": "https://careers.cern/jobs/tsc-me/",
+            "state": "observed"
+          },
+          "title": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Technical Studentship - Mechanical Engineering 2027-2",
+            "method": "selector",
+            "observed_at": "2026-12-18T08:15:42.820369Z",
+            "source_url": "https://careers.cern/jobs/tsc-me/",
+            "state": "observed"
+          }
+        },
+        "review_note": "all checks passed",
+        "reviewed_at": "2026-12-18T08:15:42.820369Z",
+        "source_grade": "B",
+        "warnings": [
+          {
+            "code": "fee_not_stated",
+            "detail": "the source does not say whether entry costs anything; not treated as free",
+            "field": "entry_fee"
+          },
+          {
+            "code": "organizer_absent",
+            "detail": "the notice does not name its organiser in a labelled position",
+            "field": "organizers"
+          }
+        ]
+      }
+    },
+    {
+      "alternates": [],
+      "categories": [
+        "research_academic"
+      ],
+      "co_organizers": [],
+      "copyright_terms": null,
+      "created_at": "2026-12-18T08:15:44.819969Z",
+      "date_precision": {
+        "registration_deadline": "datetime"
+      },
+      "deadline_note": null,
+      "eligibility": {
+        "individual_allowed": "unknown",
+        "note": "You have completed at least 18 months of your studies (3 semesters) in the respective field at the time of the selection. PhD students or holders are not eligible.",
+        "regions": [],
+        "student_only": "unknown",
+        "team_allowed": "unknown"
+      },
+      "entry_fee": {
+        "amount": null,
+        "currency": null,
+        "note": null,
+        "status": "unknown"
+      },
+      "event_end": null,
+      "event_start": null,
+      "id": "cern-cd015f8a1f4c2dd3",
+      "organizers": [],
+      "prize": {
+        "amount": null,
+        "amount_basis": "unknown",
+        "currency": null,
+        "description": null
+      },
+      "published_at": null,
+      "registration_deadline": "2027-03-03T23:59:00+01:00",
+      "registration_opens_at": null,
+      "schema_version": 1,
+      "source": {
+        "application_url": null,
+        "canonical_url": "https://careers.cern/jobs/tsc-co",
+        "content_hash": null,
+        "first_seen_at": "2026-12-18T08:15:44.819969Z",
+        "health": "fresh",
+        "last_seen_at": "2026-12-18T08:15:44.819969Z",
+        "last_verified_at": "2026-12-18T08:15:44.819969Z",
+        "source_id": "cern",
+        "type": "organizer_official"
+      },
+      "status": "open",
+      "submission_deadline": null,
+      "summary": "Before 03/03/2027 at 23:59 (Geneva Time)",
+      "timezone": "Europe/Zurich",
+      "title": "Technical Studentship - IT, Mathematics & Robotics 2027-2",
+      "title_norm": "technical studentship it mathematics & robotics 2027 2",
+      "updated_at": "2026-12-18T08:15:44.819969Z",
+      "verification": {
+        "field_evidence": {
+          "categories": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Technical Studentship - IT, Mathematics & Robotics 2027-2",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:15:44.819969Z",
+            "source_url": "https://careers.cern/jobs/tsc-co/",
+            "state": "observed"
+          },
+          "eligibility": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "You have completed at least 18 months of your studies (3 semesters) in the respective field at the time of the selection. PhD students or holders are not eligible.",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:15:44.819969Z",
+            "source_url": "https://careers.cern/jobs/tsc-co/",
+            "state": "observed"
+          },
+          "registration_deadline": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Before 03/03/2027 at 23:59 (Geneva Time)",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:15:44.819969Z",
+            "source_url": "https://careers.cern/jobs/tsc-co/",
+            "state": "observed"
+          },
+          "summary": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Before 03/03/2027 at 23:59 (Geneva Time)",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:15:44.819969Z",
+            "source_url": "https://careers.cern/jobs/tsc-co/",
+            "state": "observed"
+          },
+          "title": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Technical Studentship - IT, Mathematics & Robotics 2027-2",
+            "method": "selector",
+            "observed_at": "2026-12-18T08:15:44.819969Z",
+            "source_url": "https://careers.cern/jobs/tsc-co/",
+            "state": "observed"
+          }
+        },
+        "review_note": "all checks passed",
+        "reviewed_at": "2026-12-18T08:15:44.819969Z",
+        "source_grade": "B",
+        "warnings": [
+          {
+            "code": "fee_not_stated",
+            "detail": "the source does not say whether entry costs anything; not treated as free",
+            "field": "entry_fee"
+          },
+          {
+            "code": "organizer_absent",
+            "detail": "the notice does not name its organiser in a labelled position",
+            "field": "organizers"
+          }
+        ]
+      }
+    },
+    {
+      "alternates": [],
+      "categories": [
+        "research_academic"
+      ],
+      "co_organizers": [
+        {
+          "name": "中国电子学会网络空间安全专家委员会",
+          "role": "co_organizer"
+        },
+        {
+          "name": "哈尔滨工业大学网络空间安全学院",
+          "role": "co_organizer"
+        }
+      ],
+      "copyright_terms": null,
+      "created_at": "2026-12-18T07:34:12Z",
+      "date_precision": {
+        "published_at": "date",
+        "registration_deadline": "date"
+      },
+      "deadline_note": null,
+      "eligibility": {
+        "individual_allowed": "unknown",
+        "note": "承办单位资质\n1.应为国内具有较强学术影响力和科研实力的高等院校、科研院所或骨干企业;\n2.需具备承办学术会议的经验和能力,能够为专题论坛组织提供必要的人员和配套支持。",
+        "regions": [],
+        "student_only": "unknown",
+        "team_allowed": "unknown"
+      },
+      "entry_fee": {
+        "amount": null,
+        "currency": null,
+        "note": null,
+        "status": "unknown"
+      },
+      "event_end": null,
+      "event_start": null,
+      "id": "cie-b54ffff576d5d866",
+      "organizers": [
+        {
+          "name": "中国电子学会",
+          "role": "organizer"
+        },
+        {
+          "name": "哈尔滨工业大学",
+          "role": "organizer"
+        }
+      ],
+      "prize": {
+        "amount": null,
+        "amount_basis": "unknown",
+        "currency": null,
+        "description": null
+      },
+      "published_at": "2026-12-10",
+      "registration_deadline": "2027-03-15",
+      "registration_opens_at": null,
+      "schema_version": 1,
+      "source": {
+        "application_url": "https://member.cie.org.cn/",
+        "canonical_url": "https://www.cie.org.cn/list_43/17104.html",
+        "content_hash": null,
+        "first_seen_at": "2026-12-18T07:34:56Z",
+        "health": "fresh",
+        "last_seen_at": "2026-12-18T07:34:56Z",
+        "last_verified_at": "2026-12-18T07:34:56Z",
+        "source_id": "cie",
+        "type": "organizer_official"
+      },
+      "status": "open",
+      "submission_deadline": null,
+      "summary": "各专业分会、专家委员会、单位会员,各有关高校、科研院所、企事业单位:网络空间安全学术大会是由中国电子学会发起,面向我国网络空间安全领域专家学者、科研生产人员、管理人员及工程应用人员,搭建的集高端学术与技术交流、科研成果展示、成果转化及创新合作的重要产学研用交流平台.2027网络空间安全学术大会以\"认知筑",
+      "timezone": "Asia/Shanghai",
+      "title": "关于征集2027网络空间安全学术大会专题论坛的通知",
+      "title_norm": "关于征集2027网络空间安全学术大会专题论坛的通知",
+      "updated_at": "2026-12-18T07:34:56Z",
+      "verification": {
+        "field_evidence": {
+          "categories": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "关于征集2027网络空间安全学术大会专题论坛的通知",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:56Z",
+            "source_url": "https://www.cie.org.cn/list_43/17104.html",
+            "state": "observed"
+          },
+          "eligibility": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "承办单位资质 1.应为国内具有较强学术影响力和科研实力的高等院校、科研院所或骨干企业; 2.需具备承办学术会议的经验和能力,能够为专题论坛组织提供必要的人员和配套支持。",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:56Z",
+            "source_url": "https://www.cie.org.cn/list_43/17104.html",
+            "state": "observed"
+          },
+          "organizers": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "主办单位: 中国电子学会、哈尔滨工业大学 | 承办单位: 中国电子学会网络空间安全专家委员会、哈尔滨工业大学网络空间安全学院",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:56Z",
+            "source_url": "https://www.cie.org.cn/list_43/17104.html",
+            "state": "observed"
+          },
+          "published_at": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "2026-12-10",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:56Z",
+            "source_url": "https://www.cie.org.cn/list_43/17104.html",
+            "state": "observed"
+          },
+          "registration_deadline": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "2027年3月15日前完成承办申请材料提交",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:56Z",
+            "source_url": "https://www.cie.org.cn/list_43/17104.html",
+            "state": "observed"
+          },
+          "summary": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "各专业分会、专家委员会、单位会员,各有关高校、科研院所、企事业单位:网络空间安全学术大会是由中国电子学会发起,面向我国网络空间安全领域专家学者、科研生产人员、管理人员及工程应用人员,搭建的集高端学术与技术交流、科研成果展示、成果转化及创新合作的重要产学研用交流平台.2027网络空间安全学术大会以\"认知筑",
+            "method": "feed_field",
+            "observed_at": "2026-12-18T07:34:56Z",
+            "source_url": "https://www.cie.org.cn/list_43/17104.html",
+            "state": "observed"
+          },
+          "title": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "关于征集2027网络空间安全学术大会专题论坛的通知",
+            "method": "selector",
+            "observed_at": "2026-12-18T07:34:56Z",
+            "source_url": "https://www.cie.org.cn/list_43/17104.html",
+            "state": "observed"
+          }
+        },
+        "review_note": "all checks passed",
+        "reviewed_at": "2026-12-18T07:34:56Z",
+        "source_grade": "A",
+        "warnings": [
+          {
+            "code": "fee_not_stated",
+            "detail": "the source does not say whether entry costs anything; not treated as free",
+            "field": "entry_fee"
+          }
+        ]
+      }
+    },
+    {
+      "alternates": [],
+      "categories": [
+        "open_source"
+      ],
+      "co_organizers": [],
+      "copyright_terms": null,
+      "created_at": "2026-12-18T08:15:57.083574Z",
+      "date_precision": {
+        "registration_deadline": "datetime",
+        "registration_opens_at": "datetime"
+      },
+      "deadline_note": null,
+      "eligibility": {
+        "individual_allowed": "unknown",
+        "note": null,
+        "regions": [],
+        "student_only": "unknown",
+        "team_allowed": "unknown"
+      },
+      "entry_fee": {
+        "amount": null,
+        "currency": null,
+        "note": null,
+        "status": "unknown"
+      },
+      "event_end": null,
+      "event_start": null,
+      "id": "gsoc-41f4f8ba98405a8f",
+      "organizers": [],
+      "prize": {
+        "amount": null,
+        "amount_basis": "unknown",
+        "currency": null,
+        "description": null
+      },
+      "published_at": null,
+      "registration_deadline": "2027-03-30T18:00:00Z",
+      "registration_opens_at": "2027-03-15T18:00:00Z",
+      "schema_version": 1,
+      "source": {
+        "application_url": null,
+        "canonical_url": "https://developers.google.com/open-source/gsoc/timeline",
+        "content_hash": null,
+        "first_seen_at": "2026-12-18T08:15:57.083574Z",
+        "health": "fresh",
+        "last_seen_at": "2026-12-18T08:15:57.083574Z",
+        "last_verified_at": "2026-12-18T08:15:57.083574Z",
+        "source_id": "gsoc",
+        "type": "organizer_official"
+      },
+      "status": "upcoming",
+      "submission_deadline": null,
+      "summary": "March 30 - 18:00 UTC GSoC contributor application deadline",
+      "timezone": "UTC",
+      "title": "Google Summer of Code 2027",
+      "title_norm": "google summer of code 2027",
+      "updated_at": "2026-12-18T08:15:57.083574Z",
+      "verification": {
+        "field_evidence": {
+          "categories": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Google Summer of Code 2027",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:15:57.083574Z",
+            "source_url": "https://developers.google.com/open-source/gsoc/timeline",
+            "state": "observed"
+          },
+          "registration_deadline": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "March 30 - 18:00 UTC GSoC contributor application deadline",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:15:57.083574Z",
+            "source_url": "https://developers.google.com/open-source/gsoc/timeline",
+            "state": "observed"
+          },
+          "registration_opens_at": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "anizations March 15 - 18:00 UTC GSoC contributor application period begins",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:15:57.083574Z",
+            "source_url": "https://developers.google.com/open-source/gsoc/timeline",
+            "state": "observed"
+          },
+          "summary": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "March 30 - 18:00 UTC GSoC contributor application deadline",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:15:57.083574Z",
+            "source_url": "https://developers.google.com/open-source/gsoc/timeline",
+            "state": "observed"
+          },
+          "title": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Google Summer of Code 2027",
+            "method": "selector",
+            "observed_at": "2026-12-18T08:15:57.083574Z",
+            "source_url": "https://developers.google.com/open-source/gsoc/timeline",
+            "state": "observed"
+          }
+        },
+        "review_note": "all checks passed",
+        "reviewed_at": "2026-12-18T08:15:57.083574Z",
+        "source_grade": "B",
         "warnings": [
           {
             "code": "fee_not_stated",
@@ -2620,7 +5293,7 @@
         "first_seen_at": "2026-12-18T07:35:34Z",
         "health": "fresh",
         "last_seen_at": "2026-12-18T07:35:34Z",
-        "last_verified_at": null,
+        "last_verified_at": "2026-12-18T07:35:34Z",
         "source_id": "chinawriter",
         "type": "authorized_republisher"
       },
@@ -2777,7 +5450,7 @@
         "first_seen_at": "2026-12-18T07:34:55Z",
         "health": "fresh",
         "last_seen_at": "2026-12-18T07:34:55Z",
-        "last_verified_at": null,
+        "last_verified_at": "2026-12-18T07:34:55Z",
         "source_id": "cie",
         "type": "organizer_official"
       },
@@ -2872,8 +5545,8 @@
       "created_at": "2026-12-18T07:34:12Z",
       "date_precision": {
         "published_at": "date",
-        "registration_deadline": "date",
-        "registration_opens_at": "date"
+        "registration_opens_at": "date",
+        "submission_deadline": "date"
       },
       "deadline_note": null,
       "eligibility": {
@@ -2905,7 +5578,7 @@
         "description": null
       },
       "published_at": "2026-11-27",
-      "registration_deadline": "2027-05-07",
+      "registration_deadline": null,
       "registration_opens_at": "2026-11-27",
       "schema_version": 1,
       "source": {
@@ -2915,17 +5588,17 @@
         "first_seen_at": "2026-12-18T07:35:01Z",
         "health": "fresh",
         "last_seen_at": "2026-12-18T07:35:01Z",
-        "last_verified_at": null,
+        "last_verified_at": "2026-12-18T07:35:01Z",
         "source_id": "cie",
         "type": "organizer_official"
       },
       "status": "open",
-      "submission_deadline": null,
+      "submission_deadline": "2027-05-07",
       "summary": "各有关单位和个人:根据《全民科学素质纲要实施工作办公室关于开展2027全国优质科普作品征集活动的通知》要求,中国电子学会现组织开展优质科普作品征集、遴选、推荐工作,具体事项通知如下:一、征集对象(一)中国电子学会各分支机构、会员单位、合作单位;(二)电子信息领域相关企事业单位;(三)中国电子学会专家库专",
       "timezone": "Asia/Shanghai",
       "title": "中国电子学会关于开展2027全国优质科普作品征集、遴选、推荐工作的通知",
       "title_norm": "中国电子学会关于开展2027全国优质科普作品征集、遴选、推荐工作的通知",
-      "updated_at": "2026-12-18T07:34:12Z",
+      "updated_at": "2026-12-18T07:35:01Z",
       "verification": {
         "field_evidence": {
           "categories": {
@@ -2973,19 +5646,19 @@
             "source_url": "https://www.cie.org.cn/list_43/17086.html",
             "state": "observed"
           },
-          "registration_deadline": {
+          "registration_opens_at": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "申报时间 为2026年11月27日至2027年5月7日,逾期不再受理",
+            "excerpt": "申报时间为2026年11月27日",
             "method": "regex",
             "observed_at": "2026-12-18T07:35:01Z",
             "source_url": "https://www.cie.org.cn/list_43/17086.html",
             "state": "observed"
           },
-          "registration_opens_at": {
+          "submission_deadline": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "申报时间为2026年11月27日",
+            "excerpt": "申报时间 为2026年11月27日至2027年5月7日,逾期不再受理",
             "method": "regex",
             "observed_at": "2026-12-18T07:35:01Z",
             "source_url": "https://www.cie.org.cn/list_43/17086.html",
@@ -3078,7 +5751,7 @@
         "first_seen_at": "2026-12-18T07:35:32Z",
         "health": "fresh",
         "last_seen_at": "2026-12-18T07:35:32Z",
-        "last_verified_at": null,
+        "last_verified_at": "2026-12-18T07:35:32Z",
         "source_id": "chinawriter",
         "type": "authorized_republisher"
       },
@@ -3179,20 +5852,264 @@
     {
       "alternates": [],
       "categories": [
-        "literature"
+        "research_academic"
       ],
       "co_organizers": [],
-      "copyright_terms": "作品必须本人原创,拒绝AI制作.无著作权异议.未在报刊、图书、网络等媒体发表过.每人限投现代诗1首(章),诗歌40行以内,散文诗500字以内.多投(包括组诗)视为无效稿,不予考虑.作品符合中华文化审美观、社会主义核心价值观,切忌故弄玄虚、虚张声势、假大空.注重点面结合.兼顾适合朗诵.",
-      "created_at": "2026-12-18T07:34:20Z",
+      "copyright_terms": null,
+      "created_at": "2026-12-18T08:15:54.819980Z",
       "date_precision": {
-        "published_at": "datetime"
+        "registration_deadline": "datetime"
       },
       "deadline_note": null,
       "eligibility": {
         "individual_allowed": "unknown",
+        "note": "You remain enrolled as a full-time student during your studentship.",
+        "regions": [],
+        "student_only": "unknown",
+        "team_allowed": "unknown"
+      },
+      "entry_fee": {
+        "amount": null,
+        "currency": null,
+        "note": null,
+        "status": "unknown"
+      },
+      "event_end": null,
+      "event_start": null,
+      "id": "cern-f84184bc14e5e57a",
+      "organizers": [],
+      "prize": {
+        "amount": null,
+        "amount_basis": "unknown",
+        "currency": null,
+        "description": null
+      },
+      "published_at": null,
+      "registration_deadline": "2027-11-01T23:59:00+01:00",
+      "registration_opens_at": null,
+      "schema_version": 1,
+      "source": {
+        "application_url": null,
+        "canonical_url": "https://careers.cern/jobs/short-term-internship-2027-data-science-ai-analytics",
+        "content_hash": null,
+        "first_seen_at": "2026-12-18T08:15:54.819980Z",
+        "health": "fresh",
+        "last_seen_at": "2026-12-18T08:15:54.819980Z",
+        "last_verified_at": "2026-12-18T08:15:54.819980Z",
+        "source_id": "cern",
+        "type": "organizer_official"
+      },
+      "status": "open",
+      "submission_deadline": null,
+      "summary": "Before 01/11/2027 at 23:59 (Geneva Time)",
+      "timezone": "Europe/Zurich",
+      "title": "Short-Term Internship 2027 - Data Science, AI & Analytics",
+      "title_norm": "short term internship 2027 data science ai & analytics",
+      "updated_at": "2026-12-18T08:15:54.819980Z",
+      "verification": {
+        "field_evidence": {
+          "categories": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Short-Term Internship 2027 - Data Science, AI & Analytics",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:15:54.819980Z",
+            "source_url": "https://careers.cern/jobs/short-term-internship-2027-data-science-ai-analytics/",
+            "state": "observed"
+          },
+          "eligibility": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "You remain enrolled as a full-time student during your studentship.",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:15:54.819980Z",
+            "source_url": "https://careers.cern/jobs/short-term-internship-2027-data-science-ai-analytics/",
+            "state": "observed"
+          },
+          "registration_deadline": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Before 01/11/2027 at 23:59 (Geneva Time)",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:15:54.819980Z",
+            "source_url": "https://careers.cern/jobs/short-term-internship-2027-data-science-ai-analytics/",
+            "state": "observed"
+          },
+          "summary": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Before 01/11/2027 at 23:59 (Geneva Time)",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:15:54.819980Z",
+            "source_url": "https://careers.cern/jobs/short-term-internship-2027-data-science-ai-analytics/",
+            "state": "observed"
+          },
+          "title": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Short-Term Internship 2027 - Data Science, AI & Analytics",
+            "method": "selector",
+            "observed_at": "2026-12-18T08:15:54.819980Z",
+            "source_url": "https://careers.cern/jobs/short-term-internship-2027-data-science-ai-analytics/",
+            "state": "observed"
+          }
+        },
+        "review_note": "all checks passed",
+        "reviewed_at": "2026-12-18T08:15:54.819980Z",
+        "source_grade": "B",
+        "warnings": [
+          {
+            "code": "fee_not_stated",
+            "detail": "the source does not say whether entry costs anything; not treated as free",
+            "field": "entry_fee"
+          },
+          {
+            "code": "organizer_absent",
+            "detail": "the notice does not name its organiser in a labelled position",
+            "field": "organizers"
+          }
+        ]
+      }
+    },
+    {
+      "alternates": [],
+      "categories": [
+        "research_academic"
+      ],
+      "co_organizers": [],
+      "copyright_terms": null,
+      "created_at": "2026-12-18T08:15:52.820291Z",
+      "date_precision": {
+        "registration_deadline": "datetime"
+      },
+      "deadline_note": null,
+      "eligibility": {
+        "individual_allowed": "unknown",
+        "note": "You remain enrolled as a full-time student during your studentship.",
+        "regions": [],
+        "student_only": "unknown",
+        "team_allowed": "unknown"
+      },
+      "entry_fee": {
+        "amount": null,
+        "currency": null,
+        "note": null,
+        "status": "unknown"
+      },
+      "event_end": null,
+      "event_start": null,
+      "id": "cern-fdef4d81d06c57e4",
+      "organizers": [],
+      "prize": {
+        "amount": null,
+        "amount_basis": "unknown",
+        "currency": null,
+        "description": null
+      },
+      "published_at": null,
+      "registration_deadline": "2027-11-01T23:59:00+01:00",
+      "registration_opens_at": null,
+      "schema_version": 1,
+      "source": {
+        "application_url": null,
+        "canonical_url": "https://careers.cern/jobs/short-term-internship-2027-mechanical-engineering",
+        "content_hash": null,
+        "first_seen_at": "2026-12-18T08:15:52.820291Z",
+        "health": "fresh",
+        "last_seen_at": "2026-12-18T08:15:52.820291Z",
+        "last_verified_at": "2026-12-18T08:15:52.820291Z",
+        "source_id": "cern",
+        "type": "organizer_official"
+      },
+      "status": "open",
+      "submission_deadline": null,
+      "summary": "Before 01/11/2027 at 23:59 (Geneva Time)",
+      "timezone": "Europe/Zurich",
+      "title": "Short Term Internship 2027 - Mechanical Engineering",
+      "title_norm": "short term internship 2027 mechanical engineering",
+      "updated_at": "2026-12-18T08:15:52.820291Z",
+      "verification": {
+        "field_evidence": {
+          "categories": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Short Term Internship 2027 - Mechanical Engineering",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:15:52.820291Z",
+            "source_url": "https://careers.cern/jobs/short-term-internship-2027-mechanical-engineering/",
+            "state": "observed"
+          },
+          "eligibility": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "You remain enrolled as a full-time student during your studentship.",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:15:52.820291Z",
+            "source_url": "https://careers.cern/jobs/short-term-internship-2027-mechanical-engineering/",
+            "state": "observed"
+          },
+          "registration_deadline": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Before 01/11/2027 at 23:59 (Geneva Time)",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:15:52.820291Z",
+            "source_url": "https://careers.cern/jobs/short-term-internship-2027-mechanical-engineering/",
+            "state": "observed"
+          },
+          "summary": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Before 01/11/2027 at 23:59 (Geneva Time)",
+            "method": "regex",
+            "observed_at": "2026-12-18T08:15:52.820291Z",
+            "source_url": "https://careers.cern/jobs/short-term-internship-2027-mechanical-engineering/",
+            "state": "observed"
+          },
+          "title": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Short Term Internship 2027 - Mechanical Engineering",
+            "method": "selector",
+            "observed_at": "2026-12-18T08:15:52.820291Z",
+            "source_url": "https://careers.cern/jobs/short-term-internship-2027-mechanical-engineering/",
+            "state": "observed"
+          }
+        },
+        "review_note": "all checks passed",
+        "reviewed_at": "2026-12-18T08:15:52.820291Z",
+        "source_grade": "B",
+        "warnings": [
+          {
+            "code": "fee_not_stated",
+            "detail": "the source does not say whether entry costs anything; not treated as free",
+            "field": "entry_fee"
+          },
+          {
+            "code": "organizer_absent",
+            "detail": "the notice does not name its organiser in a labelled position",
+            "field": "organizers"
+          }
+        ]
+      }
+    },
+    {
+      "alternates": [],
+      "categories": [
+        "other"
+      ],
+      "co_organizers": [],
+      "copyright_terms": "Participant represents and warrants that any use of any external data in connection with participation in this Competition is pursuant to and in accordance with a valid license that permit use of the external data in this Competition without the need for additional approvals from",
+      "created_at": "2026-12-18T07:34:13Z",
+      "date_precision": {
+        "submission_deadline": "date"
+      },
+      "deadline_note": "练习赛，列表显示的结束日期可能延长。",
+      "eligibility": {
+        "individual_allowed": "unknown",
         "note": null,
         "regions": [
-          "CN"
+          "worldwide"
         ],
         "student_only": "unknown",
         "team_allowed": "unknown"
@@ -3205,119 +6122,717 @@
       },
       "event_end": null,
       "event_start": null,
-      "id": "chinawriter-f7bfbef5fe316a79",
-      "organizers": [
-        {
-          "name": "新疆文联",
-          "role": "organizer"
-        },
-        {
-          "name": "新疆昌吉州文联",
-          "role": "organizer"
-        }
-      ],
+      "id": "drivendata-03191c9d2dde1594",
+      "organizers": [],
       "prize": {
         "amount": null,
         "amount_basis": "unknown",
         "currency": null,
-        "description": "奖金各8000元"
+        "description": null
       },
-      "published_at": "2026-06-11T15:16:00+08:00",
+      "published_at": null,
       "registration_deadline": null,
       "registration_opens_at": null,
       "schema_version": 1,
       "source": {
         "application_url": null,
-        "canonical_url": "https://www.chinawriter.com.cn/n1/2026/0611/c403988-40738627.html",
+        "canonical_url": "https://www.drivendata.org/competitions/297/whats-up-docs",
         "content_hash": null,
-        "first_seen_at": null,
-        "health": "unknown",
-        "last_seen_at": null,
-        "last_verified_at": null,
-        "source_id": "chinawriter",
-        "type": "authorized_republisher"
+        "first_seen_at": "2026-12-18T07:35:07Z",
+        "health": "fresh",
+        "last_seen_at": "2026-12-18T07:35:07Z",
+        "last_verified_at": "2026-12-18T07:35:07Z",
+        "source_id": "drivendata",
+        "type": "organizer_official"
       },
-      "status": "unknown",
-      "submission_deadline": null,
-      "summary": "\"新疆是个好地方\"全国征诗暨诗歌朗诵会于2019年发起,每两年举办一届,2026年继续面向全国开展第五届\"新疆是个好地方\"征诗活动,2027年拟举办第五届\"新疆是个好地方\"诗歌音乐朗诵会,持续唱响\"新",
-      "timezone": "Asia/Shanghai",
-      "title": "第五届“新疆是个好地方”全国征诗启事",
-      "title_norm": "第五届 新疆是个好地方 全国征诗启事",
-      "updated_at": "2026-12-18T07:34:20Z",
+      "status": "open",
+      "submission_deadline": "2028-04-03",
+      "summary": "Data science competition for social good: What's Up, Docs? Document Summarization with LLMs. Join now and compete!",
+      "timezone": "UTC",
+      "title": "Competition: What's Up, Docs? Document Summarization with LLMs",
+      "title_norm": "competition what's up docs document summarization with llms",
+      "updated_at": "2026-12-18T07:35:07Z",
       "verification": {
         "field_evidence": {
           "categories": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "第五届“新疆是个好地方”全国征诗启事",
+            "excerpt": null,
             "method": "regex",
-            "observed_at": "2026-12-18T07:34:20Z",
-            "source_url": "https://www.chinawriter.com.cn/n1/2026/0611/c403988-40738627.html",
-            "state": "observed"
+            "observed_at": "2026-12-18T07:35:07Z",
+            "source_url": "https://www.drivendata.org/competitions/297/whats-up-docs/",
+            "state": "needs_review"
           },
           "copyright_terms": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "作品必须本人原创,拒绝AI制作.无著作权异议.未在报刊、图书、网络等媒体发表过.每人限投现代诗1首(章),诗歌40行以内,散文诗500字以内.多投(包括组诗)视为无效稿,不予考虑.作品符合中华文化审美观、社会主义核心价值观,切忌故弄玄虚、虚张声势、假大空.注重点面结合.兼顾适合朗诵.",
+            "excerpt": "Participant represents and warrants that any use of any external data in connection with participation in this Competition is pursuant to and in accordance with a valid license that permit use of the external data in this Competition without the need for additional approvals from",
             "method": "regex",
-            "observed_at": "2026-12-18T07:34:20Z",
-            "source_url": "https://www.chinawriter.com.cn/n1/2026/0611/c403988-40738627.html",
-            "state": "needs_review"
-          },
-          "organizers": {
-            "conflict": false,
-            "conflict_note": null,
-            "excerpt": "主办单位: 新疆文联、新疆昌吉州文联",
-            "method": "regex",
-            "observed_at": "2026-12-18T07:34:20Z",
-            "source_url": "https://www.chinawriter.com.cn/n1/2026/0611/c403988-40738627.html",
+            "observed_at": "2026-12-18T07:35:07Z",
+            "source_url": "https://www.drivendata.org/competitions/297/whats-up-docs/",
             "state": "observed"
           },
-          "prize": {
+          "submission_deadline": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "奖金各8000元",
+            "excerpt": "-120280403",
             "method": "regex",
-            "observed_at": "2026-12-18T07:34:20Z",
-            "source_url": "https://www.chinawriter.com.cn/n1/2026/0611/c403988-40738627.html",
-            "state": "needs_review"
-          },
-          "published_at": {
-            "conflict": false,
-            "conflict_note": null,
-            "excerpt": "2026年06月11日15:16",
-            "method": "regex",
-            "observed_at": "2026-12-18T07:34:20Z",
-            "source_url": "https://www.chinawriter.com.cn/n1/2026/0611/c403988-40738627.html",
+            "observed_at": "2026-12-18T07:35:07Z",
+            "source_url": "https://www.drivendata.org/competitions/",
             "state": "observed"
           },
           "summary": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "\"新疆是个好地方\"全国征诗暨诗歌朗诵会于2019年发起,每两年举办一届,2026年继续面向全国开展第五届\"新疆是个好地方\"征诗活动,2027年拟举办第五届\"新疆是个好地方\"诗歌音乐朗诵会,持续唱响\"新",
+            "excerpt": "Data science competition for social good: What's Up, Docs? Document Summarization with LLMs. Join now and compete!",
             "method": "feed_field",
-            "observed_at": "2026-12-18T07:34:20Z",
-            "source_url": "https://www.chinawriter.com.cn/n1/2026/0611/c403988-40738627.html",
+            "observed_at": "2026-12-18T07:35:07Z",
+            "source_url": "https://www.drivendata.org/competitions/297/whats-up-docs/",
             "state": "observed"
           },
           "title": {
             "conflict": false,
             "conflict_note": null,
-            "excerpt": "第五届“新疆是个好地方”全国征诗启事",
+            "excerpt": "Competition: What's Up, Docs? Document Summarization with LLMs",
             "method": "selector",
-            "observed_at": "2026-12-18T07:34:20Z",
-            "source_url": "https://www.chinawriter.com.cn/n1/2026/0611/c403988-40738627.html",
+            "observed_at": "2026-12-18T07:35:07Z",
+            "source_url": "https://www.drivendata.org/competitions/297/whats-up-docs/",
             "state": "observed"
           }
         },
         "review_note": "all checks passed",
-        "reviewed_at": null,
+        "reviewed_at": "2026-12-18T07:35:07Z",
         "source_grade": "B",
         "warnings": [
           {
             "code": "fee_not_stated",
             "detail": "the source does not say whether entry costs anything; not treated as free",
             "field": "entry_fee"
+          },
+          {
+            "code": "organizer_absent",
+            "detail": "the notice does not name its organiser in a labelled position",
+            "field": "organizers"
+          }
+        ]
+      }
+    },
+    {
+      "alternates": [],
+      "categories": [
+        "other"
+      ],
+      "co_organizers": [],
+      "copyright_terms": "require that you remediate within one week all issues identified in your Submission(s) (including, without limitation, the resolution of license conflicts, the fulfillment of all obligations required by software licenses, and the removal of any software that violates the software",
+      "created_at": "2026-12-18T07:34:13Z",
+      "date_precision": {
+        "submission_deadline": "date"
+      },
+      "deadline_note": "练习赛，列表显示的结束日期可能延长。",
+      "eligibility": {
+        "individual_allowed": "unknown",
+        "note": null,
+        "regions": [
+          "worldwide"
+        ],
+        "student_only": "unknown",
+        "team_allowed": "unknown"
+      },
+      "entry_fee": {
+        "amount": null,
+        "currency": null,
+        "note": null,
+        "status": "unknown"
+      },
+      "event_end": null,
+      "event_start": null,
+      "id": "drivendata-cb6bd5f9bbbe86e1",
+      "organizers": [],
+      "prize": {
+        "amount": null,
+        "amount_basis": "unknown",
+        "currency": null,
+        "description": null
+      },
+      "published_at": null,
+      "registration_deadline": null,
+      "registration_opens_at": null,
+      "schema_version": 1,
+      "source": {
+        "application_url": null,
+        "canonical_url": "https://www.drivendata.org/competitions/66/flu-shot-learning",
+        "content_hash": null,
+        "first_seen_at": "2026-12-18T07:35:08Z",
+        "health": "fresh",
+        "last_seen_at": "2026-12-18T07:35:08Z",
+        "last_verified_at": "2026-12-18T07:35:08Z",
+        "source_id": "drivendata",
+        "type": "organizer_official"
+      },
+      "status": "open",
+      "submission_deadline": "2028-07-03",
+      "summary": "Data science competition for social good: Flu Shot Learning: Predict H1N1 and Seasonal Flu Vaccines. Join now and compete!",
+      "timezone": "UTC",
+      "title": "Competition: Flu Shot Learning: Predict H1N1 and Seasonal Flu Vaccines",
+      "title_norm": "competition flu shot learning predict h1n1 and seasonal flu vaccines",
+      "updated_at": "2026-12-18T07:35:08Z",
+      "verification": {
+        "field_evidence": {
+          "categories": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": null,
+            "method": "regex",
+            "observed_at": "2026-12-18T07:35:08Z",
+            "source_url": "https://www.drivendata.org/competitions/66/flu-shot-learning/",
+            "state": "needs_review"
+          },
+          "copyright_terms": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "require that you remediate within one week all issues identified in your Submission(s) (including, without limitation, the resolution of license conflicts, the fulfillment of all obligations required by software licenses, and the removal of any software that violates the software",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:35:08Z",
+            "source_url": "https://www.drivendata.org/competitions/66/flu-shot-learning/",
+            "state": "observed"
+          },
+          "submission_deadline": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "-120280703",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:35:08Z",
+            "source_url": "https://www.drivendata.org/competitions/",
+            "state": "observed"
+          },
+          "summary": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Data science competition for social good: Flu Shot Learning: Predict H1N1 and Seasonal Flu Vaccines. Join now and compete!",
+            "method": "feed_field",
+            "observed_at": "2026-12-18T07:35:08Z",
+            "source_url": "https://www.drivendata.org/competitions/66/flu-shot-learning/",
+            "state": "observed"
+          },
+          "title": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Competition: Flu Shot Learning: Predict H1N1 and Seasonal Flu Vaccines",
+            "method": "selector",
+            "observed_at": "2026-12-18T07:35:08Z",
+            "source_url": "https://www.drivendata.org/competitions/66/flu-shot-learning/",
+            "state": "observed"
+          }
+        },
+        "review_note": "all checks passed",
+        "reviewed_at": "2026-12-18T07:35:08Z",
+        "source_grade": "B",
+        "warnings": [
+          {
+            "code": "fee_not_stated",
+            "detail": "the source does not say whether entry costs anything; not treated as free",
+            "field": "entry_fee"
+          },
+          {
+            "code": "organizer_absent",
+            "detail": "the notice does not name its organiser in a labelled position",
+            "field": "organizers"
+          }
+        ]
+      }
+    },
+    {
+      "alternates": [],
+      "categories": [
+        "other"
+      ],
+      "co_organizers": [],
+      "copyright_terms": "require that you remediate within one week all issues identified in your Submission(s) (including, without limitation, the resolution of license conflicts, the fulfillment of all obligations required by software licenses, and the removal of any software that violates the software",
+      "created_at": "2026-12-18T07:34:14Z",
+      "date_precision": {
+        "submission_deadline": "date"
+      },
+      "deadline_note": "练习赛，列表显示的结束日期可能延长。",
+      "eligibility": {
+        "individual_allowed": "unknown",
+        "note": null,
+        "regions": [
+          "worldwide"
+        ],
+        "student_only": "unknown",
+        "team_allowed": "unknown"
+      },
+      "entry_fee": {
+        "amount": null,
+        "currency": null,
+        "note": null,
+        "status": "unknown"
+      },
+      "event_end": null,
+      "event_start": null,
+      "id": "drivendata-4e0e7da8b7f28ba8",
+      "organizers": [],
+      "prize": {
+        "amount": null,
+        "amount_basis": "unknown",
+        "currency": null,
+        "description": null
+      },
+      "published_at": null,
+      "registration_deadline": null,
+      "registration_opens_at": null,
+      "schema_version": 1,
+      "source": {
+        "application_url": null,
+        "canonical_url": "https://www.drivendata.org/competitions/57/nepal-earthquake",
+        "content_hash": null,
+        "first_seen_at": "2026-12-18T07:35:10Z",
+        "health": "fresh",
+        "last_seen_at": "2026-12-18T07:35:10Z",
+        "last_verified_at": "2026-12-18T07:35:10Z",
+        "source_id": "drivendata",
+        "type": "organizer_official"
+      },
+      "status": "open",
+      "submission_deadline": "2028-10-02",
+      "summary": "Data science competition for social good: Richter's Predictor: Modeling Earthquake Damage. Join now and compete!",
+      "timezone": "UTC",
+      "title": "Competition: Richter's Predictor: Modeling Earthquake Damage",
+      "title_norm": "competition richter's predictor modeling earthquake damage",
+      "updated_at": "2026-12-18T07:35:10Z",
+      "verification": {
+        "field_evidence": {
+          "categories": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": null,
+            "method": "regex",
+            "observed_at": "2026-12-18T07:35:10Z",
+            "source_url": "https://www.drivendata.org/competitions/57/nepal-earthquake/",
+            "state": "needs_review"
+          },
+          "copyright_terms": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "require that you remediate within one week all issues identified in your Submission(s) (including, without limitation, the resolution of license conflicts, the fulfillment of all obligations required by software licenses, and the removal of any software that violates the software",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:35:10Z",
+            "source_url": "https://www.drivendata.org/competitions/57/nepal-earthquake/",
+            "state": "observed"
+          },
+          "submission_deadline": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "-120281002",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:35:10Z",
+            "source_url": "https://www.drivendata.org/competitions/",
+            "state": "observed"
+          },
+          "summary": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Data science competition for social good: Richter's Predictor: Modeling Earthquake Damage. Join now and compete!",
+            "method": "feed_field",
+            "observed_at": "2026-12-18T07:35:10Z",
+            "source_url": "https://www.drivendata.org/competitions/57/nepal-earthquake/",
+            "state": "observed"
+          },
+          "title": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Competition: Richter's Predictor: Modeling Earthquake Damage",
+            "method": "selector",
+            "observed_at": "2026-12-18T07:35:10Z",
+            "source_url": "https://www.drivendata.org/competitions/57/nepal-earthquake/",
+            "state": "observed"
+          }
+        },
+        "review_note": "all checks passed",
+        "reviewed_at": "2026-12-18T07:35:10Z",
+        "source_grade": "B",
+        "warnings": [
+          {
+            "code": "fee_not_stated",
+            "detail": "the source does not say whether entry costs anything; not treated as free",
+            "field": "entry_fee"
+          },
+          {
+            "code": "organizer_absent",
+            "detail": "the notice does not name its organiser in a labelled position",
+            "field": "organizers"
+          }
+        ]
+      }
+    },
+    {
+      "alternates": [],
+      "categories": [
+        "other"
+      ],
+      "co_organizers": [],
+      "copyright_terms": "Does not include or anticipate the inclusion of any content that is in violation of or infringes third party intellectual property rights including, but not limited to copyrights, including music copyrights, patents, trade secrets, trademarks, and rights of publicity or privacy.",
+      "created_at": "2026-12-18T07:34:14Z",
+      "date_precision": {
+        "submission_deadline": "date"
+      },
+      "deadline_note": "练习赛，列表显示的结束日期可能延长。",
+      "eligibility": {
+        "individual_allowed": "unknown",
+        "note": null,
+        "regions": [
+          "worldwide"
+        ],
+        "student_only": "unknown",
+        "team_allowed": "unknown"
+      },
+      "entry_fee": {
+        "amount": null,
+        "currency": null,
+        "note": null,
+        "status": "unknown"
+      },
+      "event_end": null,
+      "event_start": null,
+      "id": "drivendata-a781fc2c0793fa48",
+      "organizers": [],
+      "prize": {
+        "amount": null,
+        "amount_basis": "unknown",
+        "currency": null,
+        "description": null
+      },
+      "published_at": null,
+      "registration_deadline": null,
+      "registration_opens_at": null,
+      "schema_version": 1,
+      "source": {
+        "application_url": null,
+        "canonical_url": "https://www.drivendata.org/competitions/87/competition-image-classification-wildlife-conservation",
+        "content_hash": null,
+        "first_seen_at": "2026-12-18T07:35:09Z",
+        "health": "fresh",
+        "last_seen_at": "2026-12-18T07:35:09Z",
+        "last_verified_at": "2026-12-18T07:35:09Z",
+        "source_id": "drivendata",
+        "type": "organizer_official"
+      },
+      "status": "open",
+      "submission_deadline": "2028-10-02",
+      "summary": "Data science competition for social good: Conser-vision Practice Area: Image Classification. Join now and compete!",
+      "timezone": "UTC",
+      "title": "Competition: Conser-vision Practice Area: Image Classification",
+      "title_norm": "competition conser vision practice area image classification",
+      "updated_at": "2026-12-18T07:35:09Z",
+      "verification": {
+        "field_evidence": {
+          "categories": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": null,
+            "method": "regex",
+            "observed_at": "2026-12-18T07:35:09Z",
+            "source_url": "https://www.drivendata.org/competitions/87/competition-image-classification-wildlife-conservation/",
+            "state": "needs_review"
+          },
+          "copyright_terms": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Does not include or anticipate the inclusion of any content that is in violation of or infringes third party intellectual property rights including, but not limited to copyrights, including music copyrights, patents, trade secrets, trademarks, and rights of publicity or privacy.",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:35:09Z",
+            "source_url": "https://www.drivendata.org/competitions/87/competition-image-classification-wildlife-conservation/",
+            "state": "observed"
+          },
+          "submission_deadline": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "-120281002",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:35:09Z",
+            "source_url": "https://www.drivendata.org/competitions/",
+            "state": "observed"
+          },
+          "summary": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Data science competition for social good: Conser-vision Practice Area: Image Classification. Join now and compete!",
+            "method": "feed_field",
+            "observed_at": "2026-12-18T07:35:09Z",
+            "source_url": "https://www.drivendata.org/competitions/87/competition-image-classification-wildlife-conservation/",
+            "state": "observed"
+          },
+          "title": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Competition: Conser-vision Practice Area: Image Classification",
+            "method": "selector",
+            "observed_at": "2026-12-18T07:35:09Z",
+            "source_url": "https://www.drivendata.org/competitions/87/competition-image-classification-wildlife-conservation/",
+            "state": "observed"
+          }
+        },
+        "review_note": "all checks passed",
+        "reviewed_at": "2026-12-18T07:35:09Z",
+        "source_grade": "B",
+        "warnings": [
+          {
+            "code": "fee_not_stated",
+            "detail": "the source does not say whether entry costs anything; not treated as free",
+            "field": "entry_fee"
+          },
+          {
+            "code": "organizer_absent",
+            "detail": "the notice does not name its organiser in a labelled position",
+            "field": "organizers"
+          }
+        ]
+      }
+    },
+    {
+      "alternates": [],
+      "categories": [
+        "other"
+      ],
+      "co_organizers": [],
+      "copyright_terms": "require that you remediate within one week all issues identified in your Submission(s) (including, without limitation, the resolution of license conflicts, the fulfillment of all obligations required by software licenses, and the removal of any software that violates the software",
+      "created_at": "2026-12-18T07:34:14Z",
+      "date_precision": {
+        "submission_deadline": "date"
+      },
+      "deadline_note": "练习赛，列表显示的结束日期可能延长。",
+      "eligibility": {
+        "individual_allowed": "unknown",
+        "note": null,
+        "regions": [
+          "worldwide"
+        ],
+        "student_only": "unknown",
+        "team_allowed": "unknown"
+      },
+      "entry_fee": {
+        "amount": null,
+        "currency": null,
+        "note": null,
+        "status": "unknown"
+      },
+      "event_end": null,
+      "event_start": null,
+      "id": "drivendata-c3b292fd42dffdf2",
+      "organizers": [],
+      "prize": {
+        "amount": null,
+        "amount_basis": "unknown",
+        "currency": null,
+        "description": null
+      },
+      "published_at": null,
+      "registration_deadline": null,
+      "registration_opens_at": null,
+      "schema_version": 1,
+      "source": {
+        "application_url": null,
+        "canonical_url": "https://www.drivendata.org/competitions/44/dengai-predicting-disease-spread",
+        "content_hash": null,
+        "first_seen_at": "2026-12-18T07:35:12Z",
+        "health": "fresh",
+        "last_seen_at": "2026-12-18T07:35:12Z",
+        "last_verified_at": "2026-12-18T07:35:12Z",
+        "source_id": "drivendata",
+        "type": "organizer_official"
+      },
+      "status": "open",
+      "submission_deadline": "2028-10-02",
+      "summary": "Data science competition for social good: DengAI: Predicting Disease Spread. Join now and compete!",
+      "timezone": "UTC",
+      "title": "Competition: DengAI: Predicting Disease Spread",
+      "title_norm": "competition dengai predicting disease spread",
+      "updated_at": "2026-12-18T07:35:12Z",
+      "verification": {
+        "field_evidence": {
+          "categories": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": null,
+            "method": "regex",
+            "observed_at": "2026-12-18T07:35:12Z",
+            "source_url": "https://www.drivendata.org/competitions/44/dengai-predicting-disease-spread/",
+            "state": "needs_review"
+          },
+          "copyright_terms": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "require that you remediate within one week all issues identified in your Submission(s) (including, without limitation, the resolution of license conflicts, the fulfillment of all obligations required by software licenses, and the removal of any software that violates the software",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:35:12Z",
+            "source_url": "https://www.drivendata.org/competitions/44/dengai-predicting-disease-spread/",
+            "state": "observed"
+          },
+          "submission_deadline": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "-120281002",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:35:12Z",
+            "source_url": "https://www.drivendata.org/competitions/",
+            "state": "observed"
+          },
+          "summary": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Data science competition for social good: DengAI: Predicting Disease Spread. Join now and compete!",
+            "method": "feed_field",
+            "observed_at": "2026-12-18T07:35:12Z",
+            "source_url": "https://www.drivendata.org/competitions/44/dengai-predicting-disease-spread/",
+            "state": "observed"
+          },
+          "title": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Competition: DengAI: Predicting Disease Spread",
+            "method": "selector",
+            "observed_at": "2026-12-18T07:35:12Z",
+            "source_url": "https://www.drivendata.org/competitions/44/dengai-predicting-disease-spread/",
+            "state": "observed"
+          }
+        },
+        "review_note": "all checks passed",
+        "reviewed_at": "2026-12-18T07:35:12Z",
+        "source_grade": "B",
+        "warnings": [
+          {
+            "code": "fee_not_stated",
+            "detail": "the source does not say whether entry costs anything; not treated as free",
+            "field": "entry_fee"
+          },
+          {
+            "code": "organizer_absent",
+            "detail": "the notice does not name its organiser in a labelled position",
+            "field": "organizers"
+          }
+        ]
+      }
+    },
+    {
+      "alternates": [],
+      "categories": [
+        "other"
+      ],
+      "co_organizers": [],
+      "copyright_terms": "require that you remediate within one week all issues identified in your Submission(s) (including, without limitation, the resolution of license conflicts, the fulfillment of all obligations required by software licenses, and the removal of any software that violates the software",
+      "created_at": "2026-12-18T07:34:14Z",
+      "date_precision": {
+        "submission_deadline": "date"
+      },
+      "deadline_note": "练习赛，列表显示的结束日期可能延长。",
+      "eligibility": {
+        "individual_allowed": "unknown",
+        "note": null,
+        "regions": [
+          "worldwide"
+        ],
+        "student_only": "unknown",
+        "team_allowed": "unknown"
+      },
+      "entry_fee": {
+        "amount": null,
+        "currency": null,
+        "note": null,
+        "status": "unknown"
+      },
+      "event_end": null,
+      "event_start": null,
+      "id": "drivendata-e6c9e5e1ce22c27f",
+      "organizers": [],
+      "prize": {
+        "amount": null,
+        "amount_basis": "unknown",
+        "currency": null,
+        "description": null
+      },
+      "published_at": null,
+      "registration_deadline": null,
+      "registration_opens_at": null,
+      "schema_version": 1,
+      "source": {
+        "application_url": null,
+        "canonical_url": "https://www.drivendata.org/competitions/7/pump-it-up-data-mining-the-water-table",
+        "content_hash": null,
+        "first_seen_at": "2026-12-18T07:35:13Z",
+        "health": "fresh",
+        "last_seen_at": "2026-12-18T07:35:13Z",
+        "last_verified_at": "2026-12-18T07:35:13Z",
+        "source_id": "drivendata",
+        "type": "organizer_official"
+      },
+      "status": "open",
+      "submission_deadline": "2028-10-02",
+      "summary": "Data science competition for social good: Pump it Up: Data Mining the Water Table. Join now and compete!",
+      "timezone": "UTC",
+      "title": "Competition: Pump it Up: Data Mining the Water Table",
+      "title_norm": "competition pump it up data mining the water table",
+      "updated_at": "2026-12-18T07:35:13Z",
+      "verification": {
+        "field_evidence": {
+          "categories": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": null,
+            "method": "regex",
+            "observed_at": "2026-12-18T07:35:13Z",
+            "source_url": "https://www.drivendata.org/competitions/7/pump-it-up-data-mining-the-water-table/",
+            "state": "needs_review"
+          },
+          "copyright_terms": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "require that you remediate within one week all issues identified in your Submission(s) (including, without limitation, the resolution of license conflicts, the fulfillment of all obligations required by software licenses, and the removal of any software that violates the software",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:35:13Z",
+            "source_url": "https://www.drivendata.org/competitions/7/pump-it-up-data-mining-the-water-table/",
+            "state": "observed"
+          },
+          "submission_deadline": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "-120281002",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:35:13Z",
+            "source_url": "https://www.drivendata.org/competitions/",
+            "state": "observed"
+          },
+          "summary": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Data science competition for social good: Pump it Up: Data Mining the Water Table. Join now and compete!",
+            "method": "feed_field",
+            "observed_at": "2026-12-18T07:35:13Z",
+            "source_url": "https://www.drivendata.org/competitions/7/pump-it-up-data-mining-the-water-table/",
+            "state": "observed"
+          },
+          "title": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Competition: Pump it Up: Data Mining the Water Table",
+            "method": "selector",
+            "observed_at": "2026-12-18T07:35:13Z",
+            "source_url": "https://www.drivendata.org/competitions/7/pump-it-up-data-mining-the-water-table/",
+            "state": "observed"
+          }
+        },
+        "review_note": "all checks passed",
+        "reviewed_at": "2026-12-18T07:35:13Z",
+        "source_grade": "B",
+        "warnings": [
+          {
+            "code": "fee_not_stated",
+            "detail": "the source does not say whether entry costs anything; not treated as free",
+            "field": "entry_fee"
+          },
+          {
+            "code": "organizer_absent",
+            "detail": "the notice does not name its organiser in a labelled position",
+            "field": "organizers"
           }
         ]
       }
@@ -3475,119 +6990,6 @@
     {
       "alternates": [],
       "categories": [
-        "other"
-      ],
-      "co_organizers": [],
-      "copyright_terms": null,
-      "created_at": "2026-12-18T07:34:52Z",
-      "date_precision": {
-        "published_at": "date"
-      },
-      "deadline_note": "2026年第四季度评定,受理截止时间为12月31日。",
-      "eligibility": {
-        "individual_allowed": "unknown",
-        "note": null,
-        "regions": [],
-        "student_only": "unknown",
-        "team_allowed": "unknown"
-      },
-      "entry_fee": {
-        "amount": null,
-        "currency": null,
-        "note": null,
-        "status": "unknown"
-      },
-      "event_end": null,
-      "event_start": null,
-      "id": "cie-7828eddade8b2a32",
-      "organizers": [],
-      "prize": {
-        "amount": null,
-        "amount_basis": "unknown",
-        "currency": null,
-        "description": null
-      },
-      "published_at": "2026-12-14",
-      "registration_deadline": null,
-      "registration_opens_at": null,
-      "schema_version": 1,
-      "source": {
-        "application_url": "https://member.cie.org.cn/",
-        "canonical_url": "https://www.cie.org.cn/list_43/17108.html",
-        "content_hash": null,
-        "first_seen_at": "2026-12-18T07:34:52Z",
-        "health": "fresh",
-        "last_seen_at": "2026-12-18T07:34:52Z",
-        "last_verified_at": null,
-        "source_id": "cie",
-        "type": "organizer_official"
-      },
-      "status": "unknown",
-      "submission_deadline": null,
-      "summary": "中国电子学会高级会员,是为彰显在电子信息领域取得显著成绩,并对中国电子学会事业发展作出一定贡献的会员而设置的会员等级.根据有关工作安排,现将2026年度第四季度高级会员评定工作事项通知如下.一、评定时间符合条件的本学会普通会员常年可申请晋级高级会员,每季度评定一次.2026年第四季度评定,受理截止时间为12月",
-      "timezone": "Asia/Shanghai",
-      "title": "中国电子学会关于2026年第四季度高级会员评定的通知",
-      "title_norm": "中国电子学会关于2026年第四季度高级会员评定的通知",
-      "updated_at": "2026-12-18T07:34:52Z",
-      "verification": {
-        "field_evidence": {
-          "categories": {
-            "conflict": false,
-            "conflict_note": null,
-            "excerpt": null,
-            "method": "regex",
-            "observed_at": "2026-12-18T07:34:52Z",
-            "source_url": "https://www.cie.org.cn/list_43/17108.html",
-            "state": "needs_review"
-          },
-          "published_at": {
-            "conflict": false,
-            "conflict_note": null,
-            "excerpt": "2026-12-14",
-            "method": "regex",
-            "observed_at": "2026-12-18T07:34:52Z",
-            "source_url": "https://www.cie.org.cn/list_43/17108.html",
-            "state": "observed"
-          },
-          "summary": {
-            "conflict": false,
-            "conflict_note": null,
-            "excerpt": "中国电子学会高级会员,是为彰显在电子信息领域取得显著成绩,并对中国电子学会事业发展作出一定贡献的会员而设置的会员等级.根据有关工作安排,现将2026年度第四季度高级会员评定工作事项通知如下.一、评定时间符合条件的本学会普通会员常年可申请晋级高级会员,每季度评定一次.2026年第四季度评定,受理截止时间为12月",
-            "method": "feed_field",
-            "observed_at": "2026-12-18T07:34:52Z",
-            "source_url": "https://www.cie.org.cn/list_43/17108.html",
-            "state": "observed"
-          },
-          "title": {
-            "conflict": false,
-            "conflict_note": null,
-            "excerpt": "中国电子学会关于2026年第四季度高级会员评定的通知",
-            "method": "selector",
-            "observed_at": "2026-12-18T07:34:52Z",
-            "source_url": "https://www.cie.org.cn/list_43/17108.html",
-            "state": "observed"
-          }
-        },
-        "review_note": "all checks passed",
-        "reviewed_at": "2026-12-18T07:34:52Z",
-        "source_grade": "B",
-        "warnings": [
-          {
-            "code": "fee_not_stated",
-            "detail": "the source does not say whether entry costs anything; not treated as free",
-            "field": "entry_fee"
-          },
-          {
-            "code": "organizer_absent",
-            "detail": "the notice does not name its organiser in a labelled position",
-            "field": "organizers"
-          }
-        ]
-      }
-    },
-    {
-      "alternates": [],
-      "categories": [
         "research_academic"
       ],
       "co_organizers": [
@@ -3627,6 +7029,7 @@
       "copyright_terms": null,
       "created_at": "2026-12-18T07:34:13Z",
       "date_precision": {
+        "event_end": "date",
         "published_at": "date"
       },
       "deadline_note": "用户可在系统中自主申请开具发票,一个订单只能开具一张发票,开票申请截止日期为2026年12月25日,逾期将无法开票;",
@@ -3643,7 +7046,7 @@
         "note": null,
         "status": "unknown"
       },
-      "event_end": null,
+      "event_end": "2026-12-13",
       "event_start": null,
       "id": "cie-a0f46df45ee1d5f7",
       "organizers": [
@@ -3681,23 +7084,32 @@
         "first_seen_at": "2026-12-18T07:35:02Z",
         "health": "fresh",
         "last_seen_at": "2026-12-18T07:35:02Z",
-        "last_verified_at": null,
+        "last_verified_at": "2026-12-18T07:35:02Z",
         "source_id": "cie",
         "type": "organizer_official"
       },
-      "status": "unknown",
+      "status": "closed",
       "submission_deadline": null,
       "summary": "一、会议简介\"生物、有机与纳米电子学\"(ISBONE2026)国际研讨会聚焦生物电子、有机电子、纳米电子、柔性电子四大创新领域,致力于搭建全球智慧协同的枢纽平台,深化国际间的学术融通与技术协作 ,旨在前沿探索与成果共享中碰撞创新火花,为全球专家学者构建一个呈现突破性研究、开展深度专题研讨及拓展合作疆域的顶",
       "timezone": "Asia/Shanghai",
       "title": "中国电子学会柔性电子分会关于举办第九届“生物、有机与纳米电子学”（ISBONE 2026）国际研讨会会议的通知",
       "title_norm": "中国电子学会柔性电子分会关于举办第九届 生物、有机与纳米电子学 (isbone 2026)国际研讨会会议的通知",
-      "updated_at": "2026-12-18T07:34:13Z",
+      "updated_at": "2026-12-18T07:35:02Z",
       "verification": {
         "field_evidence": {
           "categories": {
             "conflict": false,
             "conflict_note": null,
             "excerpt": "中国电子学会柔性电子分会关于举办第九届“生物、有机与纳米电子学”（ISBONE 2026）国际研讨会会议的通知",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:35:02Z",
+            "source_url": "https://www.cie.org.cn/list_43/17080.html",
+            "state": "observed"
+          },
+          "event_end": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "2026年12月11—13日",
             "method": "regex",
             "observed_at": "2026-12-18T07:35:02Z",
             "source_url": "https://www.cie.org.cn/list_43/17080.html",
@@ -3748,367 +7160,6 @@
             "code": "fee_not_stated",
             "detail": "the source does not say whether entry costs anything; not treated as free",
             "field": "entry_fee"
-          }
-        ]
-      }
-    },
-    {
-      "alternates": [],
-      "categories": [
-        "research_academic"
-      ],
-      "co_organizers": [
-        {
-          "name": "中国电子学会网络空间安全专家委员会",
-          "role": "co_organizer"
-        },
-        {
-          "name": "哈尔滨工业大学网络空间安全学院",
-          "role": "co_organizer"
-        }
-      ],
-      "copyright_terms": null,
-      "created_at": "2026-12-18T07:34:12Z",
-      "date_precision": {
-        "published_at": "date"
-      },
-      "deadline_note": null,
-      "eligibility": {
-        "individual_allowed": "unknown",
-        "note": null,
-        "regions": [],
-        "student_only": "unknown",
-        "team_allowed": "unknown"
-      },
-      "entry_fee": {
-        "amount": null,
-        "currency": null,
-        "note": null,
-        "status": "unknown"
-      },
-      "event_end": null,
-      "event_start": null,
-      "id": "cie-b54ffff576d5d866",
-      "organizers": [
-        {
-          "name": "中国电子学会",
-          "role": "organizer"
-        },
-        {
-          "name": "哈尔滨工业大学",
-          "role": "organizer"
-        }
-      ],
-      "prize": {
-        "amount": null,
-        "amount_basis": "unknown",
-        "currency": null,
-        "description": null
-      },
-      "published_at": "2026-12-10",
-      "registration_deadline": null,
-      "registration_opens_at": null,
-      "schema_version": 1,
-      "source": {
-        "application_url": "https://member.cie.org.cn/",
-        "canonical_url": "https://www.cie.org.cn/list_43/17104.html",
-        "content_hash": null,
-        "first_seen_at": "2026-12-18T07:34:56Z",
-        "health": "fresh",
-        "last_seen_at": "2026-12-18T07:34:56Z",
-        "last_verified_at": null,
-        "source_id": "cie",
-        "type": "organizer_official"
-      },
-      "status": "unknown",
-      "submission_deadline": null,
-      "summary": "各专业分会、专家委员会、单位会员,各有关高校、科研院所、企事业单位:网络空间安全学术大会是由中国电子学会发起,面向我国网络空间安全领域专家学者、科研生产人员、管理人员及工程应用人员,搭建的集高端学术与技术交流、科研成果展示、成果转化及创新合作的重要产学研用交流平台.2027网络空间安全学术大会以\"认知筑",
-      "timezone": "Asia/Shanghai",
-      "title": "关于征集2027网络空间安全学术大会专题论坛的通知",
-      "title_norm": "关于征集2027网络空间安全学术大会专题论坛的通知",
-      "updated_at": "2026-12-18T07:34:12Z",
-      "verification": {
-        "field_evidence": {
-          "categories": {
-            "conflict": false,
-            "conflict_note": null,
-            "excerpt": "关于征集2027网络空间安全学术大会专题论坛的通知",
-            "method": "regex",
-            "observed_at": "2026-12-18T07:34:56Z",
-            "source_url": "https://www.cie.org.cn/list_43/17104.html",
-            "state": "observed"
-          },
-          "organizers": {
-            "conflict": false,
-            "conflict_note": null,
-            "excerpt": "主办单位: 中国电子学会、哈尔滨工业大学 | 承办单位: 中国电子学会网络空间安全专家委员会、哈尔滨工业大学网络空间安全学院",
-            "method": "regex",
-            "observed_at": "2026-12-18T07:34:56Z",
-            "source_url": "https://www.cie.org.cn/list_43/17104.html",
-            "state": "observed"
-          },
-          "published_at": {
-            "conflict": false,
-            "conflict_note": null,
-            "excerpt": "2026-12-10",
-            "method": "regex",
-            "observed_at": "2026-12-18T07:34:56Z",
-            "source_url": "https://www.cie.org.cn/list_43/17104.html",
-            "state": "observed"
-          },
-          "summary": {
-            "conflict": false,
-            "conflict_note": null,
-            "excerpt": "各专业分会、专家委员会、单位会员,各有关高校、科研院所、企事业单位:网络空间安全学术大会是由中国电子学会发起,面向我国网络空间安全领域专家学者、科研生产人员、管理人员及工程应用人员,搭建的集高端学术与技术交流、科研成果展示、成果转化及创新合作的重要产学研用交流平台.2027网络空间安全学术大会以\"认知筑",
-            "method": "feed_field",
-            "observed_at": "2026-12-18T07:34:56Z",
-            "source_url": "https://www.cie.org.cn/list_43/17104.html",
-            "state": "observed"
-          },
-          "title": {
-            "conflict": false,
-            "conflict_note": null,
-            "excerpt": "关于征集2027网络空间安全学术大会专题论坛的通知",
-            "method": "selector",
-            "observed_at": "2026-12-18T07:34:56Z",
-            "source_url": "https://www.cie.org.cn/list_43/17104.html",
-            "state": "observed"
-          }
-        },
-        "review_note": "all checks passed",
-        "reviewed_at": "2026-12-18T07:34:56Z",
-        "source_grade": "A",
-        "warnings": [
-          {
-            "code": "fee_not_stated",
-            "detail": "the source does not say whether entry costs anything; not treated as free",
-            "field": "entry_fee"
-          }
-        ]
-      }
-    },
-    {
-      "alternates": [],
-      "categories": [
-        "other"
-      ],
-      "co_organizers": [],
-      "copyright_terms": null,
-      "created_at": "2026-12-18T07:34:12Z",
-      "date_precision": {
-        "published_at": "date"
-      },
-      "deadline_note": null,
-      "eligibility": {
-        "individual_allowed": "unknown",
-        "note": null,
-        "regions": [],
-        "student_only": "no",
-        "team_allowed": "unknown"
-      },
-      "entry_fee": {
-        "amount": null,
-        "currency": null,
-        "note": null,
-        "status": "unknown"
-      },
-      "event_end": null,
-      "event_start": null,
-      "id": "cie-ea378b1e052b1d59",
-      "organizers": [],
-      "prize": {
-        "amount": null,
-        "amount_basis": "unknown",
-        "currency": null,
-        "description": null
-      },
-      "published_at": "2026-12-04",
-      "registration_deadline": null,
-      "registration_opens_at": null,
-      "schema_version": 1,
-      "source": {
-        "application_url": "https://member.cie.org.cn/",
-        "canonical_url": "https://www.cie.org.cn/list_43/17101.html",
-        "content_hash": null,
-        "first_seen_at": null,
-        "health": "unknown",
-        "last_seen_at": null,
-        "last_verified_at": null,
-        "source_id": "cie",
-        "type": "organizer_official"
-      },
-      "status": "unknown",
-      "submission_deadline": null,
-      "summary": "各分支机构、会员单位,各有关单位:为深入贯彻《国家标准化发展纲要》《关于促进团体标准规范优质发展的意见》等文件精神,充分发挥中国电子学会(以下简称学会)团体标准为市场服务、为创新驱动发展服务的能动作用,助力产业高质量发展,促进科技成果转化,根据《中国电子学会标准化工作管理办法》,现公开征集2027年度第",
-      "timezone": "Asia/Shanghai",
-      "title": "关于公开征集2027年度第一批中国电子学会标准制修订项目提案的通知",
-      "title_norm": "关于公开征集2027年度第一批中国电子学会标准制修订项目提案的通知",
-      "updated_at": "2026-12-18T07:34:12Z",
-      "verification": {
-        "field_evidence": {
-          "categories": {
-            "conflict": false,
-            "conflict_note": null,
-            "excerpt": null,
-            "method": "regex",
-            "observed_at": "2026-12-18T07:34:12Z",
-            "source_url": "https://www.cie.org.cn/list_43/17101.html",
-            "state": "needs_review"
-          },
-          "published_at": {
-            "conflict": false,
-            "conflict_note": null,
-            "excerpt": "2026-12-04",
-            "method": "regex",
-            "observed_at": "2026-12-18T07:34:12Z",
-            "source_url": "https://www.cie.org.cn/list_43/17101.html",
-            "state": "observed"
-          },
-          "summary": {
-            "conflict": false,
-            "conflict_note": null,
-            "excerpt": "各分支机构、会员单位,各有关单位:为深入贯彻《国家标准化发展纲要》《关于促进团体标准规范优质发展的意见》等文件精神,充分发挥中国电子学会(以下简称学会)团体标准为市场服务、为创新驱动发展服务的能动作用,助力产业高质量发展,促进科技成果转化,根据《中国电子学会标准化工作管理办法》,现公开征集2027年度第",
-            "method": "feed_field",
-            "observed_at": "2026-12-18T07:34:12Z",
-            "source_url": "https://www.cie.org.cn/list_43/17101.html",
-            "state": "observed"
-          },
-          "title": {
-            "conflict": false,
-            "conflict_note": null,
-            "excerpt": "关于公开征集2027年度第一批中国电子学会标准制修订项目提案的通知",
-            "method": "selector",
-            "observed_at": "2026-12-18T07:34:12Z",
-            "source_url": "https://www.cie.org.cn/list_43/17101.html",
-            "state": "observed"
-          }
-        },
-        "review_note": "all checks passed",
-        "reviewed_at": null,
-        "source_grade": "B",
-        "warnings": [
-          {
-            "code": "fee_not_stated",
-            "detail": "the source does not say whether entry costs anything; not treated as free",
-            "field": "entry_fee"
-          },
-          {
-            "code": "organizer_absent",
-            "detail": "the notice does not name its organiser in a labelled position",
-            "field": "organizers"
-          }
-        ]
-      }
-    },
-    {
-      "alternates": [],
-      "categories": [
-        "other"
-      ],
-      "co_organizers": [],
-      "copyright_terms": null,
-      "created_at": "2026-12-18T07:34:57Z",
-      "date_precision": {
-        "published_at": "date"
-      },
-      "deadline_note": null,
-      "eligibility": {
-        "individual_allowed": "unknown",
-        "note": null,
-        "regions": [],
-        "student_only": "unknown",
-        "team_allowed": "unknown"
-      },
-      "entry_fee": {
-        "amount": null,
-        "currency": null,
-        "note": null,
-        "status": "unknown"
-      },
-      "event_end": null,
-      "event_start": null,
-      "id": "cie-f35833a718634b53",
-      "organizers": [],
-      "prize": {
-        "amount": null,
-        "amount_basis": "unknown",
-        "currency": null,
-        "description": null
-      },
-      "published_at": "2026-12-10",
-      "registration_deadline": null,
-      "registration_opens_at": null,
-      "schema_version": 1,
-      "source": {
-        "application_url": "https://member.cie.org.cn/",
-        "canonical_url": "https://www.cie.org.cn/list_43/17107.html",
-        "content_hash": null,
-        "first_seen_at": "2026-12-18T07:34:57Z",
-        "health": "fresh",
-        "last_seen_at": "2026-12-18T07:34:57Z",
-        "last_verified_at": null,
-        "source_id": "cie",
-        "type": "organizer_official"
-      },
-      "status": "unknown",
-      "submission_deadline": null,
-      "summary": "中国电子学会会士,各分支机构、单位会员:中国电子学会会士(Fellow of the Chinese Institute of Electronics),是会员在中国电子学会的最高学术称号,每年遴选一次.根据《中国电子学会会员条例》,现启动2026年度中国电子学会会士候选人提名工作.具体事项通知如下.一、会士候选人基本条件具有3年以上高级会员会龄的电",
-      "timezone": "Asia/Shanghai",
-      "title": "中国电子学会关于提名2026年度会士候选人的通知",
-      "title_norm": "中国电子学会关于提名2026年度会士候选人的通知",
-      "updated_at": "2026-12-18T07:34:57Z",
-      "verification": {
-        "field_evidence": {
-          "categories": {
-            "conflict": false,
-            "conflict_note": null,
-            "excerpt": null,
-            "method": "regex",
-            "observed_at": "2026-12-18T07:34:57Z",
-            "source_url": "https://www.cie.org.cn/list_43/17107.html",
-            "state": "needs_review"
-          },
-          "published_at": {
-            "conflict": false,
-            "conflict_note": null,
-            "excerpt": "2026-12-10",
-            "method": "regex",
-            "observed_at": "2026-12-18T07:34:57Z",
-            "source_url": "https://www.cie.org.cn/list_43/17107.html",
-            "state": "observed"
-          },
-          "summary": {
-            "conflict": false,
-            "conflict_note": null,
-            "excerpt": "中国电子学会会士,各分支机构、单位会员:中国电子学会会士(Fellow of the Chinese Institute of Electronics),是会员在中国电子学会的最高学术称号,每年遴选一次.根据《中国电子学会会员条例》,现启动2026年度中国电子学会会士候选人提名工作.具体事项通知如下.一、会士候选人基本条件具有3年以上高级会员会龄的电",
-            "method": "feed_field",
-            "observed_at": "2026-12-18T07:34:57Z",
-            "source_url": "https://www.cie.org.cn/list_43/17107.html",
-            "state": "observed"
-          },
-          "title": {
-            "conflict": false,
-            "conflict_note": null,
-            "excerpt": "中国电子学会关于提名2026年度会士候选人的通知",
-            "method": "selector",
-            "observed_at": "2026-12-18T07:34:57Z",
-            "source_url": "https://www.cie.org.cn/list_43/17107.html",
-            "state": "observed"
-          }
-        },
-        "review_note": "all checks passed",
-        "reviewed_at": "2026-12-18T07:34:57Z",
-        "source_grade": "B",
-        "warnings": [
-          {
-            "code": "fee_not_stated",
-            "detail": "the source does not say whether entry costs anything; not treated as free",
-            "field": "entry_fee"
-          },
-          {
-            "code": "organizer_absent",
-            "detail": "the notice does not name its organiser in a labelled position",
-            "field": "organizers"
           }
         ]
       }
@@ -4181,6 +7232,15 @@
             "source_url": "https://www.drivendata.org/competitions/group/competition-nasa-spacecraft/",
             "state": "needs_review"
           },
+          "status": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "Completed",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:34:16Z",
+            "source_url": "https://www.drivendata.org/competitions/",
+            "state": "observed"
+          },
           "submission_deadline": {
             "conflict": false,
             "conflict_note": null,
@@ -4216,11 +7276,6 @@
           {
             "code": "coarse_submission_deadline",
             "detail": "submission_deadline is stated only to month precision",
-            "field": "submission_deadline"
-          },
-          {
-            "code": "deadline_passed",
-            "detail": "the effective deadline has already gone by",
             "field": "submission_deadline"
           },
           {
@@ -4283,7 +7338,7 @@
         "first_seen_at": "2026-12-18T07:34:30Z",
         "health": "fresh",
         "last_seen_at": "2026-12-18T07:34:30Z",
-        "last_verified_at": null,
+        "last_verified_at": "2026-12-18T07:34:30Z",
         "source_id": "mlh",
         "type": "organizer_official"
       },
@@ -4424,7 +7479,7 @@
         "first_seen_at": "2026-12-18T07:34:49Z",
         "health": "fresh",
         "last_seen_at": "2026-12-18T07:34:49Z",
-        "last_verified_at": null,
+        "last_verified_at": "2026-12-18T07:34:49Z",
         "source_id": "mlh",
         "type": "organizer_official"
       },
@@ -4565,7 +7620,7 @@
         "first_seen_at": "2026-12-18T07:34:45Z",
         "health": "fresh",
         "last_seen_at": "2026-12-18T07:34:45Z",
-        "last_verified_at": null,
+        "last_verified_at": "2026-12-18T07:34:45Z",
         "source_id": "mlh",
         "type": "organizer_official"
       },
@@ -4988,7 +8043,7 @@
         "first_seen_at": "2026-12-18T07:34:37Z",
         "health": "fresh",
         "last_seen_at": "2026-12-18T07:34:37Z",
-        "last_verified_at": null,
+        "last_verified_at": "2026-12-18T07:34:37Z",
         "source_id": "mlh",
         "type": "organizer_official"
       },
@@ -5975,7 +9030,7 @@
         "first_seen_at": "2026-12-18T07:34:40Z",
         "health": "fresh",
         "last_seen_at": "2026-12-18T07:34:40Z",
-        "last_verified_at": null,
+        "last_verified_at": "2026-12-18T07:34:40Z",
         "source_id": "mlh",
         "type": "organizer_official"
       },
@@ -6257,7 +9312,7 @@
         "first_seen_at": "2026-12-18T07:34:47Z",
         "health": "fresh",
         "last_seen_at": "2026-12-18T07:34:47Z",
-        "last_verified_at": null,
+        "last_verified_at": "2026-12-18T07:34:47Z",
         "source_id": "mlh",
         "type": "organizer_official"
       },
@@ -6962,7 +10017,7 @@
         "first_seen_at": "2026-12-18T07:34:39Z",
         "health": "fresh",
         "last_seen_at": "2026-12-18T07:34:39Z",
-        "last_verified_at": null,
+        "last_verified_at": "2026-12-18T07:34:39Z",
         "source_id": "mlh",
         "type": "organizer_official"
       },
@@ -7385,7 +10440,7 @@
         "first_seen_at": "2026-12-18T07:34:41Z",
         "health": "fresh",
         "last_seen_at": "2026-12-18T07:34:41Z",
-        "last_verified_at": null,
+        "last_verified_at": "2026-12-18T07:34:41Z",
         "source_id": "mlh",
         "type": "organizer_official"
       },
@@ -8374,7 +11429,7 @@
         "first_seen_at": "2026-12-18T07:34:44Z",
         "health": "fresh",
         "last_seen_at": "2026-12-18T07:34:44Z",
-        "last_verified_at": null,
+        "last_verified_at": "2026-12-18T07:34:44Z",
         "source_id": "mlh",
         "type": "organizer_official"
       },
@@ -8656,7 +11711,7 @@
         "first_seen_at": "2026-12-18T07:34:43Z",
         "health": "fresh",
         "last_seen_at": "2026-12-18T07:34:43Z",
-        "last_verified_at": null,
+        "last_verified_at": "2026-12-18T07:34:43Z",
         "source_id": "mlh",
         "type": "organizer_official"
       },
@@ -9079,7 +12134,7 @@
         "first_seen_at": "2026-12-18T07:34:48Z",
         "health": "fresh",
         "last_seen_at": "2026-12-18T07:34:48Z",
-        "last_verified_at": null,
+        "last_verified_at": "2026-12-18T07:34:48Z",
         "source_id": "mlh",
         "type": "organizer_official"
       },
@@ -9220,7 +12275,7 @@
         "first_seen_at": "2026-12-18T07:34:29Z",
         "health": "fresh",
         "last_seen_at": "2026-12-18T07:34:29Z",
-        "last_verified_at": null,
+        "last_verified_at": "2026-12-18T07:34:29Z",
         "source_id": "mlh",
         "type": "organizer_official"
       },
@@ -9584,6 +12639,137 @@
         "review_note": "all checks passed",
         "reviewed_at": null,
         "source_grade": "B",
+        "warnings": [
+          {
+            "code": "fee_not_stated",
+            "detail": "the source does not say whether entry costs anything; not treated as free",
+            "field": "entry_fee"
+          },
+          {
+            "code": "organizer_absent",
+            "detail": "the notice does not name its organiser in a labelled position",
+            "field": "organizers"
+          }
+        ]
+      }
+    },
+    {
+      "alternates": [],
+      "categories": [
+        "innovation_entrepreneurship"
+      ],
+      "co_organizers": [],
+      "copyright_terms": null,
+      "created_at": "2026-12-18T07:34:17Z",
+      "date_precision": {
+        "published_at": "datetime"
+      },
+      "deadline_note": null,
+      "eligibility": {
+        "individual_allowed": "unknown",
+        "note": "北大前沿科技项目",
+        "regions": [],
+        "student_only": "unknown",
+        "team_allowed": "unknown"
+      },
+      "entry_fee": {
+        "amount": null,
+        "currency": null,
+        "note": null,
+        "status": "unknown"
+      },
+      "event_end": null,
+      "event_start": null,
+      "id": "pku-iie-4bfdcf465463e0b3",
+      "organizers": [],
+      "prize": {
+        "amount": null,
+        "amount_basis": "unknown",
+        "currency": null,
+        "description": null
+      },
+      "published_at": "2026-10-21T10:39:00+08:00",
+      "registration_deadline": null,
+      "registration_opens_at": null,
+      "schema_version": 1,
+      "source": {
+        "application_url": null,
+        "canonical_url": "https://sie.pku.edu.cn/xwgg/tzgg/9be2e321938044d9b10611cee56d707a.htm",
+        "content_hash": null,
+        "first_seen_at": "2026-12-18T07:35:19Z",
+        "health": "fresh",
+        "last_seen_at": "2026-12-18T07:35:19Z",
+        "last_verified_at": "2026-12-18T07:35:19Z",
+        "source_id": "pku-iie",
+        "type": "university_announcement"
+      },
+      "status": "rolling",
+      "submission_deadline": null,
+      "summary": "在北大,每天都有前沿的想法在实验室里萌发--一颗新药分子、一段智能算法、一种新材料结构,或许来自博士生的深夜实验,或许来自教授多年的学术沉淀.我们希望成为科研成果走向产业与资本的桥梁. 这正是\"未名科创汇\"诞生的初心. 从2025年7月首场\"医疗硬科技专场\"路演至今,北大双创的系列路演已经走过了一年多的时间,始终坚持为北大前沿科技项目搭建与产业、资本深度链接的平台. 今天,我们正式宣布:原\"北大科创汇\"与\"未名路演\"完成品牌合并,将统一启用全新品牌--\"未名科创汇\".品牌升级,内核不变,我们将持续陪伴北大创新创业项目成长. 一、为什么做未名科创汇? 北京大学拥有全国最顶尖的基础学科和前沿交叉研究力量.在人工智能、生物医药、新材料、新一代信息技术等领域,北大实验室的原创成果代表着中国硬科技最前沿的突破方向.然而,从实验室到市场,技术如何转化为产品?团队如何对接资本?产业场景在哪里?这些是每一位硬科技创业者必须翻越的大山. 北大创新创业学院发起\"未名科创汇\",就是要做这座桥梁. 我们不只是做路演,而是搭建一个\"垂直专场、定向邀约、严格筛选、持续跟进、",
+      "timezone": "Asia/Shanghai",
+      "title": "未名科创汇｜让北大的硬科技，被世界看见（常态报名）_北京大学创新创业学院",
+      "title_norm": "未名科创汇|让北大的硬科技 被世界看见(常态报名)_北京大学创新创业学院",
+      "updated_at": "2026-12-18T07:35:19Z",
+      "verification": {
+        "field_evidence": {
+          "categories": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "未名科创汇｜让北大的硬科技，被世界看见（常态报名）_北京大学创新创业学院",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:35:19Z",
+            "source_url": "https://sie.pku.edu.cn/xwgg/tzgg/9be2e321938044d9b10611cee56d707a.htm",
+            "state": "observed"
+          },
+          "eligibility": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "北大前沿科技项目",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:35:19Z",
+            "source_url": "https://sie.pku.edu.cn/xwgg/tzgg/9be2e321938044d9b10611cee56d707a.htm",
+            "state": "observed"
+          },
+          "published_at": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "2026-10-21 10:39:00",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:35:19Z",
+            "source_url": "https://sie.pku.edu.cn/xwgg/tzgg/9be2e321938044d9b10611cee56d707a.htm",
+            "state": "observed"
+          },
+          "status": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "常态报名",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:35:19Z",
+            "source_url": "https://sie.pku.edu.cn/xwgg/tzgg/9be2e321938044d9b10611cee56d707a.htm",
+            "state": "observed"
+          },
+          "summary": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "在北大,每天都有前沿的想法在实验室里萌发--一颗新药分子、一段智能算法、一种新材料结构,或许来自博士生的深夜实验,或许来自教授多年的学术沉淀.我们希望成为科研成果走向产业与资本的桥梁. 这正是\"未名科创汇\"诞生的初心. 从2025年7月首场\"医疗硬科技专场\"路演至今,北大双创的系列路演已经走过了一年多的时间,始终坚持为北大前沿科技项目搭建与产业、资本深度链接的平台. 今天,我们正式宣布:原\"北大科创汇\"与\"未名路演\"完成品牌合并,将统一启用全新品牌--\"未名科创汇\".品牌升级,内核不变,我们将持续陪伴北大创新创业项目成长. 一、为什么做未名科创汇? 北京",
+            "method": "regex",
+            "observed_at": "2026-12-18T07:35:19Z",
+            "source_url": "https://sie.pku.edu.cn/xwgg/tzgg/9be2e321938044d9b10611cee56d707a.htm",
+            "state": "observed"
+          },
+          "title": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "未名科创汇｜让北大的硬科技，被世界看见（常态报名）_北京大学创新创业学院",
+            "method": "selector",
+            "observed_at": "2026-12-18T07:35:19Z",
+            "source_url": "https://sie.pku.edu.cn/xwgg/tzgg/9be2e321938044d9b10611cee56d707a.htm",
+            "state": "observed"
+          }
+        },
+        "review_note": "all checks passed",
+        "reviewed_at": "2026-12-18T07:35:19Z",
+        "source_grade": "C",
         "warnings": [
           {
             "code": "fee_not_stated",

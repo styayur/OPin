@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Open Opportunity Index//openopportunityindex//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Open Opportunity Index deadlines
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:drivendata-03191c9d2dde1594@openopportunityindex
+DTSTAMP:20261218T073507Z
+SEQUENCE:1797579307
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20280403
+DTEND;VALUE=DATE:20280404
+SUMMARY:Submissions close — Competition: What's Up\, Docs? Document Summa
+ rization with LLMs
+DESCRIPTION:https://www.drivendata.org/competitions/297/whats-up-docs Sourc
+ e grade B\; fee stated as unknown.
+URL:https://www.drivendata.org/competitions/297/whats-up-docs
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

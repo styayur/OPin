@@ -5,4 +5,18 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Open Opportunity Index deadlines
 X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:cie-b54ffff576d5d866-registration@openopportunityindex
+DTSTAMP:20261218T073456Z
+SEQUENCE:1797579296
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Registration closes — 关于征集2027网络空间安全学术大
+ 会专题论坛的通知
+DESCRIPTION:https://www.cie.org.cn/list_43/17104.html Source grade A\; fee
+  stated as unknown.
+URL:https://www.cie.org.cn/list_43/17104.html
+TRANSP:TRANSPARENT
+END:VEVENT
 END:VCALENDAR

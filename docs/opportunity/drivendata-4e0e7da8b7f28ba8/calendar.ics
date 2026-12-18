@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Open Opportunity Index//openopportunityindex//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Open Opportunity Index deadlines
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:drivendata-4e0e7da8b7f28ba8@openopportunityindex
+DTSTAMP:20261218T073510Z
+SEQUENCE:1797579310
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20281002
+DTEND;VALUE=DATE:20281003
+SUMMARY:Submissions close — Competition: Richter's Predictor: Modeling Ea
+ rthquake Damage
+DESCRIPTION:https://www.drivendata.org/competitions/57/nepal-earthquake Sou
+ rce grade B\; fee stated as unknown.
+URL:https://www.drivendata.org/competitions/57/nepal-earthquake
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

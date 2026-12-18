@@ -33,35 +33,136 @@ def restore(db, site, specs):
     return prior
 
 
-def main():
-    site = Path("docs")
+def due_sources(specs, prior, state, now):
+    due = []
+    for spec in specs:
+        stamps = [prior.get(spec.id, {}).get("last_run_at"), state.get("attempts", {}).get(spec.id)]
+        if all(
+            not stamp
+            or now - datetime.fromisoformat(stamp) >= timedelta(hours=spec.crawl_interval_hours)
+            for stamp in stamps
+        ):
+            due.append(spec)
+    return due
+
+
+def validators(db):
+    # Never export pages, cookies, URLs with query parameters, or arbitrary headers.
+    result = []
+    for o in db.iter_opportunities(publishable_only=True):
+        for url in (o.source.canonical_url, o.source.canonical_url + "/"):
+            card = db.get_meta("card:" + url)
+            row = db.document_state(url)
+            if not card or not row or row["error"] or not o.verification.reviewed_at or "?" in url:
+                continue
+            if not (row["etag"] or row["last_modified"]):
+                continue
+            result.append(
+                dict(
+                    url=url,
+                    card=card,
+                    updated=o.updated_at.isoformat(),
+                    etag=row["etag"],
+                    last_modified=row["last_modified"],
+                )
+            )
+    return result
+
+
+def hydrate(db, rows):
+    for row in rows:
+        url = row["url"]
+        for key in ("etag", "last_modified"):
+            if row[key] and (
+                not row[key].isascii() or not row[key].isprintable() or len(row[key]) > 256
+            ):
+                raise ValueError("Invalid validator")
+        for o in db.iter_opportunities(publishable_only=True):
+            if (
+                url.rstrip("/") != o.source.canonical_url
+                or row["updated"] != o.updated_at.isoformat()
+            ):
+                continue
+            db.set_meta("card:" + url, row["card"])
+            db.record_document(
+                url=url,
+                source_id=o.source.source_id,
+                status=200,
+                etag=row["etag"],
+                last_modified=row["last_modified"],
+                fetched_at=o.updated_at.isoformat(),
+            )
+            break
+
+
+def guard(report, before, after):
+    if report.failed or any(o.error or o.rejected or not o.discovered for o in report.outcomes):
+        raise ValueError("Collection failed or listing unexpectedly empty")
+    if before - after:
+        raise ValueError("Lost records without withdrawal evidence")
+
+
+def refresh(site, output, checkpoint, *, now=None):
+    from crawler.config import load_egress
+    from crawler.publish import write_atomic
+    from tools.bundle import package
+
     specs = load_registry().enabled_sources()
+    now = now or datetime.now(UTC)
+    state = json.loads(checkpoint.read_text()) if checkpoint.exists() else {}
     with TemporaryDirectory() as folder:
         db = Database(Path(folder) / "candidate.sqlite3")
         try:
             prior = restore(db, site, specs)
-            now = datetime.now(UTC)
-            due = []
-            for spec in specs:
-                stamp = prior.get(spec.id, {}).get("last_run_at")
-                if not stamp or now - datetime.fromisoformat(stamp) >= timedelta(
-                    hours=spec.crawl_interval_hours
-                ):
-                    due.append(spec)
-            if not due:
-                print("No sources due")
-                return
-            count = db.count(publishable_only=True)
-            report = run(due, db)
-            if report.failed or db.count(publishable_only=True) < count * 0.85:
-                raise ValueError("Failed collection or unexpected drop in coverage")
-            summary = build(db, site)
-            print(summary)
-            if not summary["counts"]["verified_open"] or any(o.error for o in report.outcomes):
-                raise ValueError("Incomplete refresh. Keep prior deployment.")
+            due = due_sources(specs, prior, state, now)
+            print("Due", [s.id for s in due])
+            if due and load_egress()["tunnel_ranges"]:
+                raise ValueError("Strict direct egress required")
+            before = {o.id for o in db.iter_opportunities(publishable_only=True)}
+            held = json.loads(Path("sources/held.json").read_text())
+            for uid, reason in held.items():
+                if uid not in before:
+                    db.quarantine(uid, reason)
+            hydrate(db, state.get("validators", []))
+            attempts = state.setdefault("attempts", {})
+            checkpoint.parent.mkdir(parents=True, exist_ok=True)
+
+            def save():
+                write_atomic(checkpoint, json.dumps(state, indent=2))
+
+            save()
+            if due:
+                try:
+                    report = run(due, db)
+                finally:
+                    attempts.update({s.id: datetime.now(UTC).isoformat() for s in due})
+                    save()
+                print(report.totals)
+                after = {o.id for o in db.iter_opportunities(publishable_only=True)}
+                guard(report, before, after)
+                state["validators"] = validators(db)
+                save()
+            staged = Path(folder) / "docs"
+            staged.mkdir()
+            (staged / "data").mkdir()
+            for name in ("opportunities.json", "changes.json"):
+                (staged / "data" / name).write_bytes((site / "data" / name).read_bytes())
+            print(build(db, staged))
+            output.mkdir(parents=True, exist_ok=True)
+            package(staged, output / "candidate.zip")
+            (output / "opportunities.json").write_bytes(
+                (staged / "data/opportunities.json").read_bytes()
+            )
+            (output / "held.json").write_text(
+                json.dumps(
+                    {r["opportunity_id"]: r["reason"] for r in db.quarantined()},
+                    sort_keys=True,
+                    indent=2,
+                )
+            )
         finally:
             db.close()
 
 
 if __name__ == "__main__":
-    main()
+    refresh(Path("docs"), Path("dist/review"), Path("data/private/state/cadence.json"))

@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Open Opportunity Index//openopportunityindex//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Open Opportunity Index deadlines
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:gsoc-41f4f8ba98405a8f-registration@openopportunityindex
+DTSTAMP:20261218T081557Z
+SEQUENCE:1797581757
+STATUS:CONFIRMED
+DTSTART:20270330T180000Z
+SUMMARY:Registration closes — Google Summer of Code 2027
+DESCRIPTION:https://developers.google.com/open-source/gsoc/timeline Source
+  grade B\; fee stated as unknown.
+URL:https://developers.google.com/open-source/gsoc/timeline
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

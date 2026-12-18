@@ -22,7 +22,7 @@ class Brand:
     product_name: str = "Open Opportunity Index"
     short_name: str = "OpenOpportunityIndex"
     tagline: str = "Public calls, competitions and funding — with the evidence attached."
-    version: str = "0.2.0.dev0"
+    version: str = "0.2.0rc1"
     release_name: str = "Discovery"
     repo_url: str = REPO_URL
     contact: str = CONTACT

@@ -1,0 +1,157 @@
+"""Release checks use saved facts or a scripted transport, never the public network."""
+
+import json
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+
+import pytest
+
+from crawler import pipeline
+from crawler.adapters.programmes import ProgrammeAdapter
+from crawler.legacy import EVENTS, RETIRED
+from crawler.publish import build_ics
+from crawler.record import build_record
+from crawler.sources import load_registry
+from crawler.storage.db import Database
+from tests.security.test_client import make_client
+from tests.unit.test_pipeline import spec
+from tools.bundle import stage
+from tools.refresh import due_sources, guard, hydrate, validators
+from tools.score import regressions
+
+NOW = datetime(2026, 12, 18, tzinfo=UTC)
+PROGRAMMES = {
+    "gsoc": "2027 Timeline "
+    "March 15 - 18:00 UTC GSoC contributor application period begins "
+    "March 30 - 18:00 UTC GSoC contributor application deadline",
+    "cern": "Before 03/03/2027 at 23:59 (Geneva Time)",
+    "amgen": "APPLICATION DEADLINE: 1 February 2027",
+    "esa": """<table><tr><th>Deadline</th></tr>
+<tr><td>March</td>
+<td>Space Course</td>
+<td>27 December 2026, 23:55 CET</td>
+<td>Training</td>
+<td><a href='/apply-for-space/'>Open</a></td></tr></table>""",
+    "doe": """<table><tr><td>SULI Internship Term:</td>
+<td>Summer 2027</td></tr>
+<tr><td>On-line Application Opens</td>
+<td>October 14, 2026</td></tr>
+<tr><td>Applications including recommendations Due</td>
+<td>January 6, 2027 5:00 PM ET</td></tr></table>""",
+}
+
+
+@pytest.mark.parametrize("key", PROGRAMMES)
+def test_programme(key):
+    from crawler.adapters.programmes import programme_detail
+
+    s = next(s for s in load_registry().enabled_sources() if s.id == key)
+    adapter = ProgrammeAdapter()
+    (row,) = adapter.entries(
+        s, "<main><h1>Applications</h1>" + PROGRAMMES[key] + "</main>", s.entry_urls[0]
+    )
+    o = build_record(s, row, programme_detail(row), fetched_at=NOW)
+    assert o.status == ("upcoming" if key == "gsoc" else "open")
+    if key == "doe":
+        assert o.registration_deadline.astimezone(UTC).hour == 22
+    with pytest.raises(ValueError):
+        adapter.entries(s, "<main>Layout changed</main>", s.entry_urls[0])
+
+
+def test_cycle():
+    for s in load_registry().enabled_sources():
+        prior = {s.id: {"last_run_at": NOW.isoformat()}}
+        due = NOW + timedelta(hours=s.crawl_interval_hours)
+        assert not due_sources([s], prior, {}, due - timedelta(seconds=1))
+        assert due_sources([s], prior, {}, due) == [s]
+        assert not due_sources([s], prior, {"attempts": {s.id: due.isoformat()}}, due)
+
+
+def test_loss_not_zero_open():
+    from types import SimpleNamespace
+
+    result = SimpleNamespace(failed=False, outcomes=[pipeline.SourceOutcome("test", discovered=1)])
+    guard(result, {"a"}, {"a"})
+    with pytest.raises(ValueError):
+        guard(result, {"a"}, set())
+    result.outcomes[0].discovered = 0
+    with pytest.raises(ValueError):
+        guard(result, {"a"}, {"a"})
+
+
+def test_contract():
+    dataset = json.loads(Path("docs/data/opportunities.json").read_text(encoding="utf8"))
+    assert not list(regressions(dataset))
+    for uid in RETIRED:
+        assert "Withdrawn" in Path(f"docs/opportunity/{uid}/index.html").read_text(encoding="utf8")
+    calendar = Path("docs/calendar.ics").read_text(encoding="utf8")
+    for uid in EVENTS:
+        assert calendar.count("UID:" + uid + "@openopportunityindex") == 1
+    assert calendar.count("SUMMARY:Withdrawn deadline") == 3
+    row = next(o for o in dataset["items"] if o["status"] == "open")
+    row["status"] = "closed"
+    row["source"]["last_verified_at"] = None
+    assert len(list(regressions(dataset))) >= 2
+
+
+def test_malicious_bundle(tmp_path):
+    from zipfile import ZipFile
+
+    from tools.bundle import digest
+
+    bad = tmp_path / "bad.zip"
+    with ZipFile(bad, "w") as z:
+        z.writestr("../escaped.js", "bad")
+    with pytest.raises(ValueError):
+        stage(bad, digest(bad), tmp_path / "new")
+    assert not (tmp_path / "escaped.js").exists()
+
+
+@pytest.mark.parametrize(
+    ("note", "status"), [("本次活动取消", "cancelled"), ("本次征集已撤回", "archived")]
+)
+def test_cycles_with_304_and_withdrawal(note, status, tmp_path, monkeypatch):
+    monkeypatch.setattr(pipeline, "EVIDENCE_DIR", tmp_path / "pages")
+    s = spec()
+    db = Database(tmp_path / "one.db")
+
+    def cycle(day, text):
+        now = NOW + timedelta(days=day)
+        monkeypatch.setattr(pipeline, "_now", lambda: now)
+
+        def ok(html):
+            return 200, {"Content-Type": "text/html; charset=utf-8", "ETag": '"abc"'}, html.encode()
+
+        listing = ok(
+            '<ul class="news"><li><a href="/list/a">'
+            '<span class="t">阅读创作征集</span></a></li></ul>'
+        )
+        detail = (
+            ok(
+                f'<div class="article"><h1>阅读创作征集</h1>'
+                f"<p>主办单位：示例大学</p><p>{text}</p></div>"
+            )
+            if text
+            else (304, {}, b"")
+        )
+        client = make_client([listing, detail], hosts={"demo.example.org"})
+        result = pipeline.run([s], db, client=client)
+        assert not result.failed, result.as_dict()
+        if not text:
+            assert client._client.calls[-1][1]["If-None-Match"] == '"abc"'
+        return next(db.iter_opportunities(publishable_only=True))
+
+    first = cycle(0, "投稿截止：2027年1月1日")
+    cache = validators(db)
+    db.close()
+    db = Database(tmp_path / "two.db")
+    db.upsert_opportunity(first, publishable=True, source_id=s.id)
+    hydrate(db, cache)
+    assert cycle(2, None).verification.reviewed_at > first.verification.reviewed_at
+    extended = cycle(4, "投稿截止：2027年1月1日，延期至2027年2月2日")
+    assert extended.submission_deadline > first.submission_deadline
+    last = cycle(6, note)
+    assert last.status == status
+    assert last.id == first.id and last.submission_deadline == extended.submission_deadline
+    assert "STATUS:CANCELLED" in build_ics([last], generated_at=NOW.isoformat())
+    db.close()

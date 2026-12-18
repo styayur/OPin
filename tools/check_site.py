@@ -150,6 +150,12 @@ def check_deadlines(problems: list[str], payload: dict) -> None:
             != build_ics([record], generated_at=payload["generated_at"]).encode()
         ):
             fail(problems, f"{record.id}: stale single-event calendar")
+    expected += events.count("SUMMARY:Withdrawn deadline")
+    if (SITE / "calendar.ics").read_bytes().decode().replace("\r\n", "\n") != build_ics(
+        [Opportunity.model_validate(o) for o in payload["items"]],
+        generated_at=payload["generated_at"],
+    ).replace("\r\n", "\n"):
+        fail(problems, "calendar does not match dataset")
     if expected != events.count("BEGIN:VEVENT"):
         fail(problems, "dataset and calendar disagree on exact cutoff count")
 

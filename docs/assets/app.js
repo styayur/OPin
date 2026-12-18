@@ -102,7 +102,20 @@
   select("fee","Fee",["","free","paid","unknown","not_applicable"]);
   select("format","Format",["","online","offline","hybrid","unknown"]);
   select("region","Region",["",...unique("region")]);
+  const removed=document.createElement("div");
+  form.after(removed);
+  const known=new Set(cards.map(c=>c.querySelector(".save").dataset.id));
+  if(only&&!params.has("status")) $("status").value="";
   function apply() {
+    removed.replaceChildren();
+    if(only&&form.dataset.home==="1") for(const id of saved.keys()) {
+      if(known.has(id)) continue;
+      const line=document.createElement("p"), forget=document.createElement("button");
+      line.textContent=id+(zh?" 已不在当前索引 ":" No longer indexed ");
+      forget.textContent=zh?"移除收藏":"Remove save";
+      forget.onclick=()=>{saved.delete(id);write("saved",JSON.stringify([...saved]));apply()};
+      line.append(forget);removed.append(line);
+    }
     const url=new URL(location.href), query=url.searchParams;
     for(const el of [...controls,$("q")]) {
       if(el.value || el.id==="status") query.set(el.id,el.value);

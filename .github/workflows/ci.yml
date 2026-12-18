@@ -10,11 +10,6 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
-    inputs:
-      intake:
-        description: Run a single strict review of the fixed shortlist
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -74,12 +69,11 @@ jobs:
       - name: published site gate
         run: uv run --no-sync python tools/check_site.py
 
-      - name: Review candidate official pages
-        if: github.event_name == 'workflow_dispatch' && inputs.intake
-        run: uv run --no-sync python -m tools.intake
+      - run: uv run --no-sync python tools/score.py --gate
+      - run: uv run --no-sync python -m tools.bundle dist/OPin-v0.2.0-rc.1.zip
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        if: github.event_name == 'workflow_dispatch' && inputs.intake
         with:
-          name: strict-review
-          path: review.json
-          retention-days: 7
+          name: checked-portal
+          path: dist/OPin-v0.2.0-rc.1.*
+          if-no-files-found: error
+          retention-days: 14

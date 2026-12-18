@@ -79,7 +79,7 @@ def build_dataset(records: list[Opportunity], *, generated_at: str, counts: dict
         },
         "quality": {
             o.id: {
-                "last_verified": o.verification.reviewed_at.isoformat()
+                "last_verified": o.verification.reviewed_at.isoformat().replace("+00:00", "Z")
                 if o.verification.reviewed_at
                 else None,
                 "evidenced_fields": len(o.verification.field_evidence),
@@ -180,7 +180,23 @@ def build_ics(records: list[Opportunity], *, generated_at: str) -> str:
         "X-WR-CALNAME:" + _fold(BRAND.product_name + " deadlines"),
         "X-WR-TIMEZONE:UTC",
     ]
+    from crawler.legacy import EVENTS
+
     for opp in records:
+        legacy = EVENTS.get(opp.id)
+        if legacy and opp.date_precision.get("submission_deadline") not in {"date", "datetime"}:
+            lines.extend(
+                [
+                    "BEGIN:VEVENT",
+                    f"UID:{opp.id}@openopportunityindex",
+                    "DTSTAMP:20261218T080000Z",
+                    "SEQUENCE:1797580800",
+                    f"DTSTART;VALUE=DATE:{legacy}",
+                    "STATUS:CANCELLED",
+                    "SUMMARY:Withdrawn deadline",
+                    "END:VEVENT",
+                ]
+            )
         for kind, field in _KIND_TO_FIELD.items():
             value = getattr(opp, field)
             precision = opp.date_precision.get(field)
@@ -200,10 +216,17 @@ def build_ics(records: list[Opportunity], *, generated_at: str) -> str:
             lines.extend(
                 [
                     "BEGIN:VEVENT",
-                    f"UID:{opp.id}{suffix}@{BRAND.short_name.lower()}",
+                    f"UID:{opp.id}{suffix}@"
+                    + (
+                        "openopportunityindex"
+                        if legacy and not suffix
+                        else BRAND.short_name.lower()
+                    ),
                     f"DTSTAMP:{stamp.astimezone(UTC):%Y%m%dT%H%M%SZ}",
                     f"SEQUENCE:{int(stamp.timestamp())}",
-                    "STATUS:CANCELLED" if opp.status == "cancelled" else "STATUS:CONFIRMED",
+                    "STATUS:CANCELLED"
+                    if opp.status in {"cancelled", "archived"}
+                    else "STATUS:CONFIRMED",
                     *timing,
                     "SUMMARY:" + _fold(_deadline_label(kind) + " — " + opp.title),
                     "DESCRIPTION:" + _fold(_ics_description(opp, precision)),
@@ -222,8 +245,13 @@ def _wrap(line: str) -> str:
     for char in line:
         width = len(char.encode())
         if size + width > 75:
-            parts.append(" ")
-            size = 1
+            tail = len(parts[-1]) - len(parts[-1].rstrip(" "))
+            if tail and tail < 70:
+                parts[-1] = parts[-1][:-tail]
+            else:
+                tail = 0
+            parts.append(" " * (1 + tail))
+            size = 1 + tail
         parts[-1] += char
         size += width
     return "\r\n".join(parts)

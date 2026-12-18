@@ -3,7 +3,13 @@
 All dates are the date the work landed. Format follows Keep a Changelog; the project follows
 semantic versioning.
 
-## Unreleased • Discovery
+## v0.2.0-rc.1 • Discovery preview
+
+- Add five reviewed programme sources and recover eight active calls from quarantine.
+- Gate dated samples and reviewed fields. Preserve old links and cancel invalid calendar reminders.
+- Stage checked, downloadable candidates with per-source scheduling and rollback verification.
+
+## Discovery development history
 
 - Separate actionable dates from event dates, reject result pages and retain coarse precision.
 - Add combined search, local saves, bilingual controls, themes, category feeds and per-record calendars.

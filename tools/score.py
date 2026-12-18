@@ -1,10 +1,12 @@
 """Score the dated regression set against an OPin JSON snapshot."""
 
+import argparse
 import csv
 import json
-import sys
 from collections import Counter
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 
 def score(payload):
@@ -27,7 +29,9 @@ def score(payload):
             check("inclusion", bool(item) == include)
             if not include:
                 continue
-            check("status", bool(item) and sample["status"] == item["status"])
+            check(
+                "status", bool(item) and expected(sample["status"], item, payload) == item["status"]
+            )
             check("category", bool(item) and sample["category"] == item["categories"][0])
             if sample["organizers"]:
                 check(
@@ -50,6 +54,87 @@ def score(payload):
     return dict(hits), dict(totals), misses
 
 
+def expected(status, item, payload):
+    if status not in {"open", "upcoming"}:
+        return status
+    now = datetime.fromisoformat(payload["generated_at"])
+
+    def passed(raw, closing):
+        if "T" in raw:
+            return datetime.fromisoformat(raw) <= now
+        today = now.astimezone(ZoneInfo(item["timezone"] or "UTC")).date().isoformat()
+        return raw < today if closing else raw <= today
+
+    end = item.get("registration_deadline") or item.get("submission_deadline")
+    if end and passed(end, True):
+        return "closed"
+    start = item.get("registration_opens_at")
+    return "upcoming" if start and not passed(start, False) else "open"
+
+
+def regressions(payload):
+    items = {o["id"]: o for o in payload["items"]}
+    if len(items) != len(payload["items"]) or not items:
+        yield "duplicate or empty records"
+    with Path("tests/reviewed.csv").open(encoding="utf8", newline="") as stream:
+        for row in csv.DictReader(stream):
+            uid = row["id"]
+            o = items.get(uid)
+            if not o:
+                yield uid + " removed"
+                continue
+            actual = dict(
+                o,
+                organizers="|".join(x["name"] for x in o["organizers"]),
+                eligibility=o["eligibility"]["note"],
+                url=o["source"]["canonical_url"],
+            )
+            row["status"] = expected(row["status"], o, payload)
+            for key, value in row.items():
+                if value != (actual[key] or ""):
+                    yield f"{uid} review change in {key}"
+    with Path("tests/blind.csv").open(encoding="utf8") as stream:
+        for label in csv.DictReader(stream):
+            if label["opportunity"] == "no" and label["id"] in items:
+                yield label["id"] + " non-opportunity"
+    for uid, o in items.items():
+        v = o["verification"]
+        verified = v["reviewed_at"]
+        if (
+            verified != o["source"]["last_verified_at"]
+            or verified != payload["quality"][uid]["last_verified"]
+        ):
+            yield uid + " verification mismatch"
+        if o["status"] in ("open", "rolling", "upcoming") and not verified:
+            yield uid + " unverified"
+        for field in (
+            "title",
+            "registration_opens_at",
+            "registration_deadline",
+            "submission_deadline",
+            "organizers",
+        ):
+            if o[field] and not v["field_evidence"].get(field, {}).get("excerpt"):
+                yield uid + " missing evidence " + field
+        if o["eligibility"]["note"] and not v["field_evidence"].get("eligibility", {}).get(
+            "excerpt"
+        ):
+            yield uid + " missing eligibility evidence"
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("path", nargs="?", type=Path, default=Path("docs/data/opportunities.json"))
+    parser.add_argument("--gate", action="store_true")
+    args = parser.parse_args()
+    payload = json.loads(args.path.read_text(encoding="utf-8"))
+    hits, totals, misses = score(payload)
+    issues = list(regressions(payload))
+    print(
+        json.dumps(dict(hits=hits, totals=totals, misses=misses, review=issues), ensure_ascii=False)
+    )
+    return int(args.gate and bool(misses or issues))
+
+
 if __name__ == "__main__":
-    path = Path(sys.argv[1] if len(sys.argv) > 1 else "docs/data/opportunities.json")
-    print(score(json.loads(path.read_text(encoding="utf-8"))))
+    raise SystemExit(main())

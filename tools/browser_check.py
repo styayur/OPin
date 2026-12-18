@@ -69,6 +69,16 @@ with sync_playwright() as engine:
                     for href in ["method.html", "open.html", "categories.html", "index.html"]:
                         page.locator(f'nav a[href$="{href}"]').click()
                         assert page.evaluate("document.body.scrollWidth<=innerWidth"), href
+                    retired = page.request.get(base + "data/retired.json").json()[0]
+                    page.evaluate(
+                        "id=>localStorage.setItem('opin.saved',JSON.stringify([[id,'open']]))",
+                        retired,
+                    )
+                    page.goto(base + "?saved=1")
+                    page.get_by_text("移除收藏", exact=True).click()
+                    assert page.evaluate("localStorage.getItem('opin.saved')") == "[]"
+                    page.goto(base + "opportunity/" + retired + "/")
+                    assert "Withdrawn" in page.locator("h1").inner_text()
                 assert not errors, errors
                 page.close()
                 print(name, "PASS", flush=True)

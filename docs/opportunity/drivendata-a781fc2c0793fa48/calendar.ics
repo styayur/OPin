@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Open Opportunity Index//openopportunityindex//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Open Opportunity Index deadlines
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:drivendata-a781fc2c0793fa48@openopportunityindex
+DTSTAMP:20261218T073509Z
+SEQUENCE:1797579309
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20281002
+DTEND;VALUE=DATE:20281003
+SUMMARY:Submissions close — Competition: Conser-vision Practice Area: Ima
+ ge Classification
+DESCRIPTION:https://www.drivendata.org/competitions/87/competition-image-cl
+ assification-wildlife-conservation Source grade B\; fee stated as unknown.
+URL:https://www.drivendata.org/competitions/87/competition-image-classifica
+ tion-wildlife-conservation
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

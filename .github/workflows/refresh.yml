@@ -2,10 +2,11 @@ name: Verify refresh candidate
 on:
   schedule:
     # Longest reviewed minimum interval is 168 h. Skip sources not yet due.
-    - cron: '37 4 * * 2'
+    - cron: '37 */6 * * *'
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: discovery-refresh
   cancel-in-progress: false
@@ -26,5 +27,29 @@ jobs:
           enable-cache: false
       - run: uv sync --locked
       - run: uv run --no-sync opindex validate --registry-only
+      - name: Restore cadence from preceding main run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          previous=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/refresh.yml/runs?branch=main&status=completed&per_page=10" --jq '.workflow_runs | map(select(.conclusion != "skipped")) | .[0].id // empty')
+          if [ -n "$previous" ]; then
+            gh run download "$previous" -n cadence -D data/private/state
+            test -s data/private/state/cadence.json
+          fi
       - run: uv run --no-sync python -m tools.refresh
-      - run: uv run --no-sync python tools/check_site.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: cadence
+          path: data/private/state/cadence.json
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: review
+          path: dist/review/
+          if-no-files-found: error
+          retention-days: 14
+      - run: uv run --no-sync python tools/score.py dist/review/opportunities.json --gate

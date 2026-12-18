@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Open Opportunity Index//openopportunityindex//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Open Opportunity Index deadlines
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:esa-148121b4c44a5c48-registration@openopportunityindex
+DTSTAMP:20261218T081603Z
+SEQUENCE:1797581763
+STATUS:CONFIRMED
+DTSTART:20270124T225500Z
+SUMMARY:Registration closes — Climate Action Training Course 2027
+DESCRIPTION:https://education.esa.int/apply-for-the-first-edition-of-the-cl
+ imate-action-training-course Source grade B\; fee stated as unknown.
+URL:https://education.esa.int/apply-for-the-first-edition-of-the-climate-ac
+ tion-training-course
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

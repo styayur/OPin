@@ -407,6 +407,10 @@ def build(
             elif (
                 o.status == "upcoming"
                 and o.registration_opens_at
+                and (
+                    not isinstance(o.registration_opens_at, datetime)
+                    or o.registration_opens_at <= now
+                )
                 and _day(o.registration_opens_at) <= local_day.isoformat()
                 and _key_date(o)
             ):
@@ -541,6 +545,30 @@ def build(
         path = f"opportunity/{opp.id}/index.html"
         pages.append((path, detail_page(opp, depth=_depth(path))))
 
+    from crawler.legacy import EVENTS, RETIRED
+
+    retired = (
+        sorted(set(RETIRED) - {o.id for o in records})
+        if any(o.id in EVENTS for o in records)
+        else []
+    )
+    for uid in retired:
+        path = f"opportunity/{uid}/index.html"
+        body = f'<h1>已撤回 · Withdrawn</h1><p>{uid}</p><p>旧索引条目未通过复核，不能据此判断活动已取消。</p><a href="../../index.html">返回发现页 · Discover</a>'
+        pages.append(
+            (
+                path,
+                Page(
+                    path,
+                    _shell(
+                        title="Withdrawn",
+                        body=body,
+                        description="Entry removed from the index",
+                        depth=2,
+                    ),
+                ),
+            )
+        )
     # Every page is rendered above before anything touches disk, so clearing the
     # generated folders here cannot publish a half-built portal: an exception in
     # rendering leaves the previous snapshot in place untouched.
@@ -555,6 +583,11 @@ def build(
 
     data_dir = out_dir / "data"
     data_dir.mkdir(parents=True, exist_ok=True)
+    _atomic(data_dir / "retired.json", json.dumps(retired, indent=2))
+    for uid in retired:
+        _atomic(
+            out_dir / "opportunity" / uid / "calendar.ics", build_ics([], generated_at=generated)
+        )
     for cat, items in by_cat.items():
         folder = out_dir / "category" / cat
         _atomic(
@@ -573,7 +606,12 @@ def build(
         for r in db.recent_changes(500)
         if r["opportunity_id"] in ids
     ]
-    _atomic(data_dir / "changes.json", json.dumps(changes, indent=2))
+    history = data_dir / "changes.json"
+    if history.exists():
+        for event in json.loads(history.read_text(encoding="utf8")):
+            if event.get("opportunity_id") in ids and event not in changes:
+                changes.append(event)
+    _atomic(history, json.dumps(changes[:500], indent=2))
     _atomic(
         data_dir / "opportunities.json",
         build_dataset(records, generated_at=generated, counts=counts),
@@ -697,8 +735,8 @@ def _limits(counts: dict[str, Any]) -> list[str]:
         "they stay undated rather than receiving an invented cutoff.",
         "GitHub Pages cannot send the security headers this project documents; the portal ships them as "
         "<meta> tags where the platform honours them, and frame protection relies on the origin's own policy.",
-        "Egress protection is host allowlisting plus TLS plus a resolver check; on this development "
-        "machine a fake-IP tunnel narrows the IP-range defence, which is declared in sources/egress.json.",
+        "Legacy observations used a development tunnel. Five new programme sources were checked "
+        "directly on GitHub Ubuntu. Offline rows have no verification timestamp.",
         "Sites that need JavaScript to list their notices are marked "
         "unsupported rather than scraped around.",
     ]

@@ -1,9 +1,9 @@
 {
   "dataset": "openopportunityindex",
   "schema_version": 1,
-  "dataset_version": "2026-12-18T07:59:25Z",
-  "software_version": "0.2.0.dev0",
-  "generated_at": "2026-12-18T07:59:25Z",
+  "dataset_version": "2026-12-18T08:30:20Z",
+  "software_version": "0.2.0rc1",
+  "generated_at": "2026-12-18T08:30:20Z",
   "last_run": {
     "id": 2,
     "started_at": "2026-12-18T07:34:24Z",
@@ -24,38 +24,56 @@
     "published_at": null
   },
   "counts": {
-    "publishable": 63,
-    "open_or_upcoming": 6,
-    "with_stated_deadline": 19,
-    "sources": 5,
-    "quarantined": 78,
-    "registered": 7,
-    "verified_open": 6,
+    "publishable": 87,
+    "open_or_upcoming": 33,
+    "with_stated_deadline": 47,
+    "sources": 11,
+    "quarantined": 70,
+    "registered": 12,
+    "verified_open": 31,
     "organizers": 12,
-    "exact_deadlines": 17,
-    "eligibility": 12,
-    "open": 6,
+    "exact_deadlines": 45,
+    "eligibility": 22,
+    "open": 31,
     "change_since_prior": {
-      "publishable": 0,
-      "open_or_upcoming": 0,
-      "with_stated_deadline": 0,
-      "sources": 0,
-      "quarantined": 0,
-      "registered": 0,
-      "verified_open": 0,
+      "publishable": 24,
+      "open_or_upcoming": 27,
+      "with_stated_deadline": 28,
+      "sources": 6,
+      "quarantined": -8,
+      "registered": 5,
+      "verified_open": 25,
       "organizers": 0,
-      "exact_deadlines": 0,
-      "eligibility": 0,
-      "open": 0
+      "exact_deadlines": 28,
+      "eligibility": 10,
+      "open": 25
     }
   },
   "sources": [
+    {
+      "id": "amgen",
+      "health": "fresh",
+      "grade": "A",
+      "review_status": "approved",
+      "last_run_at": "2026-12-18T08:20:05.992153+00:00",
+      "consecutive_failures": 0,
+      "last_error": null
+    },
     {
       "id": "bjp-astro",
       "health": "fresh",
       "grade": "B",
       "review_status": "approved",
       "last_run_at": "2026-12-18T07:36:04+00:00",
+      "consecutive_failures": 0,
+      "last_error": null
+    },
+    {
+      "id": "cern",
+      "health": "fresh",
+      "grade": "A",
+      "review_status": "approved",
+      "last_run_at": "2026-12-18T08:15:54.819980+00:00",
       "consecutive_failures": 0,
       "last_error": null
     },
@@ -87,6 +105,15 @@
       "last_error": null
     },
     {
+      "id": "doe",
+      "health": "fresh",
+      "grade": "A",
+      "review_status": "approved",
+      "last_run_at": "2026-12-18T08:16:01.483684+00:00",
+      "consecutive_failures": 0,
+      "last_error": null
+    },
+    {
       "id": "drivendata",
       "health": "fresh",
       "grade": "A",
@@ -94,6 +121,24 @@
       "last_run_at": "2026-12-18T07:35:18+00:00",
       "consecutive_failures": 0,
       "last_error": "blocked_policy"
+    },
+    {
+      "id": "esa",
+      "health": "fresh",
+      "grade": "A",
+      "review_status": "approved",
+      "last_run_at": "2026-12-18T08:16:03.528934+00:00",
+      "consecutive_failures": 0,
+      "last_error": null
+    },
+    {
+      "id": "gsoc",
+      "health": "fresh",
+      "grade": "A",
+      "review_status": "approved",
+      "last_run_at": "2026-12-18T08:15:57.083574+00:00",
+      "consecutive_failures": 0,
+      "last_error": null
     },
     {
       "id": "mlh",
@@ -115,9 +160,9 @@
     }
   ],
   "known_limits": [
-    "44 records have no extracted deadline; they stay undated rather than receiving an invented cutoff.",
+    "40 records have no extracted deadline; they stay undated rather than receiving an invented cutoff.",
     "GitHub Pages cannot send the security headers this project documents; the portal ships them as <meta> tags where the platform honours them, and frame protection relies on the origin's own policy.",
-    "Egress protection is host allowlisting plus TLS plus a resolver check; on this development machine a fake-IP tunnel narrows the IP-range defence, which is declared in sources/egress.json.",
+    "Legacy observations used a development tunnel. Five new programme sources were checked directly on GitHub Ubuntu. Offline rows have no verification timestamp.",
     "Sites that need JavaScript to list their notices are marked unsupported rather than scraped around."
   ]
 }

@@ -5,7 +5,105 @@
     <link>https://styayur.github.io/OPin/</link>
     <description>Public calls, competitions and funding — with the evidence attached.</description>
     <language>zh-CN,en</language>
-    <lastBuildDate>Fri, 18 Dec 2026 07:59:25 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 08:30:20 GMT</lastBuildDate>
+    <item>
+      <title>Competition: Pump it Up: Data Mining the Water Table</title>
+      <link>https://styayur.github.io/OPin/opportunity/drivendata-e6c9e5e1ce22c27f/</link>
+      <guid isPermaLink="false">drivendata-e6c9e5e1ce22c27f</guid>
+      <description>Data science competition for social good: Pump it Up: Data Mining the Water Table. Join now and compete!</description>
+      <opind:sourceId>drivendata</opind:sourceId>
+      <opind:canonicalUrl>https://www.drivendata.org/competitions/7/pump-it-up-data-mining-the-water-table</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:35:13+00:00</opind:updated>
+      <opind:status>open</opind:status>
+      <pubDate>Fri, 18 Dec 2026 07:35:13 GMT</pubDate>
+      <category>other</category>
+      <opind:submission>2028-10-02</opind:submission>
+    </item>
+    <item>
+      <title>Competition: DengAI: Predicting Disease Spread</title>
+      <link>https://styayur.github.io/OPin/opportunity/drivendata-c3b292fd42dffdf2/</link>
+      <guid isPermaLink="false">drivendata-c3b292fd42dffdf2</guid>
+      <description>Data science competition for social good: DengAI: Predicting Disease Spread. Join now and compete!</description>
+      <opind:sourceId>drivendata</opind:sourceId>
+      <opind:canonicalUrl>https://www.drivendata.org/competitions/44/dengai-predicting-disease-spread</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:35:12+00:00</opind:updated>
+      <opind:status>open</opind:status>
+      <pubDate>Fri, 18 Dec 2026 07:35:12 GMT</pubDate>
+      <category>other</category>
+      <opind:submission>2028-10-02</opind:submission>
+    </item>
+    <item>
+      <title>Competition: Richter&apos;s Predictor: Modeling Earthquake Damage</title>
+      <link>https://styayur.github.io/OPin/opportunity/drivendata-4e0e7da8b7f28ba8/</link>
+      <guid isPermaLink="false">drivendata-4e0e7da8b7f28ba8</guid>
+      <description>Data science competition for social good: Richter&apos;s Predictor: Modeling Earthquake Damage. Join now and compete!</description>
+      <opind:sourceId>drivendata</opind:sourceId>
+      <opind:canonicalUrl>https://www.drivendata.org/competitions/57/nepal-earthquake</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:35:10+00:00</opind:updated>
+      <opind:status>open</opind:status>
+      <pubDate>Fri, 18 Dec 2026 07:35:10 GMT</pubDate>
+      <category>other</category>
+      <opind:submission>2028-10-02</opind:submission>
+    </item>
+    <item>
+      <title>Competition: Conser-vision Practice Area: Image Classification</title>
+      <link>https://styayur.github.io/OPin/opportunity/drivendata-a781fc2c0793fa48/</link>
+      <guid isPermaLink="false">drivendata-a781fc2c0793fa48</guid>
+      <description>Data science competition for social good: Conser-vision Practice Area: Image Classification. Join now and compete!</description>
+      <opind:sourceId>drivendata</opind:sourceId>
+      <opind:canonicalUrl>https://www.drivendata.org/competitions/87/competition-image-classification-wildlife-conservation</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:35:09+00:00</opind:updated>
+      <opind:status>open</opind:status>
+      <pubDate>Fri, 18 Dec 2026 07:35:09 GMT</pubDate>
+      <category>other</category>
+      <opind:submission>2028-10-02</opind:submission>
+    </item>
+    <item>
+      <title>Competition: Flu Shot Learning: Predict H1N1 and Seasonal Flu Vaccines</title>
+      <link>https://styayur.github.io/OPin/opportunity/drivendata-cb6bd5f9bbbe86e1/</link>
+      <guid isPermaLink="false">drivendata-cb6bd5f9bbbe86e1</guid>
+      <description>Data science competition for social good: Flu Shot Learning: Predict H1N1 and Seasonal Flu Vaccines. Join now and compete!</description>
+      <opind:sourceId>drivendata</opind:sourceId>
+      <opind:canonicalUrl>https://www.drivendata.org/competitions/66/flu-shot-learning</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:35:08+00:00</opind:updated>
+      <opind:status>open</opind:status>
+      <pubDate>Fri, 18 Dec 2026 07:35:08 GMT</pubDate>
+      <category>other</category>
+      <opind:submission>2028-07-03</opind:submission>
+    </item>
+    <item>
+      <title>Competition: What&apos;s Up, Docs? Document Summarization with LLMs</title>
+      <link>https://styayur.github.io/OPin/opportunity/drivendata-03191c9d2dde1594/</link>
+      <guid isPermaLink="false">drivendata-03191c9d2dde1594</guid>
+      <description>Data science competition for social good: What&apos;s Up, Docs? Document Summarization with LLMs. Join now and compete!</description>
+      <opind:sourceId>drivendata</opind:sourceId>
+      <opind:canonicalUrl>https://www.drivendata.org/competitions/297/whats-up-docs</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:35:07+00:00</opind:updated>
+      <opind:status>open</opind:status>
+      <pubDate>Fri, 18 Dec 2026 07:35:07 GMT</pubDate>
+      <category>other</category>
+      <opind:submission>2028-04-03</opind:submission>
+    </item>
+    <item>
+      <title>Competition: Data to Discovery: Advancing Space Crops &amp; Astronaut Health</title>
+      <link>https://styayur.github.io/OPin/opportunity/drivendata-d5a21b78fd043be0/</link>
+      <guid isPermaLink="false">drivendata-d5a21b78fd043be0</guid>
+      <description>Data science competition for social good: Data to Discovery: Advancing Space Crops &amp; Astronaut Health. Join now and compete!</description>
+      <opind:sourceId>drivendata</opind:sourceId>
+      <opind:canonicalUrl>https://www.drivendata.org/competitions/314/data-to-discovery-propose</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:35:05+00:00</opind:updated>
+      <opind:status>open</opind:status>
+      <pubDate>Fri, 18 Dec 2026 07:35:05 GMT</pubDate>
+      <category>other</category>
+      <opind:submission>2027-02-23T23:59:00+00:00</opind:submission>
+    </item>
     <item>
       <title>中国电子学会关于2026年第四季度高级会员评定的通知</title>
       <link>https://styayur.github.io/OPin/opportunity/cie-7828eddade8b2a32/</link>
@@ -15,9 +113,10 @@
       <opind:canonicalUrl>https://www.cie.org.cn/list_43/17108.html</opind:canonicalUrl>
       <opind:grade>B</opind:grade>
       <opind:updated>2026-12-18T07:34:52+00:00</opind:updated>
-      <opind:status>unknown</opind:status>
+      <opind:status>open</opind:status>
       <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
       <category>other</category>
+      <opind:registration>2026-12-31</opind:registration>
     </item>
     <item>
       <title>中国电子学会关于提名2026年度会士候选人的通知</title>
@@ -28,9 +127,10 @@
       <opind:canonicalUrl>https://www.cie.org.cn/list_43/17107.html</opind:canonicalUrl>
       <opind:grade>B</opind:grade>
       <opind:updated>2026-12-18T07:34:57+00:00</opind:updated>
-      <opind:status>unknown</opind:status>
+      <opind:status>open</opind:status>
       <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
       <category>other</category>
+      <opind:submission>2027-01-20T17:00:00+08:00</opind:submission>
     </item>
     <item>
       <title>关于公开征集2027年度第一批中国电子学会标准制修订项目提案的通知</title>
@@ -44,6 +144,7 @@
       <opind:status>unknown</opind:status>
       <pubDate>Fri, 04 Dec 2026 12:00:00 GMT</pubDate>
       <category>other</category>
+      <opind:registration>2027-02-22</opind:registration>
     </item>
     <item>
       <title>Pose Bowl: Spacecraft Detection and Pose Estimation Challenge</title>

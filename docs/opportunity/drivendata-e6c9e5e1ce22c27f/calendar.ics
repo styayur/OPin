@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Open Opportunity Index//openopportunityindex//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Open Opportunity Index deadlines
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:drivendata-e6c9e5e1ce22c27f@openopportunityindex
+DTSTAMP:20261218T073513Z
+SEQUENCE:1797579313
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20281002
+DTEND;VALUE=DATE:20281003
+SUMMARY:Submissions close — Competition: Pump it Up: Data Mining the Wate
+ r Table
+DESCRIPTION:https://www.drivendata.org/competitions/7/pump-it-up-data-minin
+ g-the-water-table Source grade B\; fee stated as unknown.
+URL:https://www.drivendata.org/competitions/7/pump-it-up-data-mining-the-wa
+ ter-table
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

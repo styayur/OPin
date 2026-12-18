@@ -295,6 +295,26 @@ def build_record(
     if "event_start" in hints or "date_range" in hints:
         _apply_range(hints, values, precision, evidence, fetched_at, default_tz, document, entry)
 
+    from crawler.extraction.windows import audience, windows
+
+    for key, value, quote in windows(spec.id, title, body, hints):
+        if key in values and values[key] != value:
+            evidence["deadline_conflict"] = _evidence(document.url, fetched_at, quote)
+            continue
+        values[key] = value
+        precision[key] = "datetime" if isinstance(value, datetime) else "date"
+        listing = quote.startswith("-1")
+        evidence[key] = _evidence(entry.listing_url if listing else document.url, fetched_at, quote)
+        if listing:
+            values["deadline_note"] = "练习赛，列表显示的结束日期可能延长。"
+    if (
+        spec.id == "cie"
+        and "作品申报时间为" in body
+        and "registration_deadline" in values
+        and "submission_deadline" not in values
+    ):
+        for mapping in (values, precision, evidence):
+            mapping["submission_deadline"] = mapping.pop("registration_deadline")
     fee = extract_fee(body)
     values["entry_fee"] = fee.value if isinstance(fee.value, EntryFee) else EntryFee()
     if fee.state != "absent":
@@ -319,6 +339,9 @@ def build_record(
     if eligibility.found and eligibility.state != "absent":
         evidence["eligibility"] = eligibility.evidence(document.url, fetched_at)
 
+    if match := audience(body):
+        values["eligibility"] = Eligibility(note=match[0])
+        evidence["eligibility"] = _evidence(document.url, fetched_at, match[0])
     rights = extract_copyright(body)
     if rights.found and isinstance(rights.value, str):
         values["copyright_terms"] = rights.value
@@ -348,9 +371,19 @@ def build_record(
         title + "\n" + body,
         re.I,
     )
+    if withdrawn := re.search(
+        r"本(?:次征集|公告|通知|次活动)(?:现已|已|正式)?撤回|this call has been withdrawn",
+        body,
+        re.I,
+    ):
+        declared = "archived"
+        evidence["status"] = _evidence(document.url, fetched_at, withdrawn[0])
     if cancelled:
         declared = "cancelled"
         evidence["status"] = _evidence(document.url, fetched_at, cancelled[0])
+    if "常态报名" in title and spec.id == "pku-iie" and not declared:
+        declared = "rolling"
+        evidence["status"] = _evidence(title_url, fetched_at, "常态报名")
     if rolling and not declared:
         declared = "rolling"
         evidence["status"] = _evidence(document.url, fetched_at, rolling[0])
@@ -373,6 +406,26 @@ def build_record(
         evidence["registration_opens_at"] = _evidence(
             document.url, fetched_at, body[opening.start : opening.end]
         )
+
+    if spec.adapter == "programme":
+        key = "registration_deadline"
+        if key not in values:
+            raise RecordError("Missing application deadline")
+        evidence[key] = _evidence(document.url, fetched_at, hints["quote"])
+        values["categories"] = [hints["category"]]
+        evidence["categories"] = _evidence(document.url, fetched_at, title)
+        if hints.get("criteria"):
+            values["eligibility"] = Eligibility(note=hints["criteria"])
+            evidence["eligibility"] = _evidence(document.url, fetched_at, hints["criteria"])
+        if hints.get("opens"):
+            raw = hints["opens"]
+            values["registration_opens_at"] = (
+                datetime.fromisoformat(raw) if "T" in raw else date.fromisoformat(raw)
+            )
+            precision["registration_opens_at"] = "datetime" if "T" in raw else "date"
+            evidence["registration_opens_at"] = _evidence(
+                document.url, fetched_at, hints["start_quote"]
+            )
 
     def precise(key):
         return values.get(key) if precision.get(key) in ("date", "datetime") else None
@@ -426,6 +479,13 @@ def build_record(
         status = "closed"
     if declared and "status" not in evidence:
         evidence["status"] = _evidence(entry.listing_url or document.url, fetched_at, declared)
+    if (
+        status == "open"
+        and isinstance(values.get("registration_opens_at"), datetime)
+        and today == local_day
+        and values["registration_opens_at"] > fetched_at
+    ):
+        status = "upcoming"
     apply_url = hints.get("apply_url") or document.apply_url
     canonical = normalize_url(entry.url)
     source = SourceRef(

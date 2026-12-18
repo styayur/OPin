@@ -1,5 +1,269 @@
 [
   {
+    "opportunity_id": "doe-8123d48396431274",
+    "kind": "discovered",
+    "field": null,
+    "detected_at": "2026-12-18T08:25:46Z"
+  },
+  {
+    "opportunity_id": "doe-87074c05f6c2410b",
+    "kind": "discovered",
+    "field": null,
+    "detected_at": "2026-12-18T08:25:46Z"
+  },
+  {
+    "opportunity_id": "esa-af9b479c7aa5b31c",
+    "kind": "discovered",
+    "field": null,
+    "detected_at": "2026-12-18T08:25:46Z"
+  },
+  {
+    "opportunity_id": "esa-148121b4c44a5c48",
+    "kind": "discovered",
+    "field": null,
+    "detected_at": "2026-12-18T08:25:46Z"
+  },
+  {
+    "opportunity_id": "esa-2e910add32beef5a",
+    "kind": "discovered",
+    "field": null,
+    "detected_at": "2026-12-18T08:25:46Z"
+  },
+  {
+    "opportunity_id": "cern-f84184bc14e5e57a",
+    "kind": "discovered",
+    "field": null,
+    "detected_at": "2026-12-18T08:25:46Z"
+  },
+  {
+    "opportunity_id": "cern-fdef4d81d06c57e4",
+    "kind": "discovered",
+    "field": null,
+    "detected_at": "2026-12-18T08:25:46Z"
+  },
+  {
+    "opportunity_id": "cern-30daccdf20b26f2e",
+    "kind": "discovered",
+    "field": null,
+    "detected_at": "2026-12-18T08:25:46Z"
+  },
+  {
+    "opportunity_id": "cern-16dd63d83502f19f",
+    "kind": "discovered",
+    "field": null,
+    "detected_at": "2026-12-18T08:25:46Z"
+  },
+  {
+    "opportunity_id": "cern-5c663e4313a36f9d",
+    "kind": "discovered",
+    "field": null,
+    "detected_at": "2026-12-18T08:25:46Z"
+  },
+  {
+    "opportunity_id": "cern-cd015f8a1f4c2dd3",
+    "kind": "discovered",
+    "field": null,
+    "detected_at": "2026-12-18T08:25:46Z"
+  },
+  {
+    "opportunity_id": "cern-732b3ebcde600732",
+    "kind": "discovered",
+    "field": null,
+    "detected_at": "2026-12-18T08:25:46Z"
+  },
+  {
+    "opportunity_id": "gsoc-41f4f8ba98405a8f",
+    "kind": "discovered",
+    "field": null,
+    "detected_at": "2026-12-18T08:25:46Z"
+  },
+  {
+    "opportunity_id": "amgen-4a8cb4ba67e9d1a0",
+    "kind": "discovered",
+    "field": null,
+    "detected_at": "2026-12-18T08:25:46Z"
+  },
+  {
+    "opportunity_id": "amgen-6588440a3498f4ba",
+    "kind": "discovered",
+    "field": null,
+    "detected_at": "2026-12-18T08:25:46Z"
+  },
+  {
+    "opportunity_id": "amgen-bf2e2650d31a4579",
+    "kind": "discovered",
+    "field": null,
+    "detected_at": "2026-12-18T08:25:46Z"
+  },
+  {
+    "opportunity_id": "chinawriter-f7bfbef5fe316a79",
+    "kind": "status_changed",
+    "field": "status",
+    "detected_at": "2026-12-18T08:25:46Z"
+  },
+  {
+    "opportunity_id": "chinawriter-f7bfbef5fe316a79",
+    "kind": "submission_deadline_set",
+    "field": "submission_deadline",
+    "detected_at": "2026-12-18T08:25:46Z"
+  },
+  {
+    "opportunity_id": "pku-iie-4bfdcf465463e0b3",
+    "kind": "status_changed",
+    "field": "status",
+    "detected_at": "2026-12-18T08:25:45Z"
+  },
+  {
+    "opportunity_id": "drivendata-e6c9e5e1ce22c27f",
+    "kind": "status_changed",
+    "field": "status",
+    "detected_at": "2026-12-18T08:25:45Z"
+  },
+  {
+    "opportunity_id": "drivendata-e6c9e5e1ce22c27f",
+    "kind": "submission_deadline_set",
+    "field": "submission_deadline",
+    "detected_at": "2026-12-18T08:25:45Z"
+  },
+  {
+    "opportunity_id": "drivendata-c3b292fd42dffdf2",
+    "kind": "status_changed",
+    "field": "status",
+    "detected_at": "2026-12-18T08:25:45Z"
+  },
+  {
+    "opportunity_id": "drivendata-c3b292fd42dffdf2",
+    "kind": "submission_deadline_set",
+    "field": "submission_deadline",
+    "detected_at": "2026-12-18T08:25:45Z"
+  },
+  {
+    "opportunity_id": "drivendata-4e0e7da8b7f28ba8",
+    "kind": "status_changed",
+    "field": "status",
+    "detected_at": "2026-12-18T08:25:45Z"
+  },
+  {
+    "opportunity_id": "drivendata-4e0e7da8b7f28ba8",
+    "kind": "submission_deadline_set",
+    "field": "submission_deadline",
+    "detected_at": "2026-12-18T08:25:45Z"
+  },
+  {
+    "opportunity_id": "drivendata-a781fc2c0793fa48",
+    "kind": "status_changed",
+    "field": "status",
+    "detected_at": "2026-12-18T08:25:45Z"
+  },
+  {
+    "opportunity_id": "drivendata-a781fc2c0793fa48",
+    "kind": "submission_deadline_set",
+    "field": "submission_deadline",
+    "detected_at": "2026-12-18T08:25:45Z"
+  },
+  {
+    "opportunity_id": "drivendata-cb6bd5f9bbbe86e1",
+    "kind": "status_changed",
+    "field": "status",
+    "detected_at": "2026-12-18T08:25:45Z"
+  },
+  {
+    "opportunity_id": "drivendata-cb6bd5f9bbbe86e1",
+    "kind": "submission_deadline_set",
+    "field": "submission_deadline",
+    "detected_at": "2026-12-18T08:25:45Z"
+  },
+  {
+    "opportunity_id": "drivendata-03191c9d2dde1594",
+    "kind": "status_changed",
+    "field": "status",
+    "detected_at": "2026-12-18T08:25:45Z"
+  },
+  {
+    "opportunity_id": "drivendata-03191c9d2dde1594",
+    "kind": "submission_deadline_set",
+    "field": "submission_deadline",
+    "detected_at": "2026-12-18T08:25:45Z"
+  },
+  {
+    "opportunity_id": "drivendata-d5a21b78fd043be0",
+    "kind": "status_changed",
+    "field": "status",
+    "detected_at": "2026-12-18T08:25:44Z"
+  },
+  {
+    "opportunity_id": "drivendata-d5a21b78fd043be0",
+    "kind": "submission_deadline_set",
+    "field": "submission_deadline",
+    "detected_at": "2026-12-18T08:25:44Z"
+  },
+  {
+    "opportunity_id": "drivendata-78ec621c09c24c38",
+    "kind": "status_changed",
+    "field": "status",
+    "detected_at": "2026-12-18T08:25:44Z"
+  },
+  {
+    "opportunity_id": "cie-f35833a718634b53",
+    "kind": "status_changed",
+    "field": "status",
+    "detected_at": "2026-12-18T08:25:44Z"
+  },
+  {
+    "opportunity_id": "cie-f35833a718634b53",
+    "kind": "submission_deadline_set",
+    "field": "submission_deadline",
+    "detected_at": "2026-12-18T08:25:44Z"
+  },
+  {
+    "opportunity_id": "cie-7828eddade8b2a32",
+    "kind": "status_changed",
+    "field": "status",
+    "detected_at": "2026-12-18T08:25:44Z"
+  },
+  {
+    "opportunity_id": "cie-7828eddade8b2a32",
+    "kind": "registration_deadline_set",
+    "field": "registration_deadline",
+    "detected_at": "2026-12-18T08:25:44Z"
+  },
+  {
+    "opportunity_id": "cie-a0f46df45ee1d5f7",
+    "kind": "status_changed",
+    "field": "status",
+    "detected_at": "2026-12-18T08:25:44Z"
+  },
+  {
+    "opportunity_id": "cie-357d82a4ef642be4",
+    "kind": "submission_deadline_set",
+    "field": "submission_deadline",
+    "detected_at": "2026-12-18T08:25:44Z"
+  },
+  {
+    "opportunity_id": "cie-357d82a4ef642be4",
+    "kind": "registration_deadline_cleared",
+    "field": "registration_deadline",
+    "detected_at": "2026-12-18T08:25:44Z"
+  },
+  {
+    "opportunity_id": "cie-ea378b1e052b1d59",
+    "kind": "registration_deadline_set",
+    "field": "registration_deadline",
+    "detected_at": "2026-12-18T08:25:44Z"
+  },
+  {
+    "opportunity_id": "cie-b54ffff576d5d866",
+    "kind": "status_changed",
+    "field": "status",
+    "detected_at": "2026-12-18T08:25:44Z"
+  },
+  {
+    "opportunity_id": "cie-b54ffff576d5d866",
+    "kind": "registration_deadline_set",
+    "field": "registration_deadline",
+    "detected_at": "2026-12-18T08:25:44Z"
+  },
+  {
     "opportunity_id": "chinawriter-fd015bcbf4ebe6f9",
     "kind": "content_updated",
     "field": "published_at",
@@ -210,10 +474,58 @@
     "detected_at": "2026-12-18T07:34:19Z"
   },
   {
+    "opportunity_id": "pku-iie-4bfdcf465463e0b3",
+    "kind": "discovered",
+    "field": null,
+    "detected_at": "2026-12-18T07:34:17Z"
+  },
+  {
     "opportunity_id": "drivendata-78ec621c09c24c38",
     "kind": "discovered",
     "field": null,
     "detected_at": "2026-12-18T07:34:16Z"
+  },
+  {
+    "opportunity_id": "drivendata-e6c9e5e1ce22c27f",
+    "kind": "discovered",
+    "field": null,
+    "detected_at": "2026-12-18T07:34:14Z"
+  },
+  {
+    "opportunity_id": "drivendata-c3b292fd42dffdf2",
+    "kind": "discovered",
+    "field": null,
+    "detected_at": "2026-12-18T07:34:14Z"
+  },
+  {
+    "opportunity_id": "drivendata-4e0e7da8b7f28ba8",
+    "kind": "discovered",
+    "field": null,
+    "detected_at": "2026-12-18T07:34:14Z"
+  },
+  {
+    "opportunity_id": "drivendata-a781fc2c0793fa48",
+    "kind": "discovered",
+    "field": null,
+    "detected_at": "2026-12-18T07:34:14Z"
+  },
+  {
+    "opportunity_id": "drivendata-cb6bd5f9bbbe86e1",
+    "kind": "discovered",
+    "field": null,
+    "detected_at": "2026-12-18T07:34:14Z"
+  },
+  {
+    "opportunity_id": "drivendata-03191c9d2dde1594",
+    "kind": "discovered",
+    "field": null,
+    "detected_at": "2026-12-18T07:34:13Z"
+  },
+  {
+    "opportunity_id": "drivendata-d5a21b78fd043be0",
+    "kind": "discovered",
+    "field": null,
+    "detected_at": "2026-12-18T07:34:13Z"
   },
   {
     "opportunity_id": "cie-a0f46df45ee1d5f7",

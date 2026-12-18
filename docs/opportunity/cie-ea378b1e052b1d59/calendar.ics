@@ -5,4 +5,18 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Open Opportunity Index deadlines
 X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:cie-ea378b1e052b1d59-registration@openopportunityindex
+DTSTAMP:20261218T073412Z
+SEQUENCE:1797579252
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20270222
+DTEND;VALUE=DATE:20270223
+SUMMARY:Registration closes — 关于公开征集2027年度第一批中国
+ 电子学会标准制修订项目提案的通知
+DESCRIPTION:https://www.cie.org.cn/list_43/17101.html Source grade B\; fee
+  stated as unknown.
+URL:https://www.cie.org.cn/list_43/17101.html
+TRANSP:TRANSPARENT
+END:VEVENT
 END:VCALENDAR
