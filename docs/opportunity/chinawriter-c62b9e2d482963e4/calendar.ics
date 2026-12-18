@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Open Opportunity Index//openopportunityindex//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Open Opportunity Index deadlines
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:chinawriter-c62b9e2d482963e4@openopportunityindex
+DTSTAMP:20261218T073419Z
+SEQUENCE:1797579259
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20261125
+DTEND;VALUE=DATE:20261126
+SUMMARY:Submissions close — 2026年赣州“新实力”文学提升计
+ 划暨 《今朝》改稿系列活动征稿公告
+DESCRIPTION:https://www.chinawriter.com.cn/n1/2026/1113/c403988-40833532.ht
+ ml Source grade B\; fee stated as unknown.
+URL:https://www.chinawriter.com.cn/n1/2026/1113/c403988-40833532.html
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

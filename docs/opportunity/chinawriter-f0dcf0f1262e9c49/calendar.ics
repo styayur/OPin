@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Open Opportunity Index//openopportunityindex//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Open Opportunity Index deadlines
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:chinawriter-f0dcf0f1262e9c49@openopportunityindex
+DTSTAMP:20261218T073419Z
+SEQUENCE:1797579259
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20261011
+DTEND;VALUE=DATE:20261012
+SUMMARY:Submissions close — 第三届漓江文学奖全球征稿正式启
+ 动
+DESCRIPTION:https://www.chinawriter.com.cn/n1/2026/0630/c403988-40750801.ht
+ ml Source grade C\; fee stated as unknown.
+URL:https://www.chinawriter.com.cn/n1/2026/0630/c403988-40750801.html
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

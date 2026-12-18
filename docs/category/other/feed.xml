@@ -1,0 +1,478 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:opind="https://opendata.org/schemas/opindex/1">
+  <channel>
+    <title>Open Opportunity Index</title>
+    <link>https://styayur.github.io/OPin/</link>
+    <description>Public calls, competitions and funding — with the evidence attached.</description>
+    <language>zh-CN,en</language>
+    <lastBuildDate>Fri, 18 Dec 2026 07:48:09 GMT</lastBuildDate>
+    <item>
+      <title>INTERHACK BCN</title>
+      <link>https://styayur.github.io/OPin/opportunity/mlh-f8d9640078ce77f6/</link>
+      <guid isPermaLink="false">mlh-f8d9640078ce77f6</guid>
+      <description>INTERHACK BCN Status: Ended Dates: May 9 - 10, 2026 Location: Barcelona, Barcelona Format: In Person Links Registration and check-in on the event website https://www.interhackbcn.com Prizes https://www.mlh.com/events/interhack-bcn/prizes Prize Categories Best Use of ElevenLabs https://www.mlh.com/events/interhack-bcn/challenges/01999bc7-ad70-0ba6-f3ff-d7eb57ff56d1 Best Use of Gemini API https://www.mlh.com/events/interhack-bcn/challenges/01953de4-ee8b-0807-88b1-86bb6abbf410 B</description>
+      <opind:sourceId>mlh</opind:sourceId>
+      <opind:canonicalUrl>https://www.mlh.com/events/interhack-bcn.md</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:10+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <pubDate>Fri, 18 Dec 2026 07:34:48 GMT</pubDate>
+      <category>other</category>
+    </item>
+    <item>
+      <title>MasseyHacks</title>
+      <link>https://styayur.github.io/OPin/opportunity/mlh-6b34e5a90b6800bd/</link>
+      <guid isPermaLink="false">mlh-6b34e5a90b6800bd</guid>
+      <description>MasseyHacks Status: Ended Dates: May 9 - 10, 2026 Location: Windsor, Ontario Format: In Person Links Registration and check-in on the event website https://masseyhacks.ca Prizes https://www.mlh.com/events/masseyhacks-c5/prizes Prize Categories Best Use of ElevenLabs https://www.mlh.com/events/masseyhacks-c5/challenges/01999bc7-ad70-0ba6-f3ff-d7eb57ff56d1 Best Use of Solana https://www.mlh.com/events/masseyhacks-c5/challenges/019a2bd6-b180-c2c1-8b01-cd7998ac0c8d Best Use of Ge</description>
+      <opind:sourceId>mlh</opind:sourceId>
+      <opind:canonicalUrl>https://www.mlh.com/events/masseyhacks-c5.md</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:10+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <pubDate>Fri, 18 Dec 2026 07:34:47 GMT</pubDate>
+      <category>other</category>
+    </item>
+    <item>
+      <title>KentHackIt</title>
+      <link>https://styayur.github.io/OPin/opportunity/mlh-2aff81017aebcf19/</link>
+      <guid isPermaLink="false">mlh-2aff81017aebcf19</guid>
+      <description>KentHackIt Status: Ended Dates: May 9 - 10, 2026 Location: Canterbury, Kent Format: In Person Links Registration and check-in on the event website https://www.kenthackit.co.uk/ Prizes https://www.mlh.com/events/kenthackit/prizes Prize Categories Best Use of ElevenLabs https://www.mlh.com/events/kenthackit/challenges/01999bc7-ad70-0ba6-f3ff-d7eb57ff56d1 Best Use of Gemini API https://www.mlh.com/events/kenthackit/challenges/01953de4-ee8b-0807-88b1-86bb6abbf410 Best Use of Sola</description>
+      <opind:sourceId>mlh</opind:sourceId>
+      <opind:canonicalUrl>https://www.mlh.com/events/kenthackit.md</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:10+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <pubDate>Fri, 18 Dec 2026 07:34:45 GMT</pubDate>
+      <category>other</category>
+    </item>
+    <item>
+      <title>HackHCC</title>
+      <link>https://styayur.github.io/OPin/opportunity/mlh-af36b3eaac857092/</link>
+      <guid isPermaLink="false">mlh-af36b3eaac857092</guid>
+      <description>HackHCC Status: Ended Dates: May 22 - 23, 2026 Location: Houston, TX Format: In Person Links Registration and check-in on the event website https://hackhcc.org/ Prizes https://www.mlh.com/events/hackhcc/prizes Prize Categories Best Use of ElevenLabs https://www.mlh.com/events/hackhcc/challenges/01999bc7-ad70-0ba6-f3ff-d7eb57ff56d1 Best Use of Gemini API https://www.mlh.com/events/hackhcc/challenges/01953de4-ee8b-0807-88b1-86bb6abbf410 Best Use of Solana https://www.mlh.com/ev</description>
+      <opind:sourceId>mlh</opind:sourceId>
+      <opind:canonicalUrl>https://www.mlh.com/events/hackhcc.md</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:10+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <pubDate>Fri, 18 Dec 2026 07:34:41 GMT</pubDate>
+      <category>other</category>
+    </item>
+    <item>
+      <title>Quackhacks 3</title>
+      <link>https://styayur.github.io/OPin/opportunity/mlh-60577a56d1e04b59/</link>
+      <guid isPermaLink="false">mlh-60577a56d1e04b59</guid>
+      <description>Quackhacks 3 Status: Ended Dates: May 30 - 31, 2026 Location: Eugene, Oregon Format: In Person Links Registration and check-in on the event website https://www.quackhacks.org/ Prizes https://www.mlh.com/events/quackhacks-3/prizes Prize Categories Best Use of ElevenLabs https://www.mlh.com/events/quackhacks-3/challenges/01999bc7-ad70-0ba6-f3ff-d7eb57ff56d1 Best Use of Gemini API https://www.mlh.com/events/quackhacks-3/challenges/01953de4-ee8b-0807-88b1-86bb6abbf410 Best Use of</description>
+      <opind:sourceId>mlh</opind:sourceId>
+      <opind:canonicalUrl>https://www.mlh.com/events/quackhacks-3.md</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:10+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <pubDate>Fri, 18 Dec 2026 07:34:40 GMT</pubDate>
+      <category>other</category>
+    </item>
+    <item>
+      <title>MPC Hacks</title>
+      <link>https://styayur.github.io/OPin/opportunity/mlh-8c2c68a8a902441c/</link>
+      <guid isPermaLink="false">mlh-8c2c68a8a902441c</guid>
+      <description>MPC Hacks Status: Ended Dates: May 30 - 31, 2026 Location: Montreal, Quebec Format: In Person Links Registration and check-in on the event website https://mpchacks.com Prizes https://www.mlh.com/events/mpc-hacks/prizes Prize Categories Best Use of ElevenLabs https://www.mlh.com/events/mpc-hacks/challenges/01999bc7-ad70-0ba6-f3ff-d7eb57ff56d1 Best Use of Gemini API https://www.mlh.com/events/mpc-hacks/challenges/01953de4-ee8b-0807-88b1-86bb6abbf410 Best Use of Solana https://w</description>
+      <opind:sourceId>mlh</opind:sourceId>
+      <opind:canonicalUrl>https://www.mlh.com/events/mpc-hacks.md</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:10+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <pubDate>Fri, 18 Dec 2026 07:34:39 GMT</pubDate>
+      <category>other</category>
+    </item>
+    <item>
+      <title>Hack4Her</title>
+      <link>https://styayur.github.io/OPin/opportunity/mlh-3b163d09c596f7b3/</link>
+      <guid isPermaLink="false">mlh-3b163d09c596f7b3</guid>
+      <description>Hack4Her Status: Ended Dates: Jun 6 - 7, 2026 Location: Monterrey, Nuevo Leon Format: In Person Links Registration and check-in on the event website https://www.hack4her.com/ Prizes https://www.mlh.com/events/hack4her/prizes Prize Categories Best Use of ElevenLabs https://www.mlh.com/events/hack4her/challenges/01999bc7-ad70-0ba6-f3ff-d7eb57ff56d1 Best Use of Gemini API https://www.mlh.com/events/hack4her/challenges/01953de4-ee8b-0807-88b1-86bb6abbf410 Best Use of Solana https</description>
+      <opind:sourceId>mlh</opind:sourceId>
+      <opind:canonicalUrl>https://www.mlh.com/events/hack4her.md</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:10+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <pubDate>Fri, 18 Dec 2026 07:34:37 GMT</pubDate>
+      <category>other</category>
+    </item>
+    <item>
+      <title>JAMHacks 10</title>
+      <link>https://styayur.github.io/OPin/opportunity/mlh-0293406e6bfdaf9a/</link>
+      <guid isPermaLink="false">mlh-0293406e6bfdaf9a</guid>
+      <description>JAMHacks 10 Status: Ended Dates: Jun 12 - 14, 2026 Location: Waterloo, Ontario Format: In Person Links Registration and check-in on the event website https://jamhacks.ca Prizes https://www.mlh.com/events/jamhacks-10/prizes Prize Categories Best Use of ElevenLabs https://www.mlh.com/events/jamhacks-10/challenges/01999bc7-ad70-0ba6-f3ff-d7eb57ff56d1 Best Use of Solana https://www.mlh.com/events/jamhacks-10/challenges/019a2bd6-b180-c2c1-8b01-cd7998ac0c8d Best Use of Gen AI https</description>
+      <opind:sourceId>mlh</opind:sourceId>
+      <opind:canonicalUrl>https://www.mlh.com/events/jamhacks-10.md</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:10+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <pubDate>Fri, 18 Dec 2026 07:34:30 GMT</pubDate>
+      <category>other</category>
+    </item>
+    <item>
+      <title>HackPrix Season 3</title>
+      <link>https://styayur.github.io/OPin/opportunity/mlh-fda8d5c49dcdad2f/</link>
+      <guid isPermaLink="false">mlh-fda8d5c49dcdad2f</guid>
+      <description>HackPrix Season 3 Status: Ended Dates: Jun 13 - 14, 2026 Location: Hyderabad, Telangana Format: In Person Links Registration and check-in on the event website https://s3.hackprix.tech/ Prizes https://www.mlh.com/events/hackprix-season-3/prizes Prize Categories Best Use of ElevenLabs https://www.mlh.com/events/hackprix-season-3/challenges/01999bc7-ad70-0ba6-f3ff-d7eb57ff56d1 Best Use of Gemini API https://www.mlh.com/events/hackprix-season-3/challenges/01953de4-ee8b-0807-88b1-</description>
+      <opind:sourceId>mlh</opind:sourceId>
+      <opind:canonicalUrl>https://www.mlh.com/events/hackprix-season-3.md</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:10+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <pubDate>Fri, 18 Dec 2026 07:34:29 GMT</pubDate>
+      <category>other</category>
+    </item>
+    <item>
+      <title>中国电子学会关于2026年第四季度高级会员评定的通知</title>
+      <link>https://styayur.github.io/OPin/opportunity/cie-7828eddade8b2a32/</link>
+      <guid isPermaLink="false">cie-7828eddade8b2a32</guid>
+      <description>中国电子学会高级会员,是为彰显在电子信息领域取得显著成绩,并对中国电子学会事业发展作出一定贡献的会员而设置的会员等级.根据有关工作安排,现将2026年度第四季度高级会员评定工作事项通知如下.一、评定时间符合条件的本学会普通会员常年可申请晋级高级会员,每季度评定一次.2026年第四季度评定,受理截止时间为12月</description>
+      <opind:sourceId>cie</opind:sourceId>
+      <opind:canonicalUrl>https://www.cie.org.cn/list_43/17108.html</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:52+00:00</opind:updated>
+      <opind:status>unknown</opind:status>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+      <category>other</category>
+    </item>
+    <item>
+      <title>中国电子学会关于提名2026年度会士候选人的通知</title>
+      <link>https://styayur.github.io/OPin/opportunity/cie-f35833a718634b53/</link>
+      <guid isPermaLink="false">cie-f35833a718634b53</guid>
+      <description>中国电子学会会士,各分支机构、单位会员:中国电子学会会士(Fellow of the Chinese Institute of Electronics),是会员在中国电子学会的最高学术称号,每年遴选一次.根据《中国电子学会会员条例》,现启动2026年度中国电子学会会士候选人提名工作.具体事项通知如下.一、会士候选人基本条件具有3年以上高级会员会龄的电</description>
+      <opind:sourceId>cie</opind:sourceId>
+      <opind:canonicalUrl>https://www.cie.org.cn/list_43/17107.html</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:57+00:00</opind:updated>
+      <opind:status>unknown</opind:status>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <category>other</category>
+    </item>
+    <item>
+      <title>关于公开征集2027年度第一批中国电子学会标准制修订项目提案的通知</title>
+      <link>https://styayur.github.io/OPin/opportunity/cie-ea378b1e052b1d59/</link>
+      <guid isPermaLink="false">cie-ea378b1e052b1d59</guid>
+      <description>各分支机构、会员单位,各有关单位:为深入贯彻《国家标准化发展纲要》《关于促进团体标准规范优质发展的意见》等文件精神,充分发挥中国电子学会(以下简称学会)团体标准为市场服务、为创新驱动发展服务的能动作用,助力产业高质量发展,促进科技成果转化,根据《中国电子学会标准化工作管理办法》,现公开征集2027年度第</description>
+      <opind:sourceId>cie</opind:sourceId>
+      <opind:canonicalUrl>https://www.cie.org.cn/list_43/17101.html</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:12+00:00</opind:updated>
+      <opind:status>unknown</opind:status>
+      <pubDate>Fri, 04 Dec 2026 12:00:00 GMT</pubDate>
+      <category>other</category>
+    </item>
+    <item>
+      <title>AI Hackfest</title>
+      <link>https://styayur.github.io/OPin/opportunity/mlh-ff8ddd13ac767d93/</link>
+      <guid isPermaLink="false">mlh-ff8ddd13ac767d93</guid>
+      <description>AI Hackfest Status: Ended Dates: Apr 17 - 19, 2026 Location: Everywhere, Worldwide Format: Digital Links Registration and check-in on the event website https://events.mlh.io/events/13503-ai-hackfest Prizes https://www.mlh.com/events/ai-hackfest-e3/prizes Prize Categories Best Use of ElevenLabs https://www.mlh.com/events/ai-hackfest-e3/challenges/01999bc7-ad70-0ba6-f3ff-d7eb57ff56d1 Best Use of Gemini API https://www.mlh.com/events/ai-hackfest-e3/challenges/01953de4-ee8b-0807-</description>
+      <opind:sourceId>mlh</opind:sourceId>
+      <opind:canonicalUrl>https://www.mlh.com/events/ai-hackfest-e3.md</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:12+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <category>other</category>
+    </item>
+    <item>
+      <title>HackUPC</title>
+      <link>https://styayur.github.io/OPin/opportunity/mlh-fdb0f748a7717fae/</link>
+      <guid isPermaLink="false">mlh-fdb0f748a7717fae</guid>
+      <description>HackUPC Status: Ended Dates: Apr 24 - 26, 2026 Location: Barcelona, Catalonia Format: In Person Links Registration and check-in on the event website https://hackupc.com Prizes https://www.mlh.com/events/hackupc-31/prizes Prize Categories Best Use of ElevenLabs https://www.mlh.com/events/hackupc-31/challenges/01999bc7-ad70-0ba6-f3ff-d7eb57ff56d1 Best Use of Solana https://www.mlh.com/events/hackupc-31/challenges/019a2bd6-b180-c2c1-8b01-cd7998ac0c8d Best Use of Gemma 4 https://</description>
+      <opind:sourceId>mlh</opind:sourceId>
+      <opind:canonicalUrl>https://www.mlh.com/events/hackupc-31.md</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:11+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <category>other</category>
+    </item>
+    <item>
+      <title>StarkHacks</title>
+      <link>https://styayur.github.io/OPin/opportunity/mlh-ebe72c1c9b574f1f/</link>
+      <guid isPermaLink="false">mlh-ebe72c1c9b574f1f</guid>
+      <description>StarkHacks Status: Ended Dates: Apr 17 - 19, 2026 Location: West Lafayette, Indiana Format: In Person Links Registration and check-in on the event website https://www.starkhacks.com/ Prizes https://www.mlh.com/events/starkhacks/prizes Prize Categories Best Use of ElevenLabs https://www.mlh.com/events/starkhacks/challenges/01999bc7-ad70-0ba6-f3ff-d7eb57ff56d1 Best Use of Gemini API https://www.mlh.com/events/starkhacks/challenges/01953de4-ee8b-0807-88b1-86bb6abbf410 Best Use o</description>
+      <opind:sourceId>mlh</opind:sourceId>
+      <opind:canonicalUrl>https://www.mlh.com/events/starkhacks.md</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:12+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <category>other</category>
+    </item>
+    <item>
+      <title>KeanUHackThis</title>
+      <link>https://styayur.github.io/OPin/opportunity/mlh-e794606b66d1afd1/</link>
+      <guid isPermaLink="false">mlh-e794606b66d1afd1</guid>
+      <description>KeanUHackThis Status: Ended Dates: Apr 25 - 26, 2026 Location: Union, 1075 Morris Ave, Union, NJ 07083 Format: In Person Links Registration and check-in on the event website https://www.keanuhackthis.com/ Prizes https://www.mlh.com/events/keanuhackthis/prizes Prize Categories Best Use of ElevenLabs https://www.mlh.com/events/keanuhackthis/challenges/01999bc7-ad70-0ba6-f3ff-d7eb57ff56d1 Best Use of Solana https://www.mlh.com/events/keanuhackthis/challenges/019a2bd6-b180-c2c1-8</description>
+      <opind:sourceId>mlh</opind:sourceId>
+      <opind:canonicalUrl>https://www.mlh.com/events/keanuhackthis.md</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:11+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <category>other</category>
+    </item>
+    <item>
+      <title>HackKU</title>
+      <link>https://styayur.github.io/OPin/opportunity/mlh-dee189ab3417478c/</link>
+      <guid isPermaLink="false">mlh-dee189ab3417478c</guid>
+      <description>HackKU Status: Ended Dates: Apr 17 - 19, 2026 Location: Lawrence, KS Format: In Person Links Registration and check-in on the event website https://the-hackku.github.io/hackku26_website/ Prizes https://www.mlh.com/events/hackku-e5/prizes Prize Categories Best Use of ElevenLabs https://www.mlh.com/events/hackku-e5/challenges/01999bc7-ad70-0ba6-f3ff-d7eb57ff56d1 Best Use of Gemini API https://www.mlh.com/events/hackku-e5/challenges/01953de4-ee8b-0807-88b1-86bb6abbf410 Best Use</description>
+      <opind:sourceId>mlh</opind:sourceId>
+      <opind:canonicalUrl>https://www.mlh.com/events/hackku-e5.md</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:11+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <category>other</category>
+    </item>
+    <item>
+      <title>LakerHacks</title>
+      <link>https://styayur.github.io/OPin/opportunity/mlh-de60ee3b0b3ecba1/</link>
+      <guid isPermaLink="false">mlh-de60ee3b0b3ecba1</guid>
+      <description>LakerHacks Status: Ended Dates: Apr 18 - 19, 2026 Location: Oswego, New York Format: In Person Links Registration and check-in on the event website https://www.cs.oswego.edu/lakerhacks/ Prizes https://www.mlh.com/events/lakerhacks/prizes Prize Categories Best Use of ElevenLabs https://www.mlh.com/events/lakerhacks/challenges/01999bc7-ad70-0ba6-f3ff-d7eb57ff56d1 Best Use of Gemini API https://www.mlh.com/events/lakerhacks/challenges/01953de4-ee8b-0807-88b1-86bb6abbf410 Best Us</description>
+      <opind:sourceId>mlh</opind:sourceId>
+      <opind:canonicalUrl>https://www.mlh.com/events/lakerhacks.md</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:11+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <category>other</category>
+    </item>
+    <item>
+      <title>NMIT Hacks</title>
+      <link>https://styayur.github.io/OPin/opportunity/mlh-d91c96b725576f4a/</link>
+      <guid isPermaLink="false">mlh-d91c96b725576f4a</guid>
+      <description>NMIT Hacks Status: Ended Dates: May 8 - 10, 2026 Location: Bengaluru, Karnataka Format: In Person Links Registration and check-in on the event website https://nmithacks.com Prizes https://www.mlh.com/events/nmit-hacks-99/prizes Prize Categories Best Use of ElevenLabs https://www.mlh.com/events/nmit-hacks-99/challenges/01999bc7-ad70-0ba6-f3ff-d7eb57ff56d1 Best Use of Gemini API https://www.mlh.com/events/nmit-hacks-99/challenges/01953de4-ee8b-0807-88b1-86bb6abbf410 Best Use of</description>
+      <opind:sourceId>mlh</opind:sourceId>
+      <opind:canonicalUrl>https://www.mlh.com/events/nmit-hacks-99.md</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:10+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <category>other</category>
+    </item>
+    <item>
+      <title>Hacktech</title>
+      <link>https://styayur.github.io/OPin/opportunity/mlh-d446a75d71fb0307/</link>
+      <guid isPermaLink="false">mlh-d446a75d71fb0307</guid>
+      <description>Hacktech Status: Ended Dates: Apr 24 - 26, 2026 Location: Pasadena, California Format: In Person Links Registration and check-in on the event website https://hack.caltech.edu Prizes https://www.mlh.com/events/hacktech-7d/prizes Prize Categories Best Use of ElevenLabs https://www.mlh.com/events/hacktech-7d/challenges/01999bc7-ad70-0ba6-f3ff-d7eb57ff56d1 Best Use of Solana https://www.mlh.com/events/hacktech-7d/challenges/019a2bd6-b180-c2c1-8b01-cd7998ac0c8d Best Use of Gemma 4</description>
+      <opind:sourceId>mlh</opind:sourceId>
+      <opind:canonicalUrl>https://www.mlh.com/events/hacktech-7d.md</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:11+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <category>other</category>
+    </item>
+    <item>
+      <title>BroncoHacks 2026</title>
+      <link>https://styayur.github.io/OPin/opportunity/mlh-d12a45d3c407ffc7/</link>
+      <guid isPermaLink="false">mlh-d12a45d3c407ffc7</guid>
+      <description>BroncoHacks 2026 Status: Ended Dates: Apr 25 - 26, 2026 Location: Pomona, California Format: In Person Links Registration and check-in on the event website https://www.broncohacks.org/ Prizes https://www.mlh.com/events/broncohacks-2026/prizes Prize Categories Best Use of ElevenLabs https://www.mlh.com/events/broncohacks-2026/challenges/01999bc7-ad70-0ba6-f3ff-d7eb57ff56d1 Best Use of Solana https://www.mlh.com/events/broncohacks-2026/challenges/019a2bd6-b180-c2c1-8b01-cd7998a</description>
+      <opind:sourceId>mlh</opind:sourceId>
+      <opind:canonicalUrl>https://www.mlh.com/events/broncohacks-2026.md</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:10+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <category>other</category>
+    </item>
+    <item>
+      <title>Hackabull VII</title>
+      <link>https://styayur.github.io/OPin/opportunity/mlh-b4f59b6ecd6753c5/</link>
+      <guid isPermaLink="false">mlh-b4f59b6ecd6753c5</guid>
+      <description>Hackabull VII Status: Ended Dates: Apr 25 - 26, 2026 Location: Tampa, Florida Format: In Person Links Registration and check-in on the event website https://www.hackabull.com Prizes https://www.mlh.com/events/hackabull-vii/prizes Prize Categories Best Use of ElevenLabs https://www.mlh.com/events/hackabull-vii/challenges/01999bc7-ad70-0ba6-f3ff-d7eb57ff56d1 Best Use of Solana https://www.mlh.com/events/hackabull-vii/challenges/019a2bd6-b180-c2c1-8b01-cd7998ac0c8d Best Use of G</description>
+      <opind:sourceId>mlh</opind:sourceId>
+      <opind:canonicalUrl>https://www.mlh.com/events/hackabull-vii.md</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:11+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <category>other</category>
+    </item>
+    <item>
+      <title>MariHacks</title>
+      <link>https://styayur.github.io/OPin/opportunity/mlh-b2c41bf74df58f94/</link>
+      <guid isPermaLink="false">mlh-b2c41bf74df58f94</guid>
+      <description>MariHacks Status: Ended Dates: Apr 17 - 18, 2026 Location: Westmount, Quebec Format: In Person Links Registration and check-in on the event website https://www.marihacks.com/ Prizes https://www.mlh.com/events/marihacks-c5/prizes Prize Categories Best Use of ElevenLabs https://www.mlh.com/events/marihacks-c5/challenges/01999bc7-ad70-0ba6-f3ff-d7eb57ff56d1 Best Use of Gemini API https://www.mlh.com/events/marihacks-c5/challenges/01953de4-ee8b-0807-88b1-86bb6abbf410 Best Use of</description>
+      <opind:sourceId>mlh</opind:sourceId>
+      <opind:canonicalUrl>https://www.mlh.com/events/marihacks-c5.md</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:12+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <category>other</category>
+    </item>
+    <item>
+      <title>HACKMESA 2.0</title>
+      <link>https://styayur.github.io/OPin/opportunity/mlh-a45b9540984bab23/</link>
+      <guid isPermaLink="false">mlh-a45b9540984bab23</guid>
+      <description>HACKMESA 2.0 Status: Ended Dates: Apr 17 - 18, 2026 Location: Los Angeles, California Format: In Person Links Registration and check-in on the event website https://hackmesa.com/ Prizes https://www.mlh.com/events/hackmesa-2-0/prizes Prize Categories Best Use of ElevenLabs https://www.mlh.com/events/hackmesa-2-0/challenges/01999bc7-ad70-0ba6-f3ff-d7eb57ff56d1 Best Use of Gemini API https://www.mlh.com/events/hackmesa-2-0/challenges/01953de4-ee8b-0807-88b1-86bb6abbf410 Best Use</description>
+      <opind:sourceId>mlh</opind:sourceId>
+      <opind:canonicalUrl>https://www.mlh.com/events/hackmesa-2-0.md</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:12+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <category>other</category>
+    </item>
+    <item>
+      <title>Dragonhack 2026</title>
+      <link>https://styayur.github.io/OPin/opportunity/mlh-97263ec75599703d/</link>
+      <guid isPermaLink="false">mlh-97263ec75599703d</guid>
+      <description>Dragonhack 2026 Status: Ended Dates: Apr 18 - 19, 2026 Location: Ljubljana, Osrednjeslovenska Format: In Person Links Registration and check-in on the event website https://dragonhack.si/ Prizes https://www.mlh.com/events/dragonhack-2026/prizes Prize Categories Best Use of ElevenLabs https://www.mlh.com/events/dragonhack-2026/challenges/01999bc7-ad70-0ba6-f3ff-d7eb57ff56d1 Best Use of Gemini API https://www.mlh.com/events/dragonhack-2026/challenges/01953de4-ee8b-0807-88b1-86b</description>
+      <opind:sourceId>mlh</opind:sourceId>
+      <opind:canonicalUrl>https://www.mlh.com/events/dragonhack-2026.md</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:11+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <category>other</category>
+    </item>
+    <item>
+      <title>HackPrinceton Spring 2026</title>
+      <link>https://styayur.github.io/OPin/opportunity/mlh-8b798d7f7b2e01a4/</link>
+      <guid isPermaLink="false">mlh-8b798d7f7b2e01a4</guid>
+      <description>HackPrinceton Spring 2026 Status: Ended Dates: Apr 17 - 19, 2026 Location: Princeton, New Jersey Format: In Person Links Registration and check-in on the event website https://www.hackprinceton.com/ Prizes https://www.mlh.com/events/hackprinceton-spring-2026/prizes Prize Categories Best Use of ElevenLabs https://www.mlh.com/events/hackprinceton-spring-2026/challenges/01999bc7-ad70-0ba6-f3ff-d7eb57ff56d1 Best Use of Gemini API https://www.mlh.com/events/hackprinceton-spring-20</description>
+      <opind:sourceId>mlh</opind:sourceId>
+      <opind:canonicalUrl>https://www.mlh.com/events/hackprinceton-spring-2026.md</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:11+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <category>other</category>
+    </item>
+    <item>
+      <title>Hack Arizona</title>
+      <link>https://styayur.github.io/OPin/opportunity/mlh-8a6e5bfb37161265/</link>
+      <guid isPermaLink="false">mlh-8a6e5bfb37161265</guid>
+      <description>Hack Arizona Status: Ended Dates: Apr 25 - 26, 2026 Location: Tucson, Arizona Format: In Person Links Registration and check-in on the event website https://hack.arizona.edu/ Prizes https://www.mlh.com/events/hack-arizona-b3/prizes Prize Categories Best Use of ElevenLabs https://www.mlh.com/events/hack-arizona-b3/challenges/01999bc7-ad70-0ba6-f3ff-d7eb57ff56d1 Best Use of Solana https://www.mlh.com/events/hack-arizona-b3/challenges/019a2bd6-b180-c2c1-8b01-cd7998ac0c8d Best Us</description>
+      <opind:sourceId>mlh</opind:sourceId>
+      <opind:canonicalUrl>https://www.mlh.com/events/hack-arizona-b3.md</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:10+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <category>other</category>
+    </item>
+    <item>
+      <title>Citrus Hack</title>
+      <link>https://styayur.github.io/OPin/opportunity/mlh-81f339c5487bbf43/</link>
+      <guid isPermaLink="false">mlh-81f339c5487bbf43</guid>
+      <description>Citrus Hack Status: Ended Dates: Apr 18 - 19, 2026 Location: Riverside, California Format: In Person Links Registration and check-in on the event website https://www.citrushack.com Prizes https://www.mlh.com/events/citrus-hack-02/prizes Prize Categories Best Use of ElevenLabs https://www.mlh.com/events/citrus-hack-02/challenges/01999bc7-ad70-0ba6-f3ff-d7eb57ff56d1 Best Use of Gemini API https://www.mlh.com/events/citrus-hack-02/challenges/01953de4-ee8b-0807-88b1-86bb6abbf410</description>
+      <opind:sourceId>mlh</opind:sourceId>
+      <opind:canonicalUrl>https://www.mlh.com/events/citrus-hack-02.md</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:11+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <category>other</category>
+    </item>
+    <item>
+      <title>Hook &apos;Em Hacks</title>
+      <link>https://styayur.github.io/OPin/opportunity/mlh-7c084731e147954d/</link>
+      <guid isPermaLink="false">mlh-7c084731e147954d</guid>
+      <description>Hook &apos;Em Hacks Status: Ended Dates: Apr 18 - 19, 2026 Location: Austin, TX Format: In Person Links Registration and check-in on the event website https://www.hookemhacks.com Prizes https://www.mlh.com/events/hook-em-hacks/prizes Prize Categories Best Use of ElevenLabs https://www.mlh.com/events/hook-em-hacks/challenges/01999bc7-ad70-0ba6-f3ff-d7eb57ff56d1 Best Use of Gemini API https://www.mlh.com/events/hook-em-hacks/challenges/01953de4-ee8b-0807-88b1-86bb6abbf410 Best Use o</description>
+      <opind:sourceId>mlh</opind:sourceId>
+      <opind:canonicalUrl>https://www.mlh.com/events/hook-em-hacks.md</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:11+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <category>other</category>
+    </item>
+    <item>
+      <title>BearHacks 2026</title>
+      <link>https://styayur.github.io/OPin/opportunity/mlh-69b7499fba5ef2c4/</link>
+      <guid isPermaLink="false">mlh-69b7499fba5ef2c4</guid>
+      <description>BearHacks 2026 Status: Ended Dates: Apr 24 - 26, 2026 Location: Mississauga, Ontario Format: In Person Links Registration and check-in on the event website https://www.bearhacks.com/ Prizes https://www.mlh.com/events/bearhacks-2026/prizes Prize Categories Best Use of ElevenLabs https://www.mlh.com/events/bearhacks-2026/challenges/01999bc7-ad70-0ba6-f3ff-d7eb57ff56d1 Best Use of Solana https://www.mlh.com/events/bearhacks-2026/challenges/019a2bd6-b180-c2c1-8b01-cd7998ac0c8d Be</description>
+      <opind:sourceId>mlh</opind:sourceId>
+      <opind:canonicalUrl>https://www.mlh.com/events/bearhacks-2026.md</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:11+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <category>other</category>
+    </item>
+    <item>
+      <title>FullyHacks</title>
+      <link>https://styayur.github.io/OPin/opportunity/mlh-57efd65d05565405/</link>
+      <guid isPermaLink="false">mlh-57efd65d05565405</guid>
+      <description>FullyHacks Status: Ended Dates: Apr 18 - 19, 2026 Location: Fullerton, California Format: In Person Links Registration and check-in on the event website https://fullyhacks.acmcsuf.com/ Prizes https://www.mlh.com/events/fullyhacks/prizes Prize Categories Best Use of ElevenLabs https://www.mlh.com/events/fullyhacks/challenges/01999bc7-ad70-0ba6-f3ff-d7eb57ff56d1 Best Use of Gemini API https://www.mlh.com/events/fullyhacks/challenges/01953de4-ee8b-0807-88b1-86bb6abbf410 Best Use</description>
+      <opind:sourceId>mlh</opind:sourceId>
+      <opind:canonicalUrl>https://www.mlh.com/events/fullyhacks.md</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:11+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <category>other</category>
+    </item>
+    <item>
+      <title>DataHacks</title>
+      <link>https://styayur.github.io/OPin/opportunity/mlh-47fd5b82746e16f1/</link>
+      <guid isPermaLink="false">mlh-47fd5b82746e16f1</guid>
+      <description>DataHacks Status: Ended Dates: Apr 18 - 19, 2026 Location: La Jolla, CA Format: In Person Links Registration and check-in on the event website https://datahacks.ds3ucsd.com/ Prizes https://www.mlh.com/events/datahacks/prizes Prize Categories Best Use of ElevenLabs https://www.mlh.com/events/datahacks/challenges/01999bc7-ad70-0ba6-f3ff-d7eb57ff56d1 Best Use of Gemini API https://www.mlh.com/events/datahacks/challenges/01953de4-ee8b-0807-88b1-86bb6abbf410 Best Use of Solana htt</description>
+      <opind:sourceId>mlh</opind:sourceId>
+      <opind:canonicalUrl>https://www.mlh.com/events/datahacks.md</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:11+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <category>other</category>
+    </item>
+    <item>
+      <title>LA Hacks</title>
+      <link>https://styayur.github.io/OPin/opportunity/mlh-478d90752f31ae09/</link>
+      <guid isPermaLink="false">mlh-478d90752f31ae09</guid>
+      <description>LA Hacks Status: Ended Dates: Apr 24 - 26, 2026 Location: Los Angeles, California Format: In Person Links Registration and check-in on the event website https://lahacks.com/ Prizes https://www.mlh.com/events/la-hacks-b3/prizes Prize Categories Best Use of ElevenLabs https://www.mlh.com/events/la-hacks-b3/challenges/01999bc7-ad70-0ba6-f3ff-d7eb57ff56d1 Best Use of Solana https://www.mlh.com/events/la-hacks-b3/challenges/019a2bd6-b180-c2c1-8b01-cd7998ac0c8d Best Use of Gemma 4</description>
+      <opind:sourceId>mlh</opind:sourceId>
+      <opind:canonicalUrl>https://www.mlh.com/events/la-hacks-b3.md</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:11+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <category>other</category>
+    </item>
+    <item>
+      <title>ConHacks 2026</title>
+      <link>https://styayur.github.io/OPin/opportunity/mlh-42da79510a8d6c7a/</link>
+      <guid isPermaLink="false">mlh-42da79510a8d6c7a</guid>
+      <description>ConHacks 2026 Status: Ended Dates: Apr 28 - 30, 2026 Location: Waterloo, Ontario Format: In Person Links Registration and check-in on the event website https://conhacks.io Prizes https://www.mlh.com/events/conhacks-2026-a1/prizes Prize Categories Best Use of ElevenLabs https://www.mlh.com/events/conhacks-2026-a1/challenges/01999bc7-ad70-0ba6-f3ff-d7eb57ff56d1 Best Use of Gemini API https://www.mlh.com/events/conhacks-2026-a1/challenges/01953de4-ee8b-0807-88b1-86bb6abbf410 Bes</description>
+      <opind:sourceId>mlh</opind:sourceId>
+      <opind:canonicalUrl>https://www.mlh.com/events/conhacks-2026-a1.md</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:10+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <category>other</category>
+    </item>
+    <item>
+      <title>Victor Hacks</title>
+      <link>https://styayur.github.io/OPin/opportunity/mlh-42118df883a92b03/</link>
+      <guid isPermaLink="false">mlh-42118df883a92b03</guid>
+      <description>Victor Hacks Status: Ended Dates: Apr 18 - 19, 2026 Location: Highland Heights, KY Format: In Person Links Registration and check-in on the event website https://victorhacks.com/ Prizes https://www.mlh.com/events/victor-hacks-11/prizes Prize Categories Best Use of ElevenLabs https://www.mlh.com/events/victor-hacks-11/challenges/01999bc7-ad70-0ba6-f3ff-d7eb57ff56d1 Best Use of Gemini API https://www.mlh.com/events/victor-hacks-11/challenges/01953de4-ee8b-0807-88b1-86bb6abbf410</description>
+      <opind:sourceId>mlh</opind:sourceId>
+      <opind:canonicalUrl>https://www.mlh.com/events/victor-hacks-11.md</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:11+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <category>other</category>
+    </item>
+    <item>
+      <title>UWB Hacks 26: The Future!</title>
+      <link>https://styayur.github.io/OPin/opportunity/mlh-3b9a2e98f4fe4476/</link>
+      <guid isPermaLink="false">mlh-3b9a2e98f4fe4476</guid>
+      <description>UWB Hacks 26: The Future! Status: Ended Dates: Apr 24 - 26, 2026 Location: Bothell, WA Format: In Person Links Registration and check-in on the event website https://uwbhacks.com Prizes https://www.mlh.com/events/uwb-hacks-26-the-future/prizes Prize Categories Best Use of ElevenLabs https://www.mlh.com/events/uwb-hacks-26-the-future/challenges/01999bc7-ad70-0ba6-f3ff-d7eb57ff56d1 Best Use of Solana https://www.mlh.com/events/uwb-hacks-26-the-future/challenges/019a2bd6-b180-c2</description>
+      <opind:sourceId>mlh</opind:sourceId>
+      <opind:canonicalUrl>https://www.mlh.com/events/uwb-hacks-26-the-future.md</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:11+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <category>other</category>
+    </item>
+    <item>
+      <title>Hack Kosice</title>
+      <link>https://styayur.github.io/OPin/opportunity/mlh-3a48961f61afa398/</link>
+      <guid isPermaLink="false">mlh-3a48961f61afa398</guid>
+      <description>Hack Kosice Status: Ended Dates: Apr 18 - 19, 2026 Location: Košice, Košice Region Format: In Person Links Registration and check-in on the event website https://hackkosice.com/ Prizes https://www.mlh.com/events/hack-kosice-22/prizes Prize Categories Best Use of ElevenLabs https://www.mlh.com/events/hack-kosice-22/challenges/01999bc7-ad70-0ba6-f3ff-d7eb57ff56d1 Best Use of Gemini API https://www.mlh.com/events/hack-kosice-22/challenges/01953de4-ee8b-0807-88b1-86bb6abbf410 Bes</description>
+      <opind:sourceId>mlh</opind:sourceId>
+      <opind:canonicalUrl>https://www.mlh.com/events/hack-kosice-22.md</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:11+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <category>other</category>
+    </item>
+    <item>
+      <title>Pose Bowl: Spacecraft Detection and Pose Estimation Challenge</title>
+      <link>https://styayur.github.io/OPin/opportunity/drivendata-78ec621c09c24c38/</link>
+      <guid isPermaLink="false">drivendata-78ec621c09c24c38</guid>
+      <description>Data science competition for social good: Pose Bowl: Spacecraft Detection and Pose Estimation Challenge. Join now and compete!</description>
+      <opind:sourceId>drivendata</opind:sourceId>
+      <opind:canonicalUrl>https://www.drivendata.org/competitions/group/competition-nasa-spacecraft</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:16+00:00</opind:updated>
+      <opind:status>unknown</opind:status>
+      <category>other</category>
+    </item>
+  </channel>
+</rss>

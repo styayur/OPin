@@ -1,0 +1,214 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Open Opportunity Index//openopportunityindex//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Open Opportunity Index deadlines
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:chinawriter-e6edd9ea6110980c@openopportunityindex
+DTSTAMP:20261218T073420Z
+SEQUENCE:1797579260
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20260531
+DTEND;VALUE=DATE:20260601
+SUMMARY:Submissions close — “东北超酷——我与足球的故事”
+ 主题征文活动通知
+DESCRIPTION:https://www.chinawriter.com.cn/n1/2026/0424/c403988-40708202.ht
+ ml Source grade C\; fee stated as free.
+URL:https://www.chinawriter.com.cn/n1/2026/0424/c403988-40708202.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chinawriter-25ee9ef0d8ba50cd@openopportunityindex
+DTSTAMP:20261218T073420Z
+SEQUENCE:1797579260
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20260615
+DTEND;VALUE=DATE:20260616
+SUMMARY:Submissions close — 全国石油职工诗歌创作大赛征稿启
+ 事
+DESCRIPTION:https://www.chinawriter.com.cn/n1/2026/0416/c403988-40702628.ht
+ ml Source grade B\; fee stated as unknown.
+URL:https://www.chinawriter.com.cn/n1/2026/0416/c403988-40702628.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chinawriter-227c54e772c72a9d@openopportunityindex
+DTSTAMP:20261218T073420Z
+SEQUENCE:1797579260
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20260831
+DTEND;VALUE=DATE:20260901
+SUMMARY:Submissions close — “新时代儿歌创作与传播工程”征
+ 稿启事
+DESCRIPTION:https://www.chinawriter.com.cn/n1/2026/0525/c403988-40726903.ht
+ ml Source grade C\; fee stated as free.
+URL:https://www.chinawriter.com.cn/n1/2026/0525/c403988-40726903.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chinawriter-7fbb49fe7136f114@openopportunityindex
+DTSTAMP:20261218T073419Z
+SEQUENCE:1797579259
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20260915
+DTEND;VALUE=DATE:20260916
+SUMMARY:Submissions close — 《鹿鸣》创刊600期全国征文启事
+DESCRIPTION:https://www.chinawriter.com.cn/n1/2026/0810/c403988-40776857.ht
+ ml Source grade C\; fee stated as free.
+URL:https://www.chinawriter.com.cn/n1/2026/0810/c403988-40776857.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bjp-astro-a624332918c2c4ba@openopportunityindex
+DTSTAMP:20261218T073423Z
+SEQUENCE:1797579263
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20260930
+DTEND;VALUE=DATE:20261001
+SUMMARY:Submissions close — “‘一带一路’的星空”特别展示
+ 单元征稿即将结束-北京天文馆
+DESCRIPTION:https://www.bjp.org.cn/kphd/sy/4028c136a0cfe3f301a0d276fa47000a
+ .shtml Source grade C\; fee stated as unknown.
+URL:https://www.bjp.org.cn/kphd/sy/4028c136a0cfe3f301a0d276fa47000a.shtml
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chinawriter-1846b59286acd17d@openopportunityindex
+DTSTAMP:20261218T073420Z
+SEQUENCE:1797579260
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20261008
+DTEND;VALUE=DATE:20261009
+SUMMARY:Submissions close — 第九届“贵州大曲杯·记忆里的味
+ 道”全国征文大赛启事
+DESCRIPTION:https://www.chinawriter.com.cn/n1/2026/0520/c403988-40723802.ht
+ ml Source grade C\; fee stated as unknown.
+URL:https://www.chinawriter.com.cn/n1/2026/0520/c403988-40723802.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chinawriter-f0dcf0f1262e9c49@openopportunityindex
+DTSTAMP:20261218T073419Z
+SEQUENCE:1797579259
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20261011
+DTEND;VALUE=DATE:20261012
+SUMMARY:Submissions close — 第三届漓江文学奖全球征稿正式启
+ 动
+DESCRIPTION:https://www.chinawriter.com.cn/n1/2026/0630/c403988-40750801.ht
+ ml Source grade C\; fee stated as unknown.
+URL:https://www.chinawriter.com.cn/n1/2026/0630/c403988-40750801.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chinawriter-509b88311781d8d3@openopportunityindex
+DTSTAMP:20261218T073419Z
+SEQUENCE:1797579259
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20261120
+DTEND;VALUE=DATE:20261121
+SUMMARY:Submissions close — 纪念《鸭绿江》创刊80周年征稿启
+ 事
+DESCRIPTION:https://www.chinawriter.com.cn/n1/2026/1026/c403988-40821768.ht
+ ml Source grade C\; fee stated as free.
+URL:https://www.chinawriter.com.cn/n1/2026/1026/c403988-40821768.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chinawriter-c62b9e2d482963e4@openopportunityindex
+DTSTAMP:20261218T073419Z
+SEQUENCE:1797579259
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20261125
+DTEND;VALUE=DATE:20261126
+SUMMARY:Submissions close — 2026年赣州“新实力”文学提升计
+ 划暨 《今朝》改稿系列活动征稿公告
+DESCRIPTION:https://www.chinawriter.com.cn/n1/2026/1113/c403988-40833532.ht
+ ml Source grade B\; fee stated as unknown.
+URL:https://www.chinawriter.com.cn/n1/2026/1113/c403988-40833532.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chinawriter-38dc73ba6dd18bba@openopportunityindex
+DTSTAMP:20261218T073419Z
+SEQUENCE:1797579259
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:Submissions close — “心归大理”主题征文启事
+DESCRIPTION:https://www.chinawriter.com.cn/n1/2026/1118/c403988-40836546.ht
+ ml Source grade B\; fee stated as unknown.
+URL:https://www.chinawriter.com.cn/n1/2026/1118/c403988-40836546.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chinawriter-16b9d53142c153cf@openopportunityindex
+DTSTAMP:20261218T073419Z
+SEQUENCE:1797579259
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Submissions close — 第二届“你好青春·华语大学生诗
+ 歌大赛”征稿启事
+DESCRIPTION:https://www.chinawriter.com.cn/n1/2026/0821/c403988-40783999.ht
+ ml Source grade B\; fee stated as unknown.
+URL:https://www.chinawriter.com.cn/n1/2026/0821/c403988-40783999.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chinawriter-0878dd3023195393@openopportunityindex
+DTSTAMP:20261218T073419Z
+SEQUENCE:1797579259
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Submissions close — 第一届麒麟山文学大赛征稿启事
+DESCRIPTION:https://www.chinawriter.com.cn/n1/2026/0923/c403988-40804437.ht
+ ml Source grade B\; fee stated as unknown.
+URL:https://www.chinawriter.com.cn/n1/2026/0923/c403988-40804437.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chinawriter-e6facdb04a4a4830@openopportunityindex
+DTSTAMP:20261218T073419Z
+SEQUENCE:1797579259
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Submissions close — 笔落惊风，文启新程：“中文写作
+ 大会”来了！
+DESCRIPTION:https://www.chinawriter.com.cn/n1/2026/0717/c403988-40762743.ht
+ ml Source grade C\; fee stated as unknown.
+URL:https://www.chinawriter.com.cn/n1/2026/0717/c403988-40762743.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chinawriter-cc7f8781f8f55493@openopportunityindex
+DTSTAMP:20261218T073419Z
+SEQUENCE:1797579259
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:Submissions close — “长城诗会”全球诗歌征集启事
+DESCRIPTION:https://www.chinawriter.com.cn/n1/2026/1117/c403988-40835261.ht
+ ml Source grade B\; fee stated as free.
+URL:https://www.chinawriter.com.cn/n1/2026/1117/c403988-40835261.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chinawriter-cb1b0229c3803367@openopportunityindex
+DTSTAMP:20261218T073419Z
+SEQUENCE:1797579259
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Submissions close — “天平阳光杯·人民法院纪事”文
+ 学作品征文启事
+DESCRIPTION:https://www.chinawriter.com.cn/n1/2026/1118/c403988-40836321.ht
+ ml Source grade B\; fee stated as unknown.
+URL:https://www.chinawriter.com.cn/n1/2026/1118/c403988-40836321.html
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

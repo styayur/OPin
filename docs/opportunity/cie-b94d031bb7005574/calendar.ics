@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Open Opportunity Index//openopportunityindex//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Open Opportunity Index deadlines
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:cie-b94d031bb7005574@openopportunityindex
+DTSTAMP:20261218T073412Z
+SEQUENCE:1797579252
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Submissions close — 第二十一届高校电子信息学院院长
+ （系主任）年会暨第四届高校电子信息学科建设大会教
+ 育征文通知
+DESCRIPTION:https://www.cie.org.cn/list_43/17105.html Source grade B\; fee 
+ stated as unknown.
+URL:https://www.cie.org.cn/list_43/17105.html
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

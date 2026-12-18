@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Open Opportunity Index//openopportunityindex//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Open Opportunity Index deadlines
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:chinawriter-cc7f8781f8f55493@openopportunityindex
+DTSTAMP:20261218T073419Z
+SEQUENCE:1797579259
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:Submissions close — “长城诗会”全球诗歌征集启事
+DESCRIPTION:https://www.chinawriter.com.cn/n1/2026/1117/c403988-40835261.ht
+ ml Source grade B\; fee stated as free.
+URL:https://www.chinawriter.com.cn/n1/2026/1117/c403988-40835261.html
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
