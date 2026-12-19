@@ -76,14 +76,12 @@ Every request records its egress classification; `opindex status` and the run lo
 
 ## 4. Out of scope by construction
 
-No accounts, sessions, uploads, comments, payments or user data of any kind. No JavaScript execution
-at build time. No browser automation, no proxy pools, no CAPTCHA solving, no login bypass, no
+The service has no accounts or server uploads. Saved IDs, state and preferences stay in browser storage. Import reads at most 300,000 bytes locally and accepts up to 2,000 ID and state pairs. No JavaScript execution
+at build time. No browser automation in collection, no proxy pools, no CAPTCHA solving, no login bypass, no
 scraping of paid or gated content. No runtime LLM or model dependency.
 
 ## 5. CI posture
 
 Third-party Actions are pinned to full commit SHAs, `pull_request_target` is not used, workflow
-permissions are read-only by default, collection and publishing run as separate jobs with separate
-tokens, and page content is never interpolated into a shell or workflow command. Dependency audit is
-a scheduled job. Security checks are never disabled to make a pipeline green; a blocked check is
+permissions are read-only. The scheduled refresh builds a disposable candidate and cannot deploy. CI ignores local tunnel grants. Collection checks each target host's robots policy inside the request budget, including redirected destinations. Blocked policy lookups stop that request. Run dependency audits separately from CI. Security checks are never disabled to make a pipeline green; a blocked check is
 reported as blocked.

@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Open Opportunity Index//openopportunityindex//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Open Opportunity Index deadlines
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:amgen-bf2e2650d31a4579-registration@openopportunityindex
+DTSTAMP:20261218T082002Z
+SEQUENCE:1797582002
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Registration closes — Amgen Scholars 2027 — The University of T
+ okyo (Japan)
+DESCRIPTION:https://amgenscholars.com/university/the-university-of-tokyo So
+ urce grade B\; fee stated as unknown.
+URL:https://amgenscholars.com/university/the-university-of-tokyo
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

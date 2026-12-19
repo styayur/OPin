@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Open Opportunity Index//openopportunityindex//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Open Opportunity Index deadlines
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:chinawriter-38dc73ba6dd18bba@openopportunityindex
+DTSTAMP:20261218T073531Z
+SEQUENCE:1797579331
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:Submissions close — “心归大理”主题征文启事
+DESCRIPTION:https://www.chinawriter.com.cn/n1/2026/1118/c403988-40836546.ht
+ ml Source grade B\; fee stated as unknown.
+URL:https://www.chinawriter.com.cn/n1/2026/1118/c403988-40836546.html
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

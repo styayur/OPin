@@ -1,0 +1,214 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Open Opportunity Index//openopportunityindex//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Open Opportunity Index deadlines
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:esa-2e910add32beef5a-registration@openopportunityindex
+DTSTAMP:20261218T081603Z
+SEQUENCE:1797581763
+STATUS:CONFIRMED
+DTSTART:20261227T225500Z
+SUMMARY:Registration closes — Space Weather Training Course 2027
+DESCRIPTION:https://education.esa.int/apply-for-the-space-weather-training-
+ course-2027 Source grade B\; fee stated as unknown.
+URL:https://education.esa.int/apply-for-the-space-weather-training-course-2
+ 027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:doe-8123d48396431274-registration@openopportunityindex
+DTSTAMP:20261218T081601Z
+SEQUENCE:1797581761
+STATUS:CONFIRMED
+DTSTART:20270106T220000Z
+SUMMARY:Registration closes — DOE CCI Internship — Summer 2027
+DESCRIPTION:https://science.osti.gov/wdts/cci/Key-Dates Source grade B\; fe
+ e stated as unknown.
+URL:https://science.osti.gov/wdts/cci/Key-Dates
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:doe-87074c05f6c2410b-registration@openopportunityindex
+DTSTAMP:20261218T081559Z
+SEQUENCE:1797581759
+STATUS:CONFIRMED
+DTSTART:20270106T220000Z
+SUMMARY:Registration closes — DOE SULI Internship — Summer 2027
+DESCRIPTION:https://science.osti.gov/wdts/suli/Key-Dates Source grade B\; f
+ ee stated as unknown.
+URL:https://science.osti.gov/wdts/suli/Key-Dates
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cern-16dd63d83502f19f-registration@openopportunityindex
+DTSTAMP:20261218T081548Z
+SEQUENCE:1797581748
+STATUS:CONFIRMED
+DTSTART:20270121T225900Z
+SUMMARY:Registration closes — CERN OPENLAB Summer Student Programme 2027
+DESCRIPTION:https://careers.cern/jobs/cern-openlab-summer-student-programme
+ -2027 Source grade B\; fee stated as unknown.
+URL:https://careers.cern/jobs/cern-openlab-summer-student-programme-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cern-30daccdf20b26f2e-registration@openopportunityindex
+DTSTAMP:20261218T081550Z
+SEQUENCE:1797581750
+STATUS:CONFIRMED
+DTSTART:20270121T225900Z
+SUMMARY:Registration closes — CERN Summer Student Programme 2027 (Member
+  and Non-Member State)
+DESCRIPTION:https://careers.cern/jobs/cern-summer-student-programme-2026-me
+ mber-and-non-member-state Source grade B\; fee stated as unknown.
+URL:https://careers.cern/jobs/cern-summer-student-programme-2026-member-and
+ -non-member-state
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:esa-148121b4c44a5c48-registration@openopportunityindex
+DTSTAMP:20261218T081603Z
+SEQUENCE:1797581763
+STATUS:CONFIRMED
+DTSTART:20270124T225500Z
+SUMMARY:Registration closes — Climate Action Training Course 2027
+DESCRIPTION:https://education.esa.int/apply-for-the-first-edition-of-the-cl
+ imate-action-training-course Source grade B\; fee stated as unknown.
+URL:https://education.esa.int/apply-for-the-first-edition-of-the-climate-ac
+ tion-training-course
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:esa-af9b479c7aa5b31c-registration@openopportunityindex
+DTSTAMP:20261218T081603Z
+SEQUENCE:1797581763
+STATUS:CONFIRMED
+DTSTART:20270228T225500Z
+SUMMARY:Registration closes — Space Standards Training Course 2027
+DESCRIPTION:https://education.esa.int/apply-for-the-space-standards-trainin
+ g-course-2027 Source grade B\; fee stated as unknown.
+URL:https://education.esa.int/apply-for-the-space-standards-training-course
+ -2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cern-5c663e4313a36f9d-registration@openopportunityindex
+DTSTAMP:20261218T081546Z
+SEQUENCE:1797581746
+STATUS:CONFIRMED
+DTSTART:20270303T225900Z
+SUMMARY:Registration closes — Administrative Student Programme 2027-2
+DESCRIPTION:https://careers.cern/jobs/tsc-admin Source grade B\; fee stated
+  as unknown.
+URL:https://careers.cern/jobs/tsc-admin
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cern-732b3ebcde600732-registration@openopportunityindex
+DTSTAMP:20261218T081542Z
+SEQUENCE:1797581742
+STATUS:CONFIRMED
+DTSTART:20270303T225900Z
+SUMMARY:Registration closes — Technical Studentship - Mechanical Engineer
+ ing 2027-2
+DESCRIPTION:https://careers.cern/jobs/tsc-me Source grade B\; fee stated as
+  unknown.
+URL:https://careers.cern/jobs/tsc-me
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cern-cd015f8a1f4c2dd3-registration@openopportunityindex
+DTSTAMP:20261218T081544Z
+SEQUENCE:1797581744
+STATUS:CONFIRMED
+DTSTART:20270303T225900Z
+SUMMARY:Registration closes — Technical Studentship - IT\, Mathematics &
+  Robotics 2027-2
+DESCRIPTION:https://careers.cern/jobs/tsc-co Source grade B\; fee stated as
+  unknown.
+URL:https://careers.cern/jobs/tsc-co
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cie-b54ffff576d5d866-registration@openopportunityindex
+DTSTAMP:20261218T073456Z
+SEQUENCE:1797579296
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Registration closes — 关于征集2027网络空间安全学术大
+ 会专题论坛的通知
+DESCRIPTION:https://www.cie.org.cn/list_43/17104.html Source grade A\; fee
+  stated as unknown.
+URL:https://www.cie.org.cn/list_43/17104.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cie-b94d031bb7005574@openopportunityindex
+DTSTAMP:20261218T073412Z
+SEQUENCE:1797579252
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Submissions close — 第二十一届高校电子信息学院院长
+ （系主任）年会暨第四届高校电子信息学科建设大会教
+ 育征文通知
+DESCRIPTION:https://www.cie.org.cn/list_43/17105.html Source grade B\; fee
+  stated as unknown.
+URL:https://www.cie.org.cn/list_43/17105.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cie-357d82a4ef642be4@openopportunityindex
+DTSTAMP:20261218T073501Z
+SEQUENCE:1797579301
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20270507
+DTEND;VALUE=DATE:20270508
+SUMMARY:Submissions close — 中国电子学会关于开展2027全国优
+ 质科普作品征集、遴选、推荐工作的通知
+DESCRIPTION:https://www.cie.org.cn/list_43/17086.html Source grade A\; fee
+  stated as unknown.
+URL:https://www.cie.org.cn/list_43/17086.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cern-f84184bc14e5e57a-registration@openopportunityindex
+DTSTAMP:20261218T081554Z
+SEQUENCE:1797581754
+STATUS:CONFIRMED
+DTSTART:20271101T225900Z
+SUMMARY:Registration closes — Short-Term Internship 2027 - Data Science\,
+  AI & Analytics
+DESCRIPTION:https://careers.cern/jobs/short-term-internship-2027-data-scien
+ ce-ai-analytics Source grade B\; fee stated as unknown.
+URL:https://careers.cern/jobs/short-term-internship-2027-data-science-ai-an
+ alytics
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cern-fdef4d81d06c57e4-registration@openopportunityindex
+DTSTAMP:20261218T081552Z
+SEQUENCE:1797581752
+STATUS:CONFIRMED
+DTSTART:20271101T225900Z
+SUMMARY:Registration closes — Short Term Internship 2027 - Mechanical Eng
+ ineering
+DESCRIPTION:https://careers.cern/jobs/short-term-internship-2027-mechanical
+ -engineering Source grade B\; fee stated as unknown.
+URL:https://careers.cern/jobs/short-term-internship-2027-mechanical-enginee
+ ring
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cie-a0f46df45ee1d5f7@openopportunityindex
+DTSTAMP:20261218T080000Z
+SEQUENCE:1797580800
+DTSTART;VALUE=DATE:20261225
+STATUS:CANCELLED
+SUMMARY:Withdrawn deadline
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:opind="https://opendata.org/schemas/opindex/1">
+  <channel>
+    <title>Open Opportunity Index</title>
+    <link>https://styayur.github.io/OPin/</link>
+    <description>Public calls, competitions and funding — with the evidence attached.</description>
+    <language>zh-CN,en</language>
+    <lastBuildDate>Fri, 18 Dec 2026 08:34:43 GMT</lastBuildDate>
+    <item>
+      <title>DesignVerse</title>
+      <link>https://styayur.github.io/OPin/opportunity/mlh-df4498683615d6da/</link>
+      <guid isPermaLink="false">mlh-df4498683615d6da</guid>
+      <description>DesignVerse Status: Ended Dates: May 16 - 17, 2026 Location: Riverside, California Format: In Person Links Registration and check-in on the event website https://www.designverseucr.org/ Prizes https://www.mlh.com/events/designverse/prizes Prize Categories Best Use of ElevenLabs https://www.mlh.com/events/designverse/challenges/01999bc7-ad70-0ba6-f3ff-d7eb57ff56d1 Best Use of Gemini API https://www.mlh.com/events/designverse/challenges/01953de4-ee8b-0807-88b1-86bb6abbf410 Best</description>
+      <opind:sourceId>mlh</opind:sourceId>
+      <opind:canonicalUrl>https://www.mlh.com/events/designverse.md</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:10+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <pubDate>Fri, 18 Dec 2026 07:34:43 GMT</pubDate>
+      <category>design</category>
+    </item>
+  </channel>
+</rss>

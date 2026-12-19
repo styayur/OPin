@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Open Opportunity Index//openopportunityindex//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Open Opportunity Index deadlines
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:chinawriter-f7bfbef5fe316a79@openopportunityindex
+DTSTAMP:20261218T073420Z
+SEQUENCE:1797579260
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20260731
+DTEND;VALUE=DATE:20260801
+SUMMARY:Submissions close — 第五届“新疆是个好地方”全国征
+ 诗启事
+DESCRIPTION:https://www.chinawriter.com.cn/n1/2026/0611/c403988-40738627.ht
+ ml Source grade B\; fee stated as unknown.
+URL:https://www.chinawriter.com.cn/n1/2026/0611/c403988-40738627.html
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

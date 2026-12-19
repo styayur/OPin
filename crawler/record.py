@@ -13,7 +13,13 @@ import re
 from datetime import date, datetime
 
 from crawler.adapters.base import Entry, Parsed
-from crawler.extraction.dates import find_labeled_date, find_range, parse_date_token
+from crawler.extraction.dates import (
+    find_labeled_date,
+    find_range,
+    parse_date_token,
+    scan_dates,
+    source_day,
+)
 from crawler.extraction.fields import (
     classify_categories,
     extract_copyright,
@@ -23,15 +29,15 @@ from crawler.extraction.fields import (
     extract_prize,
     extract_summary,
 )
-from crawler.extraction.textnorm import normalize_title
+from crawler.extraction.textnorm import nfkc, normalize_title
 from crawler.models.opportunity import (
     DATE_FIELDS,
     Eligibility,
     EntryFee,
     FieldEvidence,
     Opportunity,
-    Organization,
     Prize,
+    RiskWarning,
     SourceRef,
     Verification,
     strip_control,
@@ -64,6 +70,7 @@ _SUBMISSION_LABELS = (
     "来稿截止",
     "申报截止",
     "参评截止",
+    "截稿时间",
     "截稿",
     "截稿日期",
     "递交截止",
@@ -150,15 +157,20 @@ def derive_status(
     word = (declared or "").strip().lower()
     if word in {"ended", "closed", "过期", "已结束", "completed"}:
         return "closed"
+    if word in {"cancelled", "archived"}:
+        return word
+    cutoff = registration_deadline or submission_deadline
+    if any(v and _day(v) < today for v in (cutoff, submission_deadline, event_end)):
+        return "closed"
+    if word in {"rolling", "长期有效", "滚动申请"}:
+        return "rolling"
     if word in {"upcoming", "announcement"}:
         return "upcoming"
     if word in {"open", "ongoing", "in progress", "可报名", "进行中", "报名中"}:
         return "open"
-    last = _latest(submission_deadline, registration_deadline, event_end)
+    last = cutoff
     if last is not None:
         return "open" if _day(last) >= today else "closed"
-    if published is not None and _day(published) >= today:
-        return "upcoming"
     return "unknown"
 
 
@@ -181,10 +193,11 @@ def build_record(
     today: date | None = None,
 ) -> Opportunity:
     """Merge listing hints with the detail document; the detail document wins."""
-    today = today or fetched_at.date()
+    local_day = source_day(fetched_at, spec.timezone)
+    today = today or local_day
     default_tz = spec.timezone
     document = parsed or Parsed(url=entry.url)
-    body = document.body or ""
+    body = nfkc(document.body or "")
     hints = {**entry.fields, **document.fields}
 
     title = (document.title or entry.title or "").strip()[:_TITLE_MAX]
@@ -223,9 +236,85 @@ def build_record(
         precision[name] = prec
         evidence[name] = _evidence(source_url, fetched_at, raw)
 
+    # Multiple rounds without a clear replacement must not inherit the first cutoff.
+    for field, labels in (
+        ("registration_deadline", _REGISTRATION_LABELS),
+        ("submission_deadline", _SUBMISSION_LABELS),
+    ):
+        if field not in values:
+            continue
+        claims = []
+        for part in re.split(r"[。；;\n]", body):
+            match = find_labeled_date(part, labels, default_tz=default_tz, before=24, after=44)
+            if match and match.parsed.value:
+                claims.append((match.parsed, part[match.start : match.end]))
+                extension = re.match(
+                    r"[\s，,]*(延期至|延长至|顺延至|extended to)\s*", part[match.end :], re.I
+                )
+                if extension:
+                    tail = part[match.end + extension.end() :]
+                    relative = re.match(r"(次年|翌年)(\d{1,2})月(\d{1,2})日", tail)
+                    if relative:
+                        year = match.parsed.value.year + 1
+                        parsed_end = parse_date_token(
+                            f"{year}年{relative[2]}月{relative[3]}日", default_tz=default_tz
+                        )
+                        if parsed_end.precision == "date":
+                            claims.append((parsed_end, part[match.start :][:240]))
+                            continue
+                    dates = scan_dates(tail, default_tz=default_tz)
+                    if not dates or dates[0].start >= 4:
+                        evidence["deadline_conflict"] = _evidence(
+                            document.url, fetched_at, part[match.start :]
+                        )
+                    if dates and dates[0].start < 4:
+                        end = match.end + extension.end() + dates[0].end
+                        claims.append((dates[0].parsed, part[match.start : end]))
+        if len({c.value for c, _ in claims} | {values[field]}) > 1:
+            last, quote = claims[-1]
+            if re.search("延期至|延长至|顺延至|extended to", quote, re.I):
+                values[field], precision[field] = last.value, last.precision
+                evidence[field] = _evidence(document.url, fetched_at, quote)
+            else:
+                values["deadline_note"] = " / ".join(
+                    [evidence[field].excerpt or ""] + [q for _, q in claims]
+                )[:280]
+                evidence["deadline_conflict"] = _evidence(
+                    document.url, fetched_at, values["deadline_note"]
+                )
+
+    for raw_date in re.finditer(
+        r"(?:截止|截稿|延期至|报名时间|征稿时间)[^。；\n]{0,18}?"
+        r"(\d{4})[年./-](\d{1,2})[月./-](\d{1,2})(?!\d)",
+        body,
+    ):
+        try:
+            date(*map(int, raw_date.groups()))
+        except ValueError:
+            evidence["deadline_conflict"] = _evidence(document.url, fetched_at, raw_date[0])
     if "event_start" in hints or "date_range" in hints:
         _apply_range(hints, values, precision, evidence, fetched_at, default_tz, document, entry)
 
+    from crawler.extraction.windows import audience, windows
+
+    for key, value, quote in windows(spec.id, title, body, hints):
+        if key in values and values[key] != value:
+            evidence["deadline_conflict"] = _evidence(document.url, fetched_at, quote)
+            continue
+        values[key] = value
+        precision[key] = "datetime" if isinstance(value, datetime) else "date"
+        listing = quote.startswith("-1")
+        evidence[key] = _evidence(entry.listing_url if listing else document.url, fetched_at, quote)
+        if listing:
+            values["deadline_note"] = "练习赛，列表显示的结束日期可能延长。"
+    if (
+        spec.id == "cie"
+        and "作品申报时间为" in body
+        and "registration_deadline" in values
+        and "submission_deadline" not in values
+    ):
+        for mapping in (values, precision, evidence):
+            mapping["submission_deadline"] = mapping.pop("registration_deadline")
     fee = extract_fee(body)
     values["entry_fee"] = fee.value if isinstance(fee.value, EntryFee) else EntryFee()
     if fee.state != "absent":
@@ -237,7 +326,6 @@ def build_record(
         evidence["prize"] = prize.evidence(document.url, fetched_at)
 
     organizers, co_organizers, org_hit = extract_organizations(body)
-    organizers = _with_hinted_organizer(organizers, hints, spec)
     if organizers:
         values["organizers"] = organizers
         values["co_organizers"] = co_organizers
@@ -251,6 +339,9 @@ def build_record(
     if eligibility.found and eligibility.state != "absent":
         evidence["eligibility"] = eligibility.evidence(document.url, fetched_at)
 
+    if match := audience(body):
+        values["eligibility"] = Eligibility(note=match[0])
+        evidence["eligibility"] = _evidence(document.url, fetched_at, match[0])
     rights = extract_copyright(body)
     if rights.found and isinstance(rights.value, str):
         values["copyright_terms"] = rights.value
@@ -267,21 +358,134 @@ def build_record(
         evidence["summary"] = summary.evidence(document.url, fetched_at)
 
     note = _deadline_note(body, values)
-    if note:
+    if note and "deadline_note" not in values:
         values["deadline_note"] = note
 
     if default_tz:
         values["timezone"] = default_tz
 
+    declared = hints.get("status", "")
+    rolling = re.search(r"长期(?:有效|征集|接受投稿)|滚动申请|rolling applications", body, re.I)
+    cancelled = re.search(
+        r"(?:活动|赛事|大赛|征集|比赛)(?:已|正式|宣布)?取消|event cancelled",
+        title + "\n" + body,
+        re.I,
+    )
+    if withdrawn := re.search(
+        r"本(?:次征集|公告|通知|次活动)(?:现已|已|正式)?撤回|this call has been withdrawn",
+        body,
+        re.I,
+    ):
+        declared = "archived"
+        evidence["status"] = _evidence(document.url, fetched_at, withdrawn[0])
+    if cancelled:
+        declared = "cancelled"
+        evidence["status"] = _evidence(document.url, fetched_at, cancelled[0])
+    if "常态报名" in title and spec.id == "pku-iie" and not declared:
+        declared = "rolling"
+        evidence["status"] = _evidence(title_url, fetched_at, "常态报名")
+    if rolling and not declared:
+        declared = "rolling"
+        evidence["status"] = _evidence(document.url, fetched_at, rolling[0])
+    opening = find_labeled_date(
+        body,
+        ("报名开始时间", "报名开始", "报名时间", "申报时间", "registration opens"),
+        default_tz=default_tz,
+        after=40,
+    )
+    if (
+        opening
+        and opening.parsed.value
+        and (
+            opening.label not in {"报名时间", "申报时间"}
+            or re.search(r"^\s*(?:至|到|[-—~])", body[opening.end : opening.end + 8])
+        )
+    ):
+        values["registration_opens_at"] = opening.parsed.value
+        precision["registration_opens_at"] = opening.parsed.precision
+        evidence["registration_opens_at"] = _evidence(
+            document.url, fetched_at, body[opening.start : opening.end]
+        )
+
+    if spec.adapter == "programme":
+        key = "registration_deadline"
+        if key not in values:
+            raise RecordError("Missing application deadline")
+        evidence[key] = _evidence(document.url, fetched_at, hints["quote"])
+        values["categories"] = [hints["category"]]
+        evidence["categories"] = _evidence(document.url, fetched_at, title)
+        if hints.get("criteria"):
+            values["eligibility"] = Eligibility(note=hints["criteria"])
+            evidence["eligibility"] = _evidence(document.url, fetched_at, hints["criteria"])
+        if hints.get("opens"):
+            raw = hints["opens"]
+            values["registration_opens_at"] = (
+                datetime.fromisoformat(raw) if "T" in raw else date.fromisoformat(raw)
+            )
+            precision["registration_opens_at"] = "datetime" if "T" in raw else "date"
+            evidence["registration_opens_at"] = _evidence(
+                document.url, fetched_at, hints["start_quote"]
+            )
+
+    def precise(key):
+        return values.get(key) if precision.get(key) in ("date", "datetime") else None
+
+    mode = re.search(
+        r"线上线下相结合|线上线下同步|全程线上|线上举办|线下举办|in-person only|fully online",
+        body,
+        re.I,
+    )
+    if hints.get("format", "").lower() in {"digital", "online", "in-person", "in person", "hybrid"}:
+        evidence["format"] = _evidence(
+            entry.listing_url or document.url, fetched_at, hints["format"]
+        )
+    elif mode:
+        evidence["format"] = _evidence(document.url, fetched_at, mode[0])
     status = derive_status(
         today,
         published=published_value,
-        registration_deadline=values.get("registration_deadline"),
-        submission_deadline=values.get("submission_deadline"),
-        event_end=values.get("event_end"),
-        declared=hints.get("status"),
+        registration_deadline=precise("registration_deadline"),
+        submission_deadline=precise("submission_deadline"),
+        event_end=precise("event_end"),
+        declared=declared,
     )
 
+    if status not in {"closed", "cancelled", "archived"}:
+        coarse = [
+            k
+            for k in ("registration_deadline", "submission_deadline")
+            if precision.get(k) in {"month", "year"}
+        ]
+        if any(
+            str(values[k])[: 4 if precision[k] == "year" else 7]
+            < today.isoformat()[: 4 if precision[k] == "year" else 7]
+            for k in coarse
+        ):
+            status = "closed"
+        elif precise("registration_opens_at") and _day(precise("registration_opens_at")) > today:
+            status = "upcoming"
+        elif any(
+            precision.get(k) in ("month", "year")
+            for k in ("registration_deadline", "submission_deadline")
+        ):
+            status = "unknown"
+    cutoff = precise("registration_deadline") or precise("submission_deadline")
+    if (
+        status == "open"
+        and isinstance(cutoff, datetime)
+        and today == local_day
+        and cutoff <= fetched_at
+    ):
+        status = "closed"
+    if declared and "status" not in evidence:
+        evidence["status"] = _evidence(entry.listing_url or document.url, fetched_at, declared)
+    if (
+        status == "open"
+        and isinstance(values.get("registration_opens_at"), datetime)
+        and today == local_day
+        and values["registration_opens_at"] > fetched_at
+    ):
+        status = "upcoming"
     apply_url = hints.get("apply_url") or document.apply_url
     canonical = normalize_url(entry.url)
     source = SourceRef(
@@ -308,6 +512,9 @@ def build_record(
         "verification": Verification(
             source_grade=spec.expected_grade,
             field_evidence=evidence,
+            warnings=[RiskWarning(code="source_declared_cancellation", detail=declared)]
+            if status == "cancelled"
+            else [],
             reviewed_at=fetched_at,
         ),
         "created_at": fetched_at,
@@ -358,7 +565,7 @@ def _deadline_from_labels(body: str, name: str, default_tz: str | None):
     )
     if hit is None or hit.parsed.value is None:
         return None
-    return hit.parsed.value, hit.parsed.precision, hit.parsed.raw or "", ""
+    return hit.parsed.value, hit.parsed.precision, body[hit.start : hit.end], ""
 
 
 def _deadline_from_window(body: str, name: str, default_tz: str | None):
@@ -371,13 +578,30 @@ def _deadline_from_window(body: str, name: str, default_tz: str | None):
     hit = find_labeled_date(body, labels, default_tz=default_tz, before=24, after=110)
     if hit is None:
         return None
-    tail = body[hit.end : hit.end + 110]
+    tail = re.split(r"[。;；]|评审|颁奖|公示", body[hit.start + len(hit.label) : hit.start + 110])[
+        0
+    ]
     marker = _END_MARKER.search(tail)
     if not marker:
         return None
-    window = tail[: marker.end() + 26]
+    window = tail[: marker.end() + 32]
     span = find_range(window, default_tz=default_tz)
-    closing = span[1] if span else _first_date(window, default_tz)
+    closing = span[1] if span else None
+    if not span:
+        before = scan_dates(tail[: marker.start()], default_tz=default_tz)
+        after = tail[marker.end() :].lstrip()
+        if before and marker[0] in ("至", "到"):
+            start = before[0].parsed.value
+            short = re.match(r"(次年|翌年)?(\d{1,2})月(\d{1,2})日", after)
+            if short and start:
+                year = start.year + int(bool(short[1]) or int(short[2]) < start.month)
+                after = f"{year}年{short[2]}月{short[3]}日"
+            closing = parse_date_token(after[:24], default_tz=default_tz)
+            if closing.precision not in {"date", "datetime"}:
+                return None
+        else:
+            hits = scan_dates(window, default_tz=default_tz)
+            closing = hits[0].parsed if hits else None
     if closing is None or closing.value is None:
         return None
     raw = (hit.label + " " + window).strip()
@@ -428,19 +652,3 @@ def _deadline_note(body: str, values: dict) -> str | None:
         if _ANY_DEADLINE.search(line) and re.search(r"(19|20)\d{2}", line):
             return strip_control(line)[:280]
     return None
-
-
-def _with_hinted_organizer(organizers, hints: dict[str, str], spec: SourceSpec):
-    if organizers:
-        return organizers
-    named = strip_control(hints.get("organizer") or "")
-    if named and len(named) <= 200:
-        return [Organization(name=named, role="organizer")]
-    # An institution announcing its own call is the organiser; the registry says so.
-    identity = strip_control(spec.policy_review.publisher_identity or "")
-    if spec.source_type == "organizer_official" and identity and len(identity) <= 200:
-        return [Organization(name=identity, role="organizer")]
-    return organizers
-
-
-__all__ = ["RecordError", "build_record", "derive_status", "stable_id"]

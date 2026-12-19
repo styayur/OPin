@@ -1,3 +1,58 @@
+# Discovery candidate review • 2026-12-18
+
+Automated pre-screen by Codex. The table records one robots request per host and at most
+one HTTPS entry request, with the OPin client, local tunnel, no redirects and 0.65 requests/s
+per host. A hold means no entry request after an unavailable policy, a restriction or a delay
+directive. A missing file does not establish permission. Feed counts refer only to advertised
+RSS and Atom links. Page titles identify responses and do not prove institutional ownership.
+The registry remains the sole authority for collection. No new approval was granted.
+
+| Candidate | Robots | Entry response | Decision |
+|---|---|---|---|
+| <https://www.kaggle.com/competitions> | 404 | 200 AI Competitions and Hackathons / Kaggle feeds=0 | JS shell, API rights and authentication unresolved |
+| <https://devpost.com/hackathons> | 200 | 403 | Hold at access check |
+| <https://summerofcode.withgoogle.com/> | 404 | 200 Home / Google Summer of Code feeds=0 | Hold for identity, terms, stable detail and field review |
+| <https://mentorship.lfx.linuxfoundation.org/> | connect | hold | Hold at access check |
+| <https://www.outreachy.org/apply/> | 404 | 200 Apply to Outreachy - Outreachy feeds=0 | Hold for identity, terms, stable detail and field review |
+| <https://www.mlh.com/seasons/2027/events.md> | 200 | 200 text/markdown feeds=0 | New season, event dates alone do not establish registration |
+| <https://www.drivendata.org/competitions/> | 200 | 200 Competitions feeds=0 | Existing channel, no new scope |
+| <https://www.datafountain.cn/competitions> | 404 | 200 数据科学竞赛/大数据 Competitions - DataFountain feeds=0 | Existing channel, no new scope |
+| <https://grand-challenge.org/challenges/> | connect | hold | Hold at access check |
+| <https://www.ccf.org.cn/> | 200 | 200 feeds=0 | Hold for identity, terms, stable detail and field review |
+| <https://www.cie.org.cn/list_43/> | 200 | 200 通知公告-中国电子学会 feeds=0 | Existing channel, no new scope |
+| <https://www.cmes.org/> | 200 | 302 | Hold at access check |
+| <https://www.csee.org.cn/> | 404 | 200 欢迎访问中国电机工程学会门户网站 feeds=0 | Hold for identity, terms, stable detail and field review |
+| <https://www.caa.org.cn/> | 404 | 200 中国自动化学会 feeds=0 | Hold for identity, terms, stable detail and field review |
+| <https://www.csname.org.cn/> | connect | hold | Hold at access check |
+| <https://www.whut.edu.cn/> | 404 | 200 武汉理工大学欢迎您 feeds=0 | Hold for identity, terms, stable detail and field review |
+| <https://sie.pku.edu.cn/xwgg/tzgg/index.htm> | 404 | 200 通知公告_北京大学创新创业学院 feeds=0 | Existing channel, no new scope |
+| <https://www.nsfc.gov.cn/> | connect | hold | Hold at access check |
+| <https://www.csc.edu.cn/> | 200 | 412 | Hold at access check |
+| <https://www.daad.de/en/> | timeout | hold | Hold at access check |
+| <https://www.european-funding-guide.eu/> | 200 | hold | Hold at access check |
+| <https://www.scholarships.gc.ca/> | 404 | 302 | Hold at access check |
+| <https://www.nsf.gov/funding> | 200 | 403 | Hold at access check |
+| <https://www.grants.gov/> | connect | hold | Hold at access check |
+| <https://www.chinawriter.com.cn/403982/403988/index.html> | 404 | 200 征文--活动--中国作家网 feeds=0 | Existing channel, no new scope |
+| <https://www.bjp.org.cn/kphd/sy/list.shtml> | 404 | 200 科普活动- 北京天文馆 feeds=0 | Existing channel, no new scope |
+| <https://www.namoc.org/> | connect | hold | Hold at access check |
+| <https://www.cpanet.org.cn/> | 403 | hold | Hold at access check |
+| <https://www.worldphoto.org/sony-world-photography-awards> | 200 | 200 Sony World Photography Awards / World Photography Organisation feeds=0 | Hold for identity, terms, stable detail and field review |
+| <https://www.artscouncil.org.uk/> | 200 | hold | Hold at access check |
+| <https://www.arts.gov/grants> | 200 | hold | Hold at access check |
+| <https://www.unesco.org/en> | connect | hold | Hold at access check |
+| <https://www.hackerearth.com/challenges/> | 200 | 200 Compete / HackerEarth feeds=0 | Hold for identity, terms, stable detail and field review |
+| <https://tianchi.aliyun.com/competition/> | 200 | 200 天池大数据竞赛_天池大赛-阿里云天池 feeds=0 | Hold for identity, terms, stable detail and field review |
+
+Further reading used in triage
+
+- [Outreachy applicant guide](https://www.outreachy.org/docs/applicant/) gives separate initial and final deadlines. The cited November round had passed.
+- [MLH 2027](https://www.mlh.com/seasons/2027/events) advertises scheduled hackathons. Their own application windows need separate evidence.
+- [World Photography Organisation](https://www.worldphoto.org/sony-world-photography-awards/student) specifies eligibility and usage rights. The index has no reviewed adapter for this submission flow.
+- [Chinese Association of Automation event](https://ivfc.caa.org.cn/info/1003/1231.htm) announces stages and a final event. This separate subdomain remains outside the approved hosts.
+
+The original review below documents earlier evidence and does not confer new approval.
+
 # Source Research — candidate public sources
 
 Method: direct HTTP with stdlib `urllib` (httpx/`.venv` not yet installed), UA

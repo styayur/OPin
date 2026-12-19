@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Open Opportunity Index//openopportunityindex//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Open Opportunity Index deadlines
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:chinawriter-e6facdb04a4a4830@openopportunityindex
+DTSTAMP:20261218T073542Z
+SEQUENCE:1797579342
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Submissions close — 笔落惊风，文启新程：“中文写作
+ 大会”来了！
+DESCRIPTION:https://www.chinawriter.com.cn/n1/2026/0717/c403988-40762743.ht
+ ml Source grade C\; fee stated as unknown.
+URL:https://www.chinawriter.com.cn/n1/2026/0717/c403988-40762743.html
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Open Opportunity Index//openopportunityindex//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Open Opportunity Index deadlines
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:drivendata-d5a21b78fd043be0@openopportunityindex
+DTSTAMP:20261218T073505Z
+SEQUENCE:1797579305
+STATUS:CONFIRMED
+DTSTART:20270223T235900Z
+SUMMARY:Submissions close — Competition: Data to Discovery: Advancing Spa
+ ce Crops & Astronaut Health
+DESCRIPTION:https://www.drivendata.org/competitions/314/data-to-discovery-p
+ ropose Source grade B\; fee stated as unknown.
+URL:https://www.drivendata.org/competitions/314/data-to-discovery-propose
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

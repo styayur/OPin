@@ -53,6 +53,12 @@ class HtmlAdapter:
             url = resolve(link.get("href"), base_url, spec)
             if not url or url in seen:
                 continue
+            from urllib.parse import urlsplit
+
+            if spec.detail_path_prefixes and not urlsplit(url).path.startswith(
+                tuple(spec.detail_path_prefixes)
+            ):
+                continue
             title = self._row_title(row, link, cfg)
             if not title or len(title) < 4:
                 continue
@@ -63,6 +69,12 @@ class HtmlAdapter:
                 fields=self._row_fields(row, link, cfg),
                 listing_url=base_url,
             )
+            if (
+                spec.id == "drivendata"
+                and "practice" in row.get_text(" ", strip=True).lower()
+                and "left" in entry.fields.get("submission_deadline", "")
+            ):
+                entry.fields["practice"] = row.get("data-deadline", "")
             seen.add(url)
             out.append(entry)
             if len(out) >= cap:
@@ -131,6 +143,10 @@ class HtmlAdapter:
         # line read as a single value, which is the wrong claim this file avoids.
         body = _flatten(source_node)[:_BODY_LIMIT]
         fields: dict[str, str] = {}
+        if spec.id == "drivendata" and any(
+            node.get_text(strip=True) == "Completed" for node in soup.select("strong")
+        ):
+            fields["status"] = "Completed"
         published = self._detail_date(soup, cfg)
         if published:
             fields["published"] = published

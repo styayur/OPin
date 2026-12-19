@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Open Opportunity Index//openopportunityindex//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Open Opportunity Index deadlines
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:chinawriter-7fbb49fe7136f114@openopportunityindex
+DTSTAMP:20261218T073541Z
+SEQUENCE:1797579341
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20260915
+DTEND;VALUE=DATE:20260916
+SUMMARY:Submissions close — 《鹿鸣》创刊600期全国征文启事
+DESCRIPTION:https://www.chinawriter.com.cn/n1/2026/0810/c403988-40776857.ht
+ ml Source grade C\; fee stated as free.
+URL:https://www.chinawriter.com.cn/n1/2026/0810/c403988-40776857.html
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

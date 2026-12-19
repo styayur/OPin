@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Open Opportunity Index//openopportunityindex//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Open Opportunity Index deadlines
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:chinawriter-cb1b0229c3803367@openopportunityindex
+DTSTAMP:20261218T073532Z
+SEQUENCE:1797579332
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Submissions close — “天平阳光杯·人民法院纪事”文
+ 学作品征文启事
+DESCRIPTION:https://www.chinawriter.com.cn/n1/2026/1118/c403988-40836321.ht
+ ml Source grade B\; fee stated as unknown.
+URL:https://www.chinawriter.com.cn/n1/2026/1118/c403988-40836321.html
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

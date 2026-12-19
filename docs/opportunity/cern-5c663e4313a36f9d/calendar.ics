@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Open Opportunity Index//openopportunityindex//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Open Opportunity Index deadlines
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:cern-5c663e4313a36f9d-registration@openopportunityindex
+DTSTAMP:20261218T081546Z
+SEQUENCE:1797581746
+STATUS:CONFIRMED
+DTSTART:20270303T225900Z
+SUMMARY:Registration closes — Administrative Student Programme 2027-2
+DESCRIPTION:https://careers.cern/jobs/tsc-admin Source grade B\; fee stated
+  as unknown.
+URL:https://careers.cern/jobs/tsc-admin
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

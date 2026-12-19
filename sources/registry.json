@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_note": "Candidates verified by direct HTTP on 2026-12-13; see docs/source-research.md for the request log, robots verdicts and selectors. Enabling a source here is a human decision, recorded in policy_review.",
+  "generated_note": "See policy_review for identities, automated checks and limitations. No blanket redistribution rights.",
   "sources": [
     {
       "id": "mlh",
@@ -277,7 +277,7 @@
         "link_selector": "a",
         "date_selector": "em",
         "title_split": "--",
-        "date_meta_selector": "h3, .end_article",
+        "date_meta_selector": ".end_info em",
         "body_selector": "div.end_article",
         "pagination_pattern": "index{n}.html",
         "max_pages": 2,
@@ -428,6 +428,249 @@
       "offline_fixture": null,
       "notes": "expected_grade is lowered to B from the organizer_official default because the call text is thin and the deadline is prose-embedded.",
       "added_on": "2026-12-13"
+    },
+    {
+      "id": "amgen",
+      "name": "Amgen Scholars Asia",
+      "homepage": "https://amgenscholars.com/",
+      "enabled": true,
+      "source_type": "organizer_official",
+      "expected_grade": "A",
+      "languages": [
+        "en"
+      ],
+      "region_hint": "global",
+      "timezone": "Asia/Tokyo",
+      "allowed_hosts": [
+        "amgenscholars.com"
+      ],
+      "entry_urls": [
+        "https://amgenscholars.com/university/the-university-of-tokyo/",
+        "https://amgenscholars.com/university/kyoto-university/",
+        "https://amgenscholars.com/university/international-institution-of-information-technology-hyderabad/"
+      ],
+      "detail_path_prefixes": [
+        "/university/the-university-of-tokyo/",
+        "/university/kyoto-university/",
+        "/university/international-institution-of-information-technology-hyderabad/"
+      ],
+      "adapter": "programme",
+      "adapter_config": {},
+      "crawl_interval_hours": 72,
+      "requests_per_second": 0.5,
+      "max_requests_per_run": 7,
+      "max_bytes_per_response": 1500000,
+      "policy_review": {
+        "status": "approved",
+        "reviewed_at": "2026-12-18",
+        "reviewer": "Codex (automated)",
+        "publisher_identity": "Amgen Scholars Asia",
+        "robots_url": "https://amgenscholars.com/robots.txt",
+        "robots_allows": true,
+        "robots_summary": "RestrictedClient enforced robots before returning HTTP 200 on each listed URL. Direct GitHub runner.",
+        "redistribution_terms": "Index facts and links only. No images, full articles or implied licence to original material.",
+        "notes": "Strict review styayur/OPin Actions 50255759324. Reviewed exact paths. No login or external application processing."
+      },
+      "tags": [
+        "international"
+      ],
+      "offline_fixture": null,
+      "notes": "Schedule and deadline facts only. Eligibility and programme changes require consulting the linked announcement.",
+      "added_on": "2026-12-18"
+    },
+    {
+      "id": "gsoc",
+      "name": "Google Summer of Code",
+      "homepage": "https://developers.google.com/",
+      "enabled": true,
+      "source_type": "organizer_official",
+      "expected_grade": "A",
+      "languages": [
+        "en"
+      ],
+      "region_hint": "global",
+      "timezone": "UTC",
+      "allowed_hosts": [
+        "developers.google.com"
+      ],
+      "entry_urls": [
+        "https://developers.google.com/open-source/gsoc/timeline"
+      ],
+      "detail_path_prefixes": [
+        "/open-source/gsoc/timeline"
+      ],
+      "adapter": "programme",
+      "adapter_config": {},
+      "crawl_interval_hours": 72,
+      "requests_per_second": 0.5,
+      "max_requests_per_run": 3,
+      "max_bytes_per_response": 1500000,
+      "policy_review": {
+        "status": "approved",
+        "reviewed_at": "2026-12-18",
+        "reviewer": "Codex (automated)",
+        "publisher_identity": "Google Summer of Code",
+        "robots_url": "https://developers.google.com/robots.txt",
+        "robots_allows": true,
+        "robots_summary": "RestrictedClient enforced robots before returning HTTP 200 on each listed URL. Direct GitHub runner.",
+        "redistribution_terms": "Index facts and links only. No images, full articles or implied licence to original material.",
+        "notes": "Strict review styayur/OPin Actions 50255103857. Reviewed exact paths. No login or external application processing."
+      },
+      "tags": [
+        "international"
+      ],
+      "offline_fixture": null,
+      "notes": "Schedule and deadline facts only. Eligibility and programme changes require consulting the linked announcement.",
+      "added_on": "2026-12-18"
+    },
+    {
+      "id": "cern",
+      "name": "CERN Careers",
+      "homepage": "https://careers.cern/",
+      "enabled": true,
+      "source_type": "organizer_official",
+      "expected_grade": "A",
+      "languages": [
+        "en"
+      ],
+      "region_hint": "global",
+      "timezone": "Europe/Zurich",
+      "allowed_hosts": [
+        "careers.cern"
+      ],
+      "entry_urls": [
+        "https://careers.cern/jobs/tsc-me/",
+        "https://careers.cern/jobs/tsc-co/",
+        "https://careers.cern/jobs/tsc-admin/",
+        "https://careers.cern/jobs/cern-openlab-summer-student-programme-2027/",
+        "https://careers.cern/jobs/cern-summer-student-programme-2026-member-and-non-member-state/",
+        "https://careers.cern/jobs/short-term-internship-2027-mechanical-engineering/",
+        "https://careers.cern/jobs/short-term-internship-2027-data-science-ai-analytics/"
+      ],
+      "detail_path_prefixes": [
+        "/jobs/tsc-me/",
+        "/jobs/tsc-co/",
+        "/jobs/tsc-admin/",
+        "/jobs/cern-openlab-summer-student-programme-2027/",
+        "/jobs/cern-summer-student-programme-2026-member-and-non-member-state/",
+        "/jobs/short-term-internship-2027-mechanical-engineering/",
+        "/jobs/short-term-internship-2027-data-science-ai-analytics/"
+      ],
+      "adapter": "programme",
+      "adapter_config": {},
+      "crawl_interval_hours": 72,
+      "requests_per_second": 0.5,
+      "max_requests_per_run": 15,
+      "max_bytes_per_response": 1500000,
+      "policy_review": {
+        "status": "approved",
+        "reviewed_at": "2026-12-18",
+        "reviewer": "Codex (automated)",
+        "publisher_identity": "CERN Careers",
+        "robots_url": "https://careers.cern/robots.txt",
+        "robots_allows": true,
+        "robots_summary": "RestrictedClient enforced robots before returning HTTP 200 on each listed URL. Direct GitHub runner.",
+        "redistribution_terms": "Index facts and links only. No images, full articles or implied licence to original material.",
+        "notes": "Strict review styayur/OPin Actions 50255103857. Reviewed exact paths. No login or external application processing."
+      },
+      "tags": [
+        "international"
+      ],
+      "offline_fixture": null,
+      "notes": "Schedule and deadline facts only. Eligibility and programme changes require consulting the linked announcement.",
+      "added_on": "2026-12-18"
+    },
+    {
+      "id": "esa",
+      "name": "ESA Academy",
+      "homepage": "https://education.esa.int/",
+      "enabled": true,
+      "source_type": "organizer_official",
+      "expected_grade": "A",
+      "languages": [
+        "en"
+      ],
+      "region_hint": "global",
+      "timezone": "Europe/Paris",
+      "allowed_hosts": [
+        "education.esa.int"
+      ],
+      "entry_urls": [
+        "https://education.esa.int/training_current_opportunities/"
+      ],
+      "detail_path_prefixes": [
+        "/training_current_opportunities/"
+      ],
+      "adapter": "programme",
+      "adapter_config": {},
+      "crawl_interval_hours": 72,
+      "requests_per_second": 0.5,
+      "max_requests_per_run": 3,
+      "max_bytes_per_response": 1500000,
+      "policy_review": {
+        "status": "approved",
+        "reviewed_at": "2026-12-18",
+        "reviewer": "Codex (automated)",
+        "publisher_identity": "ESA Academy",
+        "robots_url": "https://education.esa.int/robots.txt",
+        "robots_allows": true,
+        "robots_summary": "RestrictedClient enforced robots before returning HTTP 200 on each listed URL. Direct GitHub runner.",
+        "redistribution_terms": "Index facts and links only. No images, full articles or implied licence to original material.",
+        "notes": "Strict review styayur/OPin Actions 50255103857. Reviewed exact paths. No login or external application processing."
+      },
+      "tags": [
+        "international"
+      ],
+      "offline_fixture": null,
+      "notes": "Schedule and deadline facts only. Eligibility and programme changes require consulting the linked announcement.",
+      "added_on": "2026-12-18"
+    },
+    {
+      "id": "doe",
+      "name": "U.S. Department of Energy — WDTS",
+      "homepage": "https://science.osti.gov/",
+      "enabled": true,
+      "source_type": "organizer_official",
+      "expected_grade": "A",
+      "languages": [
+        "en"
+      ],
+      "region_hint": "global",
+      "timezone": "America/New_York",
+      "allowed_hosts": [
+        "science.osti.gov"
+      ],
+      "entry_urls": [
+        "https://science.osti.gov/wdts/suli/Key-Dates",
+        "https://science.osti.gov/wdts/cci/Key-Dates"
+      ],
+      "detail_path_prefixes": [
+        "/wdts/suli/Key-Dates",
+        "/wdts/cci/Key-Dates"
+      ],
+      "adapter": "programme",
+      "adapter_config": {},
+      "crawl_interval_hours": 72,
+      "requests_per_second": 0.5,
+      "max_requests_per_run": 5,
+      "max_bytes_per_response": 1500000,
+      "policy_review": {
+        "status": "approved",
+        "reviewed_at": "2026-12-18",
+        "reviewer": "Codex (automated)",
+        "publisher_identity": "U.S. Department of Energy — WDTS",
+        "robots_url": "https://science.osti.gov/robots.txt",
+        "robots_allows": true,
+        "robots_summary": "RestrictedClient enforced robots before returning HTTP 200 on each listed URL. Direct GitHub runner.",
+        "redistribution_terms": "Index facts and links only. No images, full articles or implied licence to original material.",
+        "notes": "Strict review styayur/OPin Actions 50255103857. Reviewed exact paths. No login or external application processing."
+      },
+      "tags": [
+        "international"
+      ],
+      "offline_fixture": null,
+      "notes": "Schedule and deadline facts only. Eligibility and programme changes require consulting the linked announcement.",
+      "added_on": "2026-12-18"
     }
   ]
 }

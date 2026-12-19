@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Open Opportunity Index//openopportunityindex//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Open Opportunity Index deadlines
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:chinawriter-e6edd9ea6110980c@openopportunityindex
+DTSTAMP:20261218T073420Z
+SEQUENCE:1797579260
+STATUS:CONFIRMED
+DTSTART;VALUE=DATE:20260531
+DTEND;VALUE=DATE:20260601
+SUMMARY:Submissions close — “东北超酷——我与足球的故事”
+ 主题征文活动通知
+DESCRIPTION:https://www.chinawriter.com.cn/n1/2026/0424/c403988-40708202.ht
+ ml Source grade C\; fee stated as free.
+URL:https://www.chinawriter.com.cn/n1/2026/0424/c403988-40708202.html
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

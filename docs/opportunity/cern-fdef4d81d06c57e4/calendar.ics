@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Open Opportunity Index//openopportunityindex//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Open Opportunity Index deadlines
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:cern-fdef4d81d06c57e4-registration@openopportunityindex
+DTSTAMP:20261218T081552Z
+SEQUENCE:1797581752
+STATUS:CONFIRMED
+DTSTART:20271101T225900Z
+SUMMARY:Registration closes — Short Term Internship 2027 - Mechanical Eng
+ ineering
+DESCRIPTION:https://careers.cern/jobs/short-term-internship-2027-mechanical
+ -engineering Source grade B\; fee stated as unknown.
+URL:https://careers.cern/jobs/short-term-internship-2027-mechanical-enginee
+ ring
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
