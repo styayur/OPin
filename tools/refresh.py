@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -105,6 +106,10 @@ def guard(report, before, after, *, pending=()):
         receipt = outcome.as_dict()
         receipt.pop("notes")
         receipt["error"] = bool(outcome.error)
+        if outcome.error and re.fullmatch(
+            r"fetch_error:[a-z_]+:(?:None|[0-9]{1,3})", outcome.error
+        ):
+            receipt["fetch_error"] = outcome.error
         print(json.dumps(receipt, sort_keys=True))
     if any(o.egress_mode != "direct" or not o.requests for o in report.outcomes):
         raise ValueError("Missing direct collection evidence")

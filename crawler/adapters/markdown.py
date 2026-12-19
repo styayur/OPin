@@ -8,6 +8,7 @@ lines, with no dependency on how the same content renders in a browser.
 from __future__ import annotations
 
 import re
+from urllib.parse import urlsplit
 
 from crawler.adapters.base import Entry, Parsed, clean, resolve
 from crawler.models.source import SourceSpec
@@ -51,6 +52,9 @@ class MarkdownTableAdapter:
                 continue
             url = resolve(link.group(2), base_url, spec)
             if not url or url in seen:
+                continue
+            suffix = cfg.get("detail_md_suffix")
+            if suffix and not urlsplit(url).path.endswith(suffix):
                 continue
             fields = _zip(columns, cells)
             entry = Entry(

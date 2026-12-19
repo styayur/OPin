@@ -195,6 +195,20 @@ def test_programme_explicit_future_opening():
     assert o.registration_opens_at.isoformat() == "2027-01-15"
 
 
+def test_mlh_fetches_only_reviewed_markdown_details():
+    from crawler.adapters import get_adapter
+
+    s = next(s for s in load_registry().enabled_sources() if s.id == "mlh")
+    table = (
+        "## Past Events\n"
+        "| [HTML](https://events.mlh.io/events/123) | May |\n"
+        "| [Query](/events/html?file=.md) | May |\n"
+        "| [Markdown](/events/one.md) | May |\n"
+    )
+    (entry,) = get_adapter(s.adapter).entries(s, table, s.entry_urls[0])
+    assert entry.url == "https://www.mlh.com/events/one.md"
+
+
 def test_out_of_scope_drivendata_card():
     from crawler.adapters import get_adapter
 
