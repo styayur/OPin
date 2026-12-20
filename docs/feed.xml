@@ -5,7 +5,20 @@
     <link>https://styayur.github.io/OPin/</link>
     <description>Public calls, competitions and funding — with the evidence attached.</description>
     <language>zh-CN,en</language>
-    <lastBuildDate>Fri, 18 Dec 2026 08:34:43 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 11:02:48 GMT</lastBuildDate>
+    <item>
+      <title>NMIT Hacks</title>
+      <link>https://styayur.github.io/OPin/opportunity/mlh-d91c96b725576f4a/</link>
+      <guid isPermaLink="false">mlh-d91c96b725576f4a</guid>
+      <description>NMIT Hacks Status: Ended Dates: May 8 - 10, 2026 Location: Bengaluru, Karnataka Format: In Person Links Registration and check-in on the event website https://nmithacks.com Prizes https://www.mlh.com/events/nmit-hacks-99/prizes Prize Categories Best Use of ElevenLabs https://www.mlh.com/events/nmit-hacks-99/challenges/01999bc7-ad70-0ba6-f3ff-d7eb57ff56d1 Best Use of Gemini API https://www.mlh.com/events/nmit-hacks-99/challenges/01953de4-ee8b-0807-88b1-86bb6abbf410 Best Use of</description>
+      <opind:sourceId>mlh</opind:sourceId>
+      <opind:canonicalUrl>https://www.mlh.com/events/nmit-hacks-99.md</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T07:34:10+00:00</opind:updated>
+      <opind:status>closed</opind:status>
+      <pubDate>Sun, 20 Dec 2026 11:01:35 GMT</pubDate>
+      <category>hackathon</category>
+    </item>
     <item>
       <title>Amgen Scholars 2027 — International Institution of Information Technology, Hyderabad (India)</title>
       <link>https://styayur.github.io/OPin/opportunity/amgen-4a8cb4ba67e9d1a0/</link>
@@ -900,18 +913,6 @@
       <opind:canonicalUrl>https://www.mlh.com/events/lakerhacks.md</opind:canonicalUrl>
       <opind:grade>B</opind:grade>
       <opind:updated>2026-12-18T07:34:11+00:00</opind:updated>
-      <opind:status>closed</opind:status>
-      <category>hackathon</category>
-    </item>
-    <item>
-      <title>NMIT Hacks</title>
-      <link>https://styayur.github.io/OPin/opportunity/mlh-d91c96b725576f4a/</link>
-      <guid isPermaLink="false">mlh-d91c96b725576f4a</guid>
-      <description>NMIT Hacks Status: Ended Dates: May 8 - 10, 2026 Location: Bengaluru, Karnataka Format: In Person Links Registration and check-in on the event website https://nmithacks.com Prizes https://www.mlh.com/events/nmit-hacks-99/prizes Prize Categories Best Use of ElevenLabs https://www.mlh.com/events/nmit-hacks-99/challenges/01999bc7-ad70-0ba6-f3ff-d7eb57ff56d1 Best Use of Gemini API https://www.mlh.com/events/nmit-hacks-99/challenges/01953de4-ee8b-0807-88b1-86bb6abbf410 Best Use of</description>
-      <opind:sourceId>mlh</opind:sourceId>
-      <opind:canonicalUrl>https://www.mlh.com/events/nmit-hacks-99.md</opind:canonicalUrl>
-      <opind:grade>B</opind:grade>
-      <opind:updated>2026-12-18T07:34:10+00:00</opind:updated>
       <opind:status>closed</opind:status>
       <category>hackathon</category>
     </item>
