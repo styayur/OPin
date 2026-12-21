@@ -7,9 +7,13 @@ import pytest
 
 from crawler import pipeline
 from crawler.adapters.programmes import ProgrammeAdapter
+from crawler.publish import build_ics, build_rss, public_dict
 from crawler.sources import load_registry
 from crawler.storage.db import Database
 from tests.security.test_client import make_client
+from tests.unit.test_pipeline import spec as demo_source
+from tests.unit.test_publish import SITE, _article
+from tools.check_site import check_subscriptions
 
 
 def entries(key, page):
@@ -100,6 +104,24 @@ def test_unconditional_request_cannot_validate_an_old_page(tmp_path, monkeypatch
         db.close()
 
 
+def test_unexpected_304_does_not_fall_back_to_an_unverified_card(tmp_path, monkeypatch):
+    monkeypatch.setattr(pipeline, "EVIDENCE_DIR", tmp_path / "cache")
+    db = Database(tmp_path / "db.sqlite3")
+    listing = (
+        '<ul class="news"><li><a href="/list/1"><span class="t">阅读创作征集</span></a></li></ul>'
+    )
+    client = make_client(
+        [(200, {"Content-Type": "text/html; charset=utf-8"}, listing.encode()), (304, {}, b"")],
+        hosts={"demo.example.org"},
+    )
+    try:
+        (result,) = pipeline.run([demo_source()], db, client=client).outcomes
+        assert result.error == "unexpected_304"
+        assert result.rejected == 1 and db.count() == 0
+    finally:
+        db.close()
+
+
 def test_an_offline_opening_cannot_turn_into_a_verified_opportunity(tmp_path, monkeypatch):
     now = datetime(2026, 12, 18, tzinfo=UTC)
     spec = next(s for s in load_registry().enabled_sources() if s.id == "gsoc")
@@ -119,3 +141,29 @@ def test_an_offline_opening_cannot_turn_into_a_verified_opportunity(tmp_path, mo
         assert item.status == "unknown"
     finally:
         db.close()
+
+
+def test_root_and_category_subscriptions_cannot_silently_lose_updates(tmp_path, monkeypatch):
+    from tools import check_site
+
+    monkeypatch.setattr(check_site, "SITE", tmp_path)
+    item = _article('<div class="article">报名截止：2027年2月1日</div>')
+    stamp = "2026-12-13T09:00:00Z"
+    payload = {"items": [public_dict(item)], "generated_at": stamp}
+    feed = build_rss([item], site_url=SITE, generated_at=stamp)
+    root = tmp_path / "feed.xml"
+    root.write_text(feed, encoding="utf-8")
+    for category in item.categories:
+        folder = tmp_path / "category" / category
+        folder.mkdir(parents=True)
+        (folder / "feed.xml").write_text(feed, encoding="utf-8")
+        (folder / "calendar.ics").write_bytes(build_ics([item], generated_at=stamp).encode())
+    problems = []
+    check_subscriptions(problems, payload)
+    assert not problems
+    folder = tmp_path / "category" / item.categories[0]
+    root.write_text(build_rss([], site_url=SITE, generated_at=stamp), encoding="utf-8")
+    (folder / "feed.xml").write_text(feed.replace(item.id, "wrong-id"), encoding="utf-8")
+    (folder / "calendar.ics").write_bytes(build_ics([], generated_at=stamp).encode())
+    check_subscriptions(problems, payload)
+    assert len(problems) == 3

@@ -101,6 +101,7 @@ def regressions(payload):
 
     from crawler.models.opportunity import Opportunity
     from crawler.record import stable_id
+    from crawler.security.urls import normalize_url
     from crawler.sources import load_registry
 
     sources = {s.id: s for s in load_registry().enabled_sources()}
@@ -147,6 +148,16 @@ def regressions(payload):
             or any(urlsplit(u).hostname not in spec.allowed_hosts for u in urls)
         ):
             yield uid + " unapproved origin"
+        if spec and spec.adapter == "programme":
+            # A shared host is not proof that a field came from this application.
+            # ESA lists several applications on a single reviewed timetable.
+            origins = {p.source_url for p in record.verification.field_evidence.values()}
+            if (
+                len(origins) != 1
+                or not origins.issubset(spec.entry_urls)
+                or (spec.id != "esa" and normalize_url(next(iter(origins))) != source.canonical_url)
+            ):
+                yield uid + " mismatched programme evidence"
         v = o["verification"]
         verified = v["reviewed_at"]
         if (

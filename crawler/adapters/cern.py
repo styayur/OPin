@@ -26,12 +26,15 @@ def section(main):
     lines = [" ".join(line.split()) for line in [profile[0], *conditions]]
     discipline, first, second, language, enrolment = lines
     digest = hashlib.sha256("\n".join(lines).encode()).hexdigest()
-    discipline = re.sub(
-        r"^You are currently (?:studying (?:in )?|pursuing a degree in )", "", discipline
+    field = re.fullmatch(
+        r"You are currently (?:studying (?:in )?|pursuing a degree in )(.+)", discipline
     )
+    if not field:
+        raise ValueError("Check CERN field of study")
+    discipline = field[1]
     if not enrolment.startswith("You remain enrolled as a full-time student "):
         raise ValueError("Check CERN language and enrolment")
-    if "national of a CERN Member State or Associate Member State" in first:
+    if first.startswith("You are a national of a CERN Member State or Associate Member State."):
         if language != "You have a good knowledge of English or French." or not enrolment.endswith(
             "during your studentship."
         ):

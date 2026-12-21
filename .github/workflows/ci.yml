@@ -30,7 +30,9 @@ concurrency:
 
 jobs:
   platform:
+    name: tests (${{ matrix.os }})
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
@@ -62,8 +64,12 @@ jobs:
     needs: platform
     runs-on: ubuntu-latest
     timeout-minutes: 2
+    permissions: {}
     steps:
-      - run: test "${{ needs.platform.result }}" = success
+      - name: Require both platform jobs to succeed
+        env:
+          RESULT: ${{ needs.platform.result }}
+        run: test "$RESULT" = success
 
   # The portal under docs/ is a build artefact that GitHub Pages serves directly, so
   # CI checks the artefact readers get rather than rebuilding it from page snapshots

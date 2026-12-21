@@ -370,6 +370,10 @@ def _collect_entry(spec, adapter, db, entry, listing_url, today, outcome, client
                 return
         if text is None:
             outcome.notes.append(f"{state} for {entry.url}")
+            if client and state == "unexpected_304":
+                outcome.error = state
+                outcome.rejected += 1
+                return
             if client and state.startswith("fetch_error:"):
                 outcome.error = state
                 outcome.failed_details[stable_id(spec.id, entry.url)] = state
