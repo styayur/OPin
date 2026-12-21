@@ -2,6 +2,14 @@
 
 **BLOCKED** · [PR #5](https://github.com/styayur/OPin/pull/5) 仍在审核分支。未发布 Stable，未改动生产站点。[变更记录](CHANGELOG.md) · [设计与原始验收](ACCEPTANCE.md) · [历史 RC 记录](#discovery-v020-rc1)
 
+## Veritas 独立开发验证
+
+此分支尚未发行。固定列表样本在 tests/parser_samples.json，构造的结构片段只用于离线回归。五个项目来源另见 tests/integration/test_release.py。私有 CIE 页面仅在有权持有原始快照时运行 `python -m tools.replay PATH`，SHA256 不符即拒绝，不能据此更新时间。
+
+`python -m tools.veritas data/private/facts.sqlite3 --import-reviewed` 仅从 [独立资格记录](sources/veritas.json) 导入七条裁定。再次运行可省略导入选项。与 [解析样本](tests/parser_samples.json) 分开维护。原始 v1 数据字段保留为待审观察，缺采集时间或期限不得升级。导入给出 249 条观察，独立来源为 CERN Careers 官方页面。fetched 表示独立复核摘录在本地落盘的时刻，verified 为复核写入时刻，known 是本账本记录时刻。未声明生效起点时查询不向采集前外推。valid_to 使用申请截止，expires 按首次直接采集批次开始后 72 小时保守设置，过期须重新核验。决定只追加，拒绝和回滚保留旧快照。初次导入后每次重放均不得覆盖后续拒绝。
+
+试点仅覆盖七个资格字段。其他字段仍受 Discovery 审核约束。切换生产审核前须补齐事实范围、逐字段核验来源时效和迁移恢复，并继承最新 Discovery 正式树。
+
 ## 取证和交付边界
 
 | 阶段 | 核验结果 |

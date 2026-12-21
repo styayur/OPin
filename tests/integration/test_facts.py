@@ -1,0 +1,123 @@
+import json
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+
+import pytest
+
+from crawler.facts import Fact, Ledger, Rule, diff
+
+T = datetime(2026, 12, 21, tzinfo=UTC)
+DAY = timedelta(days=1)
+RULE = Rule(dimension="nationality", meaning="restricted", value="member", evidence="members only")
+OLD = Fact(
+    item="a",
+    field="eligibility",
+    value="Members only.",
+    rule=RULE,
+    url="https://careers.cern/jobs/tsc-me/",
+    locator="section[2]",
+    excerpt="members only",
+    digest="b" * 64,
+    adapter="test",
+    fetched=T,
+    verified=T,
+    valid_from=T,
+    expires=T + 5 * DAY,
+)
+
+
+def test_change_kinds():
+    def changes(**kw):
+        return diff(OLD, OLD.model_copy(update=kw), T)
+
+    assert changes(value="members   only") == {"wording"}
+    assert changes(locator="new") == {"evidence_moved"}
+    assert changes(excerpt="new") == {"evidence_changed"}
+    assert changes(rule=None) == {"parser_regression"}
+    assert "source_anomaly" in changes(source_state="error")
+    assert "conflict" in changes(value="Other", url="https://careers.cern/jobs/tsc-co/")
+    assert "incomplete" in changes(digest=None)
+    for meaning in ("unknown", "unstated", "unrestricted"):
+        term = Rule(dimension="nationality", meaning=meaning, evidence="explicit")
+        assert "removed" in changes(rule=term)
+    with pytest.raises(ValueError):
+        Rule(dimension="residence", meaning="unrestricted")
+    more = Rule(dimension="age", meaning="restricted", value="18+", evidence="18 or older")
+    combined = Rule(op="all", children=(RULE, more))
+    assert changes(rule=combined) == {"added", "logic_changed"}
+    assert combined.semantic() == Rule(op="all", children=(more, RULE)).semantic()
+    for op in ["any", "except"]:
+        assert combined.semantic() != Rule(op=op, children=(RULE, more)).semantic()
+    assert diff(OLD.model_copy(update={"rule": None}), OLD, T) == {"structured"}
+    for field, code in [("status", "status_changed"), ("registration_deadline", "date_changed")]:
+        a = OLD.model_copy(update={"field": field, "rule": None})
+        assert code in diff(a, a.model_copy(update={"value": "other"}), T)
+
+
+def test_knowledge_time_and_effective_time(tmp_path):
+    now = [T]
+    path = tmp_path / "facts.sqlite3"
+    ledger = Ledger(path, clock=lambda: now[0])
+    a = ledger.observe(OLD)
+    assert ledger.observe(OLD) == a
+    review = dict(reviewer="independent", basis="notice, paragraph 2")
+
+    def read(valid=T, known=T):
+        return ledger.resolve("a", "eligibility", valid=valid, known=known)
+
+    assert read()[0] is None
+    ledger.decide(a, "confirm", **review)
+    now[0] = T + 2 * DAY
+    b = ledger.observe(OLD.model_copy(update={"value": "new", "valid_from": T + DAY}))
+    for decision in ["isolate", "reject"]:
+        ledger.decide(b, decision, **review)
+        assert read(T + DAY, now[0])[0] == OLD
+    ledger.decide(b, "confirm", **review)
+    assert read(T + DAY, T + DAY)[0] == OLD
+    assert read(T, now[0])[0] == OLD
+    assert read(T + DAY, now[0])[0].value == "new"
+    now[0] += DAY
+    ledger.decide(a, "rollback", **review)
+    ledger.db.close()
+    ledger = Ledger(path)
+    assert read(T + DAY, now[0])[0] == OLD
+    assert "expired" in read(T + DAY, T + 6 * DAY)[1]
+    ledger.db.close()
+
+
+def test_v1_migration_preserves_pending_and_rolls_back(tmp_path):
+    payload = json.loads(Path("docs/data/opportunities.json").read_bytes())
+    db = Ledger(tmp_path / "observations.sqlite3")
+    with pytest.raises(ValueError):
+        db.migrate(dict(payload, items=[payload["items"][0], {}]))
+    assert not db.db.execute("SELECT * FROM observations").fetchall()
+    db.migrate(payload)
+    db.migrate(payload)
+    count = db.db.execute("SELECT count(DISTINCT item) FROM observations").fetchone()[0]
+    assert count == len(payload["items"])
+    assert not db.db.execute("SELECT * FROM decisions").fetchall()
+    with pytest.raises(ValueError, match="unresolved"):
+        db.decide(1, "confirm", reviewer="a", basis="test")
+    db.db.close()
+
+
+def test_independent_import_does_not_promote_observations_or_undo_rejections(tmp_path):
+    from tools.veritas import references, review
+
+    payload = json.loads(Path("docs/data/opportunities.json").read_bytes())
+    facts, reviewer, basis = references()
+    instant = max(f.verified for f in facts) + timedelta(minutes=1)
+    ledger = Ledger(tmp_path / "facts.db", clock=lambda: instant)
+    try:
+        assert all("unknown" in r["issues"] for r in review(ledger, payload, instant))
+        ledger.import_review(facts, reviewer=reviewer, basis=basis)
+        assert not any(r["issues"] for r in review(ledger, payload, instant))
+        item = next(o for o in payload["items"] if o["id"] == facts[0].item)
+        item["eligibility"]["note"] = "Everyone"
+        assert "eligibility_changed" in review(ledger, payload, instant)[0]["issues"]
+        ledger.decide(ledger.observe(facts[0]), "reject", reviewer="audit", basis="correction")
+        ledger.import_review(facts, reviewer=reviewer, basis=basis)
+        assert "unknown" in review(ledger, payload, instant)[0]["issues"]
+        assert "expired" in review(ledger, payload, instant + 5 * DAY)[1]["issues"]
+    finally:
+        ledger.db.close()
