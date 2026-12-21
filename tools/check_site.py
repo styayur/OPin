@@ -127,8 +127,11 @@ def check_deadlines(problems: list[str], payload: dict) -> None:
     expected = 0
     for row in payload["items"]:
         record = Opportunity.model_validate(row)
-        if record.status == "open" and record.verification.reviewed_at is None:
-            fail(problems, f"{record.id}: open without live verification")
+        if (
+            record.status in {"open", "rolling", "upcoming"}
+            and record.verification.reviewed_at is None
+        ):
+            fail(problems, f"{record.id}: {record.status} without live verification")
         for field in ("registration_deadline", "submission_deadline"):
             precision = record.date_precision.get(field)
             value = getattr(record, field)

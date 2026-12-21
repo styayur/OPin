@@ -19,7 +19,12 @@ def facts(key, text, url):
 
     body = clean(main)
     result = {"title": clean(main.find("h1") or soup.title or main)[:160]}
-    if re.search(r"applications (?:are )?(?:closed|suspended)|programme cancelled", body, re.I):
+    if re.search(
+        r"\bapplications (?:are |have (?:been )?)?(?:now )?(?:closed|suspended)\b"
+        r"|\bno longer accepting applications\b|\bprogramme (?:is )?cancelled\b",
+        body,
+        re.I,
+    ):
         raise ValueError("Programme status requires review")
     if key in {"amgen", "cern"}:
         markers = re.findall(
@@ -59,12 +64,17 @@ def facts(key, text, url):
         rows = main.select("tr")
         result["table"] = [[clean(td) for td in tr.select("th,td")] for tr in rows]
         if key == "esa":
-            result["links"] = [
-                [urljoin(url, a["href"]), clean(a)]
-                for tr in rows
-                for a in tr.select("a[href]")
-                if clean(a) == "Open"
-            ]
+            # A global list of "Open" links can shift a link onto the wrong
+            # course when the layout of just one row changes.
+            result["links"] = []
+            for tr, row in zip(rows[1:], result["table"][1:], strict=True):
+                if not row or row[-1] != "Open":
+                    continue
+                cells = tr.find_all(["th", "td"], recursive=False)
+                if len(cells) != 5 or len(row) != len(cells):
+                    raise ValueError("Unexpected ESA timetable columns")
+                (anchor,) = cells[-1].select("a[href]")
+                result["links"].append([urljoin(url, anchor["href"]), clean(anchor)])
     return result
 
 
@@ -83,6 +93,11 @@ def entries_from(key, url, data):
         if data.get("opening"):
             start = datetime.strptime(data["opening"], "%d %B %Y").date()
         if start:
+            if isinstance(start, datetime):
+                if start >= end:
+                    raise ValueError("Application period ends before it opens")
+            elif start > (end.date() if isinstance(end, datetime) else end):
+                raise ValueError("Application period ends before it opens")
             values["opens"] = start.isoformat()
             values["start_quote"] = data.get("opening") or (begin if key == "gsoc" else opens[-1])
         return Entry(link, title, fields=values, listing_url=url)
@@ -132,7 +147,9 @@ def entries_from(key, url, data):
     elif key == "doe":
         terms, opens, due = data["table"][:3]
         if (
-            not due[0].startswith("Applications including recommendations Due")
+            not (len(terms) == len(opens) == len(due) >= 2)
+            or not terms[-1]
+            or not due[0].startswith("Applications including recommendations Due")
             or "Application Opens" not in opens[0]
         ):
             raise ValueError("Unexpected internship calendar")
@@ -152,6 +169,8 @@ def entries_from(key, url, data):
                 label != "Open"
                 or parts.netloc != "education.esa.int"
                 or parts.scheme != "https"
+                or parts.query
+                or parts.fragment
                 or not re.fullmatch("/apply-for-[a-z0-9-]+/", parts.path)
             ):
                 raise ValueError("Unexpected ESA programme link")
