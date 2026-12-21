@@ -64,3 +64,19 @@ def test_interrupted_dispatch_resumes_without_reposting(tmp_path, monkeypatch, v
 
 def test_missing_candidate_never_counts_as_reviewed():
     assert dispatch.result(dict(jobs=[], conclusion="success"))["review"] is None
+
+
+def test_diagnostic_receipt_has_stable_ids_but_no_raw_notes():
+    from crawler.pipeline import RunReport, SourceOutcome
+    from tools.refresh import diagnostics
+
+    row = SourceOutcome("cie", notes=["private query"], error="fetch_error:http_error:404")
+    uid = "cie-ea378b1e052b1d59"
+    row.failed_details = {
+        uid: row.error,
+        "https://example.com/": row.error,
+        "cie-0000000000000000": "private error",
+    }
+    (report,) = diagnostics(RunReport(1, "live", "start", outcomes=[row]))
+    assert report["failed_details"] == {uid: row.error}
+    assert "private" not in json.dumps(report)

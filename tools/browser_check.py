@@ -68,6 +68,8 @@ with sync_playwright() as engine:
                         assert page.request.get(url).ok
                     for href in ["method.html", "open.html", "categories.html", "index.html"]:
                         page.locator(f'nav a[href$="{href}"]').click()
+                        page.wait_for_url(base + href + "*", wait_until="load")
+                        page.locator("body").wait_for()
                         assert page.evaluate("document.body.scrollWidth<=innerWidth"), href
                     retired = page.request.get(base + "data/retired.json").json()[0]
                     page.evaluate(

@@ -58,6 +58,7 @@ class SourceOutcome:
     egress_mode: str = ""
     error: str | None = None
     notes: list[str] = field(default_factory=list)
+    failed_details: dict[str, str] = field(default_factory=dict)
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -369,6 +370,7 @@ def _collect_entry(spec, adapter, db, entry, listing_url, today, outcome, client
             outcome.notes.append(f"{state} for {entry.url}")
             if client and state.startswith("fetch_error:"):
                 outcome.error = state
+                outcome.failed_details[stable_id(spec.id, entry.url)] = state
     if not text and db.get_opportunity(stable_id(spec.id, entry.url)) is not None:
         outcome.rejected += 1
         return
@@ -522,6 +524,9 @@ def run(
             )
         except (ValueError, UnicodeError) as exc:
             outcome = SourceOutcome(spec.id, error=type(exc).__name__)
+            if own is not None:
+                outcome.requests = own.stats.requests
+                outcome.bytes_read = own.stats.bytes_read
         finally:
             if own is not None:
                 own.close()

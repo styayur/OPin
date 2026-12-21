@@ -12,6 +12,18 @@ from tools.refresh import restore
 from tools.score import regressions
 
 
+def test_channel_title_does_not_consume_publication_date():
+    from crawler.adapters import get_adapter
+
+    spec = next(s for s in load_registry().enabled_sources() if s.id == "bjp-astro")
+    html = (
+        '<ul class="block_list"><li><a class="linex1" href="/kphd/test.shtml">'
+        "<span>2026-11-12</span>星空摄影征集</a></li></ul>"
+    )
+    (entry,) = get_adapter(spec.adapter).entries(spec, html, spec.entry_urls[0])
+    assert (entry.title, entry.published) == ("星空摄影征集", "2026-11-12")
+
+
 def test_out_of_page_notice_cannot_be_starved_or_duplicated(tmp_path):
     db = Database(tmp_path / "candidate.sqlite3")
     try:
@@ -35,9 +47,10 @@ def test_cern_section_detects_context_loss():
     <h4>Eligibility criteria</h4><ul>
     <li>You are a national of a <a>CERN Member State or Associate Member State</a>.
     We cannot consider applications from Example nationals, until review.</li>
-    <li>18 months required. PhD students or holders are not eligible.</li>
+    <li>Complete at least 18 months of your studies (3 semesters) at the time of the selection.
+    PhD students or holders are not eligible.</li>
     <li>You have a good knowledge of English or French.</li>
-    <li>Remain a full-time student.</li></ul></main>"""
+    <li>You remain enrolled as a full-time student during your studentship.</li></ul></main>"""
     rules = section(make_soup(sample))
     assert "Example nationals" in rules["criteria"]
     changed = section(make_soup(sample.replace("until review", "until next year")))

@@ -100,7 +100,8 @@ def hydrate(db, rows):
             break
 
 
-def guard(report, before, after, *, pending=()):
+def diagnostics(report):
+    receipts = []
     for outcome in report.outcomes:
         # Keep safe diagnostics in the Actions log even when no bundle can be built.
         receipt = outcome.as_dict()
@@ -110,6 +111,18 @@ def guard(report, before, after, *, pending=()):
             r"fetch_error:[a-z_]+:(?:None|[0-9]{1,3})", outcome.error
         ):
             receipt["fetch_error"] = outcome.error
+        receipt["failed_details"] = {
+            uid: error
+            for uid, error in outcome.failed_details.items()
+            if re.fullmatch(r"[a-z0-9_-]+-[0-9a-f]{16}", uid)
+            and re.fullmatch(r"fetch_error:[a-z_]+:(?:None|[0-9]{1,3})", error)
+        }
+        receipts.append(receipt)
+    return receipts
+
+
+def guard(report, before, after, *, pending=()):
+    for receipt in diagnostics(report):
         print(json.dumps(receipt, sort_keys=True))
     if any(o.egress_mode != "direct" or not o.requests for o in report.outcomes):
         raise ValueError("Missing direct collection evidence")
@@ -184,6 +197,19 @@ def refresh(site, output, checkpoint, *, now=None):
                         or before.get(uid) == o.verification.reviewed_at
                     )
                 }
+                write_atomic(
+                    checkpoint.with_name("collection.json"),
+                    json.dumps(
+                        {
+                            "started": report.started_at,
+                            "finished": report.finished_at,
+                            "sources": diagnostics(report),
+                            "missing_active": sorted(pending),
+                            "lost": sorted(before.keys() - after.keys()),
+                        },
+                        sort_keys=True,
+                    ),
+                )
                 guard(report, before.keys(), after.keys(), pending=pending)
                 state["validators"] = validators(db)
             save()

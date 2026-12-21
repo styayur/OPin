@@ -1,3 +1,50 @@
+# Discovery 发行复核 · 2026-12-22 北京时间
+
+**BLOCKED** · [PR #5](https://github.com/styayur/OPin/pull/5) 仍在审核分支。未发布 Stable，未改动生产站点。[变更记录](CHANGELOG.md) · [设计与原始验收](ACCEPTANCE.md) · [历史 RC 记录](#discovery-v020-rc1)
+
+## 取证和交付边界
+
+| 阶段 | 核验结果 |
+|---|---|
+| 生产 | main 和 Pages 构建均为 `26eeeb069387b7c2f1c063bd45d896ff3a269ccc`。首页、机会数据、状态、RSS、日历逐一 GET，规范换行后五项内容全部一致。首次传输有四项截断，压缩重传后全量比对。|
+| 预发布 | [RC.1](https://github.com/styayur/OPin/releases/tag/v0.2.0-rc.1) 标签 `54bc993f81cdbd26204018c649819f1518eabb98`，留存下载件与 GitHub 资产 SHA256 均为 `8a37d37193af7803a74eae3e302cf9526d441cc824b3629cc83e251ada8498eb`。|
+| 第二批 | [50616553114](https://github.com/styayur/OPin/actions/runs/50616553114) 六个源 73 次直接请求。review 归档 SHA256 `3cb60fac5db004ed61cd2b36eddbd74463900a223240243a4c3675a33d874ad9`，内包 `618ed228adec3cd4e0abb9b46ff892c5d688e7e22b301a4f8c1b6b0fa9ff20ce`。|
+| 第三批 | [50772345461](https://github.com/styayur/OPin/actions/runs/50772345461) 五个项目源 19 次直接请求。review 归档 SHA256 `bf68729983ad26d1e643ec731e965d11f4da3beb205ff92e74579cc7a5e7de9b`，内包 `9dc0d4c4449f66466e75ed68a3ca385b30354ea2ab136592f204b3a9e7b8dc81`，cadence 归档 `c5024a30956b66207cf99b653926702b1ea8994aa7e801007c98e10e31465463`。解包文件逐字节比对，原始审核失败留存。|
+| 复核树 | `b37891c0e5bf8086e2d6a042e243a146cf20626c` [CI](https://github.com/styayur/OPin/actions/runs/50840773347) 与 [CodeQL](https://github.com/styayur/OPin/actions/runs/50840756666) 成功。保护规则要求的 tests 汇总依赖 Windows 和 Ubuntu，site 单独执行。唯一旧审查线程已解决。|
+| 复核后 | 87 条公开，31 开放、1 常态、1 即将开放。资格说明 22 → 24，旧 131 条历史逐条保留，另记 7 条资格修订。隔离 70 条及 23 个验证器内容未变。字段审核 14 → 0，日期样本五项命中分母依次为 18、13、13、8、11。327 个静态文件无旧路径缺失。|
+| 本地演练 | 复核树站点包 SHA256 `d018027bb7bf8681baea4e483f9accb4ef1c632ac6d5221a650ac055b45cdd43`。五端点切换 113 → 87 → 113 成功。Chromium 首轮导航竞态失败，显式等待目标页加载后 16/16 通过。依赖扫描无已知告警，跳过可编辑项目本身。未做线上回滚。|
+
+## CERN 七项资格与七项证明
+
+独立复查 2026-12-21 的官方页面，按页面标题、申请截止、个人背景首条及资格列表定位。对照 12 月 18 日直接抓取的有限摘录、原 CSV 和 12 月 21 日直接抓取的候选。旧材料没有完整网页，无法推断条件开始生效的日期。资格列判定旧答案是否缺项，证明列判定新的证据为什么仍需修补。七条均未证实官方事实变更。新预期单独按官方原文编制，未从失败包导出。日期均为日内瓦当地 23:59。
+
+| 官方项目及 ID 末段 | 截止 | 资格差异 | 证明差异 |
+|---|---|---|---|
+| [OPENLAB](https://careers.cern/jobs/cern-openlab-summer-student-programme-2027/) 16dd63d83502f19f | 2027-01-21 | BASELINE_INCOMPLETE，旧值空，IT 或相关专业与暑期条件适用 | PARSER_DEFECT，原证据为福利，新摘要仍漏六学期及全程在读 |
+| [Summer](https://careers.cern/jobs/cern-summer-student-programme-2026-member-and-non-member-state/) 30daccdf20b26f2e | 2027-01-21 | BASELINE_INCOMPLETE，标题为 2027，URL 的 2026 不能定期次。物理、工程、计算机等 | PARSER_DEFECT，新增学历证据仍漏既往参与及全程在读 |
+| [行政](https://careers.cern/jobs/tsc-admin/) 5c663e4313a36f9d | 2027-03-03 | BASELINE_INCOMPLETE，2027-2 行政等相关专业，补全程全日制 | PARSER_DEFECT，定长选择漏国籍与语言 |
+| [机械](https://careers.cern/jobs/tsc-me/) 732b3ebcde600732 | 2027-03-03 | BASELINE_INCOMPLETE，2027-2 机械相关专业，补全程全日制 | PARSER_DEFECT，旧国籍摘录被截断，新证据仍缺例外 |
+| [IT、数学与机器人](https://careers.cern/jobs/tsc-co/) cd015f8a1f4c2dd3 | 2027-03-03 | BASELINE_INCOMPLETE，2027-2 计算机、数学、机器人、工程等，补全程全日制 | PARSER_DEFECT，漏国籍、例外和语言 |
+| [短期数据科学](https://careers.cern/jobs/short-term-internship-2027-data-science-ai-analytics/) f84184bc14e5e57a | 2027-11-01 | BASELINE_INCOMPLETE，计算机、IT 等，补在读学历范围 | PARSER_DEFECT，漏国籍、例外和语言 |
+| [短期机械](https://careers.cern/jobs/short-term-internship-2027-mechanical-engineering/) fdef4d81d06c57e4 | 2027-11-01 | BASELINE_INCOMPLETE，技术或工程方向，补在读学历范围 | PARSER_DEFECT，漏国籍、例外和语言 |
+
+两项暑期项目均要求本科或硕士全日制在读，排除博士申请人，暑期开始前至少完成六学期，英语良好，期间全程在读。此前以其他身份在 CERN 工作不能超过三个月，且未参加过其暑期学生项目。国籍未在这两份资格列表中明确限定，不能推断为无条件开放。
+
+其余五项要求成员或准成员国国籍，目前受名额上限影响，巴基斯坦、立陶宛、拉脱维亚、塞浦路斯、克罗地亚、土耳其国籍暂不受理。须全程全日制在读，英语或法语良好。三项 2027-2 要求选拔时相关专业至少 18 个月，排除在读博士与博士学位持有者。两项短期须攻读技术或行政文凭、本科或硕士。五份个人背景均提到学校要求或鼓励实践，具体适用以原文为准。
+
+复核记录的 source.content_hash 是对上述背景首条和四条资格按顺序做空白规范、去逗号句号前空格、LF 连接后的 UTF-8 SHA256。字段引文中的省略号分隔非连续片段。证明摘要绑定该哈希、标题、截止、证据 URL、字段片段和日期精度。保留直接采集时间，资格证据另记复核时间。下次到期须核对真实 DOM 回放，合成结构测试不能代替联网验证。
+
+## 尚未完成的严格采集
+
+- 12 月 19、20、21 日 Windows 历史任务分别返回 0、3、0。19 和 21 日远端均失败。20 日任务因版本保护未提交，后续独立运行成功。
+- [50840851117](https://github.com/styayur/OPin/actions/runs/50840851117) 仅采集到期的 MLH、CIE、中国作家网，共 39 次请求。CIE 发现 10，隔离 4，拒绝 1，报 HTTP 404。工作流失败，审核跳过，无候选，未发布。新跟踪器返回 1。cadence 归档 SHA256 `395e57831ae376bc0b22f3731ac44dca08bbbbadb76ab15dc325c1be399f479e`。
+- [CIE 通知](https://www.cie.org.cn/list_43/17101.html) 历史原文与上周索引支持 2027-02-22，但原失败回执缺条目 ID，无法据此宣布撤回或开放。保持未知。修正正文报名链接选择范围，失败回执仅输出稳定 ID 和错误码。下一次须核对 ID、官方列表及是否已有更正公告。
+- 首批每日来源的下一次允许时间为 12 月 22 日 16:04:09 UTC 之后。北京天文馆最早为 12 月 25 日 08:20:10 UTC。以最新回执为准。使用 `python -m tools.dispatch opin-20261225-bjp`，批次名限小写英数字和连字符。中断后沿用同一票号，核对 run.json 及下载件。转入 main 首次恢复时也读取预览检查点。
+- 真实缺项消除后再重新打包、复核、演练、按保护规则 squash 合并、核验 Pages 与正式资产。Veritas 和 Continuity 尚无正式发行记录，Discovery 运行不计入后者的 72 小时验收。
+
+---
+
+
 # Discovery v0.2.0-rc.1
 
 2026-12-18 · [Draft PR 5](https://github.com/styayur/OPin/pull/5) · [Preview and SHA-256](https://github.com/styayur/OPin/releases/tag/v0.2.0-rc.1) · [Previous engineering log](#discovery--development-log)

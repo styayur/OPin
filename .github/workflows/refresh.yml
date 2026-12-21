@@ -39,6 +39,11 @@ jobs:
             endpoint="ci.yml/runs?branch=codex%2Fdiscovery&event=workflow_dispatch"
           fi
           runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$endpoint&status=completed&per_page=50" --jq '.workflow_runs[] | select(.conclusion != "skipped") | [.id,.updated_at] | @tsv')
+          # The first main run must inherit the last preview's failed attempts too.
+          if [ "$GITHUB_REF_NAME" = main ] && [ -z "$runs" ]; then
+            runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=codex%2Fdiscovery&event=workflow_dispatch&status=completed&per_page=50" --jq '.workflow_runs[] | select(.conclusion != "skipped") | [.id,.updated_at] | @tsv')
+            test -n "$runs"
+          fi
           if [ -n "$runs" ]; then
             while read -r id finished; do
               if gh run download "$id" -n cadence -D "dist/state-$id" && test -s "dist/state-$id/cadence.json"; then
@@ -59,7 +64,9 @@ jobs:
         if: always()
         with:
           name: cadence
-          path: data/private/state/cadence.json
+          path: |
+            data/private/state/cadence.json
+            data/private/state/collection.json
           if-no-files-found: error
           retention-days: 30
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

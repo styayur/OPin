@@ -59,13 +59,15 @@ class HtmlAdapter:
                 tuple(spec.detail_path_prefixes)
             ):
                 continue
+            # Channel titles strip the date span from the parsed tree.
+            published = self._row_date(row, cfg)
             title = self._row_title(row, link, cfg)
             if not title or len(title) < 4:
                 continue
             entry = Entry(
                 url=url,
                 title=title,
-                published=self._row_date(row, cfg),
+                published=published,
                 fields=self._row_fields(row, link, cfg),
                 listing_url=base_url,
             )

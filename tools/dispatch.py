@@ -3,10 +3,12 @@
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
 import time
+from datetime import UTC, datetime
 from pathlib import Path
 
 from crawler.publish import write_atomic
@@ -149,5 +151,27 @@ def track(ticket, folder, timeout=2800):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("ticket")
+    parser.add_argument("--earliest", type=datetime.fromisoformat)
+    parser.add_argument("--cli-directory", type=Path)
     args = parser.parse_args()
-    raise SystemExit(track(args.ticket, Path("dist/runs")))
+    if args.earliest and datetime.now(UTC) < args.earliest:
+        raise SystemExit(2)
+    if args.cli_directory:
+        os.environ["PATH"] = (
+            str(args.cli_directory.resolve(strict=True)) + os.pathsep + os.environ["PATH"]
+        )
+    os.environ["GH_PROMPT_DISABLED"] = "1"
+    if not re.fullmatch(r"opin-[a-z0-9-]{1,60}", args.ticket):
+        parser.error("invalid ticket")
+    root = Path("dist/runs")
+    log = root / args.ticket / "scheduler.log"
+    log.parent.mkdir(parents=True, exist_ok=True)
+    with log.open("a", encoding="utf8") as stream:
+        print(datetime.now(UTC).isoformat(), "started", file=stream, flush=True)
+        try:
+            code = track(args.ticket, root)
+        except Exception as exc:
+            print(datetime.now(UTC).isoformat(), type(exc).__name__, file=stream)
+            raise
+        print(datetime.now(UTC).isoformat(), "exit", code, file=stream)
+    raise SystemExit(code)
