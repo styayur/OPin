@@ -416,7 +416,9 @@ def build_record(
         evidence["categories"] = _evidence(document.url, fetched_at, title)
         if hints.get("criteria"):
             values["eligibility"] = Eligibility(note=hints["criteria"])
-            evidence["eligibility"] = _evidence(document.url, fetched_at, hints["criteria"])
+            evidence["eligibility"] = _evidence(
+                document.url, fetched_at, hints.get("criteria_quote") or hints["criteria"]
+            )
         if hints.get("opens"):
             raw = hints["opens"]
             values["registration_opens_at"] = (
@@ -490,6 +492,7 @@ def build_record(
     canonical = normalize_url(entry.url)
     source = SourceRef(
         source_id=spec.id,
+        content_hash=hints.get("criteria_hash") if spec.id == "cern" else None,
         type=spec.source_type,
         canonical_url=canonical,
         application_url=apply_url if is_clickable(apply_url or "") else None,

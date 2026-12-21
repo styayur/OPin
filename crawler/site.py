@@ -682,12 +682,12 @@ def _prune_generated(out_dir: Path, keep: set[Path]) -> None:
     for root in owned_dirs:
         for feed in ("calendar.ics", "feed.xml"):
             for file in root.glob("*/" + feed):
-                if file.parent / "index.html" not in keep:
+                if (file.parent / "index.html").relative_to(out_dir) not in keep:
                     file.unlink()
         if not root.exists():
             continue
         for stale in sorted(root.rglob("*.html"), reverse=True):
-            if stale not in keep:
+            if stale.relative_to(out_dir) not in keep:
                 stale.unlink()
         for empty in sorted((p for p in root.rglob("*") if p.is_dir()), reverse=True):
             if not any(empty.iterdir()):

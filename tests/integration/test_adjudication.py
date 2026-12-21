@@ -1,0 +1,58 @@
+import json
+from pathlib import Path
+
+import pytest
+
+from crawler.adapters.base import Entry, make_soup
+from crawler.adapters.cern import section
+from crawler.pipeline import pending_notices
+from crawler.sources import load_registry
+from crawler.storage.db import Database
+from tools.refresh import restore
+from tools.score import regressions
+
+
+def test_out_of_page_notice_cannot_be_starved_or_duplicated(tmp_path):
+    db = Database(tmp_path / "candidate.sqlite3")
+    try:
+        restore(db, Path("docs"), load_registry().enabled_sources())
+        item = db.get_opportunity("cie-ea378b1e052b1d59")
+        item.status = "unknown"
+        item.verification.reviewed_at = None
+        db.upsert_opportunity(item, publishable=True, source_id="cie")
+        page = [Entry("https://www.cie.org.cn/list_43/1.html", "Other notice")]
+        pending = pending_notices(db, page)
+        assert pending[0].url == item.source.canonical_url
+        assert not pending[0].title
+        assert pending_notices(db, pending) == pending
+    finally:
+        db.close()
+
+
+def test_cern_section_detects_context_loss():
+    # Synthetic structural fixture. No claim about an actual application window.
+    sample = """<main><h3>Your profile</h3><ul><li>You are currently studying optics.</li></ul>
+    <h4>Eligibility criteria</h4><ul>
+    <li>You are a national of a <a>CERN Member State or Associate Member State</a>.
+    We cannot consider applications from Example nationals, until review.</li>
+    <li>18 months required. PhD students or holders are not eligible.</li>
+    <li>You have a good knowledge of English or French.</li>
+    <li>Remain a full-time student.</li></ul></main>"""
+    rules = section(make_soup(sample))
+    assert "Example nationals" in rules["criteria"]
+    changed = section(make_soup(sample.replace("until review", "until next year")))
+    assert changed["criteria_hash"] != rules["criteria_hash"]
+    for term in ("Example nationals,", "Eligibility criteria", "18 months"):
+        with pytest.raises(ValueError):
+            section(make_soup(sample.replace(term, "")))
+
+
+@pytest.mark.parametrize("field", ["note", "hash"])
+def test_eligibility_and_origin_are_independently_gated(field):
+    payload = json.loads(Path("docs/data/opportunities.json").read_bytes())
+    item = next(o for o in payload["items"] if o["id"].startswith("cern-732"))
+    if field == "note":
+        item["eligibility"]["note"] = "Full-time student."
+    else:
+        item["source"]["content_hash"] = "a" * 64
+    assert any(item["id"] in issue for issue in regressions(payload))

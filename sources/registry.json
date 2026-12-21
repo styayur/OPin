@@ -101,6 +101,7 @@
         "title_selector": "h1.headlines-news-title",
         "date_meta_selector": "p.headlines-news-time",
         "body_selector": "div.headlines-news-content",
+        "apply_link_selector": "div.headlines-news-content a[href]",
         "max_rows": 20
       },
       "crawl_interval_hours": 24,

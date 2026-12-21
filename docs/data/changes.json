@@ -1,5 +1,47 @@
 [
   {
+    "opportunity_id": "cern-fdef4d81d06c57e4",
+    "kind": "content_updated",
+    "field": "eligibility",
+    "detected_at": "2026-12-21T15:45:07Z"
+  },
+  {
+    "opportunity_id": "cern-f84184bc14e5e57a",
+    "kind": "content_updated",
+    "field": "eligibility",
+    "detected_at": "2026-12-21T15:45:07Z"
+  },
+  {
+    "opportunity_id": "cern-cd015f8a1f4c2dd3",
+    "kind": "content_updated",
+    "field": "eligibility",
+    "detected_at": "2026-12-21T15:45:07Z"
+  },
+  {
+    "opportunity_id": "cern-732b3ebcde600732",
+    "kind": "content_updated",
+    "field": "eligibility",
+    "detected_at": "2026-12-21T15:45:07Z"
+  },
+  {
+    "opportunity_id": "cern-5c663e4313a36f9d",
+    "kind": "content_updated",
+    "field": "eligibility",
+    "detected_at": "2026-12-21T15:45:07Z"
+  },
+  {
+    "opportunity_id": "cern-30daccdf20b26f2e",
+    "kind": "content_updated",
+    "field": "eligibility",
+    "detected_at": "2026-12-21T15:45:07Z"
+  },
+  {
+    "opportunity_id": "cern-16dd63d83502f19f",
+    "kind": "content_updated",
+    "field": "eligibility",
+    "detected_at": "2026-12-21T15:45:07Z"
+  },
+  {
     "opportunity_id": "doe-8123d48396431274",
     "kind": "discovered",
     "field": null,

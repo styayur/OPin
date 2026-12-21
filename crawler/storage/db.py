@@ -146,6 +146,7 @@ SCHEMA_VERSIONS = {
 
 TRACKED_DIFF_FIELDS = (
     "title",
+    "eligibility",
     "registration_deadline",
     "submission_deadline",
     "published_at",

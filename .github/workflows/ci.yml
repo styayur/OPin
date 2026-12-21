@@ -1,4 +1,5 @@
 name: ci
+run-name: ${{ inputs.ticket || github.event.pull_request.title || github.event.head_commit.message || 'ci' }}
 
 # Third-party actions are pinned to immutable commit SHAs, each resolved from the
 # release tag it stands for (gh api repos/<owner>/<repo>/git/ref/tags/<tag>):
@@ -11,6 +12,10 @@ on:
   pull_request:
   workflow_dispatch:
     inputs:
+      ticket:
+        type: string
+        description: Optional dispatch correlation ID
+        default: ''
       refresh:
         type: boolean
         description: Build a strictly scheduled review candidate on codex/discovery
@@ -24,7 +29,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  tests:
+  platform:
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest]
@@ -50,6 +55,15 @@ jobs:
           uv run --no-sync ruff format --check .
       - name: Test
         run: uv run --no-sync pytest -q
+
+  # Branch protection requires the exact context "tests" across both platforms.
+  tests:
+    if: always()
+    needs: platform
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: test "${{ needs.platform.result }}" = success
 
   # The portal under docs/ is a build artefact that GitHub Pages serves directly, so
   # CI checks the artefact readers get rather than rebuilding it from page snapshots

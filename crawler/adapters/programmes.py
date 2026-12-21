@@ -36,7 +36,11 @@ def facts(key, text, url):
                 raise ValueError("Ambiguous opening date")
             result["opening"] = matches[0]
     if key == "cern":
+        from crawler.adapters.cern import section
+
         result["dates"] = re.findall(r"Before.{0,58}", body, re.I)
+        if "eligibility criteria" in body.lower():
+            result["section"] = section(main)
         result["criteria"] = [
             line
             for t in main.select("li,p")
@@ -98,7 +102,9 @@ def entries_from(key, url, data):
             candidate = (criteria + " " + line).strip()
             if len(candidate) <= 280 and line.endswith((".", "!", "?")):
                 criteria = candidate
-        yield make(title, raw, end, eligibility=criteria)
+        entry = make(title, raw, end, eligibility=criteria)
+        entry.fields.update(data.get("section", {}))
+        yield entry
     elif key == "amgen":
         (raw,) = data["dates"]
         end = datetime.strptime(raw.split(":")[1].strip(), "%d %B %Y").date()

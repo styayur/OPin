@@ -90,9 +90,10 @@ def proof_digest(o):
             "event_end",
         }
     }
-    return sha256(
-        json.dumps([evidence, o["date_precision"], o["event_end"]], sort_keys=True).encode()
-    ).hexdigest()
+    fields = [evidence, o["date_precision"], o["event_end"]]
+    if o["source"]["source_id"] == "cern":
+        fields.append(o["source"]["content_hash"])
+    return sha256(json.dumps(fields, sort_keys=True).encode()).hexdigest()
 
 
 def regressions(payload):

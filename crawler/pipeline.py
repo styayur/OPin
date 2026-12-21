@@ -9,12 +9,14 @@ records stay exactly where they were.
 from __future__ import annotations
 
 import hashlib
+import re
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
 from crawler.adapters import UnknownAdapter, get_adapter
+from crawler.adapters.base import Entry
 from crawler.brand import user_agent as brand_user_agent
 from crawler.config import EVIDENCE_DIR, FIXTURES_DIR
 from crawler.extraction.dates import source_day
@@ -280,7 +282,10 @@ def collect_source(
             outcome.notes.append(f"{state} for listing {listing_url}")
             outcome.error = outcome.error or state
             continue
-        for entry in adapter.entries(spec, text, listing_url):
+        entries = list(adapter.entries(spec, text, listing_url))
+        if entries and client and spec.id == "cie" and not offline:
+            entries = pending_notices(db, entries)
+        for entry in entries:
             if spec.adapter != "programme" and client is not None and client.requests_left <= 0:
                 outcome.notes.append("request budget for this run is spent")
                 return finish(outcome)
@@ -291,6 +296,25 @@ def collect_source(
             entry.listing_url = entry.listing_url or listing_url
             _collect_entry(spec, adapter, db, entry, listing_url, today, outcome, client, base)
     return finish(outcome)
+
+
+def pending_notices(db, entries):
+    """Reserve detail slots for dated, unverified notices beyond the first listing page."""
+    pending = []
+    listed = {entry.url: entry for entry in entries}
+    for row in db.iter_opportunities(publishable_only=True):
+        url = row.source.canonical_url
+        if (
+            row.source.source_id == "cie"
+            and row.status == "unknown"
+            and not row.verification.reviewed_at
+            and (row.registration_deadline or row.submission_deadline)
+            and re.fullmatch(r"https://www\.cie\.org\.cn/list_43/[0-9]+\.html", url)
+            and stable_id("cie", url) == row.id
+        ):
+            # Do not pass old title or date hints as live evidence.
+            pending.append(listed.pop(url, Entry(url, "")))
+    return pending + list(listed.values())
 
 
 def _readable_page(db: Database, url: str, today: date) -> str | None:
@@ -369,6 +393,10 @@ def _collect_entry(spec, adapter, db, entry, listing_url, today, outcome, client
             health="unknown" if offline else "fresh",
             today=today,
         )
+        if spec.id == "cern" and client and not record.source.content_hash:
+            raise RecordError("Missing CERN eligibility section")
+        if client and parsed and not record.source.content_hash:
+            record.source.content_hash = (db.document_state(entry.url) or {}).get("content_hash")
         prior = db.get_opportunity(record.id)
         if prior and prior.verification.reviewed_at and not parsed:
             outcome.rejected += 1
