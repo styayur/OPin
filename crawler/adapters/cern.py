@@ -3,20 +3,35 @@
 import hashlib
 import re
 
+_REGIONS = {"main", "section", "article", "aside", "nav", "footer", "header"}
+_BLOCKS = {"h1", "h2", "h3", "h4", "h5", "h6", "ul", "ol", "p", "table", "hr"}
+
+
+def _region(node):
+    return node.name in _REGIONS or node.get("role") in {"region", "main", "article", "heading"}
+
 
 def section(main):
     def items(label):
         (heading,) = [
             node
             for node in main.select("h2,h3,h4,h5")
-            if label in node.get_text(" ", strip=True).lower()
+            if " ".join(node.get_text(" ", strip=True).split()).casefold().rstrip(" :") == label
         ]
-        listing = heading.find_next(["ul", "h2", "h3", "h4", "h5"])
-        if not listing or listing.name != "ul":
+        # Accept layout wrappers, but never borrow a neighbouring section's
+        # first list if the reviewed heading no longer has its own rules.
+        scope = next(parent for parent in heading.parents if parent is main or _region(parent))
+        listing = heading.find_next(lambda node: node.name in _BLOCKS or _region(node))
+        if (
+            not listing
+            or listing.name != "ul"
+            or _region(listing)
+            or all(parent is not scope for parent in listing.parents)
+        ):
             raise ValueError("Missing CERN conditions")
         return [
             re.sub(r"\s+([,.])", r"\1", " ".join(li.stripped_strings)).strip()
-            for li in listing.select("li")
+            for li in listing.find_all("li", recursive=False)
         ]
 
     profile = items("your profile")
