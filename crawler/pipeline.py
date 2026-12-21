@@ -169,7 +169,9 @@ def read_document(
             url, etag=(prior or {}).get("etag"), last_modified=(prior or {}).get("last_modified")
         )
     if result.not_modified:
-        if not prior:
+        # A 304 only confirms a request that actually sent a validator. A
+        # changed listing card deliberately clears both before fetching.
+        if not prior or not (prior.get("etag") or prior.get("last_modified")):
             return None, "unexpected_304"
         db.record_document(**{**prior, "fetched_at": _now().isoformat(), "error": None})
         return load_page(prior.get("local_path")), "unchanged"
@@ -368,6 +370,10 @@ def _collect_entry(spec, adapter, db, entry, listing_url, today, outcome, client
                 return
         if text is None:
             outcome.notes.append(f"{state} for {entry.url}")
+            if client and state == "unexpected_304":
+                outcome.error = state
+                outcome.rejected += 1
+                return
             if client and state.startswith("fetch_error:"):
                 outcome.error = state
                 outcome.failed_details[stable_id(spec.id, entry.url)] = state
@@ -404,7 +410,7 @@ def _collect_entry(spec, adapter, db, entry, listing_url, today, outcome, client
             outcome.rejected += 1
             return
         if offline:
-            if record.status in ("open", "rolling"):
+            if record.status in ("open", "rolling", "upcoming"):
                 record.status = "unknown"
             record.source.last_seen_at = None
             record.source.first_seen_at = None

@@ -62,6 +62,29 @@ The production branch remains at 26eeeb069387b7c2f1c063bd45d896ff3a269ccc.
 The preview tag points to 54bc993f81cdbd26204018c649819f1518eabb98.
 Commit 7731437 adds preview dispatch for the same scheduled workflow, without changing the tagged portal.
 
+## Candidate checks after the preview
+
+The [December 20 collection](https://github.com/styayur/OPin/actions/runs/50616553114)
+completed 73 direct requests across six sources. The [December 21 programme run](https://github.com/styayur/OPin/actions/runs/50772345461)
+completed 19 direct requests but failed independent review on seven CERN eligibility notes and
+seven evidence digests. The follow-up section review covers the field of study, education,
+nationality exceptions where applicable, language and enrolment. It preserves all 80 other
+records, 70 held IDs and 131 previous history entries. Seven eligibility changes were appended.
+Replaying excerpts verifies field extraction. The updated adapter still needs a due direct run
+against the live page layout. Keep the original failure in the record.
+
+The [subsequent refresh](https://github.com/styayur/OPin/actions/runs/50840851117) received
+a CIE HTTP 404. The receipt cannot identify which detail URL failed. No review bundle was
+produced. The unverified February 22 proposal stays unknown. A failed fetch cannot establish
+withdrawal or turn a fixture into live evidence. New receipts identify failed detail IDs
+without logging response bodies. Keep the attempt timestamps when resuming after failure.
+
+The candidate gate checks each programme's field sources against the reviewed entry page,
+keeps ESA links in the declaring status cell and rejects mismatched DOE columns, inverted
+windows and closure notices with residual deadlines. Offline future openings stay unknown.
+Every root and category subscription is checked against the same exported dataset.
+The release conditions below still apply, including the planetarium's 168-hour interval.
+
 ## What changed since a1e0630
 
 The release snapshot has 87 distinct normalized titles, 31 open calls including six practice competitions, one rolling call, one upcoming call, 52 closed and two unknown. There are 12 approved sources, 11 represented, and 70 held records. Eight formerly held records and 16 entries from new sources account for the increase from 63. The previous six open calls remain. Three existing CIE notices, seven DrivenData entries and 15 new programme entries supply the 25 additional open calls. The 20-source and 50-open goals are product targets.

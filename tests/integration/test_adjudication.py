@@ -58,6 +58,9 @@ def test_cern_section_detects_context_loss():
     for term in ("Example nationals,", "Eligibility criteria", "18 months"):
         with pytest.raises(ValueError):
             section(make_soup(sample.replace(term, "")))
+    for term in ("a national", "studying"):
+        with pytest.raises(ValueError):
+            section(make_soup(sample.replace(term, "not " + term)))
 
 
 @pytest.mark.parametrize("field", ["note", "hash"])
@@ -69,3 +72,16 @@ def test_eligibility_and_origin_are_independently_gated(field):
     else:
         item["source"]["content_hash"] = "a" * 64
     assert any(item["id"] in issue for issue in regressions(payload))
+
+
+def test_another_programme_on_the_same_host_is_not_a_source():
+    payload = json.loads(Path("docs/data/opportunities.json").read_bytes())
+    first, second, *_ = [o for o in payload["items"] if o["source"]["source_id"] == "cern"]
+    fields = first["verification"]["field_evidence"]
+    other = second["verification"]["field_evidence"]["title"]["source_url"]
+    fields["categories"]["source_url"] = other
+    issue = first["id"] + " mismatched programme evidence"
+    assert issue in regressions(payload)
+    for proof in fields.values():
+        proof["source_url"] = other
+    assert issue in regressions(payload)

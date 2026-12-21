@@ -78,6 +78,36 @@ def check_ics(problems: list[str]) -> None:
         fail(problems, "calendar.ics repeats an event UID")
 
 
+def check_subscriptions(problems: list[str], payload: dict) -> None:
+    """Check the same snapshot reaches every RSS and category ICS subscription."""
+    from crawler.models.opportunity import Opportunity
+    from crawler.publish import build_ics, build_rss
+    from crawler.security.urls import validate_public_url
+
+    feed = SITE / "feed.xml"
+    if not feed.is_file():
+        fail(problems, "missing root subscription")
+        return
+    root = ET.fromstring(feed.read_bytes())  # noqa: S314 - the local export
+    site_url = validate_public_url(root.findtext("channel/link") or "")
+    stamp = payload["generated_at"]
+    records = [Opportunity.model_validate(o) for o in payload["items"]]
+    groups = {SITE: records}
+    for record in records:
+        for category in record.categories:
+            groups.setdefault(SITE / "category" / category, []).append(record)
+    for folder, items in groups.items():
+        rss = folder / "feed.xml"
+        expected = build_rss(items, site_url=site_url, generated_at=stamp)
+        if not rss.is_file() or rss.read_text(encoding="utf-8") != expected:
+            fail(problems, f"{rss.relative_to(SITE)} does not match dataset")
+        if folder != SITE:
+            calendar = folder / "calendar.ics"
+            events = build_ics(items, generated_at=stamp).encode()
+            if not calendar.is_file() or calendar.read_bytes() != events:
+                fail(problems, f"{calendar.relative_to(SITE)} does not match dataset")
+
+
 def check_pages(problems: list[str]) -> None:
     pages = sorted(SITE.rglob("*.html"))
     if not pages:
@@ -127,8 +157,11 @@ def check_deadlines(problems: list[str], payload: dict) -> None:
     expected = 0
     for row in payload["items"]:
         record = Opportunity.model_validate(row)
-        if record.status == "open" and record.verification.reviewed_at is None:
-            fail(problems, f"{record.id}: open without live verification")
+        if (
+            record.status in {"open", "rolling", "upcoming"}
+            and record.verification.reviewed_at is None
+        ):
+            fail(problems, f"{record.id}: {record.status} without live verification")
         for field in ("registration_deadline", "submission_deadline"):
             precision = record.date_precision.get(field)
             value = getattr(record, field)
@@ -173,6 +206,7 @@ def main() -> int:
     expected = len(payload.get("items", []))
     check_rss(problems, expected)
     check_ics(problems)
+    check_subscriptions(problems, payload)
     check_pages(problems)
     check_deadlines(problems, payload)
     check_status(problems, payload)
