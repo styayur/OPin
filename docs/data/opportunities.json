@@ -1,9 +1,9 @@
 {
   "dataset": "openopportunityindex",
   "schema_version": 1,
-  "dataset_version": "2026-12-21T15:45:07Z",
+  "dataset_version": "2026-12-26T04:08:12Z",
   "software_version": "0.2.0rc1",
-  "generated_at": "2026-12-21T15:45:07Z",
+  "generated_at": "2026-12-26T04:08:12Z",
   "license": "AGPL-3.0-only",
   "attribution": "Open Opportunity Index v0.2.0rc1 — https://github.com/styayur/OPin",
   "counts": {
@@ -28,7 +28,7 @@
       "verified_open": 0,
       "organizers": 0,
       "exact_deadlines": 0,
-      "eligibility": 2,
+      "eligibility": 0,
       "open": 0
     }
   },
@@ -4250,23 +4250,23 @@
       "registration_opens_at": null,
       "schema_version": 1,
       "source": {
-        "application_url": "https://member.cie.org.cn/",
+        "application_url": null,
         "canonical_url": "https://www.cie.org.cn/list_43/17101.html",
         "content_hash": null,
         "first_seen_at": null,
-        "health": "unknown",
+        "health": "unavailable",
         "last_seen_at": null,
         "last_verified_at": null,
         "source_id": "cie",
         "type": "organizer_official"
       },
-      "status": "unknown",
+      "status": "archived",
       "submission_deadline": null,
       "summary": "各分支机构、会员单位,各有关单位:为深入贯彻《国家标准化发展纲要》《关于促进团体标准规范优质发展的意见》等文件精神,充分发挥中国电子学会(以下简称学会)团体标准为市场服务、为创新驱动发展服务的能动作用,助力产业高质量发展,促进科技成果转化,根据《中国电子学会标准化工作管理办法》,现公开征集2027年度第",
       "timezone": "Asia/Shanghai",
       "title": "关于公开征集2027年度第一批中国电子学会标准制修订项目提案的通知",
       "title_norm": "关于公开征集2027年度第一批中国电子学会标准制修订项目提案的通知",
-      "updated_at": "2026-12-18T07:34:12Z",
+      "updated_at": "2026-12-26T04:08:12Z",
       "verification": {
         "field_evidence": {
           "categories": {
@@ -4285,7 +4285,7 @@
             "method": "regex",
             "observed_at": "2026-12-18T07:34:12Z",
             "source_url": "https://www.cie.org.cn/list_43/17101.html",
-            "state": "observed"
+            "state": "needs_review"
           },
           "published_at": {
             "conflict": false,
@@ -4294,7 +4294,7 @@
             "method": "regex",
             "observed_at": "2026-12-18T07:34:12Z",
             "source_url": "https://www.cie.org.cn/list_43/17101.html",
-            "state": "observed"
+            "state": "needs_review"
           },
           "registration_deadline": {
             "conflict": false,
@@ -4303,7 +4303,7 @@
             "method": "regex",
             "observed_at": "2026-12-18T07:34:12Z",
             "source_url": "https://www.cie.org.cn/list_43/17101.html",
-            "state": "observed"
+            "state": "needs_review"
           },
           "summary": {
             "conflict": false,
@@ -4312,7 +4312,7 @@
             "method": "feed_field",
             "observed_at": "2026-12-18T07:34:12Z",
             "source_url": "https://www.cie.org.cn/list_43/17101.html",
-            "state": "observed"
+            "state": "needs_review"
           },
           "title": {
             "conflict": false,
@@ -4321,10 +4321,10 @@
             "method": "selector",
             "observed_at": "2026-12-18T07:34:12Z",
             "source_url": "https://www.cie.org.cn/list_43/17101.html",
-            "state": "observed"
+            "state": "needs_review"
           }
         },
-        "review_note": "all checks passed",
+        "review_note": "HTTP 404 on 2026-12-22 and 2026-12-24. Archived by OPin. No cancellation by the organizer inferred.",
         "reviewed_at": null,
         "source_grade": "B",
         "warnings": [

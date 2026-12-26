@@ -41,9 +41,9 @@ def test_out_of_page_notice_cannot_be_starved_or_duplicated(tmp_path):
         db.close()
 
 
-def test_cern_section_detects_context_loss():
+def cern_sample():
     # Synthetic structural fixture. No claim about an actual application window.
-    sample = """<main><h3>Your profile</h3><ul><li>You are currently studying optics.</li></ul>
+    return """<main><h3>Your profile</h3><ul><li>You are currently studying optics.</li></ul>
     <h4>Eligibility criteria</h4><ul>
     <li>You are a national of a <a>CERN Member State or Associate Member State</a>.
     We cannot consider applications from Example nationals, until review.</li>
@@ -51,6 +51,10 @@ def test_cern_section_detects_context_loss():
     PhD students or holders are not eligible.</li>
     <li>You have a good knowledge of English or French.</li>
     <li>You remain enrolled as a full-time student during your studentship.</li></ul></main>"""
+
+
+def test_cern_section_detects_context_loss():
+    sample = cern_sample()
     rules = section(make_soup(sample))
     assert "Example nationals" in rules["criteria"]
     changed = section(make_soup(sample.replace("until review", "until next year")))
@@ -61,6 +65,50 @@ def test_cern_section_detects_context_loss():
     for term in ("a national", "studying"):
         with pytest.raises(ValueError):
             section(make_soup(sample.replace(term, "not " + term)))
+
+
+@pytest.mark.parametrize(
+    "boundary",
+    [
+        "</section></main><main>",
+        "</section>",
+        "</section><section>",
+        "<aside>",
+        "<h1>Another programme</h1>",
+        "<h6>Historical requirements</h6>",
+        '<div role="heading">Previous call</div>',
+        '<div role="region">',
+        "<p>Requirements of the previous programme</p>",
+    ],
+)
+def test_cern_cannot_borrow_an_adjacent_list(boundary):
+    page = cern_sample().replace("<h4>", "<section><h4>").replace("</h4>", "</h4>" + boundary)
+    with pytest.raises(ValueError):
+        section(make_soup(page).main)
+
+
+def test_cern_requires_the_named_heading_and_tolerates_layout_wrappers():
+    page = cern_sample().replace("</h4>", "</h4><div>").replace("</main>", "</div></main>")
+    assert "optics" in section(make_soup(page).main)["criteria"]
+    official = page.replace("Eligibility criteria", "Be sure to meet the eligibility criteria")
+    assert section(make_soup(official).main) == section(make_soup(page).main)
+    with pytest.raises(ValueError):
+        section(
+            make_soup(page.replace("Eligibility criteria", "Previous eligibility criteria")).main
+        )
+
+
+def test_unavailable_notice_preserves_history_without_an_active_reminder():
+    from crawler.models.opportunity import Opportunity
+    from crawler.publish import build_ics
+
+    payload = json.loads(Path("docs/data/opportunities.json").read_bytes())
+    row = next(o for o in payload["items"] if o["id"] == "cie-ea378b1e052b1d59")
+    item = Opportunity.model_validate(row)
+    assert item.status == "archived" and item.source.health == "unavailable"
+    assert not item.source.last_verified_at and not item.source.application_url
+    assert item.verification.field_evidence["registration_deadline"].state == "needs_review"
+    assert "STATUS:CANCELLED" in build_ics([item], generated_at=payload["generated_at"])
 
 
 @pytest.mark.parametrize("field", ["note", "hash"])

@@ -1,5 +1,6 @@
 const OPIN_ZH = {
   "Needs confirmation":"待确认，上次核验", "Source checked":"原文核验于", "Original notice":"查看原文",
+  "Notice unavailable. Historical dates only. Current status unknown.":"原公告已无法访问。日期仅供历史查阅，当前状态待确认。",
   "Change since previous build":"与前次构建相比",
   Free:"免费",Paid:"付费","No entry fee":"无报名费", "First seen":"首次发现","Last seen":"最近发现","Review note":"审核说明","all checks passed":"已通过规则检查",
   "the effective deadline has already gone by":"截止日期已过","the source does not say whether entry costs anything; not treated as free":"费用未知，请向主办方核实",

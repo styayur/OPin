@@ -118,6 +118,7 @@ def diagnostics(report):
             if re.fullmatch(r"[a-z0-9_-]+-[0-9a-f]{16}", uid)
             and re.fullmatch(r"fetch_error:[a-z_]+:(?:None|[0-9]{1,3})", error)
         }
+        receipt["parser_failures"] = outcome.parser_failures
         receipts.append(receipt)
     return receipts
 

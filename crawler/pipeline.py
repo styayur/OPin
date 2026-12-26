@@ -59,6 +59,7 @@ class SourceOutcome:
     error: str | None = None
     notes: list[str] = field(default_factory=list)
     failed_details: dict[str, str] = field(default_factory=dict)
+    parser_failures: dict[str, str] = field(default_factory=dict)
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -285,7 +286,21 @@ def collect_source(
             outcome.notes.append(f"{state} for listing {listing_url}")
             outcome.error = outcome.error or state
             continue
-        entries = list(adapter.entries(spec, text, listing_url))
+        try:
+            entries = list(adapter.entries(spec, text, listing_url))
+        except ValueError as exc:
+            # Retain the failing ID without logging arbitrary third-party text.
+            if spec.adapter != "programme":
+                raise
+            uid = stable_id(spec.id, listing_url)
+            reason = str(exc)
+            outcome.parser_failures[uid] = (
+                reason
+                if re.fullmatch(r"(?:Check|Missing) CERN [a-z ]{1,45}", reason)
+                else "programme_layout"
+            )
+            outcome.error = "programme_parse_failure"
+            return finish(outcome)
         if entries and client and spec.id == "cie" and not offline:
             entries = pending_notices(db, entries)
         for entry in entries:
