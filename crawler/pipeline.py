@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+from contextlib import nullcontext
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -60,6 +61,7 @@ class SourceOutcome:
     notes: list[str] = field(default_factory=list)
     failed_details: dict[str, str] = field(default_factory=dict)
     parser_failures: dict[str, str] = field(default_factory=dict)
+    rolled_back: bool = False
     redirects: list[dict] = field(default_factory=list)
 
     def as_dict(self) -> dict[str, Any]:
@@ -77,6 +79,7 @@ class SourceOutcome:
             "egress_mode": self.egress_mode,
             "error": self.error,
             "notes": self.notes[:20],
+            "rolled_back": self.rolled_back,
         }
 
 
@@ -549,12 +552,21 @@ def _write(
         )
 
 
+class _RollbackSource(Exception):
+    """Retain the diagnostics outside the failed database transaction."""
+
+
+def run_isolated(specs, db):
+    return run(specs, db, isolate=True)
+
+
 def run(
     specs: list[SourceSpec],
     db: Database,
     *,
     client: RestrictedClient | None = None,
     mode: str = "live",
+    isolate: bool = False,
     today: date | None = None,
     limit: int | None = None,
 ) -> RunReport:
@@ -574,11 +586,25 @@ def run(
         own = None if offline or client is not None else client_for(spec)
         active = None if offline else client if own is None else own
         try:
-            outcome = collect_source(
-                spec, db, client=active, today=today, limit=limit, offline=offline
-            )
+            with db.transaction() if isolate else nullcontext():
+                outcome = collect_source(
+                    spec, db, client=active, today=today, limit=limit, offline=offline
+                )
+                if isolate and (
+                    outcome.error
+                    or outcome.rejected
+                    or not outcome.discovered
+                    or outcome.failed_details
+                    or outcome.parser_failures
+                ):
+                    raise _RollbackSource
+        except _RollbackSource:
+            outcome.rolled_back = True
+            outcome.error = outcome.error or "incomplete_source"
+            outcome.inserted = outcome.updated = outcome.merged = outcome.quarantined = 0
+            outcome.unchanged = 0
         except (ValueError, UnicodeError) as exc:
-            outcome = SourceOutcome(spec.id, error=type(exc).__name__)
+            outcome = SourceOutcome(spec.id, error=type(exc).__name__, rolled_back=isolate)
             if own is not None:
                 outcome.requests = own.stats.requests
                 outcome.bytes_read = own.stats.bytes_read
