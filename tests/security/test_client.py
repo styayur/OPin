@@ -256,6 +256,54 @@ def test_redirect_to_plain_http_is_blocked() -> None:
     assert client.stats.redirects == [{"status": 302, "decision": "downgrade"}]
 
 
+@pytest.mark.parametrize("path", ["/other", "/competitions-old"])
+def test_same_host_301_preserves_path_limits_and_explains_the_rejection(path):
+    client = make_client(
+        [(301, {"location": path + "?session=secret"}, b"")],
+        paths=("/competitions", "/competitions/"),
+    )
+    result = client.get(f"https://{APPROVED}/competitions")
+    assert result.error is FetchError.BLOCKED_POLICY
+    assert client.stats.requests == 1
+    assert client.stats.redirects[0]["decision"] == "unapproved_path"
+    assert "secret" not in str(client.stats.redirects)
+
+
+def test_same_host_301_to_an_approved_canonical_path_is_rechecked():
+    from crawler.sources import load_registry, source_path_prefixes
+
+    spec = next(s for s in load_registry().enabled_sources() if s.id == "datafountain")
+    client = make_client(
+        [
+            (404, {}, b""),
+            (301, {"location": "/competitions/"}, b""),
+            (200, {"Content-Type": "text/html"}, b"listing"),
+        ],
+        hosts=set(spec.allowed_hosts),
+        paths=source_path_prefixes(spec),
+    )
+    client.enforce_robots = True
+    result = client.get(spec.entry_urls[0])
+    assert result.ok and result.url == "https://www.datafountain.cn/competitions/"
+    assert client.stats.requests == 3
+    assert client.stats.redirects[0]["decision"] == "revalidate"
+
+
+def test_same_host_redirect_still_requires_robots_permission():
+    client = make_client(
+        [
+            (200, {"Content-Type": "text/plain"}, b"User-agent: *\nDisallow: /competitions/"),
+            (301, {"location": "/competitions/"}, b""),
+        ],
+        paths=("/competitions", "/competitions/"),
+    )
+    client.enforce_robots = True
+    result = client.get(f"https://{APPROVED}/competitions")
+    assert result.error is FetchError.BLOCKED_POLICY
+    assert client.stats.requests == 2
+    assert client.stats.redirects[0]["decision"] == "robots_unavailable_or_denied"
+
+
 def test_redirect_receipt_excludes_private_location_and_does_not_follow() -> None:
     import hashlib
 

@@ -108,9 +108,13 @@ def regressions(payload):
     items = {o["id"]: o for o in payload["items"]}
     if len(items) != len(payload["items"]) or not items:
         yield "duplicate or empty records"
+    reviewed = set()
     with Path("tests/reviewed.csv").open(encoding="utf8", newline="") as stream:
         for row in csv.DictReader(stream):
             uid = row["id"]
+            if uid in reviewed:
+                yield uid + " duplicate review"
+            reviewed.add(uid)
             o = items.get(uid)
             if not o:
                 yield uid + " removed"
@@ -127,6 +131,8 @@ def regressions(payload):
             for key, value in row.items():
                 if value != (actual[key] or ""):
                     yield f"{uid} review change in {key}"
+    for uid in sorted(items.keys() - reviewed):
+        yield uid + " missing field review"
     with Path("tests/blind.csv").open(encoding="utf8") as stream:
         for label in csv.DictReader(stream):
             if label["opportunity"] == "no" and label["id"] in items:
@@ -167,6 +173,10 @@ def regressions(payload):
             yield uid + " verification mismatch"
         if o["status"] in ("open", "rolling", "upcoming") and not verified:
             yield uid + " unverified"
+        if o["status"] in {"archived", "cancelled"} and (
+            not verified or not v["field_evidence"].get("status", {}).get("excerpt")
+        ):
+            yield uid + " missing withdrawal or cancellation evidence"
         for field in (
             "title",
             "registration_opens_at",

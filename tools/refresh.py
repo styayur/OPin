@@ -8,7 +8,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from crawler.models.opportunity import DATE_FIELDS, Opportunity
-from crawler.pipeline import run
+from crawler.pipeline import pending_notices, run
+from crawler.record import stable_id
 from crawler.site import build
 from crawler.sources import load_registry
 from crawler.storage.db import Database
@@ -117,23 +118,36 @@ def diagnostics(report):
             if re.fullmatch(r"[a-z0-9_-]+-[0-9a-f]{16}", uid)
             and re.fullmatch(r"fetch_error:[a-z_]+:(?:None|[0-9]{1,3})", error)
         }
-        receipt["parser_failures"] = outcome.parser_failures
+        receipt["parser_failures"] = {
+            uid: reason
+            for uid, reason in outcome.parser_failures.items()
+            if re.fullmatch(r"[a-z0-9_-]+-[0-9a-f]{16}", uid)
+            and re.fullmatch(r"programme_layout|(?:Check|Missing) CERN [a-z ]{1,45}", reason)
+        }
         receipt["redirects"] = outcome.redirects
         receipts.append(receipt)
     return receipts
 
 
-def guard(report, before, after, *, pending=()):
+def guard(report, before, after, *, pending=(), missing_details=(), expected_sources=None):
     for receipt in diagnostics(report):
         print(json.dumps(receipt, sort_keys=True))
-    if any(o.egress_mode != "direct" or not o.requests for o in report.outcomes):
+    actual = [o.source_id for o in report.outcomes]
+    if expected_sources is not None and sorted(actual) != sorted(expected_sources):
+        raise ValueError("Source receipts do not match the due sources")
+    if not actual or any(o.egress_mode != "direct" or o.requests <= 0 for o in report.outcomes):
         raise ValueError("Missing direct collection evidence")
-    if report.failed or any(o.error or o.rejected or not o.discovered for o in report.outcomes):
+    if report.failed or any(
+        o.error or o.rejected or o.failed_details or o.parser_failures or not o.discovered
+        for o in report.outcomes
+    ):
         raise ValueError("Collection failed or listing unexpectedly empty")
     if before - after:
         raise ValueError("Lost records without withdrawal evidence")
     if pending:
         raise ValueError(f"Active programmes missing from refresh: {sorted(pending)}")
+    if missing_details:
+        raise ValueError(f"Unverified notices missing from refresh: {sorted(missing_details)}")
 
 
 def refresh(site, output, checkpoint, *, now=None):
@@ -161,6 +175,13 @@ def refresh(site, output, checkpoint, *, now=None):
             if due and load_egress()["tunnel_ranges"]:
                 raise ValueError("Strict direct egress required")
             programmes = {s.id for s in due if s.adapter == "programme"}
+            # An otherwise successful listing does not verify a previously
+            # unavailable notice. Require a fresh, attributed detail observation.
+            expected_details = (
+                {stable_id("cie", entry.url) for entry in pending_notices(db, [])}
+                if any(spec.id == "cie" for spec in due)
+                else set()
+            )
             before = {
                 o.id: o.verification.reviewed_at
                 for o in db.iter_opportunities(publishable_only=True)
@@ -199,6 +220,13 @@ def refresh(site, output, checkpoint, *, now=None):
                         or before.get(uid) == o.verification.reviewed_at
                     )
                 }
+                missing_details = {
+                    uid
+                    for uid in expected_details
+                    if uid not in after
+                    or not after[uid].verification.reviewed_at
+                    or before.get(uid) == after[uid].verification.reviewed_at
+                }
                 write_atomic(
                     checkpoint.with_name("collection.json"),
                     json.dumps(
@@ -206,13 +234,23 @@ def refresh(site, output, checkpoint, *, now=None):
                             "started": report.started_at,
                             "finished": report.finished_at,
                             "sources": diagnostics(report),
+                            "expected_sources": sorted(s.id for s in due),
                             "missing_active": sorted(pending),
+                            "expected_details": sorted(expected_details),
+                            "missing_details": sorted(missing_details),
                             "lost": sorted(before.keys() - after.keys()),
                         },
                         sort_keys=True,
                     ),
                 )
-                guard(report, before.keys(), after.keys(), pending=pending)
+                guard(
+                    report,
+                    before.keys(),
+                    after.keys(),
+                    pending=pending,
+                    missing_details=missing_details,
+                    expected_sources=[s.id for s in due],
+                )
                 state["validators"] = validators(db)
             save()
             staged = Path(folder) / "docs"

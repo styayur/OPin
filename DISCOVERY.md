@@ -47,10 +47,11 @@
 - 12 月 19、20、21 日 Windows 历史任务分别返回 0、3、0。19 和 21 日远端均失败。20 日任务因版本保护未提交，后续独立运行成功。
 - [50840851117](https://github.com/styayur/OPin/actions/runs/50840851117) 仅采集到期的 MLH、CIE、中国作家网，共 39 次请求。CIE 发现 10，隔离 4，拒绝 1，报 HTTP 404。工作流失败，审核跳过，无候选，未发布。新跟踪器返回 1。cadence 归档 SHA256 `395e57831ae376bc0b22f3731ac44dca08bbbbadb76ab15dc325c1be399f479e`。
 - [12 月 22 日](https://github.com/styayur/OPin/actions/runs/51106707822) 与 [24 日](https://github.com/styayur/OPin/actions/runs/51560178796) 两份独立直连回执都确认 `cie-ea378b1e052b1d59` 返回 404。归档 SHA256 分别为 `92727535afa0229b8cf7d741a37b72e8e5bad91be64cabb183b0f550fdedaeb8` 和 `3826402011f2d70faac3b0c06678368e4cc542e9f09da0d2d6631d265cd1e9e1`。两次工作流均失败，本机跟踪也返回失败。
-- [原通知](https://www.cie.org.cn/list_43/17101.html) 已无法核实，[官方索引](https://www.cie.org.cn/list_43/) 同期相邻条目仍在。保留历史截止 2027-02-22，归档待核，撤销本站日历提醒和误指登录页的报名链接。未认定主办方取消活动。现有 87 条记录中 33 条活跃、1 条未知、1 条归档。历史增至 139 条，隔离仍为 70 条。
+- [原通知](https://www.cie.org.cn/list_43/17101.html) 无法核实，[官方索引](https://www.cie.org.cn/list_43/) 同期相邻条目仍在。404 无法证明主办方撤回。纠正先前归档，恢复原审核结论 `unknown`，来源记为 `unavailable`。保留历史截止 2027-02-22，移除误指登录页的报名链接。本站以原 UID 撤销未证实的提醒，未认定活动取消。现有 87 条记录中 33 条活跃、52 条已结束、2 条未知。保留全部 139 条历史，另记本次状态纠正，隔离仍为 70 条。
 - 24 日 CERN 第一页解析失败。26 日独立比对七页的背景首条和四项资格，七份摘要均与 21 日一致。官网使用更长的资格标题，增加该标题的精确匹配并保留结构检查。[修订](https://github.com/styayur/OPin/commit/dc5304fabeff34d19bf9268c8efa3b18aafd6efc) 的 [CI](https://github.com/styayur/OPin/actions/runs/51894803731) 和 [CodeQL](https://github.com/styayur/OPin/actions/runs/51894800199) 通过。仍须直连复验。
 - [26 日恢复北京天文馆批次](https://github.com/styayur/OPin/actions/runs/51894812058) 实际 69/83 次请求，MLH、CIE、DrivenData、PKU、中国作家网、北京天文馆完成采集，DataFountain 第 2 次请求返回 301，被访问策略拦截。没有证据证明目标合法，不放宽域名、协议或 robots 规则。整批失败，未生成审核包。cadence SHA256 `e42e44266e6c12f2e4fdad009e827d55295d65887805e9f546d6154fe2cbd17d`。后续跳转回执只保留状态、判定和可解析的主机及路径摘要。
-- 以登记表全部 12 个启用来源计，22、24、26 日累计 194/228 次请求。21 次来源执行中 17 次完成采集与解析。各取最近一次，10 个成功，2 个待复验。失败批次不可刷新公开核验时间。26 日审核分支快照中 0/33 条活跃记录在来源核验间隔内，不能宣称新鲜。
+- 以登记表全部 12 个启用来源计，22、24、26 日累计 194/228 次请求。21 次来源执行中 17 次完成采集与解析。各取最近一次，10 个来源未报采集错误，CERN 与 DataFountain 报错。26 日采集时，CIE 的原通知已被归档，未纳入优先复验。列表成功不能证明该条恢复。失败批次不可刷新公开核验时间。26 日审核分支快照中 0/33 条活跃记录在来源核验间隔内，不能宣称新鲜。
+- 后续回执须逐一对应到期来源。CIE 到期时优先重取原通知，核验该 ID 的新详情观察时间。CERN 每个登记页分别诊断，首个解析错误后在原预算内继续其余页。任何失败或缺证仍阻止整批生成审核包。DataFountain 只在原许可内复验 HTTPS、主机、路径和 robots。离线测试覆盖同站 `/competitions` 转到 `/competitions/`、路径越界和 robots 拒绝。26 日回执没有目标，无法推定实际落点。
 - Windows 已登记北京时间 27 日 18:10 的 `opin-20261227-programmes` 和 28 日 12:25 的 `opin-20261228-datafountain`，须本机可运行且用户已登录。若中断，使用 `python -m tools.dispatch` 加原票号恢复，逐次核对远端终态、run.json 与归档。实际到期由最新检查点计算。北京天文馆最早 2027-01-02 04:11:31 UTC 再采。成功来源留有诊断，失败批次未进入站点。转入 main 时继承预览检查点。
 - 真实缺项消除后再重新打包、复核、演练、按保护规则 squash 合并、核验 Pages 与正式资产。Veritas 和 Continuity 尚无正式发行记录，Discovery 运行不计入后者的 72 小时验收。
 
@@ -83,10 +84,20 @@ produced. The unverified February 22 proposal stays unknown. A failed fetch cann
 withdrawal or turn a fixture into live evidence. New receipts identify failed detail IDs
 without logging response bodies. Keep the attempt timestamps when resuming after failure.
 
+The [December 22](https://github.com/styayur/OPin/actions/runs/51106707822) and
+[December 24](https://github.com/styayur/OPin/actions/runs/51560178796) receipts identify
+the same CIE proposal. The [December 26 run](https://github.com/styayur/OPin/actions/runs/51894812058)
+did not establish its recovery. The proposal remains unknown pending a direct detail check.
+The next run must account for every due source and each pending CIE detail. Any failed
+detail or programme parse still blocks the whole batch. No redirect target can be inferred
+from the December 26 DataFountain failure.
+
 The candidate gate checks each programme's field sources against the reviewed entry page,
 keeps ESA links in the declaring status cell and rejects mismatched DOE columns, inverted
 windows and closure notices with residual deadlines. Offline future openings stay unknown.
 Every root and category subscription is checked against the same exported dataset.
+The reviewed field table must cover each public ID exactly once. Independently verify
+new IDs against their sources before adding them. Keep the blind labels and dated cases frozen.
 The release conditions below still apply, including the planetarium's 168-hour interval.
 
 ## What changed since a1e0630

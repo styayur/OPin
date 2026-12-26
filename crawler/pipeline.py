@@ -301,7 +301,9 @@ def collect_source(
                 else "programme_layout"
             )
             outcome.error = "programme_parse_failure"
-            return finish(outcome)
+            # Keep the failure fatal to this batch. The remaining reviewed pages
+            # are independent and still need their own evidence within budget.
+            continue
         if entries and client and spec.id == "cie" and not offline:
             entries = pending_notices(db, entries)
         for entry in entries:
@@ -325,7 +327,14 @@ def pending_notices(db, entries):
         url = row.source.canonical_url
         if (
             row.source.source_id == "cie"
-            and row.status == "unknown"
+            and (
+                row.status == "unknown"
+                or (
+                    row.status == "archived"
+                    and row.source.health == "unavailable"
+                    and "status" not in row.verification.field_evidence
+                )
+            )
             and not row.verification.reviewed_at
             and (row.registration_deadline or row.submission_deadline)
             and re.fullmatch(r"https://www\.cie\.org\.cn/list_43/[0-9]+\.html", url)

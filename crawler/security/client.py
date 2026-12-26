@@ -318,17 +318,25 @@ class RestrictedClient:
             result.error = FetchError.DEADLINE_EXCEEDED
             result.detail = "run deadline exceeded"
             return result, True
+        trace = self.stats.redirects[-1] if result.hops and self.stats.redirects else None
+        stage = "invalid"
         try:
             parts = parse_url(url, require_https=True)
+            stage = "unapproved_host"
             self.policy.check_host(parts.host)
+            stage = "unapproved_path"
             self.policy.check_path(parts.path)
+            stage = "robots_unavailable_or_denied"
             if self.enforce_robots and parts.path != "/robots.txt":
                 if not self._allowed(parts) or self.min_interval > self.total_deadline:
                     raise BlockedTarget("robots policy unavailable or denied")
                 if self.budget <= 0 or self._clock() - self._started_at >= self.total_deadline:
+                    stage = "policy_budget"
                     raise BlockedTarget("budget spent on policy review")
         except (BlockedTarget, ValueError) as exc:
             result.error = FetchError.BLOCKED_POLICY
+            if trace is not None:
+                trace["decision"] = stage
             result.detail = str(exc)
             self.stats.blocked += 1
             return result, True
