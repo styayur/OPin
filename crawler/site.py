@@ -15,7 +15,7 @@ from html import escape
 from pathlib import Path
 from typing import Any
 
-from crawler.availability import LABELS, availability, date_note
+from crawler.availability import LABELS, availability, cutoff_field, date_note
 from crawler.brand import BRAND
 from crawler.extraction.dates import source_day
 from crawler.models.opportunity import Opportunity
@@ -149,10 +149,8 @@ def _shell(
 
 
 def _key_date(o):
-    for k in ("registration_deadline", "submission_deadline"):
-        if getattr(o, k):
-            return _day(getattr(o, k)) if o.date_precision.get(k) in {"date", "datetime"} else ""
-    return ""
+    field = cutoff_field(o)
+    return _day(getattr(o, field)) if o.date_precision.get(field) in {"date", "datetime"} else ""
 
 
 def _format(o):
@@ -191,8 +189,7 @@ def _badge(info):
 
 
 def _context(o, info):
-    field = "registration_deadline" if o.registration_deadline else "submission_deadline"
-    note = date_note(o, field)
+    note = date_note(o, cutoff_field(o))
     parts = [f'<span class="hint">{esc(note)}</span>'] if note else []
     if declaration := info["declaration"]:
         parts.append(

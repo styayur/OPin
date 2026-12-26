@@ -1,13 +1,14 @@
 """Distinguish discovery hints from application evidence in every export."""
 
+import csv
 import json
-from datetime import UTC, date, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
 
 from crawler.adapters.programmes import ProgrammeAdapter, programme_detail
-from crawler.availability import LABELS, availability, date_context
+from crawler.availability import LABELS, availability, date_context, explanation
 from crawler.models.opportunity import Opportunity
 from crawler.publish import build_dataset, build_ics, build_rss, public_dict
 from crawler.record import build_record
@@ -126,6 +127,153 @@ def test_inferred_zone_is_separate_from_a_stated_time_zone():
     assert "Time zone assumed" in detail_page(row, now=NOW).html
 
 
+@pytest.mark.parametrize("suffix", ["+0530", "-0730", "+05:30", "-07:30", "Z"])
+def test_explicit_offsets_keep_the_original_notation(suffix):
+    row = _article(f"<div class='article'>截稿日期:2027-01-18T09:30{suffix}</div>")
+    context = date_context(row, "submission_deadline")
+    assert context["timezone_basis"] == "stated"
+    assert context["stated_timezone"] == suffix
+
+
+@pytest.mark.parametrize("change", ["negative", "prefix", "kind", "date", "retimed", "drop"])
+def test_review_rejects_a_tampered_historical_listing(change):
+    from tools.score import proof_digest, regressions
+
+    data = json.loads(Path("docs/data/opportunities.json").read_bytes())
+    row = next(x for x in data["items"] if x["id"] == "esa-2e910add32beef5a")
+    previous = proof_digest(row)
+    evidence = row["verification"]["field_evidence"]
+    cell = evidence["listing_status"]
+    cell["observed_at"] = row["verification"]["reviewed_at"]
+    now = datetime.fromisoformat(cell["observed_at"]) + timedelta(minutes=1)
+    data["generated_at"] = now.isoformat()
+    if change == "negative":
+        cell["excerpt"] = cell["excerpt"].removesuffix("Open") + "Not Open"
+    elif change == "prefix":
+        cell["excerpt"] = cell["excerpt"].replace(row["title"], "Other " + row["title"])
+    elif change == "kind":
+        cell["excerpt"] = cell["excerpt"].replace("Training course", "Other activity")
+    elif change == "date":
+        cell["excerpt"] = cell["excerpt"].replace("March 2027", "March 2028")
+    elif change == "drop":
+        del evidence["listing_status"]
+    assert not availability(Opportunity.model_validate(row), now)["verified_open"]
+    assert proof_digest(row) != previous
+    assert row["id"] + " review change in proof" in regressions(data)
+
+
+@pytest.mark.parametrize("text", ["Not Open", "Reopened Open", "Open now", "Other Open"])
+def test_a_new_timetable_needs_exact_cells(text):
+    row = observed("esa")
+    record = row.verification.field_evidence["listing_status"]
+    record.excerpt = record.excerpt.removesuffix("Open") + text
+    assert not availability(row, NOW)["verified_open"]
+
+
+def test_structured_timetable_replays_the_independently_observed_cells():
+    from crawler.adapters.programmes import entries_from
+    from crawler.availability import instant, reviewed_listing
+    from tools.score import proof_digest, reviewed_proof
+
+    receipt = reviewed_listing()
+    stamp = instant(receipt["observed_at"])
+    source = next(s for s in load_registry().enabled_sources() if s.id == "esa")
+    data = {
+        "title": "Training Current Opportunities",
+        "table": [receipt["columns"], *[r["cells"] for r in receipt["entries"]]],
+        "links": [[r["target"], r["cells"][4]] for r in receipt["entries"]],
+    }
+    with Path("tests/reviewed.csv").open(encoding="utf8") as stream:
+        labels = {label["id"]: label for label in csv.DictReader(stream)}
+    entries = list(entries_from("esa", receipt["source_url"], data))
+    assert len(entries) == len(receipt["entries"]) == 3
+    for entry in entries:
+        row = build_record(source, entry, programme_detail(entry), fetched_at=stamp)
+        row.source.last_verified_at = stamp
+        item = public_dict(row)
+        expected = reviewed_proof(labels[row.id], item)
+        assert proof_digest(item) == expected
+        assert availability(row, stamp)["verified_open"]
+        assert not availability(row, stamp + timedelta(days=4))["verified_open"]
+        row.verification.field_evidence["listing_state"].excerpt = "Not Open"
+        assert proof_digest(public_dict(row)) != expected
+        assert not availability(row, stamp)["verified_open"]
+
+
+@pytest.mark.parametrize("hour,offset,basis", [(10, 14, "deadline_only"), (13, -9, "expired")])
+def test_day_cutoff_is_independent_of_the_callers_clock(hour, offset, basis):
+    row = observed("amgen")
+    utc = datetime(2027, 2, 2, hour, tzinfo=UTC)
+    local = utc.astimezone(timezone(timedelta(hours=offset)))
+    assert availability(row, local)["basis"] == availability(row, utc)["basis"] == basis
+
+
+def test_source_observation_date_is_utc_in_every_view():
+    row = observed("esa")
+    for proof in row.verification.field_evidence.values():
+        proof.observed_at = NOW.astimezone(timezone(timedelta(hours=-5)))
+    info = availability(row, NOW)
+    assert info["verified_open"]
+    assert "2026-12-18 UTC" in explanation(row, info)
+    assert "2026-12-17 UTC" not in detail_page(row, now=NOW).html
+
+
+@pytest.mark.parametrize("origin", ["https://example.org/alien", "https://amgenscholars.com/other"])
+def test_a_status_declaration_cannot_come_from_another_page(origin):
+    row = observed("amgen")
+    evidence = row.verification.field_evidence
+    evidence["status"] = evidence["title"].model_copy(
+        update={"source_url": origin, "excerpt": "Open"}
+    )
+    item = Opportunity.model_validate(public_dict(row))
+    assert not availability(item, NOW)["verified_open"]
+    assert availability(item, NOW)["declaration"] is None
+
+
+def test_earlier_page_observation_cannot_verify_an_open_declaration():
+    row = observed("esa")
+    row.source.last_seen_at = NOW - timedelta(days=1)
+    assert not availability(row, NOW)["verified_open"]
+
+
+def test_a_started_window_is_no_longer_upcoming():
+    row = observed("gsoc")
+    now = row.registration_opens_at + timedelta(days=5)
+    assert availability(row, now)["basis"] == "scheduled"
+
+
+@pytest.mark.parametrize("field", ["registration_opens_at", "registration_deadline"])
+@pytest.mark.parametrize("precision", ["month", "year"])
+def test_partial_window_does_not_change_on_public_round_trip(field, precision):
+    from crawler.site import _context
+
+    item = observed("amgen")
+    proofs = item.verification.field_evidence
+    if field == "registration_deadline":
+        item.submission_deadline = item.registration_deadline
+        item.date_precision["submission_deadline"] = "date"
+        proofs["submission_deadline"] = proofs[field].model_copy()
+    setattr(item, field, date(2027, 1, 1))
+    item.date_precision[field] = precision
+    proofs[field] = proofs["registration_deadline"].model_copy(
+        update={"excerpt": "January 2027" if precision == "month" else "2027"}
+    )
+    exported = Opportunity.model_validate(public_dict(item))
+    info = availability(item, NOW)
+    assert info == availability(exported, NOW)
+    assert info["basis"] not in {"scheduled", "upcoming"}
+    assert _context(item, info) == _context(exported, info)
+    assert build_ics([item], generated_at=NOW.isoformat()) == build_ics(
+        [exported], generated_at=NOW.isoformat()
+    )
+
+
+def test_a_neighbouring_url_cannot_inherit_an_open_declaration():
+    row = observed("esa")
+    row.source.canonical_url = "https://education.esa.int/apply-for-neighbouring-course"
+    assert not availability(row, NOW)["verified_open"]
+
+
 def test_application_links_do_not_promote_a_generic_login():
     row = observed("amgen")
     row.source.application_url = "https://example.org/login"
@@ -138,6 +286,7 @@ def test_application_links_do_not_promote_a_generic_login():
 
 def test_site_gate_catches_fabricated_assurance():
     from tools.check_site import check_availability
+    from tools.score import regressions
 
     data = json.loads(Path("docs/data/opportunities.json").read_bytes())
     row = next(x for x in data["items"] if x["source"]["source_id"] == "amgen")
@@ -147,3 +296,53 @@ def test_site_gate_catches_fabricated_assurance():
     check_availability(issues, data)
     assert row["id"] + ": availability does not match evidence" in issues
     assert "unsupported verified opening count" in issues
+    assert row["id"] + " availability mismatch" in regressions(data)
+    assert "unsupported verified opening count" in regressions(data)
+
+
+@pytest.mark.parametrize(
+    "relative",
+    ["index.html", "open.html", "source/esa/index.html", "category/research_academic/index.html"],
+)
+def test_card_gate_rejects_a_fabricated_open_badge(relative, monkeypatch):
+    from tools import check_site
+
+    target = check_site.SITE / relative
+    original = Path.read_text
+    markup = original(target, encoding="utf8")
+    assert 'data-basis="deadline_only"' in markup
+    forged = (
+        markup.replace('data-basis="deadline_only"', 'data-basis="declared_open"', 2)
+        .replace("badge-unknown", "badge-open", 1)
+        .replace(LABELS["deadline_only"], LABELS["declared_open"], 1)
+    )
+    monkeypatch.setattr(
+        Path, "read_text", lambda p, **kw: forged if p == target else original(p, **kw)
+    )
+    issues = []
+    check_site.check_availability(
+        issues, json.loads(Path("docs/data/opportunities.json").read_bytes())
+    )
+    assert any(relative in message for message in issues)
+
+
+@pytest.mark.parametrize(
+    "before,after", [("badge-unknown", "badge-open"), ("2026-12-18 UTC", "2026-12-25 UTC")]
+)
+def test_detail_gate_rejects_a_fabricated_timestamp_or_style(before, after, monkeypatch):
+    from tools import check_site
+
+    uid = "esa-2e910add32beef5a"
+    target = check_site.SITE / "opportunity" / uid / "index.html"
+    original = Path.read_text
+    markup = original(target, encoding="utf8")
+    assert before in markup
+    forged = markup.replace(before, after, 1)
+    monkeypatch.setattr(
+        Path, "read_text", lambda p, **kw: forged if p == target else original(p, **kw)
+    )
+    issues = []
+    check_site.check_availability(
+        issues, json.loads(Path("docs/data/opportunities.json").read_bytes())
+    )
+    assert any(uid in message for message in issues)

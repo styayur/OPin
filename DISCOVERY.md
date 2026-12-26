@@ -16,6 +16,8 @@
 
 ## 开放依据与订阅
 
+ESA 旧记录的状态摘录没有分隔单元格。只有[独立留存的三行原表及链接](sources/esa-observation.json)能在原始观察时刻佐证这类摘录。后续观察须保留活动日期、项目名、截止、类型和状态五个单元格，核对同一行的申请链接、来源和时间。核验仍保留原有字段基准。仅有月或年的日期不会以补齐的首日决定窗口。仅有日期的截止须等到 UTC−12 也过了该日才确定到期。
+
 旧字段 `items.status` 与 `counts.open` 继续用于初筛。截止日期尚未到不能证明申请正在受理。列表、详情、RSS 和日历按本次构建时刻标出判断依据。主页面的“待查机会”包含可能开放、滚动及尚未开始的公告。保留旧筛选链接，可用“状态依据”进一步选择。原站按钮仅指向核实详情的页面，未核验的登录链接不作报名入口。
 
 每个 ID 的 `quality[id].availability` 包含 `basis`、原文声明及其观察时间、各字段时间精度和时区依据。仅当明确开放声明、标题、日期与本次观察一致，来源可用、未超过核验周期且尚未到期时，才计入 `verified_open`。历史声明与最近一次页面核验分别标注。前者不能为后续时段或改名项目背书。12 月 26 日构建时原先 31 条初筛结果中，28 条仅有截止依据，3 条处于所列日程内。核验周期内明示开放为 0。三条 ESA 初筛结果另保留 [12 月 18 日原表](https://github.com/styayur/OPin/actions/runs/50255103857/artifacts/17208136057) 的历史 Open 声明。12 月 21 日记录缺少同次状态原文。12 月 26 日的本地复核没有改变来源观察时间。
@@ -104,7 +106,11 @@ new IDs against their sources before adding them. Keep the blind labels and date
 The legacy status and open count are search hints. Use `quality[id].availability` at
 `generated_at`. Only a matching, unexpired source observation inside the refresh interval
 can count toward `verified_open`. A prior declaration retains its own date. The latest page
-check alone cannot renew it.
+check alone cannot renew it. The [retained ESA rows](sources/esa-observation.json) bind
+legacy excerpts to the original links and observation time. New observations preserve
+the five timetable cells separately. The review gate checks the course, cutoff, status
+link and original field digest together. Explicit offsets such as `+0530` and `+05:30`
+retain their spelling. Month and year placeholders cannot open or close a window.
 
 | Basis | Interpretation |
 |---|---|

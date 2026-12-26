@@ -181,7 +181,12 @@ def entries_from(key, url, data):
             entry = make(row[1], raw, end, link=link)
             # Keep the course and cutoff next to the status cell. A bare
             # "Open" copied from another row cannot support a declaration.
-            entry.fields["listing_status"] = " ".join(row)
+            entry.fields.update(
+                listing_status=" ".join(row),
+                listing_period=row[0],
+                listing_kind=row[3],
+                listing_state=row[4],
+            )
             yield entry
 
 

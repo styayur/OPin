@@ -413,9 +413,8 @@ def build_record(
             raise RecordError("Missing application deadline")
         evidence[key] = _evidence(document.url, fetched_at, hints["quote"])
         if hints.get("listing_status"):
-            evidence["listing_status"] = _evidence(
-                document.url, fetched_at, hints["listing_status"], method="selector"
-            )
+            for name in ("listing_status", "listing_period", "listing_kind", "listing_state"):
+                evidence[name] = _evidence(document.url, fetched_at, hints[name], method="selector")
         values["categories"] = [hints["category"]]
         evidence["categories"] = _evidence(document.url, fetched_at, title)
         if hints.get("criteria"):
