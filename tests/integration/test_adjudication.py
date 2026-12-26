@@ -29,14 +29,15 @@ def test_out_of_page_notice_cannot_be_starved_or_duplicated(tmp_path):
     try:
         restore(db, Path("docs"), load_registry().enabled_sources())
         item = db.get_opportunity("cie-ea378b1e052b1d59")
-        item.status = "unknown"
-        item.verification.reviewed_at = None
-        db.upsert_opportunity(item, publishable=True, source_id="cie")
+        assert item.status == "unknown" and not item.verification.reviewed_at
         page = [Entry("https://www.cie.org.cn/list_43/1.html", "Other notice")]
         pending = pending_notices(db, page)
         assert pending[0].url == item.source.canonical_url
         assert not pending[0].title
         assert pending_notices(db, pending) == pending
+        item.status = "archived"
+        db.upsert_opportunity(item, publishable=True, source_id="cie")
+        assert pending_notices(db, page) == pending
     finally:
         db.close()
 
@@ -105,10 +106,103 @@ def test_unavailable_notice_preserves_history_without_an_active_reminder():
     payload = json.loads(Path("docs/data/opportunities.json").read_bytes())
     row = next(o for o in payload["items"] if o["id"] == "cie-ea378b1e052b1d59")
     item = Opportunity.model_validate(row)
-    assert item.status == "archived" and item.source.health == "unavailable"
+    assert item.status == "unknown" and item.source.health == "unavailable"
     assert not item.source.last_verified_at and not item.source.application_url
     assert item.verification.field_evidence["registration_deadline"].state == "needs_review"
-    assert "STATUS:CANCELLED" in build_ics([item], generated_at=payload["generated_at"])
+    calendar = build_ics([item], generated_at=payload["generated_at"])
+    assert "STATUS:CANCELLED" in calendar and "STATUS:CONFIRMED" not in calendar
+    assert "SUMMARY:Unverified reminder removed" in calendar
+    row["status"] = "archived"
+    assert item.id + " missing withdrawal or cancellation evidence" in regressions(payload)
+
+
+def test_a_successful_listing_cannot_hide_the_missing_detail(tmp_path, monkeypatch):
+    from datetime import UTC, datetime, timedelta
+
+    from crawler.pipeline import RunReport, SourceOutcome
+    from tools import refresh
+
+    now = datetime.now(UTC) + timedelta(days=10)
+    monkeypatch.setenv("CI", "true")
+    monkeypatch.delenv("OPIN_HOLD_FROM", raising=False)
+    ledger = tmp_path / "cadence.json"
+    attempts = {
+        spec.id: now.isoformat() for spec in load_registry().enabled_sources() if spec.id != "cie"
+    }
+    ledger.write_text(json.dumps({"attempts": attempts}))
+
+    def missing(due, db):
+        assert [spec.id for spec in due] == ["cie"]
+        row = SourceOutcome("cie", requests=2, discovered=1, unchanged=1, egress_mode="direct")
+        return RunReport(1, "live", now.isoformat(), outcomes=[row])
+
+    monkeypatch.setattr(refresh, "run", missing)
+    with pytest.raises(ValueError, match="Unverified notices missing"):
+        refresh.refresh(Path("docs"), tmp_path / "bundle", ledger, now=now)
+    receipt = json.loads((tmp_path / "collection.json").read_bytes())
+    assert receipt["expected_sources"] == ["cie"]
+    assert receipt["expected_details"] == receipt["missing_details"] == ["cie-ea378b1e052b1d59"]
+    assert not (tmp_path / "bundle").exists()
+
+
+@pytest.mark.parametrize("failure", ["missing", "duplicate", "detail", "parser"])
+def test_incomplete_or_contradictory_direct_receipts_are_fatal(failure):
+    from crawler.pipeline import RunReport, SourceOutcome
+    from tools.refresh import guard
+
+    outcome = SourceOutcome("cie", requests=2, discovered=1, unchanged=1, egress_mode="direct")
+    report = RunReport(1, "live", "start", outcomes=[outcome])
+    if failure == "missing":
+        report.outcomes.clear()
+    elif failure == "duplicate":
+        report.outcomes.append(outcome)
+    elif failure == "detail":
+        outcome.failed_details["cie-ea378b1e052b1d59"] = "fetch_error:http_error:404"
+    else:
+        outcome.parser_failures["cie-ea378b1e052b1d59"] = "programme_layout"
+    with pytest.raises(ValueError, match=r"Source receipts|Collection failed"):
+        guard(report, set(), set(), expected_sources=["cie"])
+
+
+def test_new_record_requires_independent_field_review(tmp_path, monkeypatch):
+    payload = json.loads(Path("docs/data/opportunities.json").read_bytes())
+    uid = payload["items"][0]["id"]
+    reviewed = Path("tests/reviewed.csv")
+    rows = reviewed.read_text(encoding="utf-8").splitlines(keepends=True)
+    blind = Path("tests/blind.csv").read_bytes()
+    monkeypatch.chdir(tmp_path)
+    reviewed.parent.mkdir()
+    reviewed.write_text(
+        "".join(row for row in rows if not row.startswith(uid + ",")), encoding="utf-8"
+    )
+    Path("tests/blind.csv").write_bytes(blind)
+    assert uid + " missing field review" in regressions(payload)
+
+
+def test_bad_cern_layout_does_not_hide_the_other_pages(tmp_path, monkeypatch):
+    from crawler import pipeline
+    from crawler.record import stable_id
+    from tests.security.test_client import make_client
+    from tools.refresh import diagnostics, guard
+
+    monkeypatch.setattr(pipeline, "EVIDENCE_DIR", tmp_path / "pages")
+    spec = next(s for s in load_registry().enabled_sources() if s.id == "cern")
+    html = cern_sample().replace("Eligibility criteria", "Previous eligibility criteria")
+    responses = [(200, {"Content-Type": "text/html"}, html.encode()) for _ in spec.entry_urls]
+    client = make_client(responses, hosts=set(spec.allowed_hosts))
+    db = Database(tmp_path / "db.sqlite3")
+    try:
+        report = pipeline.run([spec], db, client=client)
+        (evidence,) = diagnostics(report)
+        assert evidence["requests"] == len(spec.entry_urls)
+        assert evidence["parser_failures"] == {
+            stable_id(spec.id, url): "Check CERN eligibility heading" for url in spec.entry_urls
+        }
+        assert evidence["error"]
+        with pytest.raises(ValueError):
+            guard(report, set(), set())
+    finally:
+        db.close()
 
 
 @pytest.mark.parametrize("field", ["note", "hash"])

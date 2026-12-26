@@ -12,12 +12,15 @@ def _region(node):
 
 
 def section(main):
-    def items(*labels):
-        (heading,) = [
+    def items(kind, *labels):
+        matches = [
             node
             for node in main.select("h2,h3,h4,h5")
             if " ".join(node.get_text(" ", strip=True).split()).casefold().rstrip(" :") in labels
         ]
+        if len(matches) != 1:
+            raise ValueError(f"Check CERN {kind} heading")
+        (heading,) = matches
         # Accept layout wrappers, but never borrow a neighbouring section's
         # first list if the reviewed heading no longer has its own rules.
         scope = next(parent for parent in heading.parents if parent is main or _region(parent))
@@ -28,16 +31,18 @@ def section(main):
             or _region(listing)
             or all(parent is not scope for parent in listing.parents)
         ):
-            raise ValueError("Missing CERN conditions")
+            raise ValueError(f"Missing CERN {kind} list")
         return [
             re.sub(r"\s+([,.])", r"\1", " ".join(li.stripped_strings)).strip()
             for li in listing.find_all("li", recursive=False)
         ]
 
-    profile = items("your profile")
-    conditions = items("eligibility criteria", "be sure to meet the eligibility criteria")
+    profile = items("profile", "your profile")
+    conditions = items(
+        "eligibility", "eligibility criteria", "be sure to meet the eligibility criteria"
+    )
     if not profile or len(conditions) != 4:
-        raise ValueError("CERN profile or eligibility changed")
+        raise ValueError("Check CERN profile or eligibility count")
     lines = [" ".join(line.split()) for line in [profile[0], *conditions]]
     discipline, first, second, language, enrolment = lines
     digest = hashlib.sha256("\n".join(lines).encode()).hexdigest()

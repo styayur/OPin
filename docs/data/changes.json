@@ -3,6 +3,12 @@
     "opportunity_id": "cie-ea378b1e052b1d59",
     "kind": "status_changed",
     "field": "status",
+    "detected_at": "2026-12-26T04:16:45Z"
+  },
+  {
+    "opportunity_id": "cie-ea378b1e052b1d59",
+    "kind": "status_changed",
+    "field": "status",
     "detected_at": "2026-12-26T04:08:12Z"
   },
   {
