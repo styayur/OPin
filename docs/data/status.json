@@ -1,9 +1,9 @@
 {
   "dataset": "openopportunityindex",
   "schema_version": 1,
-  "dataset_version": "2026-12-21T15:45:07Z",
+  "dataset_version": "2026-12-26T04:08:12Z",
   "software_version": "0.2.0rc1",
-  "generated_at": "2026-12-21T15:45:07Z",
+  "generated_at": "2026-12-26T04:08:12Z",
   "last_run": {
     "id": 1,
     "started_at": "2026-12-21T09:41:24Z",
@@ -45,7 +45,7 @@
       "verified_open": 0,
       "organizers": 0,
       "exact_deadlines": 0,
-      "eligibility": 2,
+      "eligibility": 0,
       "open": 0
     }
   },

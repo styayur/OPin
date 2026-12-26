@@ -90,10 +90,25 @@ def test_cern_cannot_borrow_an_adjacent_list(boundary):
 def test_cern_requires_the_named_heading_and_tolerates_layout_wrappers():
     page = cern_sample().replace("</h4>", "</h4><div>").replace("</main>", "</div></main>")
     assert "optics" in section(make_soup(page).main)["criteria"]
+    official = page.replace("Eligibility criteria", "Be sure to meet the eligibility criteria")
+    assert section(make_soup(official).main) == section(make_soup(page).main)
     with pytest.raises(ValueError):
         section(
             make_soup(page.replace("Eligibility criteria", "Previous eligibility criteria")).main
         )
+
+
+def test_unavailable_notice_preserves_history_without_an_active_reminder():
+    from crawler.models.opportunity import Opportunity
+    from crawler.publish import build_ics
+
+    payload = json.loads(Path("docs/data/opportunities.json").read_bytes())
+    row = next(o for o in payload["items"] if o["id"] == "cie-ea378b1e052b1d59")
+    item = Opportunity.model_validate(row)
+    assert item.status == "archived" and item.source.health == "unavailable"
+    assert not item.source.last_verified_at and not item.source.application_url
+    assert item.verification.field_evidence["registration_deadline"].state == "needs_review"
+    assert "STATUS:CANCELLED" in build_ics([item], generated_at=payload["generated_at"])
 
 
 @pytest.mark.parametrize("field", ["note", "hash"])

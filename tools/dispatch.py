@@ -21,10 +21,18 @@ def gh(*args, raw=False):
     binary = shutil.which("gh")
     if not binary:
         raise RuntimeError("gh missing")
-    data = subprocess.run(  # noqa: S603
-        [binary, *args], check=True, capture_output=True, timeout=90
-    ).stdout
-    return data if raw else json.loads(data)
+    # Retry reads only. The server may already have accepted a failed dispatch.
+    read = args[0] == "api" or args[:2] in {("run", "view"), ("run", "list")}
+    for delay in (3, 10, 30, None):
+        try:
+            data = subprocess.run(  # noqa: S603
+                [binary, *args], check=True, capture_output=True, timeout=90
+            ).stdout
+            return data if raw else json.loads(data)
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+            if not read or delay is None:
+                raise
+            time.sleep(delay)
 
 
 def result(run):
@@ -171,6 +179,9 @@ if __name__ == "__main__":
         try:
             code = track(args.ticket, root)
         except Exception as exc:
+            if isinstance(exc, (subprocess.CalledProcessError, subprocess.TimeoutExpired)):
+                stage = " ".join(exc.cmd[1:2] if exc.cmd[1] == "api" else exc.cmd[1:3])
+                print("gh", stage, getattr(exc, "returncode", "timeout"), file=stream)
             print(datetime.now(UTC).isoformat(), type(exc).__name__, file=stream)
             raise
         print(datetime.now(UTC).isoformat(), "exit", code, file=stream)

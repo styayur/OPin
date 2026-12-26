@@ -12,11 +12,11 @@ def _region(node):
 
 
 def section(main):
-    def items(label):
+    def items(*labels):
         (heading,) = [
             node
             for node in main.select("h2,h3,h4,h5")
-            if " ".join(node.get_text(" ", strip=True).split()).casefold().rstrip(" :") == label
+            if " ".join(node.get_text(" ", strip=True).split()).casefold().rstrip(" :") in labels
         ]
         # Accept layout wrappers, but never borrow a neighbouring section's
         # first list if the reviewed heading no longer has its own rules.
@@ -35,7 +35,7 @@ def section(main):
         ]
 
     profile = items("your profile")
-    conditions = items("eligibility criteria")
+    conditions = items("eligibility criteria", "be sure to meet the eligibility criteria")
     if not profile or len(conditions) != 4:
         raise ValueError("CERN profile or eligibility changed")
     lines = [" ".join(line.split()) for line in [profile[0], *conditions]]
