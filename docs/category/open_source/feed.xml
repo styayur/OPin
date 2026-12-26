@@ -5,20 +5,23 @@
     <link>https://styayur.github.io/OPin/</link>
     <description>Public calls, competitions and funding — with the evidence attached.</description>
     <language>zh-CN,en</language>
-    <lastBuildDate>Sat, 26 Dec 2026 04:16:45 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 04:53:59 GMT</lastBuildDate>
     <item>
       <title>Google Summer of Code 2027</title>
       <link>https://styayur.github.io/OPin/opportunity/gsoc-41f4f8ba98405a8f/</link>
       <guid isPermaLink="false">gsoc-41f4f8ba98405a8f</guid>
-      <description>March 30 - 18:00 UTC GSoC contributor application deadline</description>
+      <description>Scheduled to open. Recheck at source. March 30 - 18:00 UTC GSoC contributor application deadline</description>
       <opind:sourceId>gsoc</opind:sourceId>
       <opind:canonicalUrl>https://developers.google.com/open-source/gsoc/timeline</opind:canonicalUrl>
       <opind:grade>B</opind:grade>
       <opind:updated>2026-12-18T08:15:57.083574+00:00</opind:updated>
       <opind:status>upcoming</opind:status>
+      <opind:availability>upcoming</opind:availability>
+      <opind:verifiedOpen>false</opind:verifiedOpen>
       <pubDate>Fri, 18 Dec 2026 08:15:57 GMT</pubDate>
       <category>open_source</category>
       <opind:registration>2027-03-30T18:00:00+00:00</opind:registration>
+      <opind:registrationZoneBasis>stated</opind:registrationZoneBasis>
     </item>
   </channel>
 </rss>

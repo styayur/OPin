@@ -36,6 +36,7 @@ from crawler.models.opportunity import (
     EntryFee,
     FieldEvidence,
     Opportunity,
+    Organization,
     Prize,
     RiskWarning,
     SourceRef,
@@ -331,6 +332,24 @@ def build_record(
         values["co_organizers"] = co_organizers
         if org_hit.found:
             evidence["organizers"] = org_hit.evidence(document.url, fetched_at)
+    if (
+        spec.id == "datafountain"
+        and any(entry.listing_url in (url, url + "/") for url in spec.entry_urls)
+        and (name := entry.fields.get("organizer"))
+        and (quote := entry.fields.get("organizer_quote"))
+        and re.fullmatch(r"organizer\s*[:：]\s*" + re.escape(name), quote, re.I)
+    ):
+        proof = _evidence(entry.listing_url, fetched_at, quote, method="selector")
+        if organizers:
+            if [normalize_title(org.name) for org in organizers] != [normalize_title(name)]:
+                evidence["organizer_conflict"] = proof.model_copy(
+                    update={"state": "conflicted", "conflict": True}
+                )
+        elif not document.fields.get("organizer") and not re.search(
+            r"主办(?:单位|方)?\s*[:：]|\b(?:organizer\s*:|organized by\b)", body, re.I
+        ):
+            values["organizers"] = [Organization(name=name)]
+            evidence["organizers"] = proof
 
     eligibility = extract_eligibility(body)
     values["eligibility"] = (
@@ -412,6 +431,9 @@ def build_record(
         if key not in values:
             raise RecordError("Missing application deadline")
         evidence[key] = _evidence(document.url, fetched_at, hints["quote"])
+        if hints.get("listing_status"):
+            for name in ("listing_status", "listing_period", "listing_kind", "listing_state"):
+                evidence[name] = _evidence(document.url, fetched_at, hints[name], method="selector")
         values["categories"] = [hints["category"]]
         evidence["categories"] = _evidence(document.url, fetched_at, title)
         if hints.get("criteria"):
@@ -628,13 +650,23 @@ def _apply_range(hints, values, precision, evidence, fetched_at, default_tz, doc
         return
     origin = entry.listing_url or document.url
     span = find_range(raw, default_tz=default_tz)
+    if quote := entry.fields.get("date_range_quote"):
+        # A first matching pair is insufficient when the same card announces
+        # an extension or several rounds. Retain the excerpt for review.
+        day = r"\d{4}\.\d{1,2}\.\d{1,2}"
+        if not span or not re.fullmatch(day + r"\s*[-–—~至]\s*" + day, nfkc(raw)):
+            evidence["event_period"] = _evidence(
+                origin, fetched_at, quote, method="selector"
+            ).model_copy(update={"state": "needs_review"})
+            return
     if span:
         for name, parsed in zip(("event_start", "event_end"), span, strict=False):
             if parsed.value is None:
                 continue
             values[name] = parsed.value
             precision[name] = parsed.precision
-            evidence[name] = _evidence(origin, fetched_at, parsed.raw or raw)
+            excerpt = hints.get("date_range_quote") or parsed.raw or raw
+            evidence[name] = _evidence(origin, fetched_at, excerpt)
         return
     for name in ("event_start", "event_end"):
         if name in hints:

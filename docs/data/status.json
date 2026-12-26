@@ -1,9 +1,9 @@
 {
   "dataset": "openopportunityindex",
   "schema_version": 1,
-  "dataset_version": "2026-12-26T04:16:45Z",
+  "dataset_version": "2026-12-26T04:53:59Z",
   "software_version": "0.2.0rc1",
-  "generated_at": "2026-12-26T04:16:45Z",
+  "generated_at": "2026-12-26T04:53:59Z",
   "last_run": {
     "id": 1,
     "started_at": "2026-12-21T09:41:24Z",
@@ -30,7 +30,7 @@
     "sources": 11,
     "quarantined": 70,
     "registered": 12,
-    "verified_open": 31,
+    "verified_open": 0,
     "organizers": 12,
     "exact_deadlines": 45,
     "eligibility": 24,
@@ -42,7 +42,7 @@
       "sources": 0,
       "quarantined": 0,
       "registered": 0,
-      "verified_open": 0,
+      "verified_open": -31,
       "organizers": 0,
       "exact_deadlines": 0,
       "eligibility": 0,
@@ -160,6 +160,7 @@
     }
   ],
   "known_limits": [
+    "Open is a search filter. Verified open requires a matching source declaration within its refresh interval. See each record's quality entry for the evidence.",
     "40 records have no extracted deadline; they stay undated rather than receiving an invented cutoff.",
     "GitHub Pages cannot send the security headers this project documents; the portal ships them as <meta> tags where the platform honours them, and frame protection relies on the origin's own policy.",
     "Legacy observations used a development tunnel. Five new programme sources were checked directly on GitHub Ubuntu. Offline rows have no verification timestamp.",

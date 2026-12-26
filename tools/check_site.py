@@ -144,6 +144,53 @@ def check_status(problems: list[str], payload: dict) -> None:
         fail(problems, "status.json claims a run where nothing was ever held back")
     if counts.get("publishable") != len(payload.get("items", [])):
         fail(problems, "status.json and the dataset disagree on the record count")
+    if counts != payload.get("counts"):
+        fail(problems, "status and dataset counts disagree")
+
+
+def check_availability(problems: list[str], payload: dict) -> None:
+    from crawler.availability import availability, instant
+    from crawler.models.opportunity import DATE_FIELDS, Opportunity
+    from crawler.site import _card, detail_page
+
+    now = instant(payload["generated_at"])
+    total = 0
+    groups = {"index.html": [], "open.html": []}
+    for row in payload["items"]:
+        # Restore private padding only to render month/year text as the builder
+        # did. The actual availability check still uses the public record.
+        fields = dict(row)
+        for key, value in payload.get("coarse_dates", {}).get(row["id"], {}).items():
+            if key not in DATE_FIELDS:
+                fail(problems, f"{row['id']}: unexpected coarse date")
+                continue
+            fields[key] = value + ("-01-01" if len(value) == 4 else "-01")
+        item = Opportunity.model_validate(fields)
+        info = availability(item, now)
+        if info != payload["quality"][item.id].get("availability") or info != availability(
+            Opportunity.model_validate(row), now
+        ):
+            fail(problems, f"{item.id}: availability does not match evidence")
+        total += info["verified_open"]
+        page = SITE / "opportunity" / item.id / "index.html"
+        if not page.is_file() or page.read_text(encoding="utf8") != detail_page(item, now=now).html:
+            fail(problems, f"{item.id}: detail does not match availability")
+        active = item.status in {"open", "rolling", "upcoming"}
+        groups["index.html"].append(_card(item, now=now, hidden=not active))
+        if active:
+            groups["open.html"].append(_card(item, now=now))
+        nested = _card(item, now=now, depth=2)
+        groups.setdefault(f"source/{item.source.source_id}/index.html", []).append(nested)
+        for category in item.categories:
+            groups.setdefault(f"category/{category}/index.html", []).append(nested)
+    for path, cards in groups.items():
+        target = SITE / path
+        markup = target.read_text(encoding="utf8") if target.is_file() else ""
+        rendered = markup.partition('<div id="results">\n')[2].partition('\n</div><p id="empty"')[0]
+        if rendered != "\n".join(cards) or markup.count('<article class="card"') != len(cards):
+            fail(problems, f"{path}: listing cards do not match the dataset")
+    if total != payload["counts"].get("verified_open"):
+        fail(problems, "unsupported verified opening count")
 
 
 def check_deadlines(problems: list[str], payload: dict) -> None:
@@ -210,6 +257,7 @@ def main() -> int:
     check_pages(problems)
     check_deadlines(problems, payload)
     check_status(problems, payload)
+    check_availability(problems, payload)
     for problem in problems:
         print(f"! {problem}")
     if problems:

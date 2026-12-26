@@ -7,15 +7,18 @@ X-WR-CALNAME:Open Opportunity Index deadlines
 X-WR-TIMEZONE:UTC
 BEGIN:VEVENT
 UID:cie-b54ffff576d5d866-registration@openopportunityindex
-DTSTAMP:20261218T073456Z
-SEQUENCE:1797579296
-STATUS:CONFIRMED
+DTSTAMP:20261226T045359Z
+SEQUENCE:1798260839
+STATUS:TENTATIVE
+X-OPIN-AVAILABILITY:deadline_only
+X-OPIN-ZONE-BASIS:not_stated
 DTSTART;VALUE=DATE:20270315
 DTEND;VALUE=DATE:20270316
 SUMMARY:Registration closes — 关于征集2027网络空间安全学术大
  会专题论坛的通知
-DESCRIPTION:https://www.cie.org.cn/list_43/17104.html Source grade A\; fee
-  stated as unknown.
+DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Date o
+ nly · time and zone unspecified. https://www.cie.org.cn/list_43/17104.htm
+ l Source grade A\; fee stated as unknown.
 URL:https://www.cie.org.cn/list_43/17104.html
 TRANSP:TRANSPARENT
 END:VEVENT

@@ -7,13 +7,16 @@ X-WR-CALNAME:Open Opportunity Index deadlines
 X-WR-TIMEZONE:UTC
 BEGIN:VEVENT
 UID:doe-8123d48396431274-registration@openopportunityindex
-DTSTAMP:20261218T081601Z
-SEQUENCE:1797581761
-STATUS:CONFIRMED
+DTSTAMP:20261226T045359Z
+SEQUENCE:1798260839
+STATUS:TENTATIVE
+X-OPIN-AVAILABILITY:scheduled
+X-OPIN-ZONE-BASIS:stated
 DTSTART:20270106T220000Z
 SUMMARY:Registration closes — DOE CCI Internship — Summer 2027
-DESCRIPTION:https://science.osti.gov/wdts/cci/Key-Dates Source grade B\; fe
- e stated as unknown.
+DESCRIPTION:Within listed dates · check availability. Recheck at source. h
+ ttps://science.osti.gov/wdts/cci/Key-Dates Source grade B\; fee stated as
+  unknown.
 URL:https://science.osti.gov/wdts/cci/Key-Dates
 TRANSP:TRANSPARENT
 END:VEVENT

@@ -7,15 +7,18 @@ X-WR-CALNAME:Open Opportunity Index deadlines
 X-WR-TIMEZONE:UTC
 BEGIN:VEVENT
 UID:chinawriter-509b88311781d8d3@openopportunityindex
-DTSTAMP:20261218T073537Z
-SEQUENCE:1797579337
-STATUS:CONFIRMED
+DTSTAMP:20261226T045359Z
+SEQUENCE:1798260839
+STATUS:TENTATIVE
+X-OPIN-AVAILABILITY:expired
+X-OPIN-ZONE-BASIS:not_stated
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20261121
 SUMMARY:Submissions close — 纪念《鸭绿江》创刊80周年征稿启
  事
-DESCRIPTION:https://www.chinawriter.com.cn/n1/2026/1026/c403988-40821768.ht
- ml Source grade C\; fee stated as free.
+DESCRIPTION:Deadline passed. Date only · time and zone unspecified. https:
+ //www.chinawriter.com.cn/n1/2026/1026/c403988-40821768.html Source grade C
+ \; fee stated as free.
 URL:https://www.chinawriter.com.cn/n1/2026/1026/c403988-40821768.html
 TRANSP:TRANSPARENT
 END:VEVENT

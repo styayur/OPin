@@ -7,14 +7,17 @@ X-WR-CALNAME:Open Opportunity Index deadlines
 X-WR-TIMEZONE:UTC
 BEGIN:VEVENT
 UID:cie-f35833a718634b53@openopportunityindex
-DTSTAMP:20261218T073457Z
-SEQUENCE:1797579297
-STATUS:CONFIRMED
+DTSTAMP:20261226T045359Z
+SEQUENCE:1798260839
+STATUS:TENTATIVE
+X-OPIN-AVAILABILITY:deadline_only
+X-OPIN-ZONE-BASIS:source_default
 DTSTART:20270120T090000Z
 SUMMARY:Submissions close — 中国电子学会关于提名2026年度会
  士候选人的通知
-DESCRIPTION:https://www.cie.org.cn/list_43/17107.html Source grade B\; fee
-  stated as unknown.
+DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Time z
+ one assumed from source settings. https://www.cie.org.cn/list_43/17107.htm
+ l Source grade B\; fee stated as unknown.
 URL:https://www.cie.org.cn/list_43/17107.html
 TRANSP:TRANSPARENT
 END:VEVENT

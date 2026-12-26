@@ -1,9 +1,9 @@
 {
   "dataset": "openopportunityindex",
   "schema_version": 1,
-  "dataset_version": "2026-12-26T04:16:45Z",
+  "dataset_version": "2026-12-26T04:53:59Z",
   "software_version": "0.2.0rc1",
-  "generated_at": "2026-12-26T04:16:45Z",
+  "generated_at": "2026-12-26T04:53:59Z",
   "license": "AGPL-3.0-only",
   "attribution": "Open Opportunity Index v0.2.0rc1 — https://github.com/styayur/OPin",
   "counts": {
@@ -13,7 +13,7 @@
     "sources": 11,
     "quarantined": 70,
     "registered": 12,
-    "verified_open": 31,
+    "verified_open": 0,
     "organizers": 12,
     "exact_deadlines": 45,
     "eligibility": 24,
@@ -25,13 +25,14 @@
       "sources": 0,
       "quarantined": 0,
       "registered": 0,
-      "verified_open": 0,
+      "verified_open": -31,
       "organizers": 0,
       "exact_deadlines": 0,
       "eligibility": 0,
       "open": 0
     }
   },
+  "status_semantics": "items.status is a search filter. See quality[id].availability for the evidence at generated_at. items.timezone is a source setting. Only dates[field].stated_timezone records a time zone from the notice.",
   "coarse_dates": {
     "chinawriter-fd015bcbf4ebe6f9": {
       "submission_deadline": "2026-12"
@@ -44,6 +45,20 @@
     "chinawriter-e6edd9ea6110980c": {
       "last_verified": null,
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "expired",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": null,
+        "declaration": null,
+        "dates": {
+          "submission_deadline": {
+            "precision": "date",
+            "timezone_basis": "not_stated",
+            "stated_timezone": null
+          }
+        }
+      },
       "risk_codes": [
         "deadline_passed",
         "organizer_absent"
@@ -52,6 +67,20 @@
     "chinawriter-25ee9ef0d8ba50cd": {
       "last_verified": null,
       "evidenced_fields": 8,
+      "availability": {
+        "basis": "expired",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": null,
+        "declaration": null,
+        "dates": {
+          "submission_deadline": {
+            "precision": "date",
+            "timezone_basis": "not_stated",
+            "stated_timezone": null
+          }
+        }
+      },
       "risk_codes": [
         "deadline_passed",
         "fee_not_stated"
@@ -60,6 +89,20 @@
     "chinawriter-f7bfbef5fe316a79": {
       "last_verified": null,
       "evidenced_fields": 8,
+      "availability": {
+        "basis": "expired",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": null,
+        "declaration": null,
+        "dates": {
+          "submission_deadline": {
+            "precision": "date",
+            "timezone_basis": "not_stated",
+            "stated_timezone": null
+          }
+        }
+      },
       "risk_codes": [
         "deadline_passed",
         "fee_not_stated"
@@ -68,6 +111,20 @@
     "chinawriter-227c54e772c72a9d": {
       "last_verified": null,
       "evidenced_fields": 8,
+      "availability": {
+        "basis": "expired",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": null,
+        "declaration": null,
+        "dates": {
+          "submission_deadline": {
+            "precision": "date",
+            "timezone_basis": "not_stated",
+            "stated_timezone": null
+          }
+        }
+      },
       "risk_codes": [
         "deadline_passed",
         "organizer_absent"
@@ -76,6 +133,20 @@
     "chinawriter-7fbb49fe7136f114": {
       "last_verified": "2026-12-20T11:02:28Z",
       "evidenced_fields": 8,
+      "availability": {
+        "basis": "expired",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-21T11:02:28+00:00",
+        "declaration": null,
+        "dates": {
+          "submission_deadline": {
+            "precision": "date",
+            "timezone_basis": "not_stated",
+            "stated_timezone": null
+          }
+        }
+      },
       "risk_codes": [
         "deadline_passed",
         "organizer_absent"
@@ -84,6 +155,20 @@
     "bjp-astro-a624332918c2c4ba": {
       "last_verified": "2026-12-18T07:35:59Z",
       "evidenced_fields": 6,
+      "availability": {
+        "basis": "expired",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-25T07:35:59+00:00",
+        "declaration": null,
+        "dates": {
+          "submission_deadline": {
+            "precision": "date",
+            "timezone_basis": "not_stated",
+            "stated_timezone": null
+          }
+        }
+      },
       "risk_codes": [
         "deadline_passed",
         "fee_not_stated",
@@ -93,6 +178,20 @@
     "chinawriter-1846b59286acd17d": {
       "last_verified": null,
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "expired",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": null,
+        "declaration": null,
+        "dates": {
+          "submission_deadline": {
+            "precision": "date",
+            "timezone_basis": "not_stated",
+            "stated_timezone": null
+          }
+        }
+      },
       "risk_codes": [
         "deadline_passed",
         "fee_not_stated",
@@ -102,6 +201,20 @@
     "chinawriter-f0dcf0f1262e9c49": {
       "last_verified": "2026-12-18T07:35:43Z",
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "expired",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-19T07:35:43+00:00",
+        "declaration": null,
+        "dates": {
+          "submission_deadline": {
+            "precision": "date",
+            "timezone_basis": "not_stated",
+            "stated_timezone": null
+          }
+        }
+      },
       "risk_codes": [
         "deadline_passed",
         "fee_not_stated",
@@ -111,6 +224,20 @@
     "chinawriter-509b88311781d8d3": {
       "last_verified": "2026-12-20T11:02:25Z",
       "evidenced_fields": 8,
+      "availability": {
+        "basis": "expired",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-21T11:02:25+00:00",
+        "declaration": null,
+        "dates": {
+          "submission_deadline": {
+            "precision": "date",
+            "timezone_basis": "not_stated",
+            "stated_timezone": null
+          }
+        }
+      },
       "risk_codes": [
         "deadline_passed",
         "organizer_absent"
@@ -119,6 +246,20 @@
     "chinawriter-c62b9e2d482963e4": {
       "last_verified": "2026-12-20T11:02:22Z",
       "evidenced_fields": 8,
+      "availability": {
+        "basis": "expired",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-21T11:02:22+00:00",
+        "declaration": null,
+        "dates": {
+          "submission_deadline": {
+            "precision": "date",
+            "timezone_basis": "not_stated",
+            "stated_timezone": null
+          }
+        }
+      },
       "risk_codes": [
         "deadline_passed",
         "fee_not_stated"
@@ -127,6 +268,20 @@
     "chinawriter-38dc73ba6dd18bba": {
       "last_verified": "2026-12-20T11:02:19Z",
       "evidenced_fields": 8,
+      "availability": {
+        "basis": "expired",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-21T11:02:19+00:00",
+        "declaration": null,
+        "dates": {
+          "submission_deadline": {
+            "precision": "date",
+            "timezone_basis": "not_stated",
+            "stated_timezone": null
+          }
+        }
+      },
       "risk_codes": [
         "deadline_passed",
         "fee_not_stated"
@@ -135,6 +290,20 @@
     "chinawriter-16b9d53142c153cf": {
       "last_verified": "2026-12-20T11:02:27Z",
       "evidenced_fields": 8,
+      "availability": {
+        "basis": "expired",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-21T11:02:27+00:00",
+        "declaration": null,
+        "dates": {
+          "submission_deadline": {
+            "precision": "date",
+            "timezone_basis": "not_stated",
+            "stated_timezone": null
+          }
+        }
+      },
       "risk_codes": [
         "deadline_passed",
         "fee_not_stated"
@@ -142,7 +311,26 @@
     },
     "esa-2e910add32beef5a": {
       "last_verified": "2026-12-21T09:41:50Z",
-      "evidenced_fields": 4,
+      "evidenced_fields": 5,
+      "availability": {
+        "basis": "deadline_only",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-24T09:41:50+00:00",
+        "declaration": {
+          "text": "Open",
+          "observed_at": "2026-12-18T08:16:03.528934+00:00",
+          "url": "https://education.esa.int/training_current_opportunities/",
+          "applies_to_snapshot": false
+        },
+        "dates": {
+          "registration_deadline": {
+            "precision": "datetime",
+            "timezone_basis": "stated",
+            "stated_timezone": "CET"
+          }
+        }
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -151,6 +339,20 @@
     "chinawriter-0878dd3023195393": {
       "last_verified": "2026-12-20T11:02:26Z",
       "evidenced_fields": 8,
+      "availability": {
+        "basis": "deadline_only",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-21T11:02:26+00:00",
+        "declaration": null,
+        "dates": {
+          "submission_deadline": {
+            "precision": "date",
+            "timezone_basis": "not_stated",
+            "stated_timezone": null
+          }
+        }
+      },
       "risk_codes": [
         "fee_not_stated"
       ]
@@ -158,6 +360,20 @@
     "chinawriter-e6facdb04a4a4830": {
       "last_verified": "2026-12-20T11:02:30Z",
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "deadline_only",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-21T11:02:30+00:00",
+        "declaration": null,
+        "dates": {
+          "submission_deadline": {
+            "precision": "date",
+            "timezone_basis": "not_stated",
+            "stated_timezone": null
+          }
+        }
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -166,6 +382,20 @@
     "cie-7828eddade8b2a32": {
       "last_verified": "2026-12-20T11:01:39Z",
       "evidenced_fields": 6,
+      "availability": {
+        "basis": "deadline_only",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-21T11:01:39+00:00",
+        "declaration": null,
+        "dates": {
+          "registration_deadline": {
+            "precision": "date",
+            "timezone_basis": "not_stated",
+            "stated_timezone": null
+          }
+        }
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -174,6 +404,25 @@
     "doe-8123d48396431274": {
       "last_verified": "2026-12-21T09:41:55Z",
       "evidenced_fields": 5,
+      "availability": {
+        "basis": "scheduled",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-24T09:41:55+00:00",
+        "declaration": null,
+        "dates": {
+          "registration_opens_at": {
+            "precision": "date",
+            "timezone_basis": "not_stated",
+            "stated_timezone": null
+          },
+          "registration_deadline": {
+            "precision": "datetime",
+            "timezone_basis": "stated",
+            "stated_timezone": "ET"
+          }
+        }
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -182,6 +431,25 @@
     "doe-87074c05f6c2410b": {
       "last_verified": "2026-12-21T09:41:53Z",
       "evidenced_fields": 5,
+      "availability": {
+        "basis": "scheduled",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-24T09:41:53+00:00",
+        "declaration": null,
+        "dates": {
+          "registration_opens_at": {
+            "precision": "date",
+            "timezone_basis": "not_stated",
+            "stated_timezone": null
+          },
+          "registration_deadline": {
+            "precision": "datetime",
+            "timezone_basis": "stated",
+            "stated_timezone": "ET"
+          }
+        }
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -190,6 +458,20 @@
     "cie-f35833a718634b53": {
       "last_verified": "2026-12-20T11:01:44Z",
       "evidenced_fields": 6,
+      "availability": {
+        "basis": "deadline_only",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-21T11:01:44+00:00",
+        "declaration": null,
+        "dates": {
+          "submission_deadline": {
+            "precision": "datetime",
+            "timezone_basis": "source_default",
+            "stated_timezone": null
+          }
+        }
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -198,6 +480,20 @@
     "cern-16dd63d83502f19f": {
       "last_verified": "2026-12-21T09:41:41Z",
       "evidenced_fields": 5,
+      "availability": {
+        "basis": "deadline_only",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-24T09:41:41+00:00",
+        "declaration": null,
+        "dates": {
+          "registration_deadline": {
+            "precision": "datetime",
+            "timezone_basis": "stated",
+            "stated_timezone": "Geneva Time"
+          }
+        }
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -206,6 +502,20 @@
     "cern-30daccdf20b26f2e": {
       "last_verified": "2026-12-21T09:41:43Z",
       "evidenced_fields": 5,
+      "availability": {
+        "basis": "deadline_only",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-24T09:41:43+00:00",
+        "declaration": null,
+        "dates": {
+          "registration_deadline": {
+            "precision": "datetime",
+            "timezone_basis": "stated",
+            "stated_timezone": "Geneva Time"
+          }
+        }
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -213,7 +523,26 @@
     },
     "esa-148121b4c44a5c48": {
       "last_verified": "2026-12-21T09:41:50Z",
-      "evidenced_fields": 4,
+      "evidenced_fields": 5,
+      "availability": {
+        "basis": "deadline_only",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-24T09:41:50+00:00",
+        "declaration": {
+          "text": "Open",
+          "observed_at": "2026-12-18T08:16:03.528934+00:00",
+          "url": "https://education.esa.int/training_current_opportunities/",
+          "applies_to_snapshot": false
+        },
+        "dates": {
+          "registration_deadline": {
+            "precision": "datetime",
+            "timezone_basis": "stated",
+            "stated_timezone": "CET"
+          }
+        }
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -222,6 +551,20 @@
     "amgen-4a8cb4ba67e9d1a0": {
       "last_verified": "2026-12-21T09:41:30Z",
       "evidenced_fields": 4,
+      "availability": {
+        "basis": "deadline_only",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-24T09:41:30+00:00",
+        "declaration": null,
+        "dates": {
+          "registration_deadline": {
+            "precision": "date",
+            "timezone_basis": "not_stated",
+            "stated_timezone": null
+          }
+        }
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -230,6 +573,20 @@
     "amgen-6588440a3498f4ba": {
       "last_verified": "2026-12-21T09:41:28Z",
       "evidenced_fields": 4,
+      "availability": {
+        "basis": "deadline_only",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-24T09:41:28+00:00",
+        "declaration": null,
+        "dates": {
+          "registration_deadline": {
+            "precision": "date",
+            "timezone_basis": "not_stated",
+            "stated_timezone": null
+          }
+        }
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -238,6 +595,20 @@
     "amgen-bf2e2650d31a4579": {
       "last_verified": "2026-12-21T09:41:26Z",
       "evidenced_fields": 4,
+      "availability": {
+        "basis": "deadline_only",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-24T09:41:26+00:00",
+        "declaration": null,
+        "dates": {
+          "registration_deadline": {
+            "precision": "date",
+            "timezone_basis": "not_stated",
+            "stated_timezone": null
+          }
+        }
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -246,6 +617,20 @@
     "cie-ea378b1e052b1d59": {
       "last_verified": null,
       "evidenced_fields": 6,
+      "availability": {
+        "basis": "unavailable",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": null,
+        "declaration": null,
+        "dates": {
+          "registration_deadline": {
+            "precision": "date",
+            "timezone_basis": "not_stated",
+            "stated_timezone": null
+          }
+        }
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -254,6 +639,20 @@
     "drivendata-d5a21b78fd043be0": {
       "last_verified": "2026-12-20T11:01:52Z",
       "evidenced_fields": 6,
+      "availability": {
+        "basis": "deadline_only",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-22T11:01:52+00:00",
+        "declaration": null,
+        "dates": {
+          "submission_deadline": {
+            "precision": "datetime",
+            "timezone_basis": "stated",
+            "stated_timezone": "UTC"
+          }
+        }
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -261,7 +660,26 @@
     },
     "esa-af9b479c7aa5b31c": {
       "last_verified": "2026-12-21T09:41:50Z",
-      "evidenced_fields": 4,
+      "evidenced_fields": 5,
+      "availability": {
+        "basis": "deadline_only",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-24T09:41:50+00:00",
+        "declaration": {
+          "text": "Open",
+          "observed_at": "2026-12-18T08:16:03.528934+00:00",
+          "url": "https://education.esa.int/training_current_opportunities/",
+          "applies_to_snapshot": false
+        },
+        "dates": {
+          "registration_deadline": {
+            "precision": "datetime",
+            "timezone_basis": "stated",
+            "stated_timezone": "CET"
+          }
+        }
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -270,6 +688,20 @@
     "cern-5c663e4313a36f9d": {
       "last_verified": "2026-12-21T09:41:39Z",
       "evidenced_fields": 5,
+      "availability": {
+        "basis": "deadline_only",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-24T09:41:39+00:00",
+        "declaration": null,
+        "dates": {
+          "registration_deadline": {
+            "precision": "datetime",
+            "timezone_basis": "stated",
+            "stated_timezone": "Geneva Time"
+          }
+        }
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -278,6 +710,20 @@
     "cern-732b3ebcde600732": {
       "last_verified": "2026-12-21T09:41:35Z",
       "evidenced_fields": 5,
+      "availability": {
+        "basis": "deadline_only",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-24T09:41:35+00:00",
+        "declaration": null,
+        "dates": {
+          "registration_deadline": {
+            "precision": "datetime",
+            "timezone_basis": "stated",
+            "stated_timezone": "Geneva Time"
+          }
+        }
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -286,6 +732,20 @@
     "cern-cd015f8a1f4c2dd3": {
       "last_verified": "2026-12-21T09:41:37Z",
       "evidenced_fields": 5,
+      "availability": {
+        "basis": "deadline_only",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-24T09:41:37+00:00",
+        "declaration": null,
+        "dates": {
+          "registration_deadline": {
+            "precision": "datetime",
+            "timezone_basis": "stated",
+            "stated_timezone": "Geneva Time"
+          }
+        }
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -294,6 +754,20 @@
     "cie-b54ffff576d5d866": {
       "last_verified": "2026-12-20T11:01:43Z",
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "deadline_only",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-21T11:01:43+00:00",
+        "declaration": null,
+        "dates": {
+          "registration_deadline": {
+            "precision": "date",
+            "timezone_basis": "not_stated",
+            "stated_timezone": null
+          }
+        }
+      },
       "risk_codes": [
         "fee_not_stated"
       ]
@@ -301,6 +775,25 @@
     "gsoc-41f4f8ba98405a8f": {
       "last_verified": "2026-12-21T09:41:32Z",
       "evidenced_fields": 5,
+      "availability": {
+        "basis": "upcoming",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-24T09:41:32+00:00",
+        "declaration": null,
+        "dates": {
+          "registration_opens_at": {
+            "precision": "datetime",
+            "timezone_basis": "stated",
+            "stated_timezone": "UTC"
+          },
+          "registration_deadline": {
+            "precision": "datetime",
+            "timezone_basis": "stated",
+            "stated_timezone": "UTC"
+          }
+        }
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -309,11 +802,39 @@
     "chinawriter-cc7f8781f8f55493": {
       "last_verified": "2026-12-20T11:02:21Z",
       "evidenced_fields": 10,
+      "availability": {
+        "basis": "deadline_only",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-21T11:02:21+00:00",
+        "declaration": null,
+        "dates": {
+          "submission_deadline": {
+            "precision": "date",
+            "timezone_basis": "not_stated",
+            "stated_timezone": null
+          }
+        }
+      },
       "risk_codes": []
     },
     "cie-b94d031bb7005574": {
       "last_verified": "2026-12-20T11:01:42Z",
       "evidenced_fields": 6,
+      "availability": {
+        "basis": "deadline_only",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-21T11:01:42+00:00",
+        "declaration": null,
+        "dates": {
+          "submission_deadline": {
+            "precision": "date",
+            "timezone_basis": "not_stated",
+            "stated_timezone": null
+          }
+        }
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -322,6 +843,25 @@
     "cie-357d82a4ef642be4": {
       "last_verified": "2026-12-20T11:01:48Z",
       "evidenced_fields": 9,
+      "availability": {
+        "basis": "scheduled",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-21T11:01:48+00:00",
+        "declaration": null,
+        "dates": {
+          "registration_opens_at": {
+            "precision": "date",
+            "timezone_basis": "not_stated",
+            "stated_timezone": null
+          },
+          "submission_deadline": {
+            "precision": "date",
+            "timezone_basis": "not_stated",
+            "stated_timezone": null
+          }
+        }
+      },
       "risk_codes": [
         "fee_not_stated"
       ]
@@ -329,6 +869,20 @@
     "chinawriter-cb1b0229c3803367": {
       "last_verified": "2026-12-20T11:02:20Z",
       "evidenced_fields": 8,
+      "availability": {
+        "basis": "deadline_only",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-21T11:02:20+00:00",
+        "declaration": null,
+        "dates": {
+          "submission_deadline": {
+            "precision": "date",
+            "timezone_basis": "not_stated",
+            "stated_timezone": null
+          }
+        }
+      },
       "risk_codes": [
         "fee_not_stated"
       ]
@@ -336,6 +890,20 @@
     "cern-f84184bc14e5e57a": {
       "last_verified": "2026-12-21T09:41:47Z",
       "evidenced_fields": 5,
+      "availability": {
+        "basis": "deadline_only",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-24T09:41:47+00:00",
+        "declaration": null,
+        "dates": {
+          "registration_deadline": {
+            "precision": "datetime",
+            "timezone_basis": "stated",
+            "stated_timezone": "Geneva Time"
+          }
+        }
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -344,6 +912,20 @@
     "cern-fdef4d81d06c57e4": {
       "last_verified": "2026-12-21T09:41:45Z",
       "evidenced_fields": 5,
+      "availability": {
+        "basis": "deadline_only",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-24T09:41:45+00:00",
+        "declaration": null,
+        "dates": {
+          "registration_deadline": {
+            "precision": "datetime",
+            "timezone_basis": "stated",
+            "stated_timezone": "Geneva Time"
+          }
+        }
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -352,6 +934,20 @@
     "drivendata-03191c9d2dde1594": {
       "last_verified": "2026-12-20T11:01:53Z",
       "evidenced_fields": 5,
+      "availability": {
+        "basis": "deadline_only",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-22T11:01:53+00:00",
+        "declaration": null,
+        "dates": {
+          "submission_deadline": {
+            "precision": "date",
+            "timezone_basis": "not_stated",
+            "stated_timezone": null
+          }
+        }
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -360,6 +956,20 @@
     "drivendata-cb6bd5f9bbbe86e1": {
       "last_verified": "2026-12-20T11:01:55Z",
       "evidenced_fields": 5,
+      "availability": {
+        "basis": "deadline_only",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-22T11:01:55+00:00",
+        "declaration": null,
+        "dates": {
+          "submission_deadline": {
+            "precision": "date",
+            "timezone_basis": "not_stated",
+            "stated_timezone": null
+          }
+        }
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -368,6 +978,20 @@
     "drivendata-4e0e7da8b7f28ba8": {
       "last_verified": "2026-12-20T11:01:57Z",
       "evidenced_fields": 5,
+      "availability": {
+        "basis": "deadline_only",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-22T11:01:57+00:00",
+        "declaration": null,
+        "dates": {
+          "submission_deadline": {
+            "precision": "date",
+            "timezone_basis": "not_stated",
+            "stated_timezone": null
+          }
+        }
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -376,6 +1000,20 @@
     "drivendata-a781fc2c0793fa48": {
       "last_verified": "2026-12-20T11:01:56Z",
       "evidenced_fields": 5,
+      "availability": {
+        "basis": "deadline_only",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-22T11:01:56+00:00",
+        "declaration": null,
+        "dates": {
+          "submission_deadline": {
+            "precision": "date",
+            "timezone_basis": "not_stated",
+            "stated_timezone": null
+          }
+        }
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -384,6 +1022,20 @@
     "drivendata-c3b292fd42dffdf2": {
       "last_verified": "2026-12-20T11:01:58Z",
       "evidenced_fields": 5,
+      "availability": {
+        "basis": "deadline_only",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-22T11:01:58+00:00",
+        "declaration": null,
+        "dates": {
+          "submission_deadline": {
+            "precision": "date",
+            "timezone_basis": "not_stated",
+            "stated_timezone": null
+          }
+        }
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -392,6 +1044,20 @@
     "drivendata-e6c9e5e1ce22c27f": {
       "last_verified": "2026-12-20T11:02:00Z",
       "evidenced_fields": 5,
+      "availability": {
+        "basis": "deadline_only",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-22T11:02:00+00:00",
+        "declaration": null,
+        "dates": {
+          "submission_deadline": {
+            "precision": "date",
+            "timezone_basis": "not_stated",
+            "stated_timezone": null
+          }
+        }
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -400,6 +1066,20 @@
     "chinawriter-fd015bcbf4ebe6f9": {
       "last_verified": null,
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "unknown",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": null,
+        "declaration": null,
+        "dates": {
+          "submission_deadline": {
+            "precision": "month",
+            "timezone_basis": "not_stated",
+            "stated_timezone": null
+          }
+        }
+      },
       "risk_codes": [
         "coarse_submission_deadline",
         "fee_not_stated"
@@ -408,6 +1088,14 @@
     "cie-a0f46df45ee1d5f7": {
       "last_verified": "2026-12-20T11:01:49Z",
       "evidenced_fields": 6,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-21T11:01:49+00:00",
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated"
       ]
@@ -415,6 +1103,20 @@
     "drivendata-78ec621c09c24c38": {
       "last_verified": null,
       "evidenced_fields": 5,
+      "availability": {
+        "basis": "closed",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": null,
+        "declaration": null,
+        "dates": {
+          "submission_deadline": {
+            "precision": "month",
+            "timezone_basis": "not_stated",
+            "stated_timezone": null
+          }
+        }
+      },
       "risk_codes": [
         "coarse_submission_deadline",
         "fee_not_stated",
@@ -424,6 +1126,14 @@
     "mlh-0293406e6bfdaf9a": {
       "last_verified": "2026-12-20T11:01:23Z",
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-21T11:01:23+00:00",
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -432,6 +1142,14 @@
     "mlh-1d2d34d15b80e11c": {
       "last_verified": "2026-12-20T11:01:34Z",
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-21T11:01:34+00:00",
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -440,6 +1158,14 @@
     "mlh-2aff81017aebcf19": {
       "last_verified": "2026-12-20T11:01:31Z",
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-21T11:01:31+00:00",
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -448,6 +1174,14 @@
     "mlh-2d77a0a4bc305a44": {
       "last_verified": null,
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": null,
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -456,6 +1190,14 @@
     "mlh-3a48961f61afa398": {
       "last_verified": null,
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": null,
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -464,6 +1206,14 @@
     "mlh-3b163d09c596f7b3": {
       "last_verified": "2026-12-20T11:01:24Z",
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-21T11:01:24+00:00",
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -472,6 +1222,14 @@
     "mlh-3b9a2e98f4fe4476": {
       "last_verified": null,
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": null,
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -480,6 +1238,14 @@
     "mlh-42118df883a92b03": {
       "last_verified": null,
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": null,
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -488,6 +1254,14 @@
     "mlh-42da79510a8d6c7a": {
       "last_verified": null,
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": null,
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -496,6 +1270,14 @@
     "mlh-478d90752f31ae09": {
       "last_verified": null,
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": null,
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -504,6 +1286,14 @@
     "mlh-47fd5b82746e16f1": {
       "last_verified": null,
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": null,
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -512,6 +1302,14 @@
     "mlh-57efd65d05565405": {
       "last_verified": null,
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": null,
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -520,6 +1318,14 @@
     "mlh-60577a56d1e04b59": {
       "last_verified": "2026-12-20T11:01:27Z",
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-21T11:01:27+00:00",
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -528,6 +1334,14 @@
     "mlh-69b7499fba5ef2c4": {
       "last_verified": null,
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": null,
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -536,6 +1350,14 @@
     "mlh-6b34e5a90b6800bd": {
       "last_verified": "2026-12-20T11:01:32Z",
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-21T11:01:32+00:00",
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -544,6 +1366,14 @@
     "mlh-7c084731e147954d": {
       "last_verified": null,
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": null,
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -552,6 +1382,14 @@
     "mlh-81f339c5487bbf43": {
       "last_verified": null,
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": null,
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -560,6 +1398,14 @@
     "mlh-8a6e5bfb37161265": {
       "last_verified": null,
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": null,
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -568,6 +1414,14 @@
     "mlh-8b798d7f7b2e01a4": {
       "last_verified": null,
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": null,
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -576,6 +1430,14 @@
     "mlh-8c2c68a8a902441c": {
       "last_verified": "2026-12-20T11:01:25Z",
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-21T11:01:25+00:00",
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -584,6 +1446,14 @@
     "mlh-97263ec75599703d": {
       "last_verified": null,
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": null,
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -592,6 +1462,14 @@
     "mlh-a45b9540984bab23": {
       "last_verified": null,
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": null,
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -600,6 +1478,14 @@
     "mlh-af36b3eaac857092": {
       "last_verified": "2026-12-20T11:01:27Z",
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-21T11:01:27+00:00",
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -608,6 +1494,14 @@
     "mlh-b2c41bf74df58f94": {
       "last_verified": null,
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": null,
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -616,6 +1510,14 @@
     "mlh-b4f59b6ecd6753c5": {
       "last_verified": null,
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": null,
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -624,6 +1526,14 @@
     "mlh-d12a45d3c407ffc7": {
       "last_verified": null,
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": null,
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -632,6 +1542,14 @@
     "mlh-d446a75d71fb0307": {
       "last_verified": null,
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": null,
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -640,6 +1558,14 @@
     "mlh-d91c96b725576f4a": {
       "last_verified": "2026-12-20T11:01:35Z",
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-21T11:01:35+00:00",
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -648,6 +1574,14 @@
     "mlh-de60ee3b0b3ecba1": {
       "last_verified": null,
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": null,
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -656,6 +1590,14 @@
     "mlh-de7e1f807b976d66": {
       "last_verified": "2026-12-20T11:01:30Z",
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-21T11:01:30+00:00",
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -664,6 +1606,14 @@
     "mlh-dee189ab3417478c": {
       "last_verified": null,
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": null,
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -672,6 +1622,14 @@
     "mlh-df4498683615d6da": {
       "last_verified": "2026-12-20T11:01:29Z",
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-21T11:01:29+00:00",
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -680,6 +1638,14 @@
     "mlh-e794606b66d1afd1": {
       "last_verified": null,
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": null,
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -688,6 +1654,14 @@
     "mlh-ebe72c1c9b574f1f": {
       "last_verified": null,
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": null,
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -696,6 +1670,14 @@
     "mlh-f8d9640078ce77f6": {
       "last_verified": "2026-12-20T11:01:33Z",
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-21T11:01:33+00:00",
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -704,6 +1686,14 @@
     "mlh-fda8d5c49dcdad2f": {
       "last_verified": "2026-12-20T11:01:22Z",
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-21T11:01:22+00:00",
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -712,6 +1702,14 @@
     "mlh-fdb0f748a7717fae": {
       "last_verified": null,
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": null,
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -720,6 +1718,14 @@
     "mlh-ff8ddd13ac767d93": {
       "last_verified": null,
       "evidenced_fields": 7,
+      "availability": {
+        "basis": "ended",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": null,
+        "declaration": null,
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -728,6 +1734,19 @@
     "pku-iie-4bfdcf465463e0b3": {
       "last_verified": "2026-12-20T11:02:07Z",
       "evidenced_fields": 6,
+      "availability": {
+        "basis": "declared_rolling",
+        "verified_open": false,
+        "within_interval": false,
+        "refresh_due_at": "2026-12-22T11:02:07+00:00",
+        "declaration": {
+          "text": "常态报名",
+          "observed_at": "2026-12-20T11:02:07+00:00",
+          "url": "https://sie.pku.edu.cn/xwgg/tzgg/9be2e321938044d9b10611cee56d707a.htm",
+          "applies_to_snapshot": false
+        },
+        "dates": {}
+      },
       "risk_codes": [
         "fee_not_stated",
         "organizer_absent"
@@ -2654,6 +3673,15 @@
             "source_url": "https://education.esa.int/training_current_opportunities/",
             "state": "observed"
           },
+          "listing_status": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "8–12 March 2027 Space Weather Training Course 2027 27 December 2026, 23:55 CET Training course Open",
+            "method": "selector",
+            "observed_at": "2026-12-18T08:16:03.528934Z",
+            "source_url": "https://education.esa.int/training_current_opportunities/",
+            "state": "observed"
+          },
           "registration_deadline": {
             "conflict": false,
             "conflict_note": null,
@@ -3825,6 +4853,15 @@
             "source_url": "https://education.esa.int/training_current_opportunities/",
             "state": "observed"
           },
+          "listing_status": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "12–16 April 2027 Climate Action Training Course 2027 24 January 2027, 23:55 CET Training course Open",
+            "method": "selector",
+            "observed_at": "2026-12-18T08:16:03.528934Z",
+            "source_url": "https://education.esa.int/training_current_opportunities/",
+            "state": "observed"
+          },
           "registration_deadline": {
             "conflict": false,
             "conflict_note": null,
@@ -4539,6 +5576,15 @@
             "excerpt": "Space Standards Training Course 2027",
             "method": "regex",
             "observed_at": "2026-12-21T09:41:50Z",
+            "source_url": "https://education.esa.int/training_current_opportunities/",
+            "state": "observed"
+          },
+          "listing_status": {
+            "conflict": false,
+            "conflict_note": null,
+            "excerpt": "10–14 May 2027 Space Standards Training Course 2027 28 February 2027, 23:55 CET Training course Open",
+            "method": "selector",
+            "observed_at": "2026-12-18T08:16:03.528934Z",
             "source_url": "https://education.esa.int/training_current_opportunities/",
             "state": "observed"
           },
