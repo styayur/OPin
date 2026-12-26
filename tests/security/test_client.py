@@ -253,6 +253,25 @@ def test_redirect_to_an_unapproved_host_is_blocked() -> None:
 def test_redirect_to_plain_http_is_blocked() -> None:
     client = make_client([(302, {"location": "http://www.mlh.com/a.html"}, b"")])
     assert client.get(f"https://{APPROVED}/a.html").error is FetchError.BLOCKED_POLICY
+    assert client.stats.redirects == [{"status": 302, "decision": "downgrade"}]
+
+
+def test_redirect_receipt_excludes_private_location_and_does_not_follow() -> None:
+    import hashlib
+
+    location = "https://elsewhere.example/private?key=secret#private"
+    client = make_client([(301, {"location": location}, b"")])
+    result = client.get(f"https://{APPROVED}/a.html")
+    assert result.error is FetchError.BLOCKED_POLICY
+    assert client.stats.requests == 1
+    assert client.stats.redirects == [
+        {
+            "status": 301,
+            "decision": "unapproved_host",
+            "host_sha256": hashlib.sha256(b"elsewhere.example").hexdigest(),
+            "path_sha256": hashlib.sha256(b"/private").hexdigest(),
+        }
+    ]
 
 
 def test_redirect_chain_is_followed_and_each_hop_revalidated() -> None:

@@ -118,6 +118,7 @@ def diagnostics(report):
             and re.fullmatch(r"fetch_error:[a-z_]+:(?:None|[0-9]{1,3})", error)
         }
         receipt["parser_failures"] = outcome.parser_failures
+        receipt["redirects"] = outcome.redirects
         receipts.append(receipt)
     return receipts
 
