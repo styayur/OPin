@@ -142,3 +142,17 @@ def test_independent_deadline_and_eligibility_are_separate(tmp_path):
         assert changed[0]["issues"] == ["date_changed", "evidence_changed"]
     finally:
         ledger.db.close()
+
+
+def test_private_listing_bytes_must_match_before_parsing(tmp_path):
+    import hashlib
+
+    from tools.replay import listings
+
+    sample = json.loads(Path("tests/private_listings.json").read_bytes())[0]
+    folder = tmp_path / sample["source"]
+    folder.mkdir()
+    filename = hashlib.sha256(sample["url"].encode()).hexdigest()[:20] + ".html"
+    (folder / filename).write_bytes(b"tampered")
+    with pytest.raises(ValueError, match="Unreviewed sample"):
+        listings(tmp_path)
