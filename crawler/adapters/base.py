@@ -109,10 +109,9 @@ def resolve(href: str | None, base_url: str, spec: SourceSpec) -> str | None:
     """
     if not href:
         return None
-    resolved = resolve_href(base_url, href)
-    if resolved:
-        return resolved
-    candidate = href.strip()
+    # A sibling subdomain can be same-site but still absent from the approved
+    # source. Check the final host even when the resolver accepted the link.
+    candidate = resolve_href(base_url, href) or href.strip()
     if not _SCHEME_RE.match(candidate):
         return None
     try:

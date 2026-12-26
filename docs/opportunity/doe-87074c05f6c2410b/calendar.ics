@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Open Opportunity Index//openopportunityindex//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Open Opportunity Index deadlines
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:doe-87074c05f6c2410b-registration@openopportunityindex
+DTSTAMP:20261226T045359Z
+SEQUENCE:1798260839
+STATUS:TENTATIVE
+X-OPIN-AVAILABILITY:scheduled
+X-OPIN-ZONE-BASIS:stated
+DTSTART:20270106T220000Z
+SUMMARY:Registration closes — DOE SULI Internship — Summer 2027
+DESCRIPTION:Within listed dates · check availability. Recheck at source. h
+ ttps://science.osti.gov/wdts/suli/Key-Dates Source grade B\; fee stated as
+  unknown.
+URL:https://science.osti.gov/wdts/suli/Key-Dates
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

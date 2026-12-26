@@ -39,7 +39,7 @@ def _day(value: date | datetime | None) -> date | None:
 
 
 def detect_risks(opp, *, today: date, detail_fetched: bool = True) -> list[RiskWarning]:
-    out: list[RiskWarning] = []
+    out = [w for w in opp.verification.warnings if w.code == "source_declared_cancellation"]
     evidence = opp.verification.field_evidence
 
     if "title" not in evidence:
@@ -86,7 +86,10 @@ def detect_risks(opp, *, today: date, detail_fetched: bool = True) -> list[RiskW
                 )
             )
 
-    reg, sub = _day(opp.registration_deadline), _day(opp.submission_deadline)
+    reg, sub = (
+        _day(getattr(opp, k)) if opp.date_precision.get(k) in {"date", "datetime"} else None
+        for k in ("registration_deadline", "submission_deadline")
+    )
     if reg and sub and sub < reg:
         out.append(
             RiskWarning(

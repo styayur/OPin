@@ -1,0 +1,308 @@
+# Discovery 发行复核 · 2026-12-26 北京时间
+
+**BLOCKED** · [PR #5](https://github.com/styayur/OPin/pull/5) 仍在审核分支。未发布 Stable，未改动生产站点。[变更记录](CHANGELOG.md) · [设计与原始验收](ACCEPTANCE.md) · [历史 RC 记录](#discovery-v020-rc1)
+
+## 取证和交付边界
+
+| 阶段 | 核验结果 |
+|---|---|
+| 生产 | main 和 Pages 构建均为 `26eeeb069387b7c2f1c063bd45d896ff3a269ccc`。首页、机会数据、状态、RSS、日历逐一 GET，规范换行后五项内容全部一致。首次传输有四项截断，压缩重传后全量比对。|
+| 预发布 | [RC.1](https://github.com/styayur/OPin/releases/tag/v0.2.0-rc.1) 标签 `54bc993f81cdbd26204018c649819f1518eabb98`，留存下载件与 GitHub 资产 SHA256 均为 `8a37d37193af7803a74eae3e302cf9526d441cc824b3629cc83e251ada8498eb`。|
+| 第二批 | [50616553114](https://github.com/styayur/OPin/actions/runs/50616553114) 六个源 73 次直接请求。review 归档 SHA256 `3cb60fac5db004ed61cd2b36eddbd74463900a223240243a4c3675a33d874ad9`，内包 `618ed228adec3cd4e0abb9b46ff892c5d688e7e22b301a4f8c1b6b0fa9ff20ce`。|
+| 第三批 | [50772345461](https://github.com/styayur/OPin/actions/runs/50772345461) 五个项目源 19 次直接请求。review 归档 SHA256 `bf68729983ad26d1e643ec731e965d11f4da3beb205ff92e74579cc7a5e7de9b`，内包 `9dc0d4c4449f66466e75ed68a3ca385b30354ea2ab136592f204b3a9e7b8dc81`，cadence 归档 `c5024a30956b66207cf99b653926702b1ea8994aa7e801007c98e10e31465463`。解包文件逐字节比对，原始审核失败留存。|
+| 复核树 | `b37891c0e5bf8086e2d6a042e243a146cf20626c` [CI](https://github.com/styayur/OPin/actions/runs/50840773347) 与 [CodeQL](https://github.com/styayur/OPin/actions/runs/50840756666) 成功。保护规则要求的 tests 汇总依赖 Windows 和 Ubuntu，site 单独执行。唯一旧审查线程已解决。|
+| 复核后 | 87 条公开，31 开放、1 常态、1 即将开放。资格说明 22 → 24，旧 131 条历史逐条保留，另记 7 条资格修订。隔离 70 条及 23 个验证器内容未变。字段审核 14 → 0，日期样本五项命中分母依次为 18、13、13、8、11。327 个静态文件无旧路径缺失。|
+| 本地演练 | 复核树站点包 SHA256 `d018027bb7bf8681baea4e483f9accb4ef1c632ac6d5221a650ac055b45cdd43`。五端点切换 113 → 87 → 113 成功。Chromium 首轮导航竞态失败，显式等待目标页加载后 16/16 通过。依赖扫描无已知告警，跳过可编辑项目本身。未做线上回滚。|
+
+## 开放依据与订阅
+
+ESA 旧记录的状态摘录没有分隔单元格。只有[独立留存的三行原表及链接](sources/esa-observation.json)能在原始观察时刻佐证这类摘录。后续观察须保留活动日期、项目名、截止、类型和状态五个单元格，核对同一行的申请链接、来源和时间。核验仍保留原有字段基准。仅有月或年的日期不会以补齐的首日决定窗口。仅有日期的截止须等到 UTC−12 也过了该日才确定到期。
+
+旧字段 `items.status` 与 `counts.open` 继续用于初筛。截止日期尚未到不能证明申请正在受理。列表、详情、RSS 和日历按本次构建时刻标出判断依据。主页面的“待查机会”包含可能开放、滚动及尚未开始的公告。保留旧筛选链接，可用“状态依据”进一步选择。原站按钮仅指向核实详情的页面，未核验的登录链接不作报名入口。
+
+每个 ID 的 `quality[id].availability` 包含 `basis`、原文声明及其观察时间、各字段时间精度和时区依据。仅当明确开放声明、标题、日期与本次观察一致，来源可用、未超过核验周期且尚未到期时，才计入 `verified_open`。历史声明与最近一次页面核验分别标注。前者不能为后续时段或改名项目背书。12 月 26 日构建时原先 31 条初筛结果中，28 条仅有截止依据，3 条处于所列日程内。核验周期内明示开放为 0。三条 ESA 初筛结果另保留 [12 月 18 日原表](https://github.com/styayur/OPin/actions/runs/50255103857/artifacts/17208136057) 的历史 Open 声明。12 月 21 日记录缺少同次状态原文。12 月 26 日的本地复核没有改变来源观察时间。
+
+保留 `items.timezone` 的来源配置含义。只有 `dates[field].stated_timezone` 指示原文时区。日期精度继续导出全天提醒，不能推断午夜或截止时刻。具体时刻采用来源默认时区时标为 `source_default`。月份或年份粒度不生成提醒。保留 RSS GUID 和日历 UID，原通知不可访问时仅撤销本站提醒。
+
+## CERN 七项资格与七项证明
+
+2026-12-21 和 12-26 两次独立复查官方页面，按页面标题、申请截止、个人背景首条及资格列表定位。对照 12 月 18 日直接抓取的有限摘录、原 CSV 和 12 月 21 日直接抓取的候选。旧材料没有完整网页，无法推断条件开始生效的日期。资格列判定旧答案是否缺项，证明列判定新的证据为什么仍需修补。七条均未证实官方事实变更。新预期单独按官方原文编制，未从失败包导出。日期均为日内瓦当地 23:59。
+
+| 官方项目及 ID 末段 | 截止 | 资格差异 | 证明差异 |
+|---|---|---|---|
+| [OPENLAB](https://careers.cern/jobs/cern-openlab-summer-student-programme-2027/) 16dd63d83502f19f | 2027-01-21 | BASELINE_INCOMPLETE，旧值空，IT 或相关专业与暑期条件适用 | PARSER_DEFECT，原证据为福利，新摘要仍漏六学期及全程在读 |
+| [Summer](https://careers.cern/jobs/cern-summer-student-programme-2026-member-and-non-member-state/) 30daccdf20b26f2e | 2027-01-21 | BASELINE_INCOMPLETE，标题为 2027，URL 的 2026 不能定期次。物理、工程、计算机等 | PARSER_DEFECT，新增学历证据仍漏既往参与及全程在读 |
+| [行政](https://careers.cern/jobs/tsc-admin/) 5c663e4313a36f9d | 2027-03-03 | BASELINE_INCOMPLETE，2027-2 行政等相关专业，补全程全日制 | PARSER_DEFECT，定长选择漏国籍与语言 |
+| [机械](https://careers.cern/jobs/tsc-me/) 732b3ebcde600732 | 2027-03-03 | BASELINE_INCOMPLETE，2027-2 机械相关专业，补全程全日制 | PARSER_DEFECT，旧国籍摘录被截断，新证据仍缺例外 |
+| [IT、数学与机器人](https://careers.cern/jobs/tsc-co/) cd015f8a1f4c2dd3 | 2027-03-03 | BASELINE_INCOMPLETE，2027-2 计算机、数学、机器人、工程等，补全程全日制 | PARSER_DEFECT，漏国籍、例外和语言 |
+| [短期数据科学](https://careers.cern/jobs/short-term-internship-2027-data-science-ai-analytics/) f84184bc14e5e57a | 2027-11-01 | BASELINE_INCOMPLETE，计算机、IT 等，补在读学历范围 | PARSER_DEFECT，漏国籍、例外和语言 |
+| [短期机械](https://careers.cern/jobs/short-term-internship-2027-mechanical-engineering/) fdef4d81d06c57e4 | 2027-11-01 | BASELINE_INCOMPLETE，技术或工程方向，补在读学历范围 | PARSER_DEFECT，漏国籍、例外和语言 |
+
+两项暑期项目均要求本科或硕士全日制在读，排除博士申请人，暑期开始前至少完成六学期，英语良好，期间全程在读。此前以其他身份在 CERN 工作不能超过三个月，且未参加过其暑期学生项目。国籍未在这两份资格列表中明确限定，不能推断为无条件开放。
+
+其余五项要求成员或准成员国国籍，目前受名额上限影响，巴基斯坦、立陶宛、拉脱维亚、塞浦路斯、克罗地亚、土耳其国籍暂不受理。须全程全日制在读，英语或法语良好。三项 2027-2 要求选拔时相关专业至少 18 个月，排除在读博士与博士学位持有者。两项短期须攻读技术或行政文凭、本科或硕士。五份个人背景均提到学校要求或鼓励实践，具体适用以原文为准。
+
+复核记录的 source.content_hash 是对上述背景首条和四条资格按顺序做空白规范、去逗号句号前空格、LF 连接后的 UTF-8 SHA256。字段引文中的省略号分隔非连续片段。证明摘要绑定该哈希、标题、截止、证据 URL、字段片段和日期精度。保留直接采集时间，资格证据另记复核时间。下次到期须核对真实 DOM 回放，合成结构测试不能代替联网验证。
+
+## 复验回执
+
+开发分支的 collection.json 以 expected_active 记录到期项目源在刷新前后任一时刻处于活跃状态的 ID，以 expected_details 记录待恢复的 CIE 通知。observed 只列出本次直连批次内重新读取、标题证据与原页面和核验时刻一致的记录。ESA 按登记的申请表核对。旧时刻、跨页引文、继承字段和离线重放均不能补齐缺项。missing_active 或 missing_details 非空时继续阻断候选。旧回执没有这些字段时，不能据此确认恢复。该检查不替代独立字段复核。
+
+## 尚未完成的严格采集
+
+- 12 月 19、20、21 日 Windows 历史任务分别返回 0、3、0。19 和 21 日远端均失败。20 日任务因版本保护未提交，后续独立运行成功。
+- [50840851117](https://github.com/styayur/OPin/actions/runs/50840851117) 仅采集到期的 MLH、CIE、中国作家网，共 39 次请求。CIE 发现 10，隔离 4，拒绝 1，报 HTTP 404。工作流失败，审核跳过，无候选，未发布。新跟踪器返回 1。cadence 归档 SHA256 `395e57831ae376bc0b22f3731ac44dca08bbbbadb76ab15dc325c1be399f479e`。
+- [12 月 22 日](https://github.com/styayur/OPin/actions/runs/51106707822) 与 [24 日](https://github.com/styayur/OPin/actions/runs/51560178796) 两份独立直连回执都确认 `cie-ea378b1e052b1d59` 返回 404。归档 SHA256 分别为 `92727535afa0229b8cf7d741a37b72e8e5bad91be64cabb183b0f550fdedaeb8` 和 `3826402011f2d70faac3b0c06678368e4cc542e9f09da0d2d6631d265cd1e9e1`。两次工作流均失败，本机跟踪也返回失败。
+- [原通知](https://www.cie.org.cn/list_43/17101.html) 无法核实，[官方索引](https://www.cie.org.cn/list_43/) 同期相邻条目仍在。404 无法证明主办方撤回。纠正先前归档，恢复原审核结论 `unknown`，来源记为 `unavailable`。保留历史截止 2027-02-22，移除误指登录页的报名链接。本站以原 UID 撤销未证实的提醒，未认定活动取消。现有 87 条记录中 33 条活跃、52 条已结束、2 条未知。保留全部 139 条历史，另记本次状态纠正，隔离仍为 70 条。
+- 24 日 CERN 第一页解析失败。26 日独立比对七页的背景首条和四项资格，七份摘要均与 21 日一致。官网使用更长的资格标题，增加该标题的精确匹配并保留结构检查。[修订](https://github.com/styayur/OPin/commit/dc5304fabeff34d19bf9268c8efa3b18aafd6efc) 的 [CI](https://github.com/styayur/OPin/actions/runs/51894803731) 和 [CodeQL](https://github.com/styayur/OPin/actions/runs/51894800199) 通过。仍须直连复验。
+- [26 日恢复北京天文馆批次](https://github.com/styayur/OPin/actions/runs/51894812058) 实际 69/83 次请求，MLH、CIE、DrivenData、PKU、中国作家网、北京天文馆完成采集，DataFountain 第 2 次请求返回 301，被访问策略拦截。没有证据证明目标合法，不放宽域名、协议或 robots 规则。整批失败，未生成审核包。cadence SHA256 `e42e44266e6c12f2e4fdad009e827d55295d65887805e9f546d6154fe2cbd17d`。后续跳转回执只保留状态、判定和可解析的主机及路径摘要。
+- 以登记表全部 12 个启用来源计，22、24、26 日累计 194/228 次请求。21 次来源执行中 17 次完成采集与解析。各取最近一次，10 个来源未报采集错误，CERN 与 DataFountain 报错。26 日采集时，CIE 的原通知已被归档，未纳入优先复验。列表成功不能证明该条恢复。失败批次不可刷新公开核验时间。26 日审核分支快照中 0/33 条活跃记录在来源核验间隔内，不能宣称新鲜。
+- 后续回执须逐一对应到期来源。CIE 到期时优先重取原通知，核验该 ID 的新详情观察时间。CERN 每个登记页分别诊断，首个解析错误后在原预算内继续其余页。任何失败或缺证仍阻止整批生成审核包。DataFountain 只在原许可内复验 HTTPS、主机、路径和 robots。离线测试覆盖同站 `/competitions` 转到 `/competitions/`、路径越界和 robots 拒绝。26 日回执没有目标，无法推定实际落点。
+- 发现链接时精确核对登记主机，同站子域也要单独获准。DataFountain 仅从明确标有 `organizer` 的单一列表字段提取主办机构，保留原文、列表网址和读取时刻。占位文字及赞助商标签不作主办证据。以详情为先，若主办机构冲突则隔离。卡片的 `competition date` 只表示赛事日期。多轮、延期或无效赛期保留原文待复核。离线回放不更新公开数据或联网核验时间。
+- Windows 已登记北京时间 27 日 18:10 的 `opin-20261227-programmes` 和 28 日 12:25 的 `opin-20261228-datafountain`，须本机可运行且用户已登录。若中断，使用 `python -m tools.dispatch` 加原票号恢复，逐次核对远端终态、run.json 与归档。实际到期由最新检查点计算。北京天文馆最早 2027-01-02 04:11:31 UTC 再采。成功来源留有诊断，失败批次未进入站点。转入 main 时继承预览检查点。
+- 真实缺项消除后再重新打包、复核、演练、按保护规则 squash 合并、核验 Pages 与正式资产。Veritas 和 Continuity 尚无正式发行记录，Discovery 运行不计入后者的 72 小时验收。
+
+---
+
+
+# Discovery v0.2.0-rc.1
+
+2026-12-18 · [Draft PR 5](https://github.com/styayur/OPin/pull/5) · [Preview and SHA-256](https://github.com/styayur/OPin/releases/tag/v0.2.0-rc.1) · [Previous engineering log](#discovery--development-log)
+
+**Prerelease published. Stable remains blocked on live refresh of the legacy sources.**
+The production branch remains at 26eeeb069387b7c2f1c063bd45d896ff3a269ccc.
+The preview tag points to 54bc993f81cdbd26204018c649819f1518eabb98.
+Commit 7731437 adds preview dispatch for the same scheduled workflow, without changing the tagged portal.
+
+## Candidate checks after the preview
+
+The [December 20 collection](https://github.com/styayur/OPin/actions/runs/50616553114)
+completed 73 direct requests across six sources. The [December 21 programme run](https://github.com/styayur/OPin/actions/runs/50772345461)
+completed 19 direct requests but failed independent review on seven CERN eligibility notes and
+seven evidence digests. The follow-up section review covers the field of study, education,
+nationality exceptions where applicable, language and enrolment. It preserves all 80 other
+records, 70 held IDs and 131 previous history entries. Seven eligibility changes were appended.
+Replaying excerpts verifies field extraction. The updated adapter still needs a due direct run
+against the live page layout. Keep the original failure in the record.
+
+The [subsequent refresh](https://github.com/styayur/OPin/actions/runs/50840851117) received
+a CIE HTTP 404. The receipt cannot identify which detail URL failed. No review bundle was
+produced. The unverified February 22 proposal stays unknown. A failed fetch cannot establish
+withdrawal or turn a fixture into live evidence. New receipts identify failed detail IDs
+without logging response bodies. Keep the attempt timestamps when resuming after failure.
+
+The [December 22](https://github.com/styayur/OPin/actions/runs/51106707822) and
+[December 24](https://github.com/styayur/OPin/actions/runs/51560178796) receipts identify
+the same CIE proposal. The [December 26 run](https://github.com/styayur/OPin/actions/runs/51894812058)
+did not establish its recovery. The proposal remains unknown pending a direct detail check.
+The next run must account for every due source and each pending CIE detail. Any failed
+detail or programme parse still blocks the whole batch. No redirect target can be inferred
+from the December 26 DataFountain failure.
+
+The candidate gate checks each programme's field sources against the reviewed entry page,
+keeps ESA links in the declaring status cell and rejects mismatched DOE columns, inverted
+windows and closure notices with residual deadlines. Offline future openings stay unknown.
+Every root and category subscription is checked against the same exported dataset.
+The reviewed field table must cover each public ID exactly once. Independently verify
+new IDs against their sources before adding them. Keep the blind labels and dated cases frozen.
+
+### Reading the public dataset
+
+The legacy status and open count are search hints. Use `quality[id].availability` at
+`generated_at`. Only a matching, unexpired source observation inside the refresh interval
+can count toward `verified_open`. A prior declaration retains its own date. The latest page
+check alone cannot renew it. The [retained ESA rows](sources/esa-observation.json) bind
+legacy excerpts to the original links and observation time. New observations preserve
+the five timetable cells separately. The review gate checks the course, cutoff, status
+link and original field digest together. Explicit offsets such as `+0530` and `+05:30`
+retain their spelling. Month and year placeholders cannot open or close a window.
+
+| Basis | Interpretation |
+|---|---|
+| `deadline_only` | A cutoff was found. The opening has not been established. |
+| `scheduled` and `upcoming` | The notice supplies a window or future start. Check the application page. |
+| `declared_open` and `declared_rolling` | The source supplied a declaration. Check `within_interval` and `refresh_due_at` for freshness. |
+| `unknown` and `unavailable` | Evidence is insufficient or the notice could not be accessed. |
+| `expired`, `ended`, `closed`, `withdrawn` and `cancelled` | A deadline passed, an event ended or a closing status applies. |
+
+`items.timezone` is a registry setting. Read `dates[field].timezone_basis` and
+`stated_timezone` for each field. A day stays a day. RSS keeps the original status
+alongside `opind:availability` and `opind:verifiedOpen`. Calendar reminders carry
+`X-OPIN-AVAILABILITY` and `X-OPIN-ZONE-BASIS`. An unavailable notice retracts the
+local reminder without asserting cancellation by the organizer.
+The release conditions below still apply, including the planetarium's 168-hour interval.
+
+## What changed since a1e0630
+
+The release snapshot has 87 distinct normalized titles, 31 open calls including six practice competitions, one rolling call, one upcoming call, 52 closed and two unknown. There are 12 approved sources, 11 represented, and 70 held records. Eight formerly held records and 16 entries from new sources account for the increase from 63. The previous six open calls remain. Three existing CIE notices, seven DrivenData entries and 15 new programme entries supply the 25 additional open calls. The 20-source and 50-open goals are product targets.
+
+### Independent review
+
+A separate automated reviewer read the stored notices without the original labels or rules. The [frozen first pass](tests/blind.csv) covers 141 IDs, with 129 detail snapshots and 12 listing-only observations. The reviewer knew the sampling strata. This is an independent assessment of the old implementation. The fixes used these findings, so the same labels cannot estimate generalization after tuning. No human sign-off is implied. There are 95 high, 37 medium and 9 low confidence observations.
+
+The 63 previously public records comprise 38 MLH, 16 China Writer, seven CIE, one Beijing Planetarium and one DrivenData. All 63 canonical links match the labelled originals. Of these, 29 had a recorded live check and 34 had only offline evidence. URL identity and network reachability are separate measures.
+
+| Field in the original 63 | Match among populated, assessable fields | Coverage among assessable cases |
+|---|---:|---:|
+| Status, counting ended as closed | 61/61 | 61/62 |
+| Application or submission date, including one month-only value | 23/23 | 23/23 |
+| Event end, separate from application deadline | 39/39 | 39/39 |
+| Organizer identity, allowing aliases and abbreviated lists | 12/12 | 12/23 |
+| Eligibility audience, including partial excerpts | 16/16 | 16/24 |
+
+One genuinely uncertain month stays unknown. The [CIE proposal](https://www.cie.org.cn/list_43/17101.html) has a February 22 application date from a fixture and no verified active status. The independent label says open. Counting this abstention as a miss gives 61/62 for determinate statuses. Month-only precision was reviewed separately. Pose Bowl was completed, and the group date is excluded from application dates. The ISBONE invoice date has no application meaning. The May 7 CIE work submission moved from registration to submission. Organizer matching compares parties by name, not exact wording or completeness. Audience matching requires relevant scope, not every exception. These measures do not establish full eligibility. In the entire 87, organizers are populated for 12, audience for 22, deadlines for 47, exact deadlines for 45. The 16 new entries are outside the independent sample.
+
+The 78 held IDs cover 24 DataFountain, 23 DrivenData, 18 PKU, six CIE, three China Writer, two planetarium and two MLH. The independent assessment found 60 opportunities, nine non-opportunities and nine uncertain. We restored one proposal, six explicitly labelled practice competitions with extensible listing dates, and one PKU rolling invitation. Of 52 other positive labels still withheld, 47 are historical and five have uncertain status. In the original sample 71/123 positive IDs are now visible, zero of nine negatives are visible, and 17/18 active or rolling positives surface as active (previously 6/18). Counting the uncertain group as true negatives would inflate accuracy. Candidate lists also contained 213 unmatched MLH, 53 DrivenData, six DataFountain and 21 China Writer rows including a possible duplicate. Two externally hosted calls lacked an approved detail origin. These unclassified rows prevent a population recall estimate.
+
+### Sources and collection
+
+The five new [registry entries](sources/registry.json) use automated policy reviews, HTTPS, scoped paths, a 72-hour minimum, 0.5 requests per second and a per-host request cap. Each programme uses the first-party detail or timetable itself. No application form is fetched. Metadata and bounded evidence are indexed, with no permission claimed to republish articles. No login, robots exception or bypass was used.
+
+| First-party source | Observed fields and limits |
+|---|---|
+| [CERN Careers](https://careers.cern/jobs/tsc-me/) | Seven pages, Geneva local deadline, partial student criteria only |
+| [Google Summer of Code](https://developers.google.com/open-source/gsoc/timeline) | One contributor window starting March 15, 2027 at 18:00 UTC, separate from organizer intake |
+| [DOE SULI](https://science.osti.gov/wdts/suli/Key-Dates) and [CCI](https://science.osti.gov/wdts/cci/Key-Dates) | One source, two summer programmes, recommendations due January 6 at 17:00 Eastern |
+| [ESA Academy](https://education.esa.int/training_current_opportunities/) | Three open training rows, linked status cells and CET deadlines |
+| [Amgen Scholars Asia](https://amgenscholars.com/asia-program/) | Three distinct host applications, February 1, 2027 at date precision |
+
+[First strict capture](https://github.com/styayur/OPin/actions/runs/50255103857) and [Amgen capture](https://github.com/styayur/OPin/actions/runs/50255759324) ran on GitHub Ubuntu with direct egress, robots enforcement and no tunnel allowance. Fourteen first-party pages returned 200 across these five sources. The temporary Amgen intake job succeeded but its separate lint job failed on import layout. The temporary tool was removed. UKRI links lacked reliable deadline fields and the UK innovation service was policy-blocked. Neither was enabled. Processing reused the bounded captures locally. The new permanent adapter was exercised with offline structured facts and test HTML. There was no second live crawl. The legacy last-run object still records the partial tunnel run, separately from these strict probes.
+
+### Review and release checks
+
+[CI for the tag](https://github.com/styayur/OPin/actions/runs/50258119578) passed Windows and Ubuntu. 314 local tests include the original 296. Registry, Ruff, locked install, dependency compatibility and pip-audit passed. The editable project itself is outside the dependency advisory scan. Independent code review found the out-of-scope benchmark link, missed future application window, insufficient field checks and lost checkpoint failure. Regression tests cover all four. Chromium 160 passed 16 combinations of four viewport widths, two languages and two themes, including saved-item migration, import, export, navigation and feeds. The 360 px Chinese dark and 1280 px English light screenshots were visually inspected.
+
+The schema remains version 1. The source last_verified_at, verification reviewed_at and quality last_verified values are the same UTC instant or all null. They describe the last live source check, never an offline replay or a person's approval. Forty-eight obsolete IDs have withdrawal explanations and appear in data/retired.json outside the active dataset. Previously saved IDs can be removed. Four old group routes show explicit empty results. All 11 original calendar UIDs survive. Three obsolete reminders carry STATUS:CANCELLED, with their old DTSTART used solely for cancellation. There are 45 exact deadline records. Feed and calendar validation includes single-record calendars. Native Terics integration and full translation of technical messages remain pending.
+
+The [downloaded preview](https://github.com/styayur/OPin/releases/download/v0.2.0-rc.1/OPin-v0.2.0-rc.1.zip) matched the build digest below. On a loopback HTTP server the pinned previous Git tree (139 static files, 113 records) switched to the checked archive (327 files, 87 records) and back. All legacy paths were present and the five primary endpoints matched their expected bytes at each step. A separate production GET of the homepage, dataset, status, RSS and calendar matched main after newline normalization. Pages reported a successful build of 26eeeb0. No live write or rollback was performed.
+
+~~~powershell
+python -m tools.rehearse OPin-v0.2.0-rc.1.zip 8a37d37193af7803a74eae3e302cf9526d441cc824b3629cc83e251ada8498eb 26eeeb069387b7c2f1c063bd45d896ff3a269ccc 54bc993f81cdbd26204018c649819f1518eabb98
+~~~
+
+### Operating the review queue
+
+The read-only workflow checks the schedule every six hours on main. Before merging, authorized dispatch on codex/discovery uses the same job through ci.yml with refresh=true. A dispatch does not override intervals. Baseline timestamps, recent attempt receipts and a conservative fallback for missing artifacts enforce the minimum intervals. The first [preview refresh](https://github.com/styayur/OPin/actions/runs/50258458794) exercised the no-due path. No live source was due. The [second preview run](https://github.com/styayur/OPin/actions/runs/50258619887) restored the same checkpoint byte-for-byte. The first downloadable review zip passed the site and field gates after extraction. Both were no-due checks. The recovered receipt of December 18 at 08:20:10 UTC moves the first batch to December 19 at 08:20:10 UTC or later.
+
+The cadence artifact retains attempt timestamps and reusable detail ETag or Last-Modified values for 30 days. Validators require the same card and reviewed version. Listing pages are fetched unconditionally when due. No raw page cache, credentials, or SQLite file travels between runners. Source health, prior changes, published rows and held IDs come from the reviewed tree. A failed run leaves it intact. An empty listing, lost record or fetch error stops the candidate. Zero open calls after genuine expiry is acceptable. Simulated time tests covered intervals, a restored 304, extension, explicit cancellation, withdrawal and failure. Silence or a network error does not prove withdrawal.
+
+The review artifact lasts 14 days and includes the candidate zip, checksum, public data and hold ledger. Check the trusted Actions digest before staging into a new folder with python -m tools.bundle candidate.zip --sha256 HASH --stage NEW_FOLDER. Compare the extracted tree and held.json to the prior commit. Run python tools/score.py PATH for the report or add --gate for a nonzero result on regression. CI checks the public snapshot, dated cases, exclusions, schema, host, ID, evidence and the [reviewed field baseline](tests/reviewed.csv). Changes to an approved deadline, cancellation, field evidence or eligibility require comparing to the source and explicitly reviewing the baseline diff. Never regenerate expected answers during scoring. Only merge the reviewed site and matching sources/held.json. For recovery revert the complete site to the previous verified tree through a reviewed commit and verify Pages SHA and endpoint bytes.
+
+**Stable exit condition.** Complete due strict refreshes of the legacy cohort and all five permanent programme adapters. Reconcile the unverified CIE status and any active discrepancies, then repeat the gates and rehearsal on the production candidate. The December 18 checkpoint puts the earliest windows at 08:20:10 UTC (16:20:10 Beijing) on December 19 for MLH, CIE and China Writer, December 20 for DrivenData, PKU and DataFountain, December 21 for the five programme sources and December 25 for the planetarium. Always honor later attempts. Historical records alone need no early collection.
+
+During feature freeze the candidate job reserves due sources through its 35-minute timeout before making requests. Completion replaces the reservation with the actual attempt receipt, including on failure. Check the per-source request counts and direct egress in the job log. A missing active entry on a refreshed programme timetable stops the candidate for review. A retained database row alone cannot prove it is still open.
+
+---
+
+The following is the preserved a1e0630 development record. Its counts, limitations and earlier weekly workflow describe that snapshot.
+
+
+# Discovery • development log
+Base 26eeeb069387b7c2f1c063bd45d896ff3a269ccc, codex/discovery, 2026-12-18.
+Production GET index, feed, calendar, JSON and status matched main after newline normalization.
+Published 113 from 6 of 7, open 4, closed 69, unknown 40, dated 11, quarantined 24.
+Last run offline on Dec 13. GitHub CLI returned zero releases, open PRs and issues.
+Local baseline pytest and pip check passed. Source checks used workstation tunnel.
+
+## Data contracts and migration
+
+This is development version 0.2.0.dev0. The current release gate is BLOCKED.
+Use a fresh working directory with an empty data/private directory for initial collection.
+Keep older SQLite databases and their matching page snapshots as backups. Export refuses
+legacy runs without the Discovery marker. Re-extract the source pages before switching.
+An offline run never refreshes a live observation. Rows already verified online are retained
+during fixture replay. For rule development use a separate database and the offline fixtures.
+
+- The dataset is at [opportunities.json](docs/data/opportunities.json). The item schema remains
+  version 1, documented in [schema.json](docs/data/schema.json). Consumers should handle rolling
+  and archived states and missing timestamps. The dataset version identifies a build in UTC.
+- For month/year precision the public date slot is null. Read the original precision and
+  the string in coarse_dates[id][field]. Do not treat earlier padded dates as deadlines.
+  The quality map reports field evidence counts, risk codes and last verification per ID.
+  Source grades in status.json are registry grades. Item grades may be reduced by extraction risks.
+- [changes.json](docs/data/changes.json) lists up to 500 recent public changes from the local
+  database. History starts with this database. It is not a cross-deployment audit log.
+  [status.json](docs/data/status.json) records the last run, replay, collection and build.
+  A null publication time means the build has no deployment receipt. Builds warn on records
+  whose last verification is at least seven days old. Rebuild before relying on status.
+- Keep feed.xml and calendar.ics at site root. Category paths use category/KEY/feed.xml and
+  category/KEY/calendar.ics. Each opportunity/ID/calendar.ics contains its own deadlines.
+  RSS uses the notice date or first online observation when available. Consumers should
+  reconcile by GUID and read the namespaced update and status fields.
+  Calendar submission UIDs retain the original ID. Registration UIDs add -registration.
+  Remove the old subscription once before subscribing again to clear legacy false and
+  registration-only events. Standard UTC and all-day events are the interoperability boundary.
+  [Terics ICS code](https://github.com/styayur/Terics/blob/main/src/v2/ics.ts) was inspected
+  read-only. Native import of OPin events into Terics was not demonstrated.
+
+## Operating a candidate
+
+Use the locked install in the README. Use the registry review before any crawl. The scheduled
+workflow runs on main only, once a week because the longest registered interval is 168 hours.
+It seeds an isolated database from the public snapshot, checks due sources, generates a disposable
+candidate and runs the site gate. It has no write token. The ephemeral job cannot preserve HTTP
+validators or quarantine history across runs. Persistent self-hosted runs use the private SQLite
+database and page cache for validators. The job is unsuitable for unattended publication.
+
+Build into a staging directory with opindex export --out STAGING --site-url YOUR_HTTPS_BASE.
+Keep the static files together. In a disposable checkout place the generated tree at docs/ and
+run python tools/check_site.py. Only switch the complete tree after validation. For GitHub Pages
+the current origin serves main/docs. Publish through a reviewed merge. Keep the last passing
+commit, revert a faulty deployment through a new reviewed commit, then compare the served files
+and deployed SHA again. No deployment or rollback was exercised for this build.
+
+## Reproduction and evidence
+
+Windows 2026-12-18, Python 3.13.18, Chromium 160.0.8195.19. The final local commands below
+returned zero. Browser verification used an isolated Playwright environment with Chromium
+installed. The vulnerability scan used pip-audit against the project environment, skipping the
+editable project. No known vulnerability was reported. The 22 dependency metadata entries
+used MIT, BSD, Apache, PSF and MPL licenses. This was a metadata review.
+
+~~~powershell
+uv sync --locked --extra dev
+uv pip check
+ruff check .
+ruff format --check .
+python -m pytest -o addopts='' -q
+python -m crawler.cli validate --registry-only
+python tools/check_site.py
+python tools/score.py
+data/private/browser/Scripts/python tools/browser_check.py
+data/private/browser/Scripts/pip-audit --path .venv/Lib/site-packages --skip-editable
+~~~
+
+Two live runs used local tunnel egress during development. The first had an MLH connection
+failure. The second had 77 requests, 69 discoveries, one rejected row and a blocked DrivenData
+detail path. The runs were closer together than the registry's normal 24–168 hour intervals.
+These were manual development runs. No additional live collection is scheduled on this branch.
+Subsequent extraction used the saved pages and preserved the recorded online times. A historical
+DrivenData listing had no matching detail page in the replay. A fresh checkout cannot reproduce
+the private third-party snapshots. Never commit pages, local paths or credentials.
+
+The December 18 [regression set](tests/discovery.csv) covers all six live open records, known
+failures, English hackathons and five excluded notices. Empty annotation slots are unscored.
+This is a purposive, implementation-informed audit. The classification and status target is
+the December 18 snapshot. Earlier data is measured against that target, including a missing ID.
+
+| Measure | Previous snapshot | Candidate |
+|---|---:|---:|
+| Inclusion | 12/18 | 18/18 |
+| Status | 7/13 | 13/13 |
+| Primary category | 4/13 | 13/13 |
+| Explicit organizer set | 1/8 | 8/8 |
+| Deadline kind, precision and value | 5/11 | 11/11 |
+
+Candidate coverage is 12/63 for organizers, 12/63 for eligibility, 19/63 for deadlines and
+17/63 for exact deadlines. Normalized title duplicates are 0/63. The survey cannot establish
+95% population accuracy. Review found false invoice deadlines, duplicate URLs, invalid calendar
+dates, year rollover, timezone, cancellation, empty detail and quarantine problems. Targeted
+tests now cover these paths. Further blind sampling and end-to-end operations review remain open.
+
+The [source screen](docs/source-research.md) covers 34 hosts including existing entries.
+There are no additional approved channels. Only literature and academic calls contributed
+open records. The 20-source and 50-open targets remain unmet. Technical diagnostic strings
+are partly English in the Chinese interface. Complex multi-round schedules need individual
+review. Changes and cancellations need a live multi-cycle subscription test. These limitations,
+unverified production networking, and the lack of a validated automatic publish and rollback
+cycle block stable promotion.

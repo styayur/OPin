@@ -1,0 +1,317 @@
+"""Build an isolated candidate in a disposable CI checkout. Never push or deploy."""
+
+import json
+import os
+import re
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from crawler.models.opportunity import DATE_FIELDS, Opportunity
+from crawler.pipeline import pending_notices, run
+from crawler.record import stable_id
+from crawler.security.urls import normalize_url
+from crawler.site import build
+from crawler.sources import load_registry
+from crawler.storage.db import Database
+
+
+def restore(db, site, specs):
+    payload = json.loads((site / "data/opportunities.json").read_text(encoding="utf-8"))
+    status = json.loads((site / "data/status.json").read_text(encoding="utf-8"))
+    if not payload.get("software_version", "").startswith("0.2."):
+        raise ValueError("Re-extract legacy data before refreshing")
+    db.set_meta("extraction_version", "discovery")
+    prior = {s["id"]: s for s in status["sources"]}
+    for spec in specs:
+        row = spec.as_row()
+        row.update(prior.get(spec.id, {}))
+        db.upsert_source(row)
+    for item in payload["items"]:
+        for field, value in payload["coarse_dates"].get(item["id"], {}).items():
+            if field not in DATE_FIELDS:
+                raise ValueError("Unknown date field")
+            item[field] = value + ("-01-01" if len(value) == 4 else "-01")
+        record = Opportunity.model_validate(item)
+        # The reviewed site's changes.json already contains its discovery history.
+        db.upsert_opportunity(
+            record, publishable=True, source_id=record.source.source_id, log_discovery=False
+        )
+    return prior
+
+
+def due_sources(specs, prior, state, now):
+    due = []
+    for spec in specs:
+        stamps = [prior.get(spec.id, {}).get("last_run_at"), state.get("attempts", {}).get(spec.id)]
+        if all(
+            not stamp
+            or now - datetime.fromisoformat(stamp) >= timedelta(hours=spec.crawl_interval_hours)
+            for stamp in stamps
+        ):
+            due.append(spec)
+    return due
+
+
+def validators(db):
+    # Never export pages, cookies, URLs with query parameters, or arbitrary headers.
+    result = []
+    for o in db.iter_opportunities(publishable_only=True):
+        for url in (o.source.canonical_url, o.source.canonical_url + "/"):
+            card = db.get_meta("card:" + url)
+            row = db.document_state(url)
+            if not card or not row or row["error"] or not o.verification.reviewed_at or "?" in url:
+                continue
+            if not (row["etag"] or row["last_modified"]):
+                continue
+            result.append(
+                dict(
+                    url=url,
+                    card=card,
+                    updated=o.updated_at.isoformat(),
+                    etag=row["etag"],
+                    last_modified=row["last_modified"],
+                )
+            )
+    return result
+
+
+def hydrate(db, rows):
+    for row in rows:
+        url = row["url"]
+        for key in ("etag", "last_modified"):
+            if row[key] and (
+                not row[key].isascii() or not row[key].isprintable() or len(row[key]) > 256
+            ):
+                raise ValueError("Invalid validator")
+        for o in db.iter_opportunities(publishable_only=True):
+            if (
+                url.rstrip("/") != o.source.canonical_url
+                or row["updated"] != o.updated_at.isoformat()
+            ):
+                continue
+            db.set_meta("card:" + url, row["card"])
+            db.record_document(
+                url=url,
+                source_id=o.source.source_id,
+                status=200,
+                etag=row["etag"],
+                last_modified=row["last_modified"],
+                fetched_at=o.updated_at.isoformat(),
+            )
+            break
+
+
+def diagnostics(report):
+    receipts = []
+    for outcome in report.outcomes:
+        # Keep safe diagnostics in the Actions log even when no bundle can be built.
+        receipt = outcome.as_dict()
+        receipt.pop("notes")
+        receipt["error"] = bool(outcome.error)
+        if outcome.error and re.fullmatch(
+            r"fetch_error:[a-z_]+:(?:None|[0-9]{1,3})", outcome.error
+        ):
+            receipt["fetch_error"] = outcome.error
+        receipt["failed_details"] = {
+            uid: error
+            for uid, error in outcome.failed_details.items()
+            if re.fullmatch(r"[a-z0-9_-]+-[0-9a-f]{16}", uid)
+            and re.fullmatch(r"fetch_error:[a-z_]+:(?:None|[0-9]{1,3})", error)
+        }
+        receipt["parser_failures"] = {
+            uid: reason
+            for uid, reason in outcome.parser_failures.items()
+            if re.fullmatch(r"[a-z0-9_-]+-[0-9a-f]{16}", uid)
+            and re.fullmatch(r"programme_layout|(?:Check|Missing) CERN [a-z ]{1,45}", reason)
+        }
+        receipt["redirects"] = outcome.redirects
+        receipts.append(receipt)
+    return receipts
+
+
+def observed_in_run(record, previous, report, spec):
+    """A changed timestamp alone cannot demonstrate that the detail was reached."""
+    if not record or report.mode != "live" or not report.finished_at:
+        return False
+    source = record.source
+    stamp = record.verification.reviewed_at
+    proof = record.verification.field_evidence.get("title")
+    return bool(
+        stamp
+        and source.source_id == spec.id
+        and source.health == "fresh"
+        and source.last_seen_at == source.last_verified_at == stamp
+        and (not previous or stamp > previous)
+        and datetime.fromisoformat(report.started_at)
+        <= stamp
+        <= datetime.fromisoformat(report.finished_at)
+        and stable_id(spec.id, source.canonical_url) == record.id
+        and proof
+        and proof.state == "observed"
+        and not proof.conflict
+        and proof.method != "carry_forward"
+        and proof.observed_at == stamp
+        and proof.excerpt == record.title
+        and (
+            proof.source_url in spec.entry_urls
+            if spec.id == "esa"
+            else normalize_url(proof.source_url) == source.canonical_url
+        )
+    )
+
+
+def guard(report, before, after, *, pending=(), missing_details=(), expected_sources=None):
+    for receipt in diagnostics(report):
+        print(json.dumps(receipt, sort_keys=True))
+    actual = [o.source_id for o in report.outcomes]
+    if expected_sources is not None and sorted(actual) != sorted(expected_sources):
+        raise ValueError("Source receipts do not match the due sources")
+    if not actual or any(o.egress_mode != "direct" or o.requests <= 0 for o in report.outcomes):
+        raise ValueError("Missing direct collection evidence")
+    if report.failed or any(
+        o.error or o.rejected or o.failed_details or o.parser_failures or not o.discovered
+        for o in report.outcomes
+    ):
+        raise ValueError("Collection failed or listing unexpectedly empty")
+    if before - after:
+        raise ValueError("Lost records without withdrawal evidence")
+    if pending:
+        raise ValueError(f"Active programmes missing from refresh: {sorted(pending)}")
+    if missing_details:
+        raise ValueError(f"Unverified notices missing from refresh: {sorted(missing_details)}")
+
+
+def refresh(site, output, checkpoint, *, now=None):
+    from crawler.config import load_egress
+    from crawler.publish import write_atomic
+    from tools.bundle import package
+
+    specs = load_registry().enabled_sources()
+    now = now or datetime.now(UTC)
+    state = json.loads(checkpoint.read_text()) if checkpoint.exists() else {}
+    with TemporaryDirectory() as folder:
+        db = Database(Path(folder) / "candidate.sqlite3")
+        try:
+            prior = restore(db, site, specs)
+            if fallback := os.environ.get("OPIN_HOLD_FROM"):
+                # A lost artifact could conceal any attempt up to that run's completion.
+                attempts = state.setdefault("attempts", {})
+                for spec in specs:
+                    if spec.id not in attempts or datetime.fromisoformat(
+                        attempts[spec.id]
+                    ) < datetime.fromisoformat(fallback):
+                        attempts[spec.id] = fallback
+            due = due_sources(specs, prior, state, now)
+            print("Due", [s.id for s in due])
+            if due and load_egress()["tunnel_ranges"]:
+                raise ValueError("Strict direct egress required")
+            policies = {s.id: s for s in due}
+            programmes = {s.id for s in due if s.adapter == "programme"}
+            active = {"open", "rolling", "upcoming"}
+            expected_active = {
+                o.id
+                for o in db.iter_opportunities(publishable_only=True)
+                if o.source.source_id in programmes and o.status in active
+            }
+            # An otherwise successful listing does not verify a previously
+            # unavailable notice. Require a fresh, attributed detail observation.
+            expected_details = (
+                {stable_id("cie", entry.url) for entry in pending_notices(db, [])}
+                if any(spec.id == "cie" for spec in due)
+                else set()
+            )
+            before = {
+                o.id: o.verification.reviewed_at
+                for o in db.iter_opportunities(publishable_only=True)
+            }
+            held = json.loads(Path("sources/held.json").read_text())
+            for uid, reason in held.items():
+                if uid not in before:
+                    db.quarantine(uid, reason)
+            hydrate(db, state.get("validators", []))
+            attempts = state.setdefault("attempts", {})
+            checkpoint.parent.mkdir(parents=True, exist_ok=True)
+
+            def save():
+                write_atomic(checkpoint, json.dumps(state, indent=2))
+
+            if due:
+                # A hard kill can bypass finally. Reserve through the job timeout
+                # before any request, then replace with the actual completion.
+                reserve = (now + timedelta(minutes=35)).isoformat()
+                attempts.update({s.id: reserve for s in due})
+                save()
+                try:
+                    report = run(due, db)
+                finally:
+                    attempts.update({s.id: datetime.now(UTC).isoformat() for s in due})
+                    save()
+                print(report.totals)
+                after = {o.id: o for o in db.iter_opportunities(publishable_only=True)}
+                expected_active.update(
+                    uid
+                    for uid, o in after.items()
+                    if o.source.source_id in programmes and o.status in active
+                )
+                observed = {
+                    uid: after[uid].verification.reviewed_at.isoformat()
+                    for uid in sorted(expected_active | expected_details)
+                    if observed_in_run(
+                        after.get(uid), before.get(uid), report, policies[uid.rsplit("-", 1)[0]]
+                    )
+                }
+                pending = expected_active - observed.keys()
+                missing_details = expected_details - observed.keys()
+                write_atomic(
+                    checkpoint.with_name("collection.json"),
+                    json.dumps(
+                        {
+                            "started": report.started_at,
+                            "finished": report.finished_at,
+                            "sources": diagnostics(report),
+                            "expected_sources": sorted(s.id for s in due),
+                            "expected_active": sorted(expected_active),
+                            "observed": observed,
+                            "missing_active": sorted(pending),
+                            "expected_details": sorted(expected_details),
+                            "missing_details": sorted(missing_details),
+                            "lost": sorted(before.keys() - after.keys()),
+                        },
+                        sort_keys=True,
+                    ),
+                )
+                guard(
+                    report,
+                    before.keys(),
+                    after.keys(),
+                    pending=pending,
+                    missing_details=missing_details,
+                    expected_sources=[s.id for s in due],
+                )
+                state["validators"] = validators(db)
+            save()
+            staged = Path(folder) / "docs"
+            staged.mkdir()
+            (staged / "data").mkdir()
+            for name in ("opportunities.json", "changes.json"):
+                (staged / "data" / name).write_bytes((site / "data" / name).read_bytes())
+            print(build(db, staged))
+            output.mkdir(parents=True, exist_ok=True)
+            package(staged, output / "candidate.zip")
+            (output / "opportunities.json").write_bytes(
+                (staged / "data/opportunities.json").read_bytes()
+            )
+            (output / "held.json").write_text(
+                json.dumps(
+                    {r["opportunity_id"]: r["reason"] for r in db.quarantined()},
+                    sort_keys=True,
+                    indent=2,
+                )
+            )
+        finally:
+            db.close()
+
+
+if __name__ == "__main__":
+    refresh(Path("docs"), Path("dist/review"), Path("data/private/state/cadence.json"))

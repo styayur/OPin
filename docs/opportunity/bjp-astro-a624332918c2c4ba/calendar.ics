@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Open Opportunity Index//openopportunityindex//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Open Opportunity Index deadlines
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:bjp-astro-a624332918c2c4ba@openopportunityindex
+DTSTAMP:20261226T045359Z
+SEQUENCE:1798260839
+STATUS:TENTATIVE
+X-OPIN-AVAILABILITY:expired
+X-OPIN-ZONE-BASIS:not_stated
+DTSTART;VALUE=DATE:20260930
+DTEND;VALUE=DATE:20261001
+SUMMARY:Submissions close — “‘一带一路’的星空”特别展示
+ 单元征稿即将结束-北京天文馆
+DESCRIPTION:Deadline passed. Date only · time and zone unspecified. https:
+ //www.bjp.org.cn/kphd/sy/4028c136a0cfe3f301a0d276fa47000a.shtml Source gra
+ de C\; fee stated as unknown.
+URL:https://www.bjp.org.cn/kphd/sy/4028c136a0cfe3f301a0d276fa47000a.shtml
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

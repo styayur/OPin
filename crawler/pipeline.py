@@ -9,17 +9,20 @@ records stay exactly where they were.
 from __future__ import annotations
 
 import hashlib
+import re
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
 from crawler.adapters import UnknownAdapter, get_adapter
+from crawler.adapters.base import Entry
 from crawler.brand import user_agent as brand_user_agent
 from crawler.config import EVIDENCE_DIR, FIXTURES_DIR
+from crawler.extraction.dates import source_day
 from crawler.models.opportunity import Opportunity
 from crawler.models.source import SourceSpec
-from crawler.record import RecordError, build_record
+from crawler.record import RecordError, build_record, stable_id
 from crawler.security.client import RestrictedClient
 from crawler.sources import source_path_prefixes
 from crawler.storage.db import Database, canonical_json
@@ -55,6 +58,9 @@ class SourceOutcome:
     egress_mode: str = ""
     error: str | None = None
     notes: list[str] = field(default_factory=list)
+    failed_details: dict[str, str] = field(default_factory=dict)
+    parser_failures: dict[str, str] = field(default_factory=dict)
+    redirects: list[dict] = field(default_factory=list)
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -94,7 +100,9 @@ class RunReport:
     @property
     def failed(self) -> bool:
         """Failed means nothing usable was written *and* at least one source broke."""
-        return bool(any(o.error for o in self.outcomes)) and self.totals["inserted"] == 0
+        return bool(self.outcomes) and not any(
+            o.inserted + o.updated + o.unchanged + o.merged for o in self.outcomes
+        )
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -145,6 +153,7 @@ def read_document(
     source_id: str,
     *,
     offline_text: str | None = None,
+    accepted_url: list[str] | None = None,
 ) -> tuple[str | None, str]:
     """Return ``(text, state)``: fresh, unchanged, fixture, or a fetch_error reason."""
     prior = db.document_state(url)
@@ -158,8 +167,17 @@ def read_document(
         etag=(prior or {}).get("etag"),
         last_modified=(prior or {}).get("last_modified"),
     )
+    if result.status in {500, 502, 503, 504} and client.requests_left:
+        result = client.get(
+            url, etag=(prior or {}).get("etag"), last_modified=(prior or {}).get("last_modified")
+        )
     if result.not_modified:
-        return load_page((prior or {}).get("local_path")), "unchanged"
+        # A 304 only confirms a request that actually sent a validator. A
+        # changed listing card deliberately clears both before fetching.
+        if not prior or not (prior.get("etag") or prior.get("last_modified")):
+            return None, "unexpected_304"
+        db.record_document(**{**prior, "fetched_at": _now().isoformat(), "error": None})
+        return load_page(prior.get("local_path")), "unchanged"
     if not result.ok:
         reason = (result.error.value if result.error else "unsuccessful") + f":{result.status}"
         _remember_failed_document(db, url, source_id, prior, result, reason)
@@ -167,24 +185,26 @@ def read_document(
     if len(result.body or b"") > MAX_BODY_BYTES:
         return None, "too_large"
 
+    if accepted_url is not None:
+        accepted_url.append(result.url)
     text = result.text()
     digest = result.content_hash or _hash(text)
-    if prior and prior.get("content_hash") == digest:
-        return load_page(prior.get("local_path")) or text, "unchanged"
+    unchanged = prior and prior.get("content_hash") == digest
     db.record_document(
         url=url,
         source_id=source_id,
         status=result.status,
         content_hash=digest,
-        etag=result.headers.get("etag"),
-        last_modified=result.headers.get("last-modified"),
+        # Validators for the redirect target do not describe the request URL.
+        etag=result.headers.get("etag") if result.url == url else None,
+        last_modified=result.headers.get("last-modified") if result.url == url else None,
         fetched_at=_now().isoformat(),
         media_type=result.media_type,
         byte_size=len(result.body or b""),
         error=None,
         local_path=save_page(source_id, url, text),
     )
-    return text, "fresh"
+    return text, "unchanged" if unchanged else "fresh"
 
 
 def _remember_failed_document(db, url, source_id, prior, result, reason: str) -> None:
@@ -209,6 +229,7 @@ def verify(
     """Attach warnings, grade the record, run the publication gate."""
     warnings = detect_risks(opp, today=today, detail_fetched=detail_fetched)
     payload = opp.model_dump(mode="python")
+    payload["source"]["last_verified_at"] = opp.verification.reviewed_at
     payload["verification"]["warnings"] = [w.model_dump(mode="python") for w in warnings]
     stamped = Opportunity.model_validate(payload)
     grade = grade_for(spec_grade, stamped, warnings)
@@ -244,7 +265,7 @@ def collect_source(
     offline: bool = False,
 ) -> SourceOutcome:
     """Walk one source: the listing pages, then the detail page behind each row."""
-    today = today or date.today()
+    today = today or source_day(_now(), spec.timezone)
     outcome = SourceOutcome(source_id=spec.id)
     try:
         adapter = get_adapter(spec.adapter)
@@ -263,15 +284,47 @@ def collect_source(
         return done
 
     for listing_url in spec.entry_urls:
+        accepted_url = []
         text, state = read_document(
-            listing_client, db, listing_url, spec.id, offline_text=fixture_text(base, listing_url)
+            listing_client,
+            db,
+            listing_url,
+            spec.id,
+            offline_text=fixture_text(base, listing_url),
+            accepted_url=accepted_url,
         )
         if text is None:
             outcome.notes.append(f"{state} for listing {listing_url}")
             outcome.error = outcome.error or state
             continue
-        for entry in adapter.entries(spec, text, listing_url):
-            if client is not None and client.requests_left <= 0:
+        page_url = listing_url
+        if spec.id == "datafountain" and accepted_url:
+            # Reaching another allowed detail path does not make it a listing.
+            if accepted_url[0] not in (listing_url, listing_url + "/"):
+                outcome.error = "unexpected_listing_page"
+                continue
+            page_url = accepted_url[0]
+        try:
+            entries = list(adapter.entries(spec, text, page_url))
+        except ValueError as exc:
+            # Retain the failing ID without logging arbitrary third-party text.
+            if spec.adapter != "programme":
+                raise
+            uid = stable_id(spec.id, listing_url)
+            reason = str(exc)
+            outcome.parser_failures[uid] = (
+                reason
+                if re.fullmatch(r"(?:Check|Missing) CERN [a-z ]{1,45}", reason)
+                else "programme_layout"
+            )
+            outcome.error = "programme_parse_failure"
+            # Keep the failure fatal to this batch. The remaining reviewed pages
+            # are independent and still need their own evidence within budget.
+            continue
+        if entries and client and spec.id == "cie" and not offline:
+            entries = pending_notices(db, entries)
+        for entry in entries:
+            if spec.adapter != "programme" and client is not None and client.requests_left <= 0:
                 outcome.notes.append("request budget for this run is spent")
                 return finish(outcome)
             if limit and outcome.discovered >= limit:
@@ -281,6 +334,32 @@ def collect_source(
             entry.listing_url = entry.listing_url or listing_url
             _collect_entry(spec, adapter, db, entry, listing_url, today, outcome, client, base)
     return finish(outcome)
+
+
+def pending_notices(db, entries):
+    """Reserve detail slots for dated, unverified notices beyond the first listing page."""
+    pending = []
+    listed = {entry.url: entry for entry in entries}
+    for row in db.iter_opportunities(publishable_only=True):
+        url = row.source.canonical_url
+        if (
+            row.source.source_id == "cie"
+            and (
+                row.status == "unknown"
+                or (
+                    row.status == "archived"
+                    and row.source.health == "unavailable"
+                    and "status" not in row.verification.field_evidence
+                )
+            )
+            and not row.verification.reviewed_at
+            and (row.registration_deadline or row.submission_deadline)
+            and re.fullmatch(r"https://www\.cie\.org\.cn/list_43/[0-9]+\.html", url)
+            and stable_id("cie", url) == row.id
+        ):
+            # Do not pass old title or date hints as live evidence.
+            pending.append(listed.pop(url, Entry(url, "")))
+    return pending + list(listed.values())
 
 
 def _readable_page(db: Database, url: str, today: date) -> str | None:
@@ -300,22 +379,119 @@ def _readable_page(db: Database, url: str, today: date) -> str | None:
 
 def _collect_entry(spec, adapter, db, entry, listing_url, today, outcome, client, base) -> None:
     """Fetch the detail page, build the record and let the gate decide its fate."""
+    from crawler.adapters.programmes import programme_detail
+
+    single = spec.adapter == "programme"
     cached = None if client is None else _readable_page(db, entry.url, today)
-    if cached is not None:
+    if single:
+        text = entry.fields["quote"]
+    elif cached is not None:
         text = cached
     else:
+        # A restored validator belongs to one reviewed detail and the same card.
+        signature = _hash(repr(entry))
+        marker = db.get_meta("card:" + entry.url)
+        if marker and marker != signature:
+            prior = db.document_state(entry.url)
+            if prior:
+                db.record_document(**{**prior, "etag": None, "last_modified": None})
         text, state = read_document(
             client, db, entry.url, spec.id, offline_text=fixture_text(base, entry.url)
         )
+        if client and text:
+            db.set_meta("card:" + entry.url, signature)
+        if text is None and state == "unchanged" and marker == signature:
+            prior = db.get_opportunity(stable_id(spec.id, entry.url))
+            if prior and prior.verification.reviewed_at and db.is_publishable(prior.id):
+                stamp = _now()
+                prior.source.last_seen_at = stamp
+                prior.source.last_verified_at = stamp
+                prior.verification.reviewed_at = stamp
+                db.upsert_opportunity(prior, publishable=True, source_id=spec.id)
+                outcome.unchanged += 1
+                return
         if text is None:
             outcome.notes.append(f"{state} for {entry.url}")
-    parsed = adapter.detail(spec, text, entry.url) if text else None
+            if client and state == "unexpected_304":
+                outcome.error = state
+                outcome.rejected += 1
+                return
+            if client and state.startswith("fetch_error:"):
+                outcome.error = state
+                outcome.failed_details[stable_id(spec.id, entry.url)] = state
+    if not text and db.get_opportunity(stable_id(spec.id, entry.url)) is not None:
+        outcome.rejected += 1
+        return
+    parsed = (
+        programme_detail(entry)
+        if single
+        else adapter.detail(spec, text, entry.url)
+        if text
+        else None
+    )
     if parsed is not None and not parsed.body.strip():
         # The page was reachable but yielded nothing to read from: treat the row as
         # listing-only rather than inventing fields from an unusable document.
         parsed = None
     try:
-        record = build_record(spec, entry, parsed, fetched_at=_now(), health="fresh", today=today)
+        offline = base is not None
+        record = build_record(
+            spec,
+            entry,
+            parsed,
+            fetched_at=_now(),
+            health="unknown" if offline else "fresh",
+            today=today,
+        )
+        if spec.id == "cern" and client and not record.source.content_hash:
+            raise RecordError("Missing CERN eligibility section")
+        if client and parsed and not record.source.content_hash:
+            record.source.content_hash = (db.document_state(entry.url) or {}).get("content_hash")
+        if spec.id == "datafountain" and client and not offline:
+            # The listing was read before the detail. Keep that observation
+            # time on the card fields, including after a validated redirect.
+            observed = datetime.fromisoformat(db.document_state(listing_url)["fetched_at"])
+            for proof in record.verification.field_evidence.values():
+                if proof.source_url == entry.listing_url:
+                    proof.observed_at = observed
+        prior = db.get_opportunity(record.id)
+        if prior and prior.verification.reviewed_at and not parsed:
+            outcome.rejected += 1
+            return
+        if offline:
+            if record.status in ("open", "rolling", "upcoming"):
+                record.status = "unknown"
+            record.source.last_seen_at = None
+            record.source.first_seen_at = None
+            record.verification.reviewed_at = None
+            if prior and prior.verification.reviewed_at:
+                outcome.unchanged += 1
+                return
+        if prior and record.status in {"cancelled", "archived"}:
+            for key in ("registration_deadline", "submission_deadline"):
+                if (
+                    not getattr(record, key)
+                    and getattr(prior, key)
+                    and key in prior.verification.field_evidence
+                ):
+                    setattr(record, key, getattr(prior, key))
+                    record.date_precision[key] = prior.date_precision[key]
+                    record.verification.field_evidence[key] = prior.verification.field_evidence[
+                        key
+                    ].model_copy(update={"method": "carry_forward"})
+        if prior:
+            record.alternates = prior.alternates
+            record.created_at = prior.created_at
+            record.source.first_seen_at = prior.source.first_seen_at or record.source.first_seen_at
+        if not parsed:
+            record.verification.reviewed_at = None
+        if cached and parsed and not offline:
+            observed = datetime.fromisoformat(db.document_state(entry.url)["fetched_at"])
+            record.verification.reviewed_at = observed
+            for proof in record.verification.field_evidence.values():
+                if proof.source_url == entry.url:
+                    proof.observed_at = observed
+
     except (RecordError, ValueError) as exc:
         outcome.rejected += 1
         outcome.notes.append(f"rejected {entry.url}: {exc}")
@@ -339,6 +515,9 @@ def _write(
 ) -> None:
     duplicate = find_existing_duplicate(db, opp)
     if duplicate is not None:
+        if publishable != db.is_publishable(duplicate.id):
+            outcome.rejected += 1
+            return
         merged = merge_alternate(duplicate, opp)
         db.upsert_opportunity(
             merged,
@@ -350,6 +529,8 @@ def _write(
         db.store_evidence(merged)
         outcome.merged += 1
         return
+    if publishable:
+        db.release_quarantine(opp.id)
     state = db.upsert_opportunity(
         opp, publishable=publishable, source_id=source_id, content_hash=_hash(canonical_json(opp))
     )
@@ -366,8 +547,6 @@ def _write(
         db.quarantine(
             opp.id, reasons[0] if reasons else "gate_rejected", "; ".join(reasons), source_id
         )
-    else:
-        db.release_quarantine(opp.id)
 
 
 def run(
@@ -381,6 +560,8 @@ def run(
 ) -> RunReport:
     """Crawl every source in turn; one broken source never stops the others."""
     started = _now()
+    if db.count() == 0:
+        db.set_meta("extraction_version", "discovery")
     report = RunReport(
         run_id=db.start_run(mode, [s.id for s in specs]),
         mode=mode,
@@ -391,16 +572,27 @@ def run(
     for spec in specs:
         # Each source gets its own client, so its own request budget is the limit.
         own = None if offline or client is not None else client_for(spec)
-        active = client if own is None else own
+        active = None if offline else client if own is None else own
         try:
             outcome = collect_source(
                 spec, db, client=active, today=today, limit=limit, offline=offline
             )
+        except (ValueError, UnicodeError) as exc:
+            outcome = SourceOutcome(spec.id, error=type(exc).__name__)
+            if own is not None:
+                outcome.requests = own.stats.requests
+                outcome.bytes_read = own.stats.bytes_read
         finally:
             if own is not None:
-                outcome.egress_mode = own.egress_mode()
                 own.close()
-        _mark_source(db, spec, outcome)
+        if own is not None:
+            outcome.egress_mode = own.egress_mode()
+            outcome.redirects = own.stats.redirects
+        if not offline:
+            _mark_source(db, spec, outcome)
+        elif not db.source_row(spec.id):
+            db.upsert_source(spec.as_row(health="unknown"))
+
         report.outcomes.append(outcome)
     seen = {o.egress_mode for o in report.outcomes if o.egress_mode}
     if seen:
@@ -416,9 +608,15 @@ def run(
         requests=totals["requests"],
         bytes_read=report.bytes_read,
         egress_mode=report.egress_mode,
-        status="failed" if report.failed else "ok",
+        status="failed"
+        if report.failed
+        else ("partial" if any(o.error or o.rejected for o in report.outcomes) else "ok"),
         notes="; ".join(f"{o.source_id}: {o.error}" for o in report.outcomes if o.error)[:500],
     )
+    if offline:
+        db.set_meta("last_replay_at", _now().isoformat())
+    elif totals["discovered"] and not report.failed:
+        db.set_meta("last_live_at", _now().isoformat())
     db.set_meta("last_run_at", _now().isoformat())
     report.finished_at = _now().isoformat()
     return report
@@ -427,7 +625,7 @@ def run(
 def _mark_source(db: Database, spec: SourceSpec, outcome: SourceOutcome) -> None:
     prior = db.source_row(spec.id)
     failures = int(prior["consecutive_failures"]) if prior else 0
-    broke = bool(outcome.error) and outcome.discovered == 0
+    broke = bool(outcome.error or outcome.rejected) or not outcome.discovered
     row = spec.as_row(health="stale" if broke else "fresh", last_error=outcome.error)
     row["consecutive_failures"] = failures + 1 if broke else 0
     row["last_run_at"] = _now().isoformat()
@@ -443,13 +641,15 @@ def client_for(spec: SourceSpec) -> RestrictedClient:
         allowed_paths=source_path_prefixes(spec),
         egress=load_egress(),
     )
-    return RestrictedClient(
+    client = RestrictedClient(
         policy,
         max_requests=spec.max_requests_per_run,
         requests_per_second=spec.requests_per_second,
         max_bytes=spec.max_bytes_per_response,
         user_agent=brand_user_agent(),
     )
+    client.enforce_robots = True
+    return client
 
 
 __all__ = [

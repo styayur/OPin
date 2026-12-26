@@ -62,6 +62,8 @@ class _GuardedBackend(httpcore.SyncBackend):
     def __init__(self, policy: GuardPolicy) -> None:
         super().__init__()
         self.policy = policy
+        self.enforce_robots = False
+        self._rules: dict[str, str | None] = {}
         self.pinned: list[tuple[str, str, str]] = []
         self.tunnel_hits = 0
 
@@ -178,6 +180,7 @@ class ClientStats:
     not_modified: int = 0
     blocked: int = 0
     failed: int = 0
+    redirects: list[dict] = field(default_factory=list)
 
 
 class RestrictedClient:
@@ -197,6 +200,8 @@ class RestrictedClient:
         clock: callable = time.monotonic,
     ) -> None:
         self.policy = policy
+        self.enforce_robots = False
+        self._rules: dict[str, str | None] = {}
         self.max_bytes = max_bytes
         self.max_redirects = max_redirects
         self.min_interval = 1.0 / max(requests_per_second, 0.05)
@@ -245,6 +250,25 @@ class RestrictedClient:
         """direct / tunnel / mixed / none — reported in status.json and the run log."""
         return self._backend.egress_mode()
 
+    def _allowed(self, parts) -> bool:
+        from crawler.sources import robots_decision
+
+        host = parts.host
+        if host not in self._rules:
+            self._rules[host] = None
+            response = self.get(f"https://{host}/robots.txt")
+            if response.status in {404, 410}:
+                self._rules[host] = ""
+            elif response.ok and response.status == 200 and response.media_type == "text/plain":
+                policy = response.text()
+                delays = re.findall(r"(?im)^crawl-delay:\s*([0-9.]+)", policy)
+                if delays:
+                    self.min_interval = max(self.min_interval, *map(float, delays))
+                self._rules[host] = policy
+        rules = self._rules[host]
+        target = parts.path + ("?" + parts.query if parts.query else "")
+        return rules is not None and robots_decision(rules, target, self._ua.split("/")[0])[0]
+
     # -- request path ------------------------------------------------------
     def get(
         self, url: str, *, etag: str | None = None, last_modified: str | None = None
@@ -265,6 +289,10 @@ class RestrictedClient:
             seen.add(current)
             result, stop = self._attempt(current, result, etag=etag, last_modified=last_modified)
             if stop:
+                break
+            if current.endswith("/robots.txt"):
+                result.error = FetchError.BLOCKED_POLICY
+                result.detail = "robots redirect needs policy review"
                 break
             # The hop was a redirect that passed re-validation: continue from the
             # new target, otherwise the loop below would see the old URL twice.
@@ -290,17 +318,33 @@ class RestrictedClient:
             result.error = FetchError.DEADLINE_EXCEEDED
             result.detail = "run deadline exceeded"
             return result, True
+        trace = self.stats.redirects[-1] if result.hops and self.stats.redirects else None
+        stage = "invalid"
         try:
             parts = parse_url(url, require_https=True)
+            stage = "unapproved_host"
             self.policy.check_host(parts.host)
+            stage = "unapproved_path"
             self.policy.check_path(parts.path)
+            stage = "robots_unavailable_or_denied"
+            if self.enforce_robots and parts.path != "/robots.txt":
+                if not self._allowed(parts) or self.min_interval > self.total_deadline:
+                    raise BlockedTarget("robots policy unavailable or denied")
+                if self.budget <= 0 or self._clock() - self._started_at >= self.total_deadline:
+                    stage = "policy_budget"
+                    raise BlockedTarget("budget spent on policy review")
         except (BlockedTarget, ValueError) as exc:
             result.error = FetchError.BLOCKED_POLICY
+            if trace is not None:
+                trace["decision"] = stage
             result.detail = str(exc)
             self.stats.blocked += 1
             return result, True
 
         self._throttle(parts.host)
+        if self._clock() - self._started_at >= self.total_deadline:
+            result.error = FetchError.DEADLINE_EXCEEDED
+            return result, True
         self.budget -= 1
         self.stats.requests += 1
 
@@ -336,6 +380,8 @@ class RestrictedClient:
                     self.stats.not_modified += 1
                     return result, True
 
+                if response.status_code in HARD_STOP_STATUS or response.status_code == 429:
+                    self.budget = 0
                 if response.status_code in HARD_STOP_STATUS:
                     result.error = FetchError.ACCESS_DENIED
                     result.detail = (
@@ -415,21 +461,33 @@ class RestrictedClient:
     def _resolve_redirect(self, origin: str, location: str, result: FetchResult) -> FetchResult:
         from crawler.security.urls import UnsafeURL, parse_url
 
+        # A receipt must distinguish an unsafe Location from an unapproved
+        # origin without echoing URLs, credentials, query strings or fragments.
+        trace = {"status": result.status, "decision": "invalid"}
+        self.stats.redirects.append(trace)
         try:
             target = httpx.URL(origin).join(location)
-            parse_url(str(target), require_https=True)
-        except (UnsafeURL, ValueError) as exc:
+            if target.scheme == "http":
+                trace["decision"] = "downgrade"
+            parts = parse_url(str(target), require_https=True)
+        except (UnsafeURL, ValueError, httpx.InvalidURL) as exc:
             result.error = FetchError.BLOCKED_POLICY
             result.detail = f"redirect target rejected: {exc}"
             self.stats.blocked += 1
             return result
+        trace.update(
+            host_sha256=hashlib.sha256(parts.host.encode()).hexdigest(),
+            path_sha256=hashlib.sha256(parts.path.encode()).hexdigest(),
+        )
         try:
             self.policy.check_host(httpx.URL(target).host.lower())
         except BlockedTarget as exc:
+            trace["decision"] = "unapproved_host"
             result.error = FetchError.BLOCKED_POLICY
             result.detail = f"redirect host not approved: {exc}"
             self.stats.blocked += 1
             return result
+        trace["decision"] = "robots_review" if origin.endswith("/robots.txt") else "revalidate"
         result.url = str(target)
         return result
 

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:opind="https://opendata.org/schemas/opindex/1">
+  <channel>
+    <title>Open Opportunity Index</title>
+    <link>https://styayur.github.io/OPin/</link>
+    <description>Public calls, competitions and funding — with the evidence attached.</description>
+    <language>zh-CN,en</language>
+    <lastBuildDate>Sat, 26 Dec 2026 04:53:59 GMT</lastBuildDate>
+    <item>
+      <title>Amgen Scholars 2027 — International Institution of Information Technology, Hyderabad (India)</title>
+      <link>https://styayur.github.io/OPin/opportunity/amgen-4a8cb4ba67e9d1a0/</link>
+      <guid isPermaLink="false">amgen-4a8cb4ba67e9d1a0</guid>
+      <description>Deadline only · opening unconfirmed. Recheck at source. Date only · time and zone unspecified. APPLICATION DEADLINE: 1 February 2027</description>
+      <opind:sourceId>amgen</opind:sourceId>
+      <opind:canonicalUrl>https://amgenscholars.com/university/international-institution-of-information-technology-hyderabad</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T08:20:05.992153+00:00</opind:updated>
+      <opind:status>open</opind:status>
+      <opind:availability>deadline_only</opind:availability>
+      <opind:verifiedOpen>false</opind:verifiedOpen>
+      <pubDate>Fri, 18 Dec 2026 08:20:05 GMT</pubDate>
+      <category>scholarship_grant</category>
+      <opind:registration>2027-02-01</opind:registration>
+      <opind:registrationZoneBasis>not_stated</opind:registrationZoneBasis>
+    </item>
+    <item>
+      <title>Amgen Scholars 2027 — Kyoto University (Japan)</title>
+      <link>https://styayur.github.io/OPin/opportunity/amgen-6588440a3498f4ba/</link>
+      <guid isPermaLink="false">amgen-6588440a3498f4ba</guid>
+      <description>Deadline only · opening unconfirmed. Recheck at source. Date only · time and zone unspecified. APPLICATION DEADLINE: 1 February 2027</description>
+      <opind:sourceId>amgen</opind:sourceId>
+      <opind:canonicalUrl>https://amgenscholars.com/university/kyoto-university</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T08:20:04.088095+00:00</opind:updated>
+      <opind:status>open</opind:status>
+      <opind:availability>deadline_only</opind:availability>
+      <opind:verifiedOpen>false</opind:verifiedOpen>
+      <pubDate>Fri, 18 Dec 2026 08:20:04 GMT</pubDate>
+      <category>scholarship_grant</category>
+      <opind:registration>2027-02-01</opind:registration>
+      <opind:registrationZoneBasis>not_stated</opind:registrationZoneBasis>
+    </item>
+    <item>
+      <title>Amgen Scholars 2027 — The University of Tokyo (Japan)</title>
+      <link>https://styayur.github.io/OPin/opportunity/amgen-bf2e2650d31a4579/</link>
+      <guid isPermaLink="false">amgen-bf2e2650d31a4579</guid>
+      <description>Deadline only · opening unconfirmed. Recheck at source. Date only · time and zone unspecified. APPLICATION DEADLINE: 1 February 2027</description>
+      <opind:sourceId>amgen</opind:sourceId>
+      <opind:canonicalUrl>https://amgenscholars.com/university/the-university-of-tokyo</opind:canonicalUrl>
+      <opind:grade>B</opind:grade>
+      <opind:updated>2026-12-18T08:20:02.430876+00:00</opind:updated>
+      <opind:status>open</opind:status>
+      <opind:availability>deadline_only</opind:availability>
+      <opind:verifiedOpen>false</opind:verifiedOpen>
+      <pubDate>Fri, 18 Dec 2026 08:20:02 GMT</pubDate>
+      <category>scholarship_grant</category>
+      <opind:registration>2027-02-01</opind:registration>
+      <opind:registrationZoneBasis>not_stated</opind:registrationZoneBasis>
+    </item>
+  </channel>
+</rss>

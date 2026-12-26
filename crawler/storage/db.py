@@ -146,6 +146,7 @@ SCHEMA_VERSIONS = {
 
 TRACKED_DIFF_FIELDS = (
     "title",
+    "eligibility",
     "registration_deadline",
     "submission_deadline",
     "published_at",
@@ -280,6 +281,12 @@ class Database:
             row,
         )
 
+    def document_errors(self) -> dict[str, str]:
+        rows = self._conn.execute(
+            "SELECT source_id,error FROM documents WHERE error IS NOT NULL ORDER BY fetched_at"
+        )
+        return {row["source_id"]: row["error"].split(":")[0] for row in rows}
+
     def source_rows(self) -> list[sqlite3.Row]:
         return list(self._conn.execute("SELECT * FROM sources ORDER BY id"))
 
@@ -321,6 +328,15 @@ class Database:
         return bool(row and row["content_hash"] == content_hash)
 
     # -- opportunities -----------------------------------------------------
+    def is_publishable(self, opp_id: str) -> bool:
+        return bool(
+            self._conn.execute(
+                "SELECT 1 FROM opportunities WHERE id=? AND publishable=1 "
+                "AND NOT EXISTS (SELECT 1 FROM quarantine WHERE opportunity_id=?)",
+                (opp_id, opp_id),
+            ).fetchone()
+        )
+
     def get_opportunity(self, opp_id: str) -> Opportunity | None:
         row = self._conn.execute(
             "SELECT canonical_json FROM opportunities WHERE id = ?", (opp_id,)
@@ -353,6 +369,7 @@ class Database:
         publishable: bool,
         source_id: str,
         content_hash: str | None = None,
+        log_discovery: bool = True,
     ) -> str:
         """Store a record and log what changed. Returns new / updated / unchanged."""
         stamp = now_iso()
@@ -369,6 +386,9 @@ class Database:
                 if _as_scalar(getattr(existing, f)) != _as_scalar(getattr(opp, f))
             ]
             kind = "updated" if changes else "unchanged"
+            if not changes:
+                opp.updated_at = existing.updated_at
+                incoming = canonical_json(opp)
 
         deadline, deadline_kind = effective_deadline(opp)
         values = {
@@ -417,7 +437,7 @@ class Database:
                     stamp,
                 ),
             )
-        if kind == "new":
+        if kind == "new" and log_discovery:
             self._conn.execute(
                 "INSERT INTO change_log(opportunity_id, kind, field, before, after, "
                 "source_id, detected_at) "

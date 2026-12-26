@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Open Opportunity Index//openopportunityindex//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Open Opportunity Index deadlines
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:chinawriter-25ee9ef0d8ba50cd@openopportunityindex
+DTSTAMP:20261226T045359Z
+SEQUENCE:1798260839
+STATUS:TENTATIVE
+X-OPIN-AVAILABILITY:expired
+X-OPIN-ZONE-BASIS:not_stated
+DTSTART;VALUE=DATE:20260615
+DTEND;VALUE=DATE:20260616
+SUMMARY:Submissions close — 全国石油职工诗歌创作大赛征稿启
+ 事
+DESCRIPTION:Deadline passed. Date only · time and zone unspecified. https:
+ //www.chinawriter.com.cn/n1/2026/0416/c403988-40702628.html Source grade B
+ \; fee stated as unknown.
+URL:https://www.chinawriter.com.cn/n1/2026/0416/c403988-40702628.html
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

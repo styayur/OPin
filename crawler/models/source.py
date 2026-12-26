@@ -133,6 +133,8 @@ class SourceSpec(BaseModel):
                 f"source {self.id} cannot be enabled while policy_review.status="
                 f"{self.policy_review.status!r}"
             )
+        if self.enabled and self.policy_review.robots_allows is False:
+            raise ValueError("enabled source has a negative robots decision")
         if self.policy_review.status == "approved" and self.policy_review.reviewed_at is None:
             raise ValueError("approved review requires reviewed_at")
         if self.policy_review.status == "approved" and self.policy_review.robots_allows is None:

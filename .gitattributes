@@ -11,3 +11,6 @@
 *.ico binary
 *.woff2 binary
 *.gz binary
+
+*.csv text eol=lf
+*.ics whitespace=cr-at-eol

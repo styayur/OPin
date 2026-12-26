@@ -29,6 +29,38 @@ from crawler.models.source import SourceSpec
 _DATA_FIELD_KEYS = ("event_start", "event_end", "registration_deadline", "submission_deadline")
 _BODY_LIMIT = 60_000
 _WS = re.compile(r"\s+")
+_NOT_AN_ORGANIZER = re.compile(
+    r"[:：]|赞助|协办|承办|待(?:定|确认|公布)|未知|不详|暂无|未(?:公布|确定|知)"
+    r"|另行通知|见(?:详情|官网|附件)|请(?:关注|参考|查看)|无(?:数据|信息|资料)|后续公告"
+    r"|\b(?:sponsors?|sponsored|co-organizer|unknown|tb[acd]|none|null|n/a|pending"
+    r"|no (?:data|information)|not (?:stated|available|announced|confirmed|specified)"
+    r"|to be (?:announced|confirmed|determined)|see (?:details|website))\b",
+    re.I,
+)
+
+
+def _competition_fields(fields, row, cfg):
+    # The DataFountain CSS class alone does not establish a role.
+    for key, label in (("organizer", "organizer"), ("date_range", "competition date")):
+        selector = cfg.get(key + "_selector")
+        if not selector:
+            continue
+        nodes = row.select(selector)
+        fields.pop(key, None)
+        if len(nodes) != 1:
+            continue
+        raw = text_of(nodes[0], limit=281)
+        match = re.fullmatch(label + r"\s*[:：]\s*(.+)", raw, re.I)
+        if not match or len(raw) > 280:
+            continue
+        value = match[1].strip()
+        if key == "organizer" and (
+            not 2 <= len(value) <= 200
+            or not any(c.isalpha() for c in value)
+            or _NOT_AN_ORGANIZER.search(value)
+        ):
+            continue
+        fields[key], fields[key + "_quote"] = value, raw
 
 
 class HtmlAdapter:
@@ -53,16 +85,32 @@ class HtmlAdapter:
             url = resolve(link.get("href"), base_url, spec)
             if not url or url in seen:
                 continue
+            from urllib.parse import urlsplit
+
+            if spec.detail_path_prefixes and not urlsplit(url).path.startswith(
+                tuple(spec.detail_path_prefixes)
+            ):
+                continue
+            # Channel titles strip the date span from the parsed tree.
+            published = self._row_date(row, cfg)
             title = self._row_title(row, link, cfg)
             if not title or len(title) < 4:
                 continue
             entry = Entry(
                 url=url,
                 title=title,
-                published=self._row_date(row, cfg),
+                published=published,
                 fields=self._row_fields(row, link, cfg),
                 listing_url=base_url,
             )
+            if spec.id == "datafountain":
+                _competition_fields(entry.fields, row, cfg)
+            if (
+                spec.id == "drivendata"
+                and "practice" in row.get_text(" ", strip=True).lower()
+                and "left" in entry.fields.get("submission_deadline", "")
+            ):
+                entry.fields["practice"] = row.get("data-deadline", "")
             seen.add(url)
             out.append(entry)
             if len(out) >= cap:
@@ -131,6 +179,10 @@ class HtmlAdapter:
         # line read as a single value, which is the wrong claim this file avoids.
         body = _flatten(source_node)[:_BODY_LIMIT]
         fields: dict[str, str] = {}
+        if spec.id == "drivendata" and any(
+            node.get_text(strip=True) == "Completed" for node in soup.select("strong")
+        ):
+            fields["status"] = "Completed"
         published = self._detail_date(soup, cfg)
         if published:
             fields["published"] = published
