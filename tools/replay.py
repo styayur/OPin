@@ -1,7 +1,8 @@
-"""Replay the private, checksum-pinned CIE sample without publishing or fetching."""
+"""Replay private, checksum-pinned samples without publishing or fetching."""
 
 import argparse
 import hashlib
+import json
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -11,6 +12,31 @@ from crawler.record import build_record
 from crawler.sources import load_registry
 
 DIGEST = "564e07c179299082bf4538c49bb8755a61f26e1747f3237c774ecf3fb5e37ced"
+
+
+def listings(root):
+    samples = json.loads(Path("tests/private_listings.json").read_bytes())
+    specs = {s.id: s for s in load_registry().enabled_sources() if s.adapter != "programme"}
+    if sorted(specs) != sorted(row["source"] for row in samples):
+        raise ValueError("Incomplete private sample coverage")
+    failed = []
+    for row in samples:
+        spec = specs[row["source"]]
+        url = row["url"]
+        if url not in spec.entry_urls:
+            raise ValueError("Unapproved sample origin")
+        filename = hashlib.sha256(url.encode()).hexdigest()[:20] + ".html"
+        data = (root / spec.id / filename).read_bytes()
+        if hashlib.sha256(data).hexdigest() != row["sha256"]:
+            raise ValueError("Unreviewed sample bytes: " + spec.id)
+        entries = list(get_adapter(spec.adapter).entries(spec, data.decode("utf8"), url))
+        matches = [e.title for e in entries if e.url == row["detail"]]
+        if matches != [row["title"]]:
+            failed.append(spec.id)
+        else:
+            print(spec.id, "listing matched (offline only)")
+    if failed:
+        raise ValueError(f"Listing regressions: {failed}")
 
 
 def replay(path):
@@ -37,4 +63,8 @@ def replay(path):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("path", type=Path)
-    replay(parser.parse_args().path)
+    path = parser.parse_args().path
+    if path.is_dir():
+        listings(path)
+    else:
+        replay(path)

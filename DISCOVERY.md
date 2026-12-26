@@ -4,7 +4,7 @@
 
 ## Veritas 独立开发验证
 
-此分支尚未发行。固定列表样本在 tests/parser_samples.json，构造的结构片段只用于离线回归。五个项目来源另见 tests/integration/test_release.py。私有 CIE 页面仅在有权持有原始快照时运行 `python -m tools.replay PATH`，SHA256 不符即拒绝，不能据此更新时间。
+此分支尚未发行。固定列表样本在 tests/parser_samples.json，构造的结构片段只用于离线回归。五个项目来源另见 tests/integration/test_release.py。另有七份私有列表原始页面，逐一独立指定标题和详情链接并锁定原始字节哈希，运行 `python -m tools.replay data/fixtures`。七个来源的单条对应关系均已离线核对，不代表整页召回率。私有 CIE 详情页仅在有权持有原始快照时运行 `python -m tools.replay PATH`，SHA256 不符即拒绝，不能据此更新时间。
 
 `python -m tools.veritas data/private/facts.sqlite3 --import-reviewed` 仅从 [独立复核记录](sources/veritas.json) 导入七条资格和七条申请截止裁定。再次运行可省略导入选项。与 [解析样本](tests/parser_samples.json) 分开维护。原始 v1 数据字段保留为待审观察，缺采集时间或期限不得升级。持续账本累计 250 条待审观察，独立来源为 CERN Careers 官方页面。fetched 表示独立复核摘录在本地落盘的时刻，verified 为复核写入时刻，known 是本账本记录时刻。未声明生效起点时查询不向采集前外推。资格的 valid_to 使用申请截止，截止本身单独保留。截止的摘要取 Apply now 下方日内瓦时间原句的 UTF-8 SHA256。expires 按独立证据留存后 72 小时设置，过期须重新核验。决定只追加，拒绝和回滚保留旧快照。初次导入后每次重放均不得覆盖后续拒绝。
 
