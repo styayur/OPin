@@ -121,3 +121,24 @@ def test_independent_import_does_not_promote_observations_or_undo_rejections(tmp
         assert "expired" in review(ledger, payload, instant + 5 * DAY)[1]["issues"]
     finally:
         ledger.db.close()
+
+
+def test_independent_deadline_and_eligibility_are_separate(tmp_path):
+    from tools.veritas import references, review
+
+    payload = json.loads(Path("docs/data/opportunities.json").read_bytes())
+    facts, reviewer, basis = references()
+    instant = max(f.verified for f in facts) + timedelta(minutes=1)
+    ledger = Ledger(tmp_path / "facts.db", clock=lambda: instant)
+    try:
+        ledger.import_review(facts, reviewer=reviewer, basis=basis)
+        item = next(o for o in payload["items"] if o["id"] == facts[0].item)
+        item["registration_deadline"] = "2027-04-03T23:59:00+02:00"
+        evidence = item["verification"]["field_evidence"]["registration_deadline"]
+        evidence["excerpt"] = "Before 03/04/2027 at 23:59 (Geneva Time)"
+        changed = [r for r in review(ledger, payload, instant) if r["issues"]]
+        assert len(changed) == 1
+        assert changed[0]["field"] == "registration_deadline"
+        assert changed[0]["issues"] == ["date_changed", "evidence_changed"]
+    finally:
+        ledger.db.close()
