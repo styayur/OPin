@@ -5,7 +5,48 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
+
+
+def check_compass(page):
+    page.click("#compass summary")
+    page.locator("#compass select").first.select_option("no")
+    page.select_option("#sort", "match")
+    assert page.locator(".match:visible").count() > 0
+    assert page.locator('.match[data-result="INDETERMINATE"]:visible').count() > 0
+    saved = page.evaluate("JSON.parse(localStorage.getItem('opin.profile')).answers")
+    assert saved["full-time throughout"] == "no"
+    assert "throughout" not in page.url
+    assert page.evaluate("document.body.scrollWidth <= innerWidth")
+    with page.expect_download() as download:
+        page.click("#exportProfile")
+    page.click("#advanced summary")
+    page.check("#verifiedOnly")
+    assert not page.locator('.card[data-confirmed="0"]:visible').count()
+    page.click("#remember")
+    page.uncheck("#verifiedOnly")
+    page.click("#restore")
+    assert page.is_checked("#verifiedOnly")
+    page.click("#forget")
+    assert page.evaluate("localStorage.getItem('opin.profile')") is None
+    assert page.evaluate("localStorage.getItem('opin.search')") is None
+    page.set_input_files("#importProfile", download.value.path())
+    zh = page.locator("html").get_attribute("lang") == "zh-CN"
+    expect(page.locator("#compass output")).to_have_text("导入成功" if zh else "Imported")
+    assert page.locator("#compass select").first.input_value() == "no"
+    page.set_input_files(
+        "#importProfile",
+        {
+            "name": "bad.json",
+            "mimeType": "application/json",
+            "buffer": b'{"version":1,"answers":{"__proto__":"yes"}}',
+        },
+    )
+    expect(page.locator("#compass output")).to_have_text("文件格式错误" if zh else "Invalid file")
+    assert page.locator("#compass select").first.input_value() == "no"
+    page.click("#forget")
+    page.goto(base)
+
 
 out = Path("data/private/screens")
 out.mkdir(parents=True, exist_ok=True)
@@ -28,6 +69,8 @@ with sync_playwright() as engine:
                 assert page.evaluate("document.body.scrollWidth<=innerWidth"), name
                 assert page.locator(".card:visible").count()
                 assert page.evaluate("document.documentElement.lang") == language
+                if width == 360 and theme == "light":
+                    check_compass(page)
                 if width == 360 and language == "zh-CN" and theme == "dark":
                     page.locator(".card:visible .save").first.click()
                     page.reload()
