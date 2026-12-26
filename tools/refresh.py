@@ -38,15 +38,16 @@ def restore(db, site, specs):
     return prior
 
 
-def due_sources(specs, prior, state, now):
+def due_sources(specs, prior, state, now, records=()):
+    from crawler.continuity import Cadence
+
     due = []
     for spec in specs:
+        policy = Cadence(**state.get("cadence", {}).get(spec.id, {}))
+        source_rows = [o for o in records if o.source.source_id == spec.id]
+        wait = policy.interval(spec, source_rows, now)
         stamps = [prior.get(spec.id, {}).get("last_run_at"), state.get("attempts", {}).get(spec.id)]
-        if all(
-            not stamp
-            or now - datetime.fromisoformat(stamp) >= timedelta(hours=spec.crawl_interval_hours)
-            for stamp in stamps
-        ):
+        if all(not stamp or now - datetime.fromisoformat(stamp) >= wait for stamp in stamps):
             due.append(spec)
     return due
 
@@ -136,6 +137,7 @@ def guard(report, before, after, *, pending=()):
 
 def refresh(site, output, checkpoint, *, now=None):
     from crawler.config import load_egress
+    from crawler.continuity import health, update_cadence
     from crawler.publish import write_atomic
     from tools.bundle import package
 
@@ -154,7 +156,9 @@ def refresh(site, output, checkpoint, *, now=None):
                         attempts[spec.id]
                     ) < datetime.fromisoformat(fallback):
                         attempts[spec.id] = fallback
-            due = due_sources(specs, prior, state, now)
+            due = due_sources(
+                specs, prior, state, now, list(db.iter_opportunities(publishable_only=True))
+            )
             print("Due", [s.id for s in due])
             if due and load_egress()["tunnel_ranges"]:
                 raise ValueError("Strict direct egress required")
@@ -186,6 +190,8 @@ def refresh(site, output, checkpoint, *, now=None):
                     attempts.update({s.id: datetime.now(UTC).isoformat() for s in due})
                     save()
                 print(report.totals)
+                update_cadence(state, report, due)
+                save()
                 after = {o.id: o for o in db.iter_opportunities(publishable_only=True)}
                 pending = {
                     uid
@@ -219,6 +225,17 @@ def refresh(site, output, checkpoint, *, now=None):
             for name in ("opportunities.json", "changes.json"):
                 (staged / "data" / name).write_bytes((site / "data" / name).read_bytes())
             print(build(db, staged))
+            actual = json.loads((staged / "data/opportunities.json").read_bytes())
+            previous = json.loads((site / "data/opportunities.json").read_bytes())
+            status = health(
+                actual,
+                previous,
+                {r["opportunity_id"] for r in db.quarantined()},
+                held,
+                diagnostics(report) if due else [],
+                specs,
+            )
+            write_atomic(checkpoint.with_name("health.json"), json.dumps(status, sort_keys=True))
             output.mkdir(parents=True, exist_ok=True)
             package(staged, output / "candidate.zip")
             (output / "opportunities.json").write_bytes(

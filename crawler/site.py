@@ -108,10 +108,10 @@ def _shell(
         ("index", "Discover", f"{up}index.html"),
         ("open", "Open now", f"{up}open.html"),
         ("categories", "Categories", f"{up}categories.html"),
-        ("method", "Data status", f"{up}method.html"),
+        ("method", "ⓘ", f"{up}method.html"),
     ]
     links = "".join(
-        f'<a href="{esc(href)}"{' aria-current="page"' if key == active else ""}>{esc(text)}</a>'
+        f'<a href="{esc(href)}"{' aria-label="Information" title="Information"' if key == "method" else ""}{' aria-current="page"' if key == active else ""}>{esc(text)}</a>'
         for key, text, href in nav
     )
     return f"""<!doctype html>
@@ -181,9 +181,14 @@ def _freshness(o):
     checked = o.verification.reviewed_at
     if not checked:
         return '<span class="warn">No live verification</span>'
-    if (datetime.now(UTC) - checked).days >= 7:
-        return '<span class="warn">Verification over a week old</span>'
-    return ""
+    stamp = checked.astimezone(UTC)
+    pending = (
+        (datetime.now(UTC) - stamp).days >= 7
+        or o.status == "unknown"
+        or any(e.conflict for e in o.verification.field_evidence.values())
+    )
+    label = "Needs confirmation" if pending else "Source checked"
+    return f'<span class="{"warn" if pending else "hint"}"><span>{label}</span> <time datetime="{stamp.isoformat()}">{stamp:%Y-%m-%d %H:%M} UTC</time></span>'
 
 
 def _card(opp: Opportunity, *, depth: int = 0, hidden=False) -> str:
@@ -216,8 +221,8 @@ def _card(opp: Opportunity, *, depth: int = 0, hidden=False) -> str:
     <div class="meta"><span class="badge badge-{esc(opp.status)}">{esc(_STATUS_LABEL[opp.status])}</span>
     <strong class="cutoff">{esc(_deadline_text(opp))}</strong><span class="remaining"></span>{_freshness(opp)}</div>
     <h3><a href="{up}opportunity/{esc(opp.id)}/">{esc(opp.title)}</a></h3>
-    <p class="sub"><span>{esc(org)}</span> · <a href="{up}source/{esc(opp.source.source_id)}/">{esc(opp.source.source_id)}</a></p>
-    <p class="sub"><span>{esc((e.note or "Eligibility unknown")[:75])}{"…" if len(e.note or "") > 75 else ""}</span> · <span>{_FEE_LABEL[opp.entry_fee.status]}</span> · <span>{_format(opp) if _format(opp) != "unknown" else "Format unknown"}</span></p>
+    <p class="sub"><a href="{esc(opp.source.canonical_url)}" rel="external nofollow noopener"><span>Original notice</span> ↗</a> · <a href="{up}source/{esc(opp.source.source_id)}/">{esc(org if opp.organizers else opp.source.source_id)}</a></p>
+    <p class="sub"><span>{esc(e.note or "Eligibility unknown")}</span></p>
     <div class="bottom"><div>{cats}</div>{_save(opp)}</div></article>"""
 
 
@@ -329,7 +334,6 @@ def detail_page(opp: Opportunity, *, depth: int = 2) -> Page:
   <p class="crumbs"><a href="{up}index.html">Discover</a> / {esc(opp.source.source_id)}</p>
   <h1>{esc(opp.title)}</h1>
   <p class="meta"><span class="badge badge-{esc(opp.status)}">{esc(_STATUS_LABEL[opp.status])}</span>
-    <span class="grade"><span>Grade</span> {esc(opp.verification.source_grade)}</span>
     <span>{esc(_deadline_text(opp))}</span></p>
   {_freshness(opp)} {_save(opp)}
   <p><strong>Eligibility</strong> · <span>{esc(opp.eligibility.note or "Eligibility unknown")}</span></p>
@@ -339,7 +343,7 @@ def detail_page(opp: Opportunity, *, depth: int = 2) -> Page:
   <table class="fields">
 {chr(10).join(rows)}
   </table>
-  <details><summary>ⓘ Evidence and limitations</summary><p>{esc(opp.source.health)} · {esc(str(opp.date_precision))}</p>
+  <details><summary>ⓘ Evidence and limitations</summary><p><span>Grade</span> {esc(opp.verification.source_grade)} · {esc(opp.source.health)} · {esc(str(opp.date_precision))}</p>
   <table class="fields">
 {evidence_rows}
   </table>

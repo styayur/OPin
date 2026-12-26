@@ -1,4 +1,5 @@
 const OPIN_ZH = {
+  "Needs confirmation":"待确认，上次核验", "Source checked":"原文核验于", "Original notice":"查看原文",
   "Change since previous build":"与前次构建相比",
   Free:"免费",Paid:"付费","No entry fee":"无报名费", "First seen":"首次发现","Last seen":"最近发现","Review note":"审核说明","all checks passed":"已通过规则检查",
   "the effective deadline has already gone by":"截止日期已过","the source does not say whether entry costs anything; not treated as free":"费用未知，请向主办方核实",
@@ -9,7 +10,7 @@ const OPIN_ZH = {
 
   "Discover":"发现","Skip to content":"跳至正文","Open now":"开放中","Categories":"分类","Data status":"数据状态",
   System:"跟随系统",Light:"浅色",Dark:"深色","Discover opportunities":"发现机会","active opportunities":"项活跃机会","Latest verification":"最近核验",
-  Search:"搜索",Category:"分类",Status:"状态",Sort:"排序",any:"全部",active:"开放及即将开放",open:"开放中",rolling:"滚动开放",upcoming:"即将开放",
+  Search:"搜索",Category:"分类",Status:"状态",Sort:"排序",any:"全部",active:"活跃",open:"开放中",rolling:"常态报名",upcoming:"即将开放",
   closed:"已结束",archived:"已归档",cancelled:"已取消",unknown:"未知",deadline:"截止日期",title:"标题",source:"来源","More filters":"更多筛选",
   "Days left":"剩余天数以内",Source:"来源","Students only":"仅限学生",yes:"是",no:"否",Participation:"参与形式",individual:"个人",team:"团队",
   Fee:"费用",free:"免费",paid:"付费",not_applicable:"不适用",Format:"活动形式",online:"线上",offline:"线下",hybrid:"混合",Region:"地域",

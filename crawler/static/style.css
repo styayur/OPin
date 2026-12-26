@@ -113,6 +113,13 @@ h1 { font-size:clamp(1.55rem,3vw,2.15rem); letter-spacing:-.025em }
  .brand .tag {display:none}
  .tools label {min-width:42%}
  .tools .search {min-width:100%}
+ #mainbar {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.5rem}
+ #mainbar .search {grid-column:1 / -1}
+ #mainbar label {min-width:0}
+ #mainbar select {width:100%; padding-inline:.25rem}
+ .lead {font-size:.84rem; margin-bottom:.8rem}
+ .card .meta {column-gap:.4rem; row-gap:.2rem}
+ .card .meta time {white-space:nowrap}
  .actions details {margin-left:0}
  table.fields th {width:32%}
  .card h3 {font-size:1.04rem}
