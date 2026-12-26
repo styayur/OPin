@@ -1,5 +1,11 @@
 [
   {
+    "opportunity_id": "cie-ea378b1e052b1d59",
+    "kind": "status_changed",
+    "field": "status",
+    "detected_at": "2026-12-26T04:08:12Z"
+  },
+  {
     "opportunity_id": "cern-fdef4d81d06c57e4",
     "kind": "content_updated",
     "field": "eligibility",

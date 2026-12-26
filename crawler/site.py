@@ -179,6 +179,8 @@ def _save(o):
 
 def _freshness(o):
     checked = o.verification.reviewed_at
+    if o.status == "archived" and o.source.health == "unavailable":
+        return '<span class="warn">Notice unavailable. Historical dates only. Current status unknown.</span>'
     if not checked:
         return '<span class="warn">No live verification</span>'
     if (datetime.now(UTC) - checked).days >= 7:
