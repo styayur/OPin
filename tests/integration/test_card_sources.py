@@ -210,3 +210,11 @@ def test_registered_multiple_hosts_remain_allowed(host):
     url = f"https://{host}/events/sample.md"
     assert resolve(url, spec.entry_urls[0], spec) == url
     assert resolve("/events/sample.md", url, spec) == url
+
+
+def test_unlabelled_period_survives_replay_but_cannot_date_an_event():
+    entry, record = build(card().replace("competition date： ", ""))
+    assert entry.fields["date_range"] == DATES
+    assert "date_range_quote" not in entry.fields
+    assert record.event_start is record.event_end is None
+    assert record.registration_deadline is record.submission_deadline is None
