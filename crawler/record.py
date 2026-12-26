@@ -650,6 +650,15 @@ def _apply_range(hints, values, precision, evidence, fetched_at, default_tz, doc
         return
     origin = entry.listing_url or document.url
     span = find_range(raw, default_tz=default_tz)
+    if quote := entry.fields.get("date_range_quote"):
+        # A first matching pair is insufficient when the same card announces
+        # an extension or several rounds. Retain the excerpt for review.
+        day = r"\d{4}\.\d{1,2}\.\d{1,2}"
+        if not span or not re.fullmatch(day + r"\s*[-–—~至]\s*" + day, nfkc(raw)):
+            evidence["event_period"] = _evidence(
+                origin, fetched_at, quote, method="selector"
+            ).model_copy(update={"state": "needs_review"})
+            return
     if span:
         for name, parsed in zip(("event_start", "event_end"), span, strict=False):
             if parsed.value is None:

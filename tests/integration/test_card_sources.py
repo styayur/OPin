@@ -110,6 +110,26 @@ def test_multiple_role_nodes_or_unresolved_detail_never_promote_a_card():
     assert not unclear.organizers
 
 
+@pytest.mark.parametrize(
+    "dates",
+    [
+        DATES + " (extended to 2027.05.28)",
+        DATES + ", 2027.06.01 - 2027.06.30",
+        "2027.04.30 - 2027.02.15",
+        "2027.02.29 - 2027.03.15",
+        DATES + " (provisional)",
+    ],
+)
+def test_unresolved_competition_period_cannot_publish_the_first_pair(dates):
+    entry, record = build(card().replace(DATES, dates))
+    assert not record.event_start and not record.event_end
+    assert not record.registration_deadline and not record.submission_deadline
+    proof = record.verification.field_evidence["event_period"]
+    assert proof.source_url == entry.listing_url and proof.observed_at == NOW
+    assert proof.state == "needs_review" and proof.excerpt == "competition date： " + dates
+    assert "uncertain_event_period" in decide(record, "B", [], today=NOW.date()).reasons
+
+
 def test_listing_uses_the_accepted_redirect_and_its_own_fetch_time(tmp_path, monkeypatch):
     from crawler import pipeline
     from crawler.storage.db import Database
