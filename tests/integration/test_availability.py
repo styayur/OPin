@@ -135,18 +135,50 @@ def test_explicit_offsets_keep_the_original_notation(suffix):
     assert context["stated_timezone"] == suffix
 
 
+def retained_rows():
+    from crawler.adapters.programmes import entries_from
+    from crawler.availability import instant, reviewed_listing
+
+    receipt = reviewed_listing()
+    stamp = instant(receipt["observed_at"])
+    source = next(s for s in load_registry().enabled_sources() if s.id == "esa")
+    data = {
+        "title": "Training Current Opportunities",
+        "table": [receipt["columns"], *[r["cells"] for r in receipt["entries"]]],
+        "links": [[r["target"], r["cells"][4]] for r in receipt["entries"]],
+    }
+    for entry in entries_from("esa", receipt["source_url"], data):
+        row = build_record(source, entry, programme_detail(entry), fetched_at=stamp)
+        row.source.last_verified_at = stamp
+        yield row, stamp
+
+
+@pytest.fixture
+def historical_listing():
+    from crawler.availability import LISTING_FIELDS
+
+    row, stamp = next(retained_rows())
+    for key in LISTING_FIELDS:
+        del row.verification.field_evidence[key]
+    # Recreate the legacy flattened representation independently of future
+    # live snapshots. A later page check has no new status-cell observation.
+    later = stamp + timedelta(days=3)
+    row.source.last_verified_at = row.source.last_seen_at = row.verification.reviewed_at = later
+    return row, later + timedelta(minutes=1)
+
+
 @pytest.mark.parametrize("change", ["negative", "prefix", "kind", "date", "retimed", "drop"])
-def test_review_rejects_a_tampered_historical_listing(change):
+def test_review_rejects_a_tampered_historical_listing(change, historical_listing):
     from tools.score import proof_digest, regressions
 
-    data = json.loads(Path("docs/data/opportunities.json").read_bytes())
-    row = next(x for x in data["items"] if x["id"] == "esa-2e910add32beef5a")
+    record, now = historical_listing
+    data = json.loads(build_dataset([record], generated_at=now.isoformat(), counts={}))
+    row = data["items"][0]
+    assert row["id"] + " review change in proof" not in regressions(data)
     previous = proof_digest(row)
     evidence = row["verification"]["field_evidence"]
     cell = evidence["listing_status"]
     cell["observed_at"] = row["verification"]["reviewed_at"]
-    now = datetime.fromisoformat(cell["observed_at"]) + timedelta(minutes=1)
-    data["generated_at"] = now.isoformat()
     if change == "negative":
         cell["excerpt"] = cell["excerpt"].removesuffix("Open") + "Not Open"
     elif change == "prefix":
@@ -171,25 +203,13 @@ def test_a_new_timetable_needs_exact_cells(text):
 
 
 def test_structured_timetable_replays_the_independently_observed_cells():
-    from crawler.adapters.programmes import entries_from
-    from crawler.availability import instant, reviewed_listing
     from tools.score import proof_digest, reviewed_proof
 
-    receipt = reviewed_listing()
-    stamp = instant(receipt["observed_at"])
-    source = next(s for s in load_registry().enabled_sources() if s.id == "esa")
-    data = {
-        "title": "Training Current Opportunities",
-        "table": [receipt["columns"], *[r["cells"] for r in receipt["entries"]]],
-        "links": [[r["target"], r["cells"][4]] for r in receipt["entries"]],
-    }
     with Path("tests/reviewed.csv").open(encoding="utf8") as stream:
         labels = {label["id"]: label for label in csv.DictReader(stream)}
-    entries = list(entries_from("esa", receipt["source_url"], data))
-    assert len(entries) == len(receipt["entries"]) == 3
-    for entry in entries:
-        row = build_record(source, entry, programme_detail(entry), fetched_at=stamp)
-        row.source.last_verified_at = stamp
+    rows = list(retained_rows())
+    assert len(rows) == 3
+    for row, stamp in rows:
         item = public_dict(row)
         expected = reviewed_proof(labels[row.id], item)
         assert proof_digest(item) == expected
@@ -300,49 +320,71 @@ def test_site_gate_catches_fabricated_assurance():
     assert "unsupported verified opening count" in regressions(data)
 
 
+@pytest.fixture
+def historical_site(historical_listing, tmp_path, monkeypatch):
+    from crawler.site import _list_page
+    from tools import check_site
+
+    monkeypatch.setattr(check_site, "SITE", tmp_path)
+    row, stamp = historical_listing
+    data = json.loads(
+        build_dataset([row], generated_at=stamp.isoformat(), counts={"verified_open": 0})
+    )
+    detail = tmp_path / "opportunity" / row.id / "index.html"
+    detail.parent.mkdir(parents=True)
+    detail.write_text(detail_page(row, now=stamp).html, encoding="utf8")
+    for relative in (
+        "index.html",
+        "open.html",
+        f"source/{row.source.source_id}/index.html",
+        *[f"category/{category}/index.html" for category in row.categories],
+    ):
+        page = _list_page(
+            "", [row], now=stamp, depth=relative.count("/"), intro="", active="", description=""
+        )
+        target = tmp_path / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(page.html, encoding="utf8")
+    issues = []
+    check_site.check_availability(issues, data)
+    assert not issues
+    return data, detail
+
+
 @pytest.mark.parametrize(
     "relative",
     ["index.html", "open.html", "source/esa/index.html", "category/research_academic/index.html"],
 )
-def test_card_gate_rejects_a_fabricated_open_badge(relative, monkeypatch):
+def test_card_gate_rejects_a_fabricated_open_badge(relative, historical_site):
     from tools import check_site
 
     target = check_site.SITE / relative
-    original = Path.read_text
-    markup = original(target, encoding="utf8")
+    data, _ = historical_site
+    markup = target.read_text(encoding="utf8")
     assert 'data-basis="deadline_only"' in markup
     forged = (
         markup.replace('data-basis="deadline_only"', 'data-basis="declared_open"', 2)
         .replace("badge-unknown", "badge-open", 1)
         .replace(LABELS["deadline_only"], LABELS["declared_open"], 1)
     )
-    monkeypatch.setattr(
-        Path, "read_text", lambda p, **kw: forged if p == target else original(p, **kw)
-    )
+    target.write_text(forged, encoding="utf8")
     issues = []
-    check_site.check_availability(
-        issues, json.loads(Path("docs/data/opportunities.json").read_bytes())
-    )
+    check_site.check_availability(issues, data)
     assert any(relative in message for message in issues)
 
 
 @pytest.mark.parametrize(
     "before,after", [("badge-unknown", "badge-open"), ("2026-12-18 UTC", "2026-12-25 UTC")]
 )
-def test_detail_gate_rejects_a_fabricated_timestamp_or_style(before, after, monkeypatch):
+def test_detail_gate_rejects_a_fabricated_timestamp_or_style(before, after, historical_site):
     from tools import check_site
 
-    uid = "esa-2e910add32beef5a"
-    target = check_site.SITE / "opportunity" / uid / "index.html"
-    original = Path.read_text
-    markup = original(target, encoding="utf8")
+    data, target = historical_site
+    uid = data["items"][0]["id"]
+    markup = target.read_text(encoding="utf8")
     assert before in markup
     forged = markup.replace(before, after, 1)
-    monkeypatch.setattr(
-        Path, "read_text", lambda p, **kw: forged if p == target else original(p, **kw)
-    )
+    target.write_text(forged, encoding="utf8")
     issues = []
-    check_site.check_availability(
-        issues, json.loads(Path("docs/data/opportunities.json").read_bytes())
-    )
+    check_site.check_availability(issues, data)
     assert any(uid in message for message in issues)

@@ -36,6 +36,7 @@ from crawler.models.opportunity import (
     EntryFee,
     FieldEvidence,
     Opportunity,
+    Organization,
     Prize,
     RiskWarning,
     SourceRef,
@@ -331,6 +332,24 @@ def build_record(
         values["co_organizers"] = co_organizers
         if org_hit.found:
             evidence["organizers"] = org_hit.evidence(document.url, fetched_at)
+    if (
+        spec.id == "datafountain"
+        and any(entry.listing_url in (url, url + "/") for url in spec.entry_urls)
+        and (name := entry.fields.get("organizer"))
+        and (quote := entry.fields.get("organizer_quote"))
+        and re.fullmatch(r"organizer\s*[:：]\s*" + re.escape(name), quote, re.I)
+    ):
+        proof = _evidence(entry.listing_url, fetched_at, quote, method="selector")
+        if organizers:
+            if [normalize_title(org.name) for org in organizers] != [normalize_title(name)]:
+                evidence["organizer_conflict"] = proof.model_copy(
+                    update={"state": "conflicted", "conflict": True}
+                )
+        elif not document.fields.get("organizer") and not re.search(
+            r"主办(?:单位|方)?\s*[:：]|\b(?:organizer\s*:|organized by\b)", body, re.I
+        ):
+            values["organizers"] = [Organization(name=name)]
+            evidence["organizers"] = proof
 
     eligibility = extract_eligibility(body)
     values["eligibility"] = (
@@ -637,7 +656,8 @@ def _apply_range(hints, values, precision, evidence, fetched_at, default_tz, doc
                 continue
             values[name] = parsed.value
             precision[name] = parsed.precision
-            evidence[name] = _evidence(origin, fetched_at, parsed.raw or raw)
+            excerpt = hints.get("date_range_quote") or parsed.raw or raw
+            evidence[name] = _evidence(origin, fetched_at, excerpt)
         return
     for name in ("event_start", "event_end"):
         if name in hints:

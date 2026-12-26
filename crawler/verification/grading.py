@@ -69,6 +69,8 @@ def decide(
         reasons.extend(blocked)
     if "deadline_conflict" in opp.verification.field_evidence:
         reasons.append("conflicting_deadlines")
+    if "organizer_conflict" in opp.verification.field_evidence:
+        reasons.append("conflicting_organizers")
     if grade == "D":
         reasons.append("grade_d_source")
     if opp.source.canonical_url.lower().startswith("http://"):
