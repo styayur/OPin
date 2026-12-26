@@ -19,6 +19,7 @@ from typing import Any
 from crawler.availability import LABELS, availability, cutoff_field, date_note
 from crawler.brand import BRAND
 from crawler.config import SOURCES_DIR
+from crawler.contract import dataset_schema, quality_report
 from crawler.extraction.dates import source_day
 from crawler.facts import Fact
 from crawler.models.opportunity import Opportunity
@@ -471,6 +472,12 @@ def build(
     if db.last_run() and db.get_meta("extraction_version") != "discovery":
         raise ValueError("Legacy database: rebuild in a fresh database before export")
     for o in records:
+        # An extraction timestamp on its own is not proof of a completed live check.
+        # Only downgrade the export copy, preserving the observation in storage.
+        if o.source.last_verified_at is None and o.verification.reviewed_at is not None:
+            o.verification.reviewed_at = None
+            if o.status in {"open", "rolling", "upcoming"}:
+                o.status = "unknown"
         local_day = override or source_day(now, o.timezone)
         if not db.is_publishable(o.id):
             raise ValueError("Quarantine and published flags disagree")
@@ -530,6 +537,8 @@ def build(
         for k, v in counts.items()
         if k in prior_counts and isinstance(prior_counts[k], int)
     }
+    dataset = build_dataset(records, generated_at=generated, counts=counts)
+    report = quality_report(json.loads(dataset))
     intro = (
         f"<b>{len(live)}</b> <span>calls to check</span> · "
         f"<span>Latest page check</span> {esc(str(checked or '—')[:16])} UTC"
@@ -729,10 +738,9 @@ def build(
             if event.get("opportunity_id") in ids and event not in changes:
                 changes.append(event)
     _atomic(history, json.dumps(changes[:500], indent=2))
-    _atomic(
-        data_dir / "opportunities.json",
-        build_dataset(records, generated_at=generated, counts=counts),
-    )
+    _atomic(data_dir / "opportunities.json", dataset)
+    _atomic(data_dir / "dataset-v1-schema.json", json.dumps(dataset_schema(), indent=2))
+    _atomic(data_dir / "quality.json", json.dumps(report, indent=2))
     _atomic(
         out_dir / "feed.xml",
         build_rss(records, site_url=site_url or BRAND.site_url, generated_at=generated),

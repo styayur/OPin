@@ -9,6 +9,8 @@
 
 Find competitions, grants, hackathons and calls for submissions. Follow the source link beside each extracted field to check its wording. An unstated fee is unknown. A prize pool may cover several awards. Verify deadlines with the organizer.
 
+[Horizon development guide](DISCOVERY.md) · [Dataset schema](docs/data/dataset-v1-schema.json) · [Snapshot quality](docs/data/quality.json)
+
 ## Compass development preview
 
 The [development guide](DISCOVERY.md) explains optional local eligibility profiles and saved searches. A match is advisory. Check the cited conditions before applying. Only the profile stays out of the URL. Ordinary search terms can appear in shared links. See the [change history](CHANGELOG.md).

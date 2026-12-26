@@ -3,6 +3,13 @@
 All dates are the date the work landed. Format follows Keep a Changelog; the project follows
 semantic versioning.
 
+## Unreleased
+
+- Bind renewed detail checks to the current live run. Preserve independent field decisions and cycle history.
+- Isolate failed source writes and retain successful observations for review.
+- Preview browser-local profiles, search preferences and eligibility explanations in Compass.
+- Add the Horizon v1 dataset schema, snapshot quality report and reproducible ZIP metadata. No new source has been enabled by the pre-screen.
+
 ## v0.2.0-rc.1 • Discovery preview
 
 - Add five reviewed programme sources and recover eight active calls from quarantine.
