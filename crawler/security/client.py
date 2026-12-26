@@ -180,6 +180,7 @@ class ClientStats:
     not_modified: int = 0
     blocked: int = 0
     failed: int = 0
+    redirects: list[dict] = field(default_factory=list)
 
 
 class RestrictedClient:
@@ -452,21 +453,33 @@ class RestrictedClient:
     def _resolve_redirect(self, origin: str, location: str, result: FetchResult) -> FetchResult:
         from crawler.security.urls import UnsafeURL, parse_url
 
+        # A receipt must distinguish an unsafe Location from an unapproved
+        # origin without echoing URLs, credentials, query strings or fragments.
+        trace = {"status": result.status, "decision": "invalid"}
+        self.stats.redirects.append(trace)
         try:
             target = httpx.URL(origin).join(location)
-            parse_url(str(target), require_https=True)
-        except (UnsafeURL, ValueError) as exc:
+            if target.scheme == "http":
+                trace["decision"] = "downgrade"
+            parts = parse_url(str(target), require_https=True)
+        except (UnsafeURL, ValueError, httpx.InvalidURL) as exc:
             result.error = FetchError.BLOCKED_POLICY
             result.detail = f"redirect target rejected: {exc}"
             self.stats.blocked += 1
             return result
+        trace.update(
+            host_sha256=hashlib.sha256(parts.host.encode()).hexdigest(),
+            path_sha256=hashlib.sha256(parts.path.encode()).hexdigest(),
+        )
         try:
             self.policy.check_host(httpx.URL(target).host.lower())
         except BlockedTarget as exc:
+            trace["decision"] = "unapproved_host"
             result.error = FetchError.BLOCKED_POLICY
             result.detail = f"redirect host not approved: {exc}"
             self.stats.blocked += 1
             return result
+        trace["decision"] = "robots_review" if origin.endswith("/robots.txt") else "revalidate"
         result.url = str(target)
         return result
 

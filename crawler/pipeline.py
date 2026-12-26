@@ -60,6 +60,7 @@ class SourceOutcome:
     notes: list[str] = field(default_factory=list)
     failed_details: dict[str, str] = field(default_factory=dict)
     parser_failures: dict[str, str] = field(default_factory=dict)
+    redirects: list[dict] = field(default_factory=list)
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -553,6 +554,7 @@ def run(
                 own.close()
         if own is not None:
             outcome.egress_mode = own.egress_mode()
+            outcome.redirects = own.stats.redirects
         if not offline:
             _mark_source(db, spec, outcome)
         elif not db.source_row(spec.id):

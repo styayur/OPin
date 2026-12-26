@@ -1,4 +1,4 @@
-# Discovery 发行复核 · 2026-12-22 北京时间
+# Discovery 发行复核 · 2026-12-26 北京时间
 
 **BLOCKED** · [PR #5](https://github.com/styayur/OPin/pull/5) 仍在审核分支。未发布 Stable，未改动生产站点。[变更记录](CHANGELOG.md) · [设计与原始验收](ACCEPTANCE.md) · [历史 RC 记录](#discovery-v020-rc1)
 
@@ -6,9 +6,9 @@
 
 此分支尚未发行。固定列表样本在 tests/parser_samples.json，构造的结构片段只用于离线回归。五个项目来源另见 tests/integration/test_release.py。私有 CIE 页面仅在有权持有原始快照时运行 `python -m tools.replay PATH`，SHA256 不符即拒绝，不能据此更新时间。
 
-`python -m tools.veritas data/private/facts.sqlite3 --import-reviewed` 仅从 [独立资格记录](sources/veritas.json) 导入七条裁定。再次运行可省略导入选项。与 [解析样本](tests/parser_samples.json) 分开维护。原始 v1 数据字段保留为待审观察，缺采集时间或期限不得升级。导入给出 249 条观察，独立来源为 CERN Careers 官方页面。fetched 表示独立复核摘录在本地落盘的时刻，verified 为复核写入时刻，known 是本账本记录时刻。未声明生效起点时查询不向采集前外推。valid_to 使用申请截止，expires 按首次直接采集批次开始后 72 小时保守设置，过期须重新核验。决定只追加，拒绝和回滚保留旧快照。初次导入后每次重放均不得覆盖后续拒绝。
+`python -m tools.veritas data/private/facts.sqlite3 --import-reviewed` 仅从 [独立复核记录](sources/veritas.json) 导入七条资格和七条申请截止裁定。再次运行可省略导入选项。与 [解析样本](tests/parser_samples.json) 分开维护。原始 v1 数据字段保留为待审观察，缺采集时间或期限不得升级。持续账本累计 250 条待审观察，独立来源为 CERN Careers 官方页面。fetched 表示独立复核摘录在本地落盘的时刻，verified 为复核写入时刻，known 是本账本记录时刻。未声明生效起点时查询不向采集前外推。资格的 valid_to 使用申请截止，截止本身单独保留。截止的摘要取 Apply now 下方日内瓦时间原句的 UTF-8 SHA256。expires 按独立证据留存后 72 小时设置，过期须重新核验。决定只追加，拒绝和回滚保留旧快照。初次导入后每次重放均不得覆盖后续拒绝。
 
-试点仅覆盖七个资格字段。其他字段仍受 Discovery 审核约束。切换生产审核前须补齐事实范围、逐字段核验来源时效和迁移恢复，并继承最新 Discovery 正式树。
+12 月 26 日旧资格证据实际到期，七条均标记 expired。重新对照官方原文后追加裁定。试点覆盖七个项目的资格和截止字段。其他字段仍受 Discovery 审核约束。切换生产审核前须补齐事实范围、逐字段核验来源时效和迁移恢复，并继承最新 Discovery 正式树。
 
 ## 取证和交付边界
 
@@ -24,7 +24,7 @@
 
 ## CERN 七项资格与七项证明
 
-独立复查 2026-12-21 的官方页面，按页面标题、申请截止、个人背景首条及资格列表定位。对照 12 月 18 日直接抓取的有限摘录、原 CSV 和 12 月 21 日直接抓取的候选。旧材料没有完整网页，无法推断条件开始生效的日期。资格列判定旧答案是否缺项，证明列判定新的证据为什么仍需修补。七条均未证实官方事实变更。新预期单独按官方原文编制，未从失败包导出。日期均为日内瓦当地 23:59。
+2026-12-21 和 12-26 两次独立复查官方页面，按页面标题、申请截止、个人背景首条及资格列表定位。对照 12 月 18 日直接抓取的有限摘录、原 CSV 和 12 月 21 日直接抓取的候选。旧材料没有完整网页，无法推断条件开始生效的日期。资格列判定旧答案是否缺项，证明列判定新的证据为什么仍需修补。七条均未证实官方事实变更。新预期单独按官方原文编制，未从失败包导出。日期均为日内瓦当地 23:59。
 
 | 官方项目及 ID 末段 | 截止 | 资格差异 | 证明差异 |
 |---|---|---|---|
@@ -46,8 +46,11 @@
 
 - 12 月 19、20、21 日 Windows 历史任务分别返回 0、3、0。19 和 21 日远端均失败。20 日任务因版本保护未提交，后续独立运行成功。
 - [50840851117](https://github.com/styayur/OPin/actions/runs/50840851117) 仅采集到期的 MLH、CIE、中国作家网，共 39 次请求。CIE 发现 10，隔离 4，拒绝 1，报 HTTP 404。工作流失败，审核跳过，无候选，未发布。新跟踪器返回 1。cadence 归档 SHA256 `395e57831ae376bc0b22f3731ac44dca08bbbbadb76ab15dc325c1be399f479e`。
-- [CIE 通知](https://www.cie.org.cn/list_43/17101.html) 历史原文与上周索引支持 2027-02-22，但原失败回执缺条目 ID，无法据此宣布撤回或开放。保持未知。修正正文报名链接选择范围，失败回执仅输出稳定 ID 和错误码。下一次须核对 ID、官方列表及是否已有更正公告。
-- 首批每日来源的下一次允许时间为 12 月 22 日 16:04:09 UTC 之后。北京天文馆最早为 12 月 25 日 08:20:10 UTC。以最新回执为准。使用 `python -m tools.dispatch opin-20261225-bjp`，批次名限小写英数字和连字符。中断后沿用同一票号，核对 run.json 及下载件。转入 main 首次恢复时也读取预览检查点。
+- [12 月 22 日](https://github.com/styayur/OPin/actions/runs/51106707822) 与 [24 日](https://github.com/styayur/OPin/actions/runs/51560178796) 两份独立直连回执都确认 `cie-ea378b1e052b1d59` 返回 404。归档 SHA256 分别为 `92727535afa0229b8cf7d741a37b72e8e5bad91be64cabb183b0f550fdedaeb8` 和 `3826402011f2d70faac3b0c06678368e4cc542e9f09da0d2d6631d265cd1e9e1`。两次工作流均失败，本机跟踪也返回失败。
+- [原通知](https://www.cie.org.cn/list_43/17101.html) 已无法核实，[官方索引](https://www.cie.org.cn/list_43/) 同期相邻条目仍在。保留历史截止 2027-02-22，归档待核，撤销本站日历提醒和误指登录页的报名链接。未认定主办方取消活动。现有 87 条记录中 33 条活跃、1 条未知、1 条归档。历史增至 139 条，隔离仍为 70 条。
+- 24 日 CERN 第一页解析失败。26 日独立比对七页的背景首条和四项资格，七份摘要均与 21 日一致。官网使用更长的资格标题，增加该标题的精确匹配并保留结构检查。[修订](https://github.com/styayur/OPin/commit/dc5304fabeff34d19bf9268c8efa3b18aafd6efc) 的 [CI](https://github.com/styayur/OPin/actions/runs/51894803731) 和 [CodeQL](https://github.com/styayur/OPin/actions/runs/51894800199) 通过。仍须直连复验。
+- [26 日恢复北京天文馆批次](https://github.com/styayur/OPin/actions/runs/51894812058) 实际 69/79 次请求，MLH、CIE、DrivenData、PKU、中国作家网、北京天文馆完成采集，DataFountain 第 2 次请求返回 301，被访问策略拦截。没有证据证明目标合法，不放宽域名、协议或 robots 规则。整批失败，未生成审核包。cadence SHA256 `e42e44266e6c12f2e4fdad009e827d55295d65887805e9f546d6154fe2cbd17d`。后续跳转回执只保留状态、判定和可解析的主机及路径摘要。
+- Windows 已登记北京时间 27 日 18:10 的 `opin-20261227-programmes` 和 28 日 12:25 的 `opin-20261228-datafountain`，须本机可运行且用户已登录。若中断，使用 `python -m tools.dispatch` 加原票号恢复，逐次核对远端终态、run.json 与归档。实际到期由最新检查点计算。北京天文馆最早 2027-01-02 04:11:31 UTC 再采。成功来源留有诊断，失败批次未进入站点。转入 main 时继承预览检查点。
 - 真实缺项消除后再重新打包、复核、演练、按保护规则 squash 合并、核验 Pages 与正式资产。Veritas 和 Continuity 尚无正式发行记录，Discovery 运行不计入后者的 72 小时验收。
 
 ---

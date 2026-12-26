@@ -1,9 +1,11 @@
 """Compare v1 observations against independent adjudications without learning from input."""
 
 import argparse
+import hashlib
 import json
 from datetime import UTC, datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from crawler.facts import Fact, Ledger, diff
 from crawler.record import stable_id
@@ -23,8 +25,22 @@ def references():
         sid = fact.item.rsplit("-", 1)[0]
         if fact.url not in approved[sid].entry_urls or stable_id(sid, fact.url) != fact.item:
             raise ValueError("Unapproved baseline origin")
-        if fact.field != "eligibility":
+        if fact.field == "registration_deadline":
+            local = datetime.strptime(
+                fact.excerpt, "Before %d/%m/%Y at %H:%M (Geneva Time)"
+            ).replace(tzinfo=ZoneInfo("Europe/Zurich"))
+            if (
+                hashlib.sha256(fact.excerpt.encode()).hexdigest() != fact.digest
+                or local.isoformat() != fact.value
+            ):
+                raise ValueError("Deadline disagrees with its citation")
+        elif fact.field != "eligibility":
             raise ValueError("Unsupported comparison")
+    programmes = {stable_id("cern", url) for url in approved["cern"].entry_urls}
+    if keys != {
+        (item, field) for item in programmes for field in ("eligibility", "registration_deadline")
+    }:
+        raise ValueError("Incomplete programme coverage")
     return expected, reference["reviewer"], reference["basis"]
 
 
@@ -50,12 +66,16 @@ def review(ledger, payload, now):
                 issues.add("incomplete")
             if evidence.get("source_url") != fact.url:
                 issues.add("evidence_moved")
-            if (
-                current["source"]["content_hash"] != fact.digest
-                or evidence.get("excerpt") != fact.excerpt
-            ):
+            quote = evidence.get("excerpt") or ""
+            eligibility = fact.field == "eligibility"
+            digest = (
+                current["source"]["content_hash"]
+                if eligibility
+                else hashlib.sha256(quote.encode()).hexdigest()
+            )
+            if digest != fact.digest or quote != fact.excerpt:
                 issues.add("evidence_changed")
-            note = current["eligibility"]["note"]
+            note = current["eligibility"]["note"] if eligibility else current.get(fact.field)
             if not note or not current["source"]["last_verified_at"]:
                 issues.add("parser_regression")
             elif note != fact.value:
