@@ -18,7 +18,9 @@ from typing import Any
 
 from crawler.availability import LABELS, availability, cutoff_field, date_note
 from crawler.brand import BRAND
+from crawler.config import SOURCES_DIR
 from crawler.extraction.dates import source_day
+from crawler.facts import Fact
 from crawler.models.opportunity import Opportunity
 from crawler.publish import build_dataset, build_ics, build_rss, build_status, order_for_feed
 from crawler.sources import load_registry
@@ -220,6 +222,36 @@ def _context(o, info):
     return " ".join(parts)
 
 
+@lru_cache(maxsize=1)
+def _rules():
+    facts = json.loads((SOURCES_DIR / "veritas.json").read_bytes())["facts"]
+    return {f.item: f for raw in facts if (f := Fact.model_validate(raw)).field == "eligibility"}
+
+
+def match_rule(opp):
+    f = _rules().get(opp.id)
+    if (
+        not f
+        or not f.rule
+        or not f.verified
+        or not f.valid_to
+        or f.issues(f.verified)
+        or f.url.rstrip("/") != opp.source.canonical_url.rstrip("/")
+        or f.value != opp.eligibility.note
+        or f.digest != opp.source.content_hash
+        or opp.source.health != "fresh"
+        or opp.status not in {"open", "rolling", "upcoming"}
+        or any(p.conflict for p in opp.verification.field_evidence.values())
+    ):
+        return None
+    return {
+        "rule": f.rule.model_dump(mode="json", exclude_defaults=True),
+        "verified": max(f.verified, f.valid_from or f.verified).isoformat(),
+        "expires": f.expires.isoformat(),
+        "until": f.valid_to.isoformat(),
+    }
+
+
 def _card(opp: Opportunity, *, now: datetime, depth: int = 0, hidden=False) -> str:
     up = "../" * depth
     info = availability(opp, now)
@@ -233,7 +265,13 @@ def _card(opp: Opportunity, *, now: datetime, depth: int = 0, hidden=False) -> s
         )
         or "unknown"
     )
+    cutoff = getattr(opp, cutoff_field(opp))
     attrs = {
+        "rule": json.dumps(match_rule(opp), separators=(",", ":")),
+        "newest": opp.source.first_seen_at.isoformat() if opp.source.first_seen_at else "",
+        "confirmed": int(info["verified_open"]),
+        "due": info["refresh_due_at"] or "",
+        "cutoff": cutoff.isoformat() if isinstance(cutoff, datetime) else "",
         "status": opp.status,
         "basis": info["basis"],
         "source": opp.source.source_id,
@@ -255,6 +293,7 @@ def _card(opp: Opportunity, *, now: datetime, depth: int = 0, hidden=False) -> s
     <h3><a href="{up}opportunity/{esc(opp.id)}/">{esc(opp.title)}</a></h3>
     <p class="sub"><a href="{esc(opp.source.canonical_url)}" rel="external nofollow noopener"><span>Original notice</span> ↗</a> · <a href="{up}source/{esc(opp.source.source_id)}/">{esc(org if opp.organizers else opp.source.source_id)}</a></p>
     <p class="sub"><span>{esc(e.note or "Eligibility unknown")}</span></p>
+    <p class="sub"><span>{_FEE_LABEL[opp.entry_fee.status]}</span> · <span>{esc(opp.prize.description or "Funding not stated")}</span></p>
     <div class="bottom"><div>{cats}</div>{_save(opp)}</div></article>"""
 
 
@@ -413,6 +452,7 @@ def build(
 ) -> dict[str, Any]:
     """Write the portal and the open feeds. Returns what was published."""
     _intervals.cache_clear()
+    _rules.cache_clear()
     now = datetime.now(UTC)
     override = today
     today = today or date.today()
