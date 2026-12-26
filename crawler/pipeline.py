@@ -24,6 +24,7 @@ from crawler.models.opportunity import Opportunity
 from crawler.models.source import SourceSpec
 from crawler.record import RecordError, build_record, stable_id
 from crawler.security.client import RestrictedClient
+from crawler.security.urls import normalize_url
 from crawler.sources import source_path_prefixes
 from crawler.storage.db import Database, canonical_json
 from crawler.verification.dedup import find_existing_duplicate, merge_alternate
@@ -154,6 +155,7 @@ def read_document(
     *,
     offline_text: str | None = None,
     accepted_url: list[str] | None = None,
+    bind_identity: bool = False,
 ) -> tuple[str | None, str]:
     """Return ``(text, state)``: fresh, unchanged, fixture, or a fetch_error reason."""
     prior = db.document_state(url)
@@ -174,12 +176,21 @@ def read_document(
     if result.not_modified:
         # A 304 only confirms a request that actually sent a validator. A
         # changed listing card deliberately clears both before fetching.
-        if not prior or not (prior.get("etag") or prior.get("last_modified")):
+        # The client clears both conditional headers on every redirect.
+        if result.hops or not prior or not (prior.get("etag") or prior.get("last_modified")):
             return None, "unexpected_304"
         db.record_document(**{**prior, "fetched_at": _now().isoformat(), "error": None})
         return load_page(prior.get("local_path")), "unchanged"
     if not result.ok:
         reason = (result.error.value if result.error else "unsuccessful") + f":{result.status}"
+        _remember_failed_document(db, url, source_id, prior, result, reason)
+        return None, f"fetch_error:{reason}"
+    # Two approved URLs may be different applications. Reject the mismatch
+    # before the response body can replace the requested notice in the cache.
+    if bind_identity and normalize_url(result.url, strip_tracking=False) != normalize_url(
+        url, strip_tracking=False
+    ):
+        reason = f"identity_mismatch:{result.status}"
         _remember_failed_document(db, url, source_id, prior, result, reason)
         return None, f"fetch_error:{reason}"
     if len(result.body or b"") > MAX_BODY_BYTES:
@@ -292,6 +303,7 @@ def collect_source(
             spec.id,
             offline_text=fixture_text(base, listing_url),
             accepted_url=accepted_url,
+            bind_identity=spec.adapter == "programme" or spec.id == "cie",
         )
         if text is None:
             outcome.notes.append(f"{state} for listing {listing_url}")
@@ -396,7 +408,12 @@ def _collect_entry(spec, adapter, db, entry, listing_url, today, outcome, client
             if prior:
                 db.record_document(**{**prior, "etag": None, "last_modified": None})
         text, state = read_document(
-            client, db, entry.url, spec.id, offline_text=fixture_text(base, entry.url)
+            client,
+            db,
+            entry.url,
+            spec.id,
+            offline_text=fixture_text(base, entry.url),
+            bind_identity=spec.id == "cie",
         )
         if client and text:
             db.set_meta("card:" + entry.url, signature)
@@ -419,6 +436,9 @@ def _collect_entry(spec, adapter, db, entry, listing_url, today, outcome, client
             if client and state.startswith("fetch_error:"):
                 outcome.error = state
                 outcome.failed_details[stable_id(spec.id, entry.url)] = state
+                if state.startswith("fetch_error:identity_mismatch:"):
+                    outcome.rejected += 1
+                    return
     if not text and db.get_opportunity(stable_id(spec.id, entry.url)) is not None:
         outcome.rejected += 1
         return

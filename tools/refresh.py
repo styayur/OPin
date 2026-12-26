@@ -130,22 +130,32 @@ def diagnostics(report):
     return receipts
 
 
+def _interval(report):
+    try:
+        start = datetime.fromisoformat(report.started_at)
+        finish = datetime.fromisoformat(report.finished_at)
+    except (ValueError, TypeError):
+        return None
+    if start.utcoffset() is None or finish.utcoffset() is None or finish < start:
+        return None
+    return start, finish
+
+
 def observed_in_run(record, previous, report, spec):
     """A changed timestamp alone cannot demonstrate that the detail was reached."""
-    if not record or report.mode != "live" or not report.finished_at:
+    if not record or report.mode != "live" or not (interval := _interval(report)):
         return False
     source = record.source
     stamp = record.verification.reviewed_at
     proof = record.verification.field_evidence.get("title")
     return bool(
         stamp
+        and stamp.utcoffset() is not None
         and source.source_id == spec.id
         and source.health == "fresh"
         and source.last_seen_at == source.last_verified_at == stamp
-        and (not previous or stamp > previous)
-        and datetime.fromisoformat(report.started_at)
-        <= stamp
-        <= datetime.fromisoformat(report.finished_at)
+        and (not previous or (previous.utcoffset() is not None and stamp > previous))
+        and interval[0] <= stamp <= interval[1]
         and stable_id(spec.id, source.canonical_url) == record.id
         and proof
         and proof.state == "observed"
@@ -161,7 +171,16 @@ def observed_in_run(record, previous, report, spec):
     )
 
 
-def guard(report, before, after, *, pending=(), missing_details=(), expected_sources=None):
+def guard(
+    report,
+    before,
+    after,
+    *,
+    pending=(),
+    missing_details=(),
+    expected_sources=None,
+    expected_details=(),
+):
     for receipt in diagnostics(report):
         print(json.dumps(receipt, sort_keys=True))
     actual = [o.source_id for o in report.outcomes]
@@ -180,6 +199,22 @@ def guard(report, before, after, *, pending=(), missing_details=(), expected_sou
         raise ValueError(f"Active programmes missing from refresh: {sorted(pending)}")
     if missing_details:
         raise ValueError(f"Unverified notices missing from refresh: {sorted(missing_details)}")
+    if report.mode != "live" or report.egress_mode != "direct":
+        raise ValueError("Missing direct batch evidence")
+    if not _interval(report):
+        raise ValueError("Invalid live collection interval")
+    # Count physical pages, not programme IDs. ESA advertises several
+    # applications on one timetable, while CERN uses one page per entry.
+    sources = {s.id: s for s in load_registry().enabled_sources()}
+    for outcome in report.outcomes:
+        spec = sources.get(outcome.source_id)
+        if not spec:
+            raise ValueError("Source receipts include an unregistered source")
+        minimum = len(spec.entry_urls) if spec.adapter == "programme" else 1
+        if spec.id == "cie":
+            minimum += len(expected_details)
+        if not minimum <= outcome.requests <= spec.max_requests_per_run:
+            raise ValueError(f"Invalid request coverage for {spec.id}")
 
 
 def refresh(site, output, checkpoint, *, now=None):
@@ -287,6 +322,7 @@ def refresh(site, output, checkpoint, *, now=None):
                     after.keys(),
                     pending=pending,
                     missing_details=missing_details,
+                    expected_details=expected_details,
                     expected_sources=[s.id for s in due],
                 )
                 state["validators"] = validators(db)
