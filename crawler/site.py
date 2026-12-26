@@ -10,7 +10,8 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
+from functools import lru_cache
 from html import escape
 from pathlib import Path
 from typing import Any
@@ -19,6 +20,7 @@ from crawler.brand import BRAND
 from crawler.extraction.dates import source_day
 from crawler.models.opportunity import Opportunity
 from crawler.publish import build_dataset, build_ics, build_rss, build_status, order_for_feed
+from crawler.sources import load_registry
 from crawler.storage.db import Database, effective_deadline
 
 MAX_CARDS = 400
@@ -177,6 +179,13 @@ def _save(o):
     return f'<button class="save" data-id="{esc(o.id)}" data-state="{esc(o.status)}|{esc(_key_date(o))}" aria-pressed="false">☆ Save</button>'
 
 
+@lru_cache(maxsize=1)
+def _intervals():
+    return {
+        s.id: timedelta(hours=s.crawl_interval_hours) for s in load_registry().enabled_sources()
+    }
+
+
 def _freshness(o):
     checked = o.verification.reviewed_at
     if o.status == "archived" and o.source.health == "unavailable":
@@ -184,13 +193,20 @@ def _freshness(o):
     if not checked:
         return '<span class="warn">No live verification</span>'
     stamp = checked.astimezone(UTC)
+    expires = stamp + _intervals().get(o.source.source_id, timedelta())
+    now = datetime.now(UTC)
     pending = (
-        (datetime.now(UTC) - stamp).days >= 7
+        not stamp <= now < expires
+        or o.source.health != "fresh"
         or o.status == "unknown"
         or any(e.conflict for e in o.verification.field_evidence.values())
     )
     label = "Needs confirmation" if pending else "Source checked"
-    return f'<span class="{"warn" if pending else "hint"}"><span>{label}</span> <time datetime="{stamp.isoformat()}">{stamp:%Y-%m-%d %H:%M} UTC</time></span>'
+    return (
+        f'<span class="{"warn" if pending else "hint"}" data-recheck="{expires.isoformat()}">'
+        f'<span>{label}</span> <time datetime="{stamp.isoformat()}">'
+        f"{stamp:%Y-%m-%d %H:%M} UTC</time></span>"
+    )
 
 
 def _card(opp: Opportunity, *, depth: int = 0, hidden=False) -> str:
@@ -374,6 +390,7 @@ def build(
     db: Database, out_dir: Path, *, today: date | None = None, site_url: str = ""
 ) -> dict[str, Any]:
     """Write the portal and the open feeds. Returns what was published."""
+    _intervals.cache_clear()
     now = datetime.now(UTC)
     override = today
     today = today or date.today()

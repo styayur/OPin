@@ -15,6 +15,17 @@
   const info=document.querySelector('nav a[href$="method.html"]');
   if(info && zh) { info.title="信息与核验说明"; info.setAttribute("aria-label",info.title) }
   const tr=s=>zh && Object.hasOwn(OPIN_ZH,s)?OPIN_ZH[s]:s;
+  function markExpired() {
+    const now=Date.now();
+    for(const check of document.querySelectorAll(".hint[data-recheck]")) {
+      if(Date.parse(check.dataset.recheck)>now) continue;
+      check.classList.replace("hint","warn");
+      check.querySelector("span").textContent=tr("Needs confirmation");
+    }
+  }
+  markExpired();
+  document.addEventListener("visibilitychange",markExpired);
+  setInterval(markExpired,60000);
   storage.textContent=tr("Storage unavailable. Changes last for this page only.");
   $("lang").textContent=zh?"English":"简体中文";
   $("lang").onclick=()=>{

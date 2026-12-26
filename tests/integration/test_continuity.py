@@ -68,5 +68,84 @@ def test_source_record_and_field_isolation(tmp_path):
     assert queue[key] == {"conflict"} and ("xyz-1", "title") not in queue
     assert current[key] == third
     current, stale, queue = projection(db, facts, facts, now=T + 6 * DAY, isolated={"xyz-1"})
-    assert not current and len(stale) == 4 and queue[key] == {"item_conflict"}
+    assert not current and len(stale) == 4
+    assert queue[key] == {"item_conflict", "conflict", "expired"}
     db.db.close()
+
+
+def test_shadow_queue_retains_last_approved_fields_until_expiry(tmp_path):
+    from tools.continuity import assess
+    from tools.veritas import references
+
+    data = json.loads(Path("docs/data/opportunities.json").read_bytes())
+    held = json.loads(Path("sources/held.json").read_bytes())
+    facts, reviewer, basis = references()
+    now = max(f.verified for f in facts) + timedelta(minutes=1)
+    data["generated_at"] = now.isoformat()
+    db = Ledger(tmp_path / "facts.db", clock=lambda: now)
+    state = dict(
+        id=1, sha="test", workflow="failure", build="failure", review="skipped", published=False
+    )
+    source = SourceOutcome("cern", discovered=7, requests=8, egress_mode="direct").as_dict()
+    batch = dict(
+        started=now.isoformat(),
+        finished=now.isoformat(),
+        lost=[],
+        missing_active=[],
+        sources=[source],
+    )
+    try:
+        db.import_review(facts, reviewer=reviewer, basis=basis)
+        row = next(o for o in data["items"] if o["id"] == facts[0].item)
+        row["eligibility"]["note"] = "No restrictions"
+        result = assess(db, data, data, held, held, [(state, batch)], now)
+        assert len(result["current"]) == 14
+        assert result["review_queue"] == [
+            dict(item=facts[0].item, field="eligibility", reasons=["eligibility_changed"])
+        ]
+        assert all(o["value"] != "No restrictions" for o in result["current"])
+        assert not result["published"]
+        source["error"] = True
+        later = assess(db, data, data, held, held, [(state, batch)], now + 4 * DAY)
+        assert not later["current"] and len(later["stale"]) == 14
+        assert all(
+            {"source_failure", "expired"} <= set(r["reasons"]) for r in later["review_queue"]
+        )
+        with pytest.raises(ValueError, match="Invalid batch"):
+            assess(db, data, data, held, held, [(state, batch)] * 2, now)
+    finally:
+        db.db.close()
+
+
+def test_shadow_requires_an_intact_archive(tmp_path):
+    from tools.continuity import receipt
+
+    (tmp_path / "run.json").write_text(
+        json.dumps(
+            dict(ticket=tmp_path.name, status="completed", verified={"cadence": "sha256:wrong"})
+        )
+    )
+    (tmp_path / "cadence.zip").write_bytes(b"wrong")
+    with pytest.raises(ValueError, match="archive mismatch"):
+        receipt(tmp_path)
+
+
+def test_freshness_uses_registry_interval_and_never_trusts_future():
+    from datetime import UTC, datetime
+
+    from crawler.site import _freshness
+
+    data = json.loads(Path("docs/data/opportunities.json").read_bytes())
+    record = Opportunity.model_validate(
+        next(o for o in data["items"] if o["source"]["source_id"] == "cern")
+    )
+    now = datetime.now(UTC)
+    record.verification.reviewed_at = now - 2 * DAY
+    record.status = "open"
+    record.source.health = "fresh"
+    assert "Source checked" in _freshness(record)
+    assert "data-recheck=" in _freshness(record)
+    record.verification.reviewed_at = now - 3 * DAY
+    assert "Needs confirmation" in _freshness(record)
+    record.verification.reviewed_at = now + DAY
+    assert "Needs confirmation" in _freshness(record)

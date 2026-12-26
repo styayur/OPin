@@ -74,31 +74,39 @@ def update_cadence(state, report, specs):
 
 def projection(ledger, keys, observations, *, now, failures=(), isolated=()):
     """Project facts only from the trusted ledger. No blind copying from the incoming run."""
+    issues = {}
+    for key in set(keys) | set(observations):
+        new = observations.get(key)
+        if not new:
+            issues[key] = {"missing"}
+            continue
+        if (new.item, new.field) != key:
+            raise ValueError("Wrong identity")
+        old, _ = ledger.resolve(*key, valid=now, known=now)
+        issues[key] = diff(old, new, now)
+    return select_reviewed(ledger, issues, now=now, failures=failures, isolated=isolated)
+
+
+def select_reviewed(ledger, issues, *, now, failures=(), isolated=()):
     current, queue, stale = {}, {}, {}
-    keys = set(keys)
-    for key in keys | set(observations):
+    for key, changes in issues.items():
         item, field = key
         old, flags = ledger.resolve(item, field, valid=now, known=now)
         if old and not flags:
             current[key] = old
         elif old:
             stale[key] = old
-        if item.rsplit("-", 1)[0] in failures or item in isolated:
-            queue[key] = {"source_failure" if item not in isolated else "item_conflict"}
-            continue
-        new = observations.get(key)
-        if not new:
-            queue[key] = {"missing"}
-            continue
-        if (new.item, new.field) != key:
-            raise ValueError("Wrong identity")
-        changes = diff(old, new, now)
-        if changes or flags:
-            queue[key] = changes | flags
+        reasons = changes | flags
+        if item.rsplit("-", 1)[0] in failures:
+            reasons.add("source_failure")
+        if item in isolated:
+            reasons.add("item_conflict")
+        if reasons:
+            queue[key] = reasons
     return current, stale, queue
 
 
-def health(payload, previous, held, prior_held, receipts, specs):
+def health(payload, previous, held, prior_held, receipts, specs, *, assessed=None):
     """Measure the current snapshot without inferring publication from a successful build."""
     rows = payload["items"]
     ids = {row["id"] for row in rows}
@@ -109,14 +117,17 @@ def health(payload, previous, held, prior_held, receipts, specs):
     if not set(prior_held) <= set(held) | ids:
         raise ValueError("Missing quarantine history")
     active = [o for o in rows if o["status"] in ACTIVE]
-    built = datetime.fromisoformat(payload["generated_at"]).astimezone(UTC)
+    built = datetime.fromisoformat(payload["generated_at"])
+    if built.tzinfo is None or (assessed is not None and built > assessed):
+        raise ValueError("Invalid snapshot time")
+    as_of = assessed or built.astimezone(UTC)
     limits = {s.id: s for s in specs}
     covered = 0
     for row in active:
         source = row["source"]
         verified = source["last_verified_at"]
         if verified:
-            age = built - datetime.fromisoformat(verified)
+            age = as_of - datetime.fromisoformat(verified)
             if (
                 timedelta()
                 <= age
@@ -129,7 +140,11 @@ def health(payload, previous, held, prior_held, receipts, specs):
     for receipt in receipts:
         sid = receipt["source_id"]
         cap = limits[sid].max_requests_per_run
-        if sid in sources or not 0 <= receipt["requests"] <= cap:
+        if (
+            sid in sources
+            or type(receipt["requests"]) is not int
+            or not 0 <= receipt["requests"] <= cap
+        ):
             raise ValueError("Invalid collection receipt")
         spent += receipt["requests"]
         budget += cap
@@ -138,7 +153,9 @@ def health(payload, previous, held, prior_held, receipts, specs):
             and receipt["egress_mode"] == "direct"
             and not receipt.get("fetch_error")
         )
-        parsed = bool(receipt["discovered"] and not receipt["rejected"] and not receipt["error"])
+        parsed = bool(
+            collected and receipt["discovered"] and not receipt["rejected"] and not receipt["error"]
+        )
         sources[sid] = dict(
             collected=collected,
             parsed=parsed,

@@ -2,6 +2,14 @@
 
 **BLOCKED** · [PR #5](https://github.com/styayur/OPin/pull/5) 仍在审核分支。未发布 Stable，未改动生产站点。[变更记录](CHANGELOG.md) · [设计与原始验收](ACCEPTANCE.md) · [历史 RC 记录](#discovery-v020-rc1)
 
+## Continuity 开发验证
+
+此分支尚未部署。先按下节独立导入账本，再执行 `python -m tools.continuity data/private/facts.sqlite3 data/private/selection.json dist/runs/opin-20261222-cie dist/runs/opin-20261224-cern dist/runs/opin-20261225-bjp`。输入为跟踪器留存的终态目录，输出必须是新文件。通过 `--data` 和 `--held` 指定待验快照与隔离表。校验归档摘要后按完成时间选择各来源最近一次执行，拒绝重复批次、数据丢失、越额或无直接联网证明的请求。来源失败、缺席、字段冲突或过期时保留报告并非零退出。
+
+12 月 26 日按 22、24、26 日三批存档执行，检查覆盖 12 个来源，报告有两个失败来源。独立账本保留 14 条仍在期限内的 CERN 字段，最近一次正式适配器解析失败，因此 14 条均标明 source_failure 等待复验。过期字段只进历史区。离线验证没有更新站点。故障注入覆盖超时、429、503、解析失败、证据冲突、重复执行、篡改、过期与恢复。真实 72 小时运行尚未开始。
+
+默认浅色。首页和详情按来源最小复查间隔提示待确认，页面恢复可见和停留期间也会检查。分支内 docs 是继承的旧快照。新界面仅在独立预览包演练，发布前须用实际通过审核的数据重建。选取可信字段的逻辑尚未替代正式发布流程。
+
 ## Veritas 独立开发验证
 
 此分支尚未发行。固定列表样本在 tests/parser_samples.json，构造的结构片段只用于离线回归。五个项目来源另见 tests/integration/test_release.py。另有七份私有列表原始页面，逐一独立指定标题和详情链接并锁定原始字节哈希，运行 `python -m tools.replay data/fixtures`。七个来源的单条对应关系均已离线核对，不代表整页召回率。私有 CIE 详情页仅在有权持有原始快照时运行 `python -m tools.replay PATH`，SHA256 不符即拒绝，不能据此更新时间。
