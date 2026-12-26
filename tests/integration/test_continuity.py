@@ -165,3 +165,78 @@ def test_freshness_uses_registry_interval_and_never_trusts_future():
     assert "Needs confirmation" in _freshness(record)
     record.verification.reviewed_at = now + DAY
     assert "Needs confirmation" in _freshness(record)
+
+
+@pytest.mark.parametrize("failure", ["network", "empty", "parser", "rejected", "exception"])
+def test_partial_writes_never_escape_a_failed_source(tmp_path, monkeypatch, failure):
+    from crawler import pipeline
+    from crawler.storage.db import Database
+
+    specs = list(load_registry().enabled_sources())[:3]
+    bad = specs[1].id
+
+    def collect(spec, db, **kwargs):
+        with db.transaction():
+            db.set_meta(spec.id, "new")
+        row = SourceOutcome(spec.id, discovered=1, updated=1, requests=1)
+        if spec.id == bad:
+            if failure == "exception":
+                raise ValueError("unexpected layout")
+            if failure == "empty":
+                row.discovered = 0
+            if failure == "parser":
+                row.parser_failures["example"] = "programme_layout"
+            if failure == "network":
+                row.error = "fetch_error:http_error:503"
+            if failure == "rejected":
+                row.rejected = 1
+        return row
+
+    monkeypatch.setattr(pipeline, "collect_source", collect)
+    with Database(tmp_path / "batch.db") as db:
+        db.set_meta(bad, "trusted")
+        report = pipeline.run(specs, db, isolate=True, client=object())
+        assert [db.get_meta(s.id) for s in specs] == ["new", "trusted", "new"]
+        assert [o.rolled_back for o in report.outcomes] == [False, True, False]
+        assert report.totals["updated"] == 2
+        assert db.source_row(bad)["health"] == "stale"
+
+
+def test_detail_receipt_cannot_claim_a_recovery_by_omission():
+    from tools.continuity import check_coverage
+
+    stamp = T.isoformat()
+    batch = dict(
+        started=stamp,
+        finished=stamp,
+        observed={"cie-x": stamp},
+        expected_details=["cie-x"],
+        expected_active=[],
+        missing_details=[],
+        missing_active=[],
+    )
+    assert check_coverage(batch) == {"cie-x"}
+    for forged in ({}, {"cie-x": (T - DAY).isoformat()}, {"cie-y": stamp}):
+        with pytest.raises(ValueError, match="Contradictory"):
+            check_coverage(dict(batch, observed=forged))
+
+
+def test_recovery_keeps_only_live_successful_rows():
+    from tools.refresh import recovery_records
+
+    data = json.loads(Path("docs/data/opportunities.json").read_bytes())
+    spec = next(s for s in load_registry().enabled_sources() if s.id == "cern")
+    item = Opportunity.model_validate(next(o for o in data["items"] if o["id"].startswith("cern-")))
+    before = {item.id: None}
+    stamp = item.verification.reviewed_at.isoformat()
+    outcome = SourceOutcome("cern", requests=2, discovered=1, egress_mode="direct")
+    report = RunReport(
+        1, "live", stamp, stamp, outcomes=[outcome, SourceOutcome("cie", rolled_back=True)]
+    )
+    args = (report, before, {item.id: item}, {"cern": spec})
+    assert recovery_records(*args, set())[0]["id"] == item.id
+    assert not recovery_records(*args, {item.id})
+    outcome.rolled_back = True
+    assert not recovery_records(*args, set())
+    with pytest.raises(ValueError, match="Lost records"):
+        recovery_records(report, before, {}, {"cern": spec}, set())

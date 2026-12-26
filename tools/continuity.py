@@ -33,6 +33,26 @@ def receipt(folder):
     return state, collection
 
 
+def check_coverage(batch):
+    """Legacy summaries cannot establish a successful item-level recovery."""
+    if "observed" not in batch:
+        return set()
+    start = datetime.fromisoformat(batch["started"])
+    end = datetime.fromisoformat(batch["finished"])
+    seen = batch["observed"]
+    expected = set(batch["expected_active"]) | set(batch["expected_details"])
+    if (
+        set(seen) - expected
+        or any(not start <= datetime.fromisoformat(t) <= end for t in seen.values())
+        or any(
+            set(batch["expected_" + group]) - seen.keys() != set(batch["missing_" + group])
+            for group in ("active", "details")
+        )
+    ):
+        raise ValueError("Contradictory detail receipt")
+    return set(seen)
+
+
 def assess(db, data, previous, held, prior_held, attempts, now):
     specs = load_registry().enabled_sources()
     latest, history, runs = {}, [], set()
@@ -54,8 +74,9 @@ def assess(db, data, previous, held, prior_held, attempts, now):
             stats["sources"]
         ):
             raise ValueError("Missing or unexpected source receipt")
+        observed = check_coverage(batch)
         pending = set(batch["missing_active"]) | set(batch.get("missing_details", []))
-        if any(uid.rsplit("-", 1)[0] not in stats["sources"] for uid in pending):
+        if any(uid.rsplit("-", 1)[0] not in stats["sources"] for uid in pending | observed):
             raise ValueError("Unattributed missing item")
         for row in batch["sources"]:
             sid = row["source_id"]
@@ -66,7 +87,8 @@ def assess(db, data, previous, held, prior_held, attempts, now):
                 **source,
                 run=state["id"],
                 attempted=stamp.isoformat(),
-                detail_coverage="reported" if "missing_details" in batch else "unknown",
+                detail_coverage="reported" if "observed" in batch else "unknown",
+                observed=sorted(uid for uid in observed if uid.rsplit("-", 1)[0] == sid),
                 pending=sorted(uid for uid in pending if uid.rsplit("-", 1)[0] == sid),
                 error=row.get("fetch_error") or row["error"],
             )
@@ -89,7 +111,7 @@ def assess(db, data, previous, held, prior_held, attempts, now):
         if (
             sid in latest
             and item["source"]["health"] == "unavailable"
-            and latest[sid]["detail_coverage"] == "unknown"
+            and item["id"] not in latest[sid]["observed"]
             and item["id"] not in latest[sid]["pending"]
         ):
             latest[sid]["pending"].append(item["id"])

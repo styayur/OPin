@@ -131,7 +131,9 @@ def health(payload, previous, held, prior_held, receipts, specs, *, assessed=Non
             if (
                 timedelta()
                 <= age
-                <= timedelta(hours=limits[source["source_id"]].crawl_interval_hours)
+                < timedelta(hours=limits[source["source_id"]].crawl_interval_hours)
+                and source["health"] == "fresh"
+                and verified == row["verification"]["reviewed_at"] == source["last_seen_at"]
             ):
                 covered += 1
     budget = 0
@@ -154,7 +156,13 @@ def health(payload, previous, held, prior_held, receipts, specs, *, assessed=Non
             and not receipt.get("fetch_error")
         )
         parsed = bool(
-            collected and receipt["discovered"] and not receipt["rejected"] and not receipt["error"]
+            collected
+            and receipt["discovered"]
+            and not receipt["rejected"]
+            and not receipt["error"]
+            and not receipt.get("failed_details")
+            and not receipt.get("parser_failures")
+            and not receipt.get("rolled_back")
         )
         sources[sid] = dict(
             collected=collected,

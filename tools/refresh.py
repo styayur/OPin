@@ -8,7 +8,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from crawler.models.opportunity import DATE_FIELDS, Opportunity
-from crawler.pipeline import pending_notices, run
+from crawler.pipeline import pending_notices
+from crawler.pipeline import run_isolated as run
 from crawler.record import stable_id
 from crawler.security.urls import normalize_url
 from crawler.site import build
@@ -183,6 +184,35 @@ def guard(report, before, after, *, pending=(), missing_details=(), expected_sou
         raise ValueError(f"Unverified notices missing from refresh: {sorted(missing_details)}")
 
 
+def recovery_records(report, before, after, policies, pending):
+    """Save review material only. Never restore these rows into the trusted public tree."""
+    from crawler.publish import public_dict
+
+    excluded = {uid.rsplit("-", 1)[0] for uid in pending}
+    accepted = {
+        o.source_id
+        for o in report.outcomes
+        if o.source_id not in excluded
+        and not o.rolled_back
+        and not o.error
+        and not o.rejected
+        and not o.parser_failures
+        and not o.failed_details
+        and o.discovered
+        and o.requests > 0
+        and o.egress_mode == "direct"
+    }
+    if before.keys() - after.keys():
+        raise ValueError("Lost records without withdrawal evidence")
+    return [
+        public_dict(o)
+        for uid, o in sorted(after.items())
+        if uid in before
+        and o.source.source_id in accepted
+        and observed_in_run(o, before[uid], report, policies[o.source.source_id])
+    ]
+
+
 def refresh(site, output, checkpoint, *, now=None):
     from crawler.config import load_egress
     from crawler.continuity import health, update_cadence
@@ -287,6 +317,15 @@ def refresh(site, output, checkpoint, *, now=None):
                         sort_keys=True,
                     ),
                 )
+                if any(o.rolled_back for o in report.outcomes):
+                    rows = recovery_records(
+                        report, before, after, policies, pending | missing_details
+                    )
+                    if rows:
+                        write_atomic(
+                            checkpoint.with_name("recovery.json"),
+                            json.dumps(dict(published=False, requires_review=True, items=rows)),
+                        )
                 guard(
                     report,
                     before.keys(),

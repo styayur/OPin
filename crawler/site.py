@@ -186,8 +186,7 @@ def _freshness(o, info=None):
     expires = stamp + _intervals().get(o.source.source_id, timedelta())
     now = datetime.now(UTC)
     pending = (
-        not stamp <= now < expires
-        or (info is not None and not info["within_interval"])
+        (not info["within_interval"] if info is not None else not stamp <= now < expires)
         or o.source.health != "fresh"
         or o.status == "unknown"
         or any(e.conflict for e in o.verification.field_evidence.values())
