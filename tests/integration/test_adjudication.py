@@ -227,3 +227,38 @@ def test_another_programme_on_the_same_host_is_not_a_source():
     for proof in fields.values():
         proof["source_url"] = other
     assert issue in regressions(payload)
+
+
+@pytest.mark.parametrize(
+    "defect", ["previous", "outside", "title", "origin", "carried", "health", "replay"]
+)
+def test_recheck_binds_the_detail_to_its_live_run(defect):
+    from datetime import timedelta
+
+    from crawler.models.opportunity import Opportunity
+    from crawler.pipeline import RunReport
+    from tools.refresh import observed_in_run
+
+    data = json.loads(Path("docs/data/opportunities.json").read_bytes())
+    spec = next(s for s in load_registry().enabled_sources() if s.id == "cern")
+    item = Opportunity.model_validate(next(o for o in data["items"] if o["id"].startswith("cern-")))
+    stamp = item.verification.reviewed_at
+    previous = stamp - timedelta(days=1)
+    batch = RunReport(1, "live", stamp.isoformat(), stamp.isoformat())
+    title = item.verification.field_evidence["title"]
+    assert observed_in_run(item, previous, batch, spec)
+    if defect == "previous":
+        previous = stamp
+    elif defect == "outside":
+        batch.started_at = batch.finished_at = (stamp + timedelta(seconds=1)).isoformat()
+    elif defect == "title":
+        title.observed_at = previous
+    elif defect == "origin":
+        title.source_url = "https://careers.cern/jobs/other/"
+    elif defect == "carried":
+        title.method = "carry_forward"
+    elif defect == "health":
+        item.source.health = "unavailable"
+    else:
+        batch.mode = "offline"
+    assert not observed_in_run(item, previous, batch, spec)
