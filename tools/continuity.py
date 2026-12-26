@@ -50,6 +50,13 @@ def assess(db, data, previous, held, prior_held, attempts, now):
             raise ValueError("Invalid batch or lost data")
         runs.add(state["id"])
         stats = health(data, previous, held, prior_held, batch["sources"], specs)
+        if "expected_sources" in batch and sorted(batch["expected_sources"]) != sorted(
+            stats["sources"]
+        ):
+            raise ValueError("Missing or unexpected source receipt")
+        pending = set(batch["missing_active"]) | set(batch.get("missing_details", []))
+        if any(uid.rsplit("-", 1)[0] not in stats["sources"] for uid in pending):
+            raise ValueError("Unattributed missing item")
         for row in batch["sources"]:
             sid = row["source_id"]
             if row["requests"] and row["egress_mode"] != "direct":
@@ -59,7 +66,8 @@ def assess(db, data, previous, held, prior_held, attempts, now):
                 **source,
                 run=state["id"],
                 attempted=stamp.isoformat(),
-                pending=[uid for uid in batch["missing_active"] if uid.rsplit("-", 1)[0] == sid],
+                detail_coverage="reported" if "missing_details" in batch else "unknown",
+                pending=sorted(uid for uid in pending if uid.rsplit("-", 1)[0] == sid),
                 error=row.get("fetch_error") or row["error"],
             )
         history.append(
@@ -75,16 +83,23 @@ def assess(db, data, previous, held, prior_held, attempts, now):
                 sources=stats["sources"],
             )
         )
-    failures = {
-        sid
-        for sid, row in latest.items()
-        if not row["collected"] or not row["parsed"] or row["pending"]
-    }
+    # Legacy receipts cannot prove that a missing detail was reached.
+    for item in data["items"]:
+        sid = item["source"]["source_id"]
+        if (
+            sid in latest
+            and item["source"]["health"] == "unavailable"
+            and latest[sid]["detail_coverage"] == "unknown"
+            and item["id"] not in latest[sid]["pending"]
+        ):
+            latest[sid]["pending"].append(item["id"])
+    failures = {sid for sid, row in latest.items() if not row["collected"] or not row["parsed"]}
+    isolated = {uid for row in latest.values() for uid in row["pending"]}
     snapshot = health(data, previous, held, prior_held, [], specs, assessed=now)
     missing_sources = {spec.id for spec in specs} - latest.keys()
     issues = {(r["item"], r["field"]): set(r["issues"]) for r in review(db, data, now)}
     current, stale, queue = select_reviewed(
-        db, issues, now=now, failures=failures | missing_sources
+        db, issues, now=now, failures=failures | missing_sources, isolated=isolated
     )
     return dict(
         assessed=now.isoformat(),
@@ -93,6 +108,7 @@ def assess(db, data, previous, held, prior_held, attempts, now):
         attempts=history,
         latest=latest,
         failed_sources=sorted(failures),
+        isolated_items=sorted(isolated),
         missing_sources=sorted(missing_sources),
         current=[current[k].model_dump(mode="json") for k in sorted(current)],
         stale=[stale[k].model_dump(mode="json") for k in sorted(stale)],
@@ -129,7 +145,10 @@ def main():
             )
         )
         return int(
-            bool(result["failed_sources"] or result["missing_sources"] or result["review_queue"])
+            any(
+                result[k]
+                for k in ("failed_sources", "isolated_items", "missing_sources", "review_queue")
+            )
         )
     finally:
         db.db.close()

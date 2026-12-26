@@ -105,6 +105,22 @@ def test_shadow_queue_retains_last_approved_fields_until_expiry(tmp_path):
         ]
         assert all(o["value"] != "No restrictions" for o in result["current"])
         assert not result["published"]
+        with pytest.raises(ValueError, match="source receipt"):
+            assess(
+                db,
+                data,
+                data,
+                held,
+                held,
+                [(state, dict(batch, expected_sources=["cern", "cie"]))],
+                now,
+            )
+        missing = dict(batch, missing_details=[facts[0].item])
+        partial = assess(db, data, data, held, held, [(state, missing)], now)
+        assert partial["latest"]["cern"]["pending"] == [facts[0].item]
+        assert "cern" not in partial["failed_sources"]
+        assert partial["isolated_items"] == [facts[0].item]
+        assert len(partial["review_queue"]) == 2
         source["error"] = True
         later = assess(db, data, data, held, held, [(state, batch)], now + 4 * DAY)
         assert not later["current"] and len(later["stale"]) == 14
