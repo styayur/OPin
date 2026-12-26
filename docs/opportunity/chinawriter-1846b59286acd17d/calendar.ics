@@ -7,15 +7,18 @@ X-WR-CALNAME:Open Opportunity Index deadlines
 X-WR-TIMEZONE:UTC
 BEGIN:VEVENT
 UID:chinawriter-1846b59286acd17d@openopportunityindex
-DTSTAMP:20261218T073420Z
-SEQUENCE:1797579260
-STATUS:CONFIRMED
+DTSTAMP:20261226T045359Z
+SEQUENCE:1798260839
+STATUS:TENTATIVE
+X-OPIN-AVAILABILITY:expired
+X-OPIN-ZONE-BASIS:not_stated
 DTSTART;VALUE=DATE:20261008
 DTEND;VALUE=DATE:20261009
 SUMMARY:Submissions close — 第九届“贵州大曲杯·记忆里的味
  道”全国征文大赛启事
-DESCRIPTION:https://www.chinawriter.com.cn/n1/2026/0520/c403988-40723802.ht
- ml Source grade C\; fee stated as unknown.
+DESCRIPTION:Deadline passed. Date only · time and zone unspecified. https:
+ //www.chinawriter.com.cn/n1/2026/0520/c403988-40723802.html Source grade C
+ \; fee stated as unknown.
 URL:https://www.chinawriter.com.cn/n1/2026/0520/c403988-40723802.html
 TRANSP:TRANSPARENT
 END:VEVENT

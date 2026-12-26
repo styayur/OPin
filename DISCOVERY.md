@@ -14,6 +14,14 @@
 | 复核后 | 87 条公开，31 开放、1 常态、1 即将开放。资格说明 22 → 24，旧 131 条历史逐条保留，另记 7 条资格修订。隔离 70 条及 23 个验证器内容未变。字段审核 14 → 0，日期样本五项命中分母依次为 18、13、13、8、11。327 个静态文件无旧路径缺失。|
 | 本地演练 | 复核树站点包 SHA256 `d018027bb7bf8681baea4e483f9accb4ef1c632ac6d5221a650ac055b45cdd43`。五端点切换 113 → 87 → 113 成功。Chromium 首轮导航竞态失败，显式等待目标页加载后 16/16 通过。依赖扫描无已知告警，跳过可编辑项目本身。未做线上回滚。|
 
+## 开放依据与订阅
+
+旧字段 `items.status` 与 `counts.open` 继续用于初筛。截止日期尚未到不能证明申请正在受理。列表、详情、RSS 和日历按本次构建时刻标出判断依据。主页面的“待查机会”包含可能开放、滚动及尚未开始的公告。保留旧筛选链接，可用“状态依据”进一步选择。原站按钮仅指向核实详情的页面，未核验的登录链接不作报名入口。
+
+每个 ID 的 `quality[id].availability` 包含 `basis`、原文声明及其观察时间、各字段时间精度和时区依据。仅当明确开放声明、标题、日期与本次观察一致，来源可用、未超过核验周期且尚未到期时，才计入 `verified_open`。历史声明与最近一次页面核验分别标注。前者不能为后续时段或改名项目背书。12 月 26 日构建时原先 31 条初筛结果中，28 条仅有截止依据，3 条处于所列日程内。核验周期内明示开放为 0。三条 ESA 初筛结果另保留 [12 月 18 日原表](https://github.com/styayur/OPin/actions/runs/50255103857/artifacts/17208136057) 的历史 Open 声明。12 月 21 日记录缺少同次状态原文。12 月 26 日的本地复核没有改变来源观察时间。
+
+保留 `items.timezone` 的来源配置含义。只有 `dates[field].stated_timezone` 指示原文时区。日期精度继续导出全天提醒，不能推断午夜或截止时刻。具体时刻采用来源默认时区时标为 `source_default`。月份或年份粒度不生成提醒。保留 RSS GUID 和日历 UID，原通知不可访问时仅撤销本站提醒。
+
 ## CERN 七项资格与七项证明
 
 2026-12-21 和 12-26 两次独立复查官方页面，按页面标题、申请截止、个人背景首条及资格列表定位。对照 12 月 18 日直接抓取的有限摘录、原 CSV 和 12 月 21 日直接抓取的候选。旧材料没有完整网页，无法推断条件开始生效的日期。资格列判定旧答案是否缺项，证明列判定新的证据为什么仍需修补。七条均未证实官方事实变更。新预期单独按官方原文编制，未从失败包导出。日期均为日内瓦当地 23:59。
@@ -90,6 +98,27 @@ windows and closure notices with residual deadlines. Offline future openings sta
 Every root and category subscription is checked against the same exported dataset.
 The reviewed field table must cover each public ID exactly once. Independently verify
 new IDs against their sources before adding them. Keep the blind labels and dated cases frozen.
+
+### Reading the public dataset
+
+The legacy status and open count are search hints. Use `quality[id].availability` at
+`generated_at`. Only a matching, unexpired source observation inside the refresh interval
+can count toward `verified_open`. A prior declaration retains its own date. The latest page
+check alone cannot renew it.
+
+| Basis | Interpretation |
+|---|---|
+| `deadline_only` | A cutoff was found. The opening has not been established. |
+| `scheduled` and `upcoming` | The notice supplies a window or future start. Check the application page. |
+| `declared_open` and `declared_rolling` | The source supplied a declaration. Check `within_interval` and `refresh_due_at` for freshness. |
+| `unknown` and `unavailable` | Evidence is insufficient or the notice could not be accessed. |
+| `expired`, `ended`, `closed`, `withdrawn` and `cancelled` | A deadline passed, an event ended or a closing status applies. |
+
+`items.timezone` is a registry setting. Read `dates[field].timezone_basis` and
+`stated_timezone` for each field. A day stays a day. RSS keeps the original status
+alongside `opind:availability` and `opind:verifiedOpen`. Calendar reminders carry
+`X-OPIN-AVAILABILITY` and `X-OPIN-ZONE-BASIS`. An unavailable notice retracts the
+local reminder without asserting cancellation by the organizer.
 The release conditions below still apply, including the planetarium's 168-hour interval.
 
 ## What changed since a1e0630

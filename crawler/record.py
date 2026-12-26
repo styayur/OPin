@@ -412,6 +412,10 @@ def build_record(
         if key not in values:
             raise RecordError("Missing application deadline")
         evidence[key] = _evidence(document.url, fetched_at, hints["quote"])
+        if hints.get("listing_status"):
+            evidence["listing_status"] = _evidence(
+                document.url, fetched_at, hints["listing_status"], method="selector"
+            )
         values["categories"] = [hints["category"]]
         evidence["categories"] = _evidence(document.url, fetched_at, title)
         if hints.get("criteria"):

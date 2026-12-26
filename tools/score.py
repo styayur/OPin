@@ -99,6 +99,7 @@ def proof_digest(o):
 def regressions(payload):
     from urllib.parse import urlsplit
 
+    from crawler.availability import listing_declaration
     from crawler.models.opportunity import Opportunity
     from crawler.record import stable_id
     from crawler.security.urls import normalize_url
@@ -165,6 +166,8 @@ def regressions(payload):
             ):
                 yield uid + " mismatched programme evidence"
         v = o["verification"]
+        if "listing_status" in v["field_evidence"] and not listing_declaration(record):
+            yield uid + " status cell does not match the application"
         verified = v["reviewed_at"]
         if (
             verified != o["source"]["last_verified_at"]

@@ -7,14 +7,17 @@ X-WR-CALNAME:Open Opportunity Index deadlines
 X-WR-TIMEZONE:UTC
 BEGIN:VEVENT
 UID:chinawriter-0878dd3023195393@openopportunityindex
-DTSTAMP:20261218T073538Z
-SEQUENCE:1797579338
-STATUS:CONFIRMED
+DTSTAMP:20261226T045359Z
+SEQUENCE:1798260839
+STATUS:TENTATIVE
+X-OPIN-AVAILABILITY:deadline_only
+X-OPIN-ZONE-BASIS:not_stated
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Submissions close — 第一届麒麟山文学大赛征稿启事
-DESCRIPTION:https://www.chinawriter.com.cn/n1/2026/0923/c403988-40804437.ht
- ml Source grade B\; fee stated as unknown.
+DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Date o
+ nly · time and zone unspecified. https://www.chinawriter.com.cn/n1/2026/0
+ 923/c403988-40804437.html Source grade B\; fee stated as unknown.
 URL:https://www.chinawriter.com.cn/n1/2026/0923/c403988-40804437.html
 TRANSP:TRANSPARENT
 END:VEVENT

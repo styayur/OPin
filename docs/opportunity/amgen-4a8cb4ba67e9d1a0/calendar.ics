@@ -7,16 +7,19 @@ X-WR-CALNAME:Open Opportunity Index deadlines
 X-WR-TIMEZONE:UTC
 BEGIN:VEVENT
 UID:amgen-4a8cb4ba67e9d1a0-registration@openopportunityindex
-DTSTAMP:20261218T082005Z
-SEQUENCE:1797582005
-STATUS:CONFIRMED
+DTSTAMP:20261226T045359Z
+SEQUENCE:1798260839
+STATUS:TENTATIVE
+X-OPIN-AVAILABILITY:deadline_only
+X-OPIN-ZONE-BASIS:not_stated
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:Registration closes — Amgen Scholars 2027 — International Insti
  tution of Information Technology\, Hyderabad (India)
-DESCRIPTION:https://amgenscholars.com/university/international-institution-
- of-information-technology-hyderabad Source grade B\; fee stated as unknown
- .
+DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Date o
+ nly · time and zone unspecified. https://amgenscholars.com/university/int
+ ernational-institution-of-information-technology-hyderabad Source grade B\
+ ; fee stated as unknown.
 URL:https://amgenscholars.com/university/international-institution-of-infor
  mation-technology-hyderabad
 TRANSP:TRANSPARENT

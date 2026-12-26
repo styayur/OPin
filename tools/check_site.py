@@ -144,6 +144,27 @@ def check_status(problems: list[str], payload: dict) -> None:
         fail(problems, "status.json claims a run where nothing was ever held back")
     if counts.get("publishable") != len(payload.get("items", [])):
         fail(problems, "status.json and the dataset disagree on the record count")
+    if counts != payload.get("counts"):
+        fail(problems, "status and dataset counts disagree")
+
+
+def check_availability(problems: list[str], payload: dict) -> None:
+    from crawler.availability import LABELS, availability, instant
+    from crawler.models.opportunity import Opportunity
+
+    now = instant(payload["generated_at"])
+    total = 0
+    for row in payload["items"]:
+        item = Opportunity.model_validate(row)
+        info = availability(item, now)
+        if info != payload["quality"][item.id].get("availability"):
+            fail(problems, f"{item.id}: availability does not match evidence")
+        total += info["verified_open"]
+        page = (SITE / "opportunity" / item.id / "index.html").read_text(encoding="utf8")
+        if f'data-basis="{info["basis"]}">{LABELS[info["basis"]]}</span>' not in page:
+            fail(problems, f"{item.id}: detail does not match availability")
+    if total != payload["counts"].get("verified_open"):
+        fail(problems, "unsupported verified opening count")
 
 
 def check_deadlines(problems: list[str], payload: dict) -> None:
@@ -210,6 +231,7 @@ def main() -> int:
     check_pages(problems)
     check_deadlines(problems, payload)
     check_status(problems, payload)
+    check_availability(problems, payload)
     for problem in problems:
         print(f"! {problem}")
     if problems:

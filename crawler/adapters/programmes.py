@@ -178,7 +178,11 @@ def entries_from(key, url, data):
             end = datetime.strptime(raw, "%d %B %Y, %H:%M CET").replace(
                 tzinfo=ZoneInfo("Etc/GMT-1")
             )
-            yield make(row[1], raw, end, link=link)
+            entry = make(row[1], raw, end, link=link)
+            # Keep the course and cutoff next to the status cell. A bare
+            # "Open" copied from another row cannot support a declaration.
+            entry.fields["listing_status"] = " ".join(row)
+            yield entry
 
 
 class ProgrammeAdapter:

@@ -7,15 +7,19 @@ X-WR-CALNAME:Open Opportunity Index deadlines
 X-WR-TIMEZONE:UTC
 BEGIN:VEVENT
 UID:drivendata-a781fc2c0793fa48@openopportunityindex
-DTSTAMP:20261218T073509Z
-SEQUENCE:1797579309
-STATUS:CONFIRMED
+DTSTAMP:20261226T045359Z
+SEQUENCE:1798260839
+STATUS:TENTATIVE
+X-OPIN-AVAILABILITY:deadline_only
+X-OPIN-ZONE-BASIS:not_stated
 DTSTART;VALUE=DATE:20281002
 DTEND;VALUE=DATE:20281003
 SUMMARY:Submissions close — Competition: Conser-vision Practice Area: Ima
  ge Classification
-DESCRIPTION:https://www.drivendata.org/competitions/87/competition-image-cl
- assification-wildlife-conservation Source grade B\; fee stated as unknown.
+DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Date o
+ nly · time and zone unspecified. https://www.drivendata.org/competitions/
+ 87/competition-image-classification-wildlife-conservation Source grade B\;
+  fee stated as unknown.
 URL:https://www.drivendata.org/competitions/87/competition-image-classifica
  tion-wildlife-conservation
 TRANSP:TRANSPARENT
