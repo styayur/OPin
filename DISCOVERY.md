@@ -12,6 +12,8 @@
 
 ## Veritas 独立开发验证
 
+开发中的 Ledger.capture 以明确指定的来源、系列、周期和公开 ID 绑定私有原始字节的摘要。同一网址可以跨届复用，同一期延期、重开和取消继续沿用原 ID。冲突映射整笔回滚。Ledger.interpret 将同一次采集的不同解析版本分别记入待审核区，只有独立决定可以使字段生效。账本连接拒绝直接修改、替换和删除既有证据。数据库管理员仍可改动文件，须在外部留存受信归档。旧数据不从 URL 或日期猜测届次，公开订阅继续使用原 ID。当前接口尚未接管生产采集。
+
 此分支尚未发行。固定列表样本在 tests/parser_samples.json，构造的结构片段只用于离线回归。五个项目来源另见 tests/integration/test_release.py。另有七份私有列表原始页面，逐一独立指定标题和详情链接并锁定原始字节哈希，运行 `python -m tools.replay data/fixtures`。七个来源的单条对应关系均已离线核对，不代表整页召回率。私有 CIE 详情页仅在有权持有原始快照时运行 `python -m tools.replay PATH`，SHA256 不符即拒绝，不能据此更新时间。
 
 `python -m tools.veritas data/private/facts.sqlite3 --import-reviewed` 仅从 [独立复核记录](sources/veritas.json) 导入七条资格和七条申请截止裁定。再次运行可省略导入选项。与 [解析样本](tests/parser_samples.json) 分开维护。原始 v1 数据字段保留为待审观察，缺采集时间或期限不得升级。持续账本累计 250 条待审观察，独立来源为 CERN Careers 官方页面。fetched 表示独立复核摘录在本地落盘的时刻，verified 为复核写入时刻，known 是本账本记录时刻。未声明生效起点时查询不向采集前外推。资格的 valid_to 使用申请截止，截止本身单独保留。截止的摘要取 Apply now 下方日内瓦时间原句的 UTF-8 SHA256。expires 按独立证据留存后 72 小时设置，过期须重新核验。决定只追加，拒绝和回滚保留旧快照。初次导入后每次重放均不得覆盖后续拒绝。
@@ -29,6 +31,16 @@
 | 复核树 | `b37891c0e5bf8086e2d6a042e243a146cf20626c` [CI](https://github.com/styayur/OPin/actions/runs/50840773347) 与 [CodeQL](https://github.com/styayur/OPin/actions/runs/50840756666) 成功。保护规则要求的 tests 汇总依赖 Windows 和 Ubuntu，site 单独执行。唯一旧审查线程已解决。|
 | 复核后 | 87 条公开，31 开放、1 常态、1 即将开放。资格说明 22 → 24，旧 131 条历史逐条保留，另记 7 条资格修订。隔离 70 条及 23 个验证器内容未变。字段审核 14 → 0，日期样本五项命中分母依次为 18、13、13、8、11。327 个静态文件无旧路径缺失。|
 | 本地演练 | 复核树站点包 SHA256 `d018027bb7bf8681baea4e483f9accb4ef1c632ac6d5221a650ac055b45cdd43`。五端点切换 113 → 87 → 113 成功。Chromium 首轮导航竞态失败，显式等待目标页加载后 16/16 通过。依赖扫描无已知告警，跳过可编辑项目本身。未做线上回滚。|
+
+## 开放依据与订阅
+
+ESA 旧记录的状态摘录没有分隔单元格。只有[独立留存的三行原表及链接](sources/esa-observation.json)能在原始观察时刻佐证这类摘录。后续观察须保留活动日期、项目名、截止、类型和状态五个单元格，核对同一行的申请链接、来源和时间。核验仍保留原有字段基准。仅有月或年的日期不会以补齐的首日决定窗口。仅有日期的截止须等到 UTC−12 也过了该日才确定到期。
+
+旧字段 `items.status` 与 `counts.open` 继续用于初筛。截止日期尚未到不能证明申请正在受理。列表、详情、RSS 和日历按本次构建时刻标出判断依据。主页面的“待查机会”包含可能开放、滚动及尚未开始的公告。保留旧筛选链接，可用“状态依据”进一步选择。原站按钮仅指向核实详情的页面，未核验的登录链接不作报名入口。
+
+每个 ID 的 `quality[id].availability` 包含 `basis`、原文声明及其观察时间、各字段时间精度和时区依据。仅当明确开放声明、标题、日期与本次观察一致，来源可用、未超过核验周期且尚未到期时，才计入 `verified_open`。历史声明与最近一次页面核验分别标注。前者不能为后续时段或改名项目背书。12 月 26 日构建时原先 31 条初筛结果中，28 条仅有截止依据，3 条处于所列日程内。核验周期内明示开放为 0。三条 ESA 初筛结果另保留 [12 月 18 日原表](https://github.com/styayur/OPin/actions/runs/50255103857/artifacts/17208136057) 的历史 Open 声明。12 月 21 日记录缺少同次状态原文。12 月 26 日的本地复核没有改变来源观察时间。
+
+保留 `items.timezone` 的来源配置含义。只有 `dates[field].stated_timezone` 指示原文时区。日期精度继续导出全天提醒，不能推断午夜或截止时刻。具体时刻采用来源默认时区时标为 `source_default`。月份或年份粒度不生成提醒。保留 RSS GUID 和日历 UID，原通知不可访问时仅撤销本站提醒。
 
 ## CERN 七项资格与七项证明
 
@@ -50,6 +62,10 @@
 
 复核记录的 source.content_hash 是对上述背景首条和四条资格按顺序做空白规范、去逗号句号前空格、LF 连接后的 UTF-8 SHA256。字段引文中的省略号分隔非连续片段。证明摘要绑定该哈希、标题、截止、证据 URL、字段片段和日期精度。保留直接采集时间，资格证据另记复核时间。下次到期须核对真实 DOM 回放，合成结构测试不能代替联网验证。
 
+## 复验回执
+
+开发分支的 collection.json 以 expected_active 记录到期项目源在刷新前后任一时刻处于活跃状态的 ID，以 expected_details 记录待恢复的 CIE 通知。observed 只列出本次直连批次内重新读取、标题证据与原页面和核验时刻一致的记录。ESA 按登记的申请表核对。旧时刻、跨页引文、继承字段和离线重放均不能补齐缺项。missing_active 或 missing_details 非空时继续阻断候选。旧回执没有这些字段时，不能据此确认恢复。该检查不替代独立字段复核。
+
 ## 尚未完成的严格采集
 
 - 12 月 19、20、21 日 Windows 历史任务分别返回 0、3、0。19 和 21 日远端均失败。20 日任务因版本保护未提交，后续独立运行成功。
@@ -60,6 +76,7 @@
 - [26 日恢复北京天文馆批次](https://github.com/styayur/OPin/actions/runs/51894812058) 实际 69/83 次请求，MLH、CIE、DrivenData、PKU、中国作家网、北京天文馆完成采集，DataFountain 第 2 次请求返回 301，被访问策略拦截。没有证据证明目标合法，不放宽域名、协议或 robots 规则。整批失败，未生成审核包。cadence SHA256 `e42e44266e6c12f2e4fdad009e827d55295d65887805e9f546d6154fe2cbd17d`。后续跳转回执只保留状态、判定和可解析的主机及路径摘要。
 - 以登记表全部 12 个启用来源计，22、24、26 日累计 194/228 次请求。21 次来源执行中 17 次完成采集与解析。各取最近一次，10 个来源未报采集错误，CERN 与 DataFountain 报错。26 日采集时，CIE 的原通知已被归档，未纳入优先复验。列表成功不能证明该条恢复。失败批次不可刷新公开核验时间。26 日审核分支快照中 0/33 条活跃记录在来源核验间隔内，不能宣称新鲜。
 - 后续回执须逐一对应到期来源。CIE 到期时优先重取原通知，核验该 ID 的新详情观察时间。CERN 每个登记页分别诊断，首个解析错误后在原预算内继续其余页。任何失败或缺证仍阻止整批生成审核包。DataFountain 只在原许可内复验 HTTPS、主机、路径和 robots。离线测试覆盖同站 `/competitions` 转到 `/competitions/`、路径越界和 robots 拒绝。26 日回执没有目标，无法推定实际落点。
+- 发现链接时精确核对登记主机，同站子域也要单独获准。DataFountain 仅从明确标有 `organizer` 的单一列表字段提取主办机构，保留原文、列表网址和读取时刻。占位文字及赞助商标签不作主办证据。以详情为先，若主办机构冲突则隔离。卡片的 `competition date` 只表示赛事日期。多轮、延期或无效赛期保留原文待复核。离线回放不更新公开数据或联网核验时间。
 - Windows 已登记北京时间 27 日 18:10 的 `opin-20261227-programmes` 和 28 日 12:25 的 `opin-20261228-datafountain`，须本机可运行且用户已登录。若中断，使用 `python -m tools.dispatch` 加原票号恢复，逐次核对远端终态、run.json 与归档。实际到期由最新检查点计算。北京天文馆最早 2027-01-02 04:11:31 UTC 再采。成功来源留有诊断，失败批次未进入站点。转入 main 时继承预览检查点。
 - 真实缺项消除后再重新打包、复核、演练、按保护规则 squash 合并、核验 Pages 与正式资产。Veritas 和 Continuity 尚无正式发行记录，Discovery 运行不计入后者的 72 小时验收。
 
@@ -106,6 +123,31 @@ windows and closure notices with residual deadlines. Offline future openings sta
 Every root and category subscription is checked against the same exported dataset.
 The reviewed field table must cover each public ID exactly once. Independently verify
 new IDs against their sources before adding them. Keep the blind labels and dated cases frozen.
+
+### Reading the public dataset
+
+The legacy status and open count are search hints. Use `quality[id].availability` at
+`generated_at`. Only a matching, unexpired source observation inside the refresh interval
+can count toward `verified_open`. A prior declaration retains its own date. The latest page
+check alone cannot renew it. The [retained ESA rows](sources/esa-observation.json) bind
+legacy excerpts to the original links and observation time. New observations preserve
+the five timetable cells separately. The review gate checks the course, cutoff, status
+link and original field digest together. Explicit offsets such as `+0530` and `+05:30`
+retain their spelling. Month and year placeholders cannot open or close a window.
+
+| Basis | Interpretation |
+|---|---|
+| `deadline_only` | A cutoff was found. The opening has not been established. |
+| `scheduled` and `upcoming` | The notice supplies a window or future start. Check the application page. |
+| `declared_open` and `declared_rolling` | The source supplied a declaration. Check `within_interval` and `refresh_due_at` for freshness. |
+| `unknown` and `unavailable` | Evidence is insufficient or the notice could not be accessed. |
+| `expired`, `ended`, `closed`, `withdrawn` and `cancelled` | A deadline passed, an event ended or a closing status applies. |
+
+`items.timezone` is a registry setting. Read `dates[field].timezone_basis` and
+`stated_timezone` for each field. A day stays a day. RSS keeps the original status
+alongside `opind:availability` and `opind:verifiedOpen`. Calendar reminders carry
+`X-OPIN-AVAILABILITY` and `X-OPIN-ZONE-BASIS`. An unavailable notice retracts the
+local reminder without asserting cancellation by the organizer.
 The release conditions below still apply, including the planetarium's 168-hour interval.
 
 ## What changed since a1e0630

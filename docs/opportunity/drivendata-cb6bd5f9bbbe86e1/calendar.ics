@@ -7,15 +7,18 @@ X-WR-CALNAME:Open Opportunity Index deadlines
 X-WR-TIMEZONE:UTC
 BEGIN:VEVENT
 UID:drivendata-cb6bd5f9bbbe86e1@openopportunityindex
-DTSTAMP:20261218T073508Z
-SEQUENCE:1797579308
-STATUS:CONFIRMED
+DTSTAMP:20261226T045359Z
+SEQUENCE:1798260839
+STATUS:TENTATIVE
+X-OPIN-AVAILABILITY:deadline_only
+X-OPIN-ZONE-BASIS:not_stated
 DTSTART;VALUE=DATE:20280703
 DTEND;VALUE=DATE:20280704
 SUMMARY:Submissions close — Competition: Flu Shot Learning: Predict H1N1
   and Seasonal Flu Vaccines
-DESCRIPTION:https://www.drivendata.org/competitions/66/flu-shot-learning So
- urce grade B\; fee stated as unknown.
+DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Date o
+ nly · time and zone unspecified. https://www.drivendata.org/competitions/
+ 66/flu-shot-learning Source grade B\; fee stated as unknown.
 URL:https://www.drivendata.org/competitions/66/flu-shot-learning
 TRANSP:TRANSPARENT
 END:VEVENT

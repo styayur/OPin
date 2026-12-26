@@ -156,3 +156,53 @@ def test_private_listing_bytes_must_match_before_parsing(tmp_path):
     (folder / filename).write_bytes(b"tampered")
     with pytest.raises(ValueError, match="Unreviewed sample"):
         listings(tmp_path)
+
+
+def test_cycle_history_shares_a_url_but_never_an_item(tmp_path):
+    import hashlib
+    import sqlite3
+
+    from crawler.facts import Observation, OpportunityCycle, OpportunitySeries
+
+    ledger = Ledger(tmp_path / "cycles.db", clock=lambda: T)
+    series = OpportunitySeries(id="technical", source_id="cern")
+    first = OpportunityCycle(series=series, item="cern-2026", period="2026")
+    second = OpportunityCycle(series=series, item="cern-2027", period="2027")
+
+    def capture(cycle, raw=b"test"):
+        observation = Observation(
+            cycle=cycle, url=OLD.url, fetched=T, sha256=hashlib.sha256(raw).hexdigest()
+        )
+        return ledger.capture(observation, raw)
+
+    try:
+        a = capture(first)
+        assert capture(first) == a != capture(second)
+        with pytest.raises(ValueError, match="identity"):
+            capture(second.model_copy(update={"item": first.item}))
+        with pytest.raises(ValueError, match="identity"):
+            capture(first.model_copy(update={"item": "cern-duplicate"}))
+        with pytest.raises(ValueError, match="Capture conflict"):
+            capture(first, b"changed")
+        fact = OLD.model_copy(update={"item": first.item})
+        with pytest.raises(ValueError, match="mismatch"):
+            ledger.interpret(capture(second), fact)
+        oid = ledger.interpret(a, fact)
+        assert oid == ledger.interpret(a, fact)
+        assert ledger.interpret(a, fact.model_copy(update={"adapter": "v2"})) != oid
+        assert not ledger.resolve(first.item, fact.field, valid=T, known=T)[0]
+        ledger.decide(oid, "confirm", reviewer="test", basis="test evidence")
+        assert ledger.resolve(first.item, fact.field, valid=T, known=T)[0] == fact
+        assert not ledger.resolve(second.item, fact.field, valid=T, known=T)[0]
+        for sql in (
+            "UPDATE captures SET digest='x'",
+            "DELETE FROM observations",
+            "UPDATE decisions SET action='reject'",
+            "DELETE FROM interpretations",
+            "INSERT OR REPLACE INTO series VALUES('technical','another')",
+        ):
+            with pytest.raises(sqlite3.IntegrityError, match="append only"):
+                ledger.db.execute(sql)
+        assert ledger.db.execute("PRAGMA foreign_key_check").fetchall() == []
+    finally:
+        ledger.db.close()

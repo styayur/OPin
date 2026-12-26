@@ -7,16 +7,19 @@ X-WR-CALNAME:Open Opportunity Index deadlines
 X-WR-TIMEZONE:UTC
 BEGIN:VEVENT
 UID:cie-b94d031bb7005574@openopportunityindex
-DTSTAMP:20261218T073412Z
-SEQUENCE:1797579252
-STATUS:CONFIRMED
+DTSTAMP:20261226T045359Z
+SEQUENCE:1798260839
+STATUS:TENTATIVE
+X-OPIN-AVAILABILITY:deadline_only
+X-OPIN-ZONE-BASIS:not_stated
 DTSTART;VALUE=DATE:20270430
 DTEND;VALUE=DATE:20270501
 SUMMARY:Submissions close — 第二十一届高校电子信息学院院长
  （系主任）年会暨第四届高校电子信息学科建设大会教
  育征文通知
-DESCRIPTION:https://www.cie.org.cn/list_43/17105.html Source grade B\; fee
-  stated as unknown.
+DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Date o
+ nly · time and zone unspecified. https://www.cie.org.cn/list_43/17105.htm
+ l Source grade B\; fee stated as unknown.
 URL:https://www.cie.org.cn/list_43/17105.html
 TRANSP:TRANSPARENT
 END:VEVENT

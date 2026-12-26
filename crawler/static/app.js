@@ -26,6 +26,12 @@
   markExpired();
   document.addEventListener("visibilitychange",markExpired);
   setInterval(markExpired,60000);
+  const filterLabels={
+    active:"Calls to check",open:"Potential openings",rolling:"Rolling notices",
+    upcoming:"Scheduled to open",verified_open:"Open declaration within interval",
+    open_or_upcoming:"Calls to check"
+  };
+  const filterName=value=>tr(Object.hasOwn(filterLabels,value)?filterLabels[value]:value);
   storage.textContent=tr("Storage unavailable. Changes last for this page only.");
   $("lang").textContent=zh?"English":"简体中文";
   $("lang").onclick=()=>{
@@ -55,12 +61,12 @@
       ["last_live_at","last_replay_at","status","published_at"].map(k=>[k,d.last_run[k]])),generated_at:d.generated_at})){
       if(key==="change_since_prior") {
         const line=document.createElement("p");
-        line.textContent=tr("Change since previous build")+" · "+Object.entries(val).filter(([,n])=>n!==0).map(([k,n])=>tr(k)+" "+(n>0?"+":"")+n).join(" / ");
+        line.textContent=tr("Change since previous build")+" · "+Object.entries(val).filter(([,n])=>n!==0).map(([k,n])=>filterName(k)+" "+(n>0?"+":"")+n).join(" / ");
         if(Object.values(val).some(n=>n!==0)) $("metrics").append(line);
         continue;
       }
       const p=document.createElement("p");
-      p.textContent=tr(key)+" · "+(val??"—"); $("metrics").append(p);
+      p.textContent=filterName(key)+" · "+(val??"—"); $("metrics").append(p);
     }
   }).catch(()=>{$("metrics").textContent=tr("Open Status JSON")});
   const form=document.querySelector(".filters");
@@ -100,13 +106,18 @@
   function select(key,label,values,primary=false,initial="") {
     const el=document.createElement("select"), wrap=document.createElement("label");
     el.id=key;
-    for(const v of values) el.add(new Option(tr(v||"any"),v,v===initial,v===initial));
+    for(const v of values) {
+      const badge=key==="basis"&&v?cards.find(c=>c.dataset.basis===v)?.querySelector(".badge"):null;
+      const caption=badge?.textContent || (key==="status"?filterName(v||"any"):tr(v||"any"));
+      el.add(new Option(caption,v,v===initial,v===initial));
+    }
     if(values.includes(params.get(key))) el.value=params.get(key);
     if(!primary&&el.value) $("advanced").open=true;
     wrap.append(tr(label),el); $(primary?"mainbar":"more").append(wrap); controls.push(el);
   }
   select("category","Category",["",...unique("category")],true);
-  select("status","Status",["","active","open","rolling","upcoming","unknown","closed","cancelled","archived"],true,form.dataset.home==="1"?"active":"");
+  select("status","Search scope",["","active","open","rolling","upcoming","unknown","closed","cancelled","archived"],true,form.dataset.home==="1"?"active":"");
+  select("basis","Evidence",["",...unique("basis")],true);
   select("sort","Sort",["deadline","title","source"],true,"deadline");
   select("source","Source",["",...unique("source")]);
   select("deadline","Days left",["","7","30","90","unknown"]);
@@ -142,7 +153,8 @@
     const now=new Date(), midnight=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
     let count=0;
     for(const c of [...cards].sort((a,b)=>value(a).localeCompare(value(b)))) {
-      const d=c.dataset, days=(Date.parse(d.deadline)-midnight)/86400000;
+      const d=c.dataset, dated=["deadline_only","scheduled","declared_open","upcoming"].includes(d.basis);
+      const days=dated?(Date.parse(d.deadline)-midnight)/86400000:NaN;
       c.querySelector(".remaining").textContent=days>=0?days+tr(" days left"):"";
       c.hidden=(only&&!saved.has(c.querySelector(".save").dataset.id)) ||
         !d.text.includes($("q").value.trim().toLowerCase()) || !controls.every(el=>{

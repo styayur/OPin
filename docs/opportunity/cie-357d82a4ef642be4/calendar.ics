@@ -7,15 +7,18 @@ X-WR-CALNAME:Open Opportunity Index deadlines
 X-WR-TIMEZONE:UTC
 BEGIN:VEVENT
 UID:cie-357d82a4ef642be4@openopportunityindex
-DTSTAMP:20261218T073501Z
-SEQUENCE:1797579301
-STATUS:CONFIRMED
+DTSTAMP:20261226T045359Z
+SEQUENCE:1798260839
+STATUS:TENTATIVE
+X-OPIN-AVAILABILITY:scheduled
+X-OPIN-ZONE-BASIS:not_stated
 DTSTART;VALUE=DATE:20270507
 DTEND;VALUE=DATE:20270508
 SUMMARY:Submissions close — 中国电子学会关于开展2027全国优
  质科普作品征集、遴选、推荐工作的通知
-DESCRIPTION:https://www.cie.org.cn/list_43/17086.html Source grade A\; fee
-  stated as unknown.
+DESCRIPTION:Within listed dates · check availability. Recheck at source. D
+ ate only · time and zone unspecified. https://www.cie.org.cn/list_43/1708
+ 6.html Source grade A\; fee stated as unknown.
 URL:https://www.cie.org.cn/list_43/17086.html
 TRANSP:TRANSPARENT
 END:VEVENT

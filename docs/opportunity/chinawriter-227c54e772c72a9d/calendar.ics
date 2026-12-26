@@ -7,15 +7,18 @@ X-WR-CALNAME:Open Opportunity Index deadlines
 X-WR-TIMEZONE:UTC
 BEGIN:VEVENT
 UID:chinawriter-227c54e772c72a9d@openopportunityindex
-DTSTAMP:20261218T073420Z
-SEQUENCE:1797579260
-STATUS:CONFIRMED
+DTSTAMP:20261226T045359Z
+SEQUENCE:1798260839
+STATUS:TENTATIVE
+X-OPIN-AVAILABILITY:expired
+X-OPIN-ZONE-BASIS:not_stated
 DTSTART;VALUE=DATE:20260831
 DTEND;VALUE=DATE:20260901
 SUMMARY:Submissions close — “新时代儿歌创作与传播工程”征
  稿启事
-DESCRIPTION:https://www.chinawriter.com.cn/n1/2026/0525/c403988-40726903.ht
- ml Source grade C\; fee stated as free.
+DESCRIPTION:Deadline passed. Date only · time and zone unspecified. https:
+ //www.chinawriter.com.cn/n1/2026/0525/c403988-40726903.html Source grade C
+ \; fee stated as free.
 URL:https://www.chinawriter.com.cn/n1/2026/0525/c403988-40726903.html
 TRANSP:TRANSPARENT
 END:VEVENT

@@ -153,6 +153,7 @@ def read_document(
     source_id: str,
     *,
     offline_text: str | None = None,
+    accepted_url: list[str] | None = None,
 ) -> tuple[str | None, str]:
     """Return ``(text, state)``: fresh, unchanged, fixture, or a fetch_error reason."""
     prior = db.document_state(url)
@@ -184,6 +185,8 @@ def read_document(
     if len(result.body or b"") > MAX_BODY_BYTES:
         return None, "too_large"
 
+    if accepted_url is not None:
+        accepted_url.append(result.url)
     text = result.text()
     digest = result.content_hash or _hash(text)
     unchanged = prior and prior.get("content_hash") == digest
@@ -192,8 +195,9 @@ def read_document(
         source_id=source_id,
         status=result.status,
         content_hash=digest,
-        etag=result.headers.get("etag"),
-        last_modified=result.headers.get("last-modified"),
+        # Validators for the redirect target do not describe the request URL.
+        etag=result.headers.get("etag") if result.url == url else None,
+        last_modified=result.headers.get("last-modified") if result.url == url else None,
         fetched_at=_now().isoformat(),
         media_type=result.media_type,
         byte_size=len(result.body or b""),
@@ -280,15 +284,28 @@ def collect_source(
         return done
 
     for listing_url in spec.entry_urls:
+        accepted_url = []
         text, state = read_document(
-            listing_client, db, listing_url, spec.id, offline_text=fixture_text(base, listing_url)
+            listing_client,
+            db,
+            listing_url,
+            spec.id,
+            offline_text=fixture_text(base, listing_url),
+            accepted_url=accepted_url,
         )
         if text is None:
             outcome.notes.append(f"{state} for listing {listing_url}")
             outcome.error = outcome.error or state
             continue
+        page_url = listing_url
+        if spec.id == "datafountain" and accepted_url:
+            # Reaching another allowed detail path does not make it a listing.
+            if accepted_url[0] not in (listing_url, listing_url + "/"):
+                outcome.error = "unexpected_listing_page"
+                continue
+            page_url = accepted_url[0]
         try:
-            entries = list(adapter.entries(spec, text, listing_url))
+            entries = list(adapter.entries(spec, text, page_url))
         except ValueError as exc:
             # Retain the failing ID without logging arbitrary third-party text.
             if spec.adapter != "programme":
@@ -430,6 +447,13 @@ def _collect_entry(spec, adapter, db, entry, listing_url, today, outcome, client
             raise RecordError("Missing CERN eligibility section")
         if client and parsed and not record.source.content_hash:
             record.source.content_hash = (db.document_state(entry.url) or {}).get("content_hash")
+        if spec.id == "datafountain" and client and not offline:
+            # The listing was read before the detail. Keep that observation
+            # time on the card fields, including after a validated redirect.
+            observed = datetime.fromisoformat(db.document_state(listing_url)["fetched_at"])
+            for proof in record.verification.field_evidence.values():
+                if proof.source_url == entry.listing_url:
+                    proof.observed_at = observed
         prior = db.get_opportunity(record.id)
         if prior and prior.verification.reviewed_at and not parsed:
             outcome.rejected += 1

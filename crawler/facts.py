@@ -185,6 +185,38 @@ def stamp(value):
     return value.astimezone(UTC).isoformat(timespec="microseconds")
 
 
+class OpportunitySeries(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+    id: str = Field(pattern=r"^[a-z0-9][a-z0-9._-]{0,79}$")
+    source_id: str = Field(pattern=r"^[a-z0-9][a-z0-9._-]{0,79}$")
+
+
+class OpportunityCycle(BaseModel):
+    """The immutable item is also the public feed identity. Never infer a year from a URL."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+    series: OpportunitySeries
+    period: str = Field(min_length=1, max_length=100, pattern=r"^\S(?:.*\S)?$")
+    item: str = Field(pattern=r"^[a-z0-9][a-z0-9._-]{0,119}$")
+
+
+class Observation(BaseModel):
+    """Reference retained source bytes separately from every interpretation of them."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+    cycle: OpportunityCycle
+    url: str
+    fetched: AwareDatetime
+    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+
+    @model_validator(mode="after")
+    def validate_origin(self):
+        validate_public_url(self.url, require_https=True)
+        if not self.cycle.item.startswith(self.cycle.series.source_id + "-"):
+            raise ValueError("Cycle source mismatch")
+        return self
+
+
 class Ledger:
     """System time is assigned on insertion. A decision is a new event even on rollback."""
 
@@ -202,6 +234,81 @@ class Ledger:
           reviewer TEXT NOT NULL, basis TEXT NOT NULL);
         CREATE INDEX IF NOT EXISTS by_fact ON observations(item, field, known);
         """)
+
+        self.db.executescript("""
+        PRAGMA recursive_triggers=ON;
+        CREATE TABLE IF NOT EXISTS series(id TEXT PRIMARY KEY, source TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS cycles(
+          item TEXT PRIMARY KEY, series TEXT NOT NULL REFERENCES series(id),
+          period TEXT NOT NULL, UNIQUE(series, period));
+        CREATE TABLE IF NOT EXISTS captures(
+          id INTEGER PRIMARY KEY, item TEXT NOT NULL REFERENCES cycles(item),
+          url TEXT NOT NULL, fetched TEXT NOT NULL, digest TEXT NOT NULL, known TEXT NOT NULL,
+          UNIQUE(item,url,fetched));
+        CREATE TABLE IF NOT EXISTS interpretations(
+          observation INTEGER PRIMARY KEY REFERENCES observations(id),
+          capture INTEGER NOT NULL REFERENCES captures(id));
+        """)
+        for table in (
+            "observations",
+            "decisions",
+            "series",
+            "cycles",
+            "captures",
+            "interpretations",
+        ):
+            for operation in ("UPDATE", "DELETE"):
+                self.db.execute(
+                    f"CREATE TRIGGER IF NOT EXISTS protect_{table}_{operation} "
+                    f"BEFORE {operation} ON {table} "
+                    "BEGIN SELECT RAISE(ABORT,'append only'); END"
+                )
+
+    def capture(self, observation: Observation, raw: bytes):
+        """Accept an explicitly identified cycle, retaining only a digest of private bytes."""
+        o = observation
+        c = o.cycle
+        if not raw or hashlib.sha256(raw).hexdigest() != o.sha256 or o.fetched > self.clock():
+            raise ValueError("Invalid acquisition")
+        with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            self.db.execute(
+                "INSERT OR IGNORE INTO series VALUES(?,?)", (c.series.id, c.series.source_id)
+            )
+            self.db.execute(
+                "INSERT OR IGNORE INTO cycles VALUES(?,?,?)", (c.item, c.series.id, c.period)
+            )
+            match = self.db.execute(
+                """SELECT 1 FROM cycles c JOIN series s ON s.id=c.series
+                WHERE c.item=? AND s.id=? AND c.period=? AND s.source=?""",
+                (c.item, c.series.id, c.period, c.series.source_id),
+            ).fetchone()
+            if not match:
+                raise ValueError("Cycle identity conflict")
+            key = (c.item, o.url, stamp(o.fetched))
+            self.db.execute(
+                "INSERT OR IGNORE INTO captures(item,url,fetched,digest,known) VALUES(?,?,?,?,?)",
+                (*key, o.sha256, stamp(self.clock())),
+            )
+            cid, digest = self.db.execute(
+                "SELECT id,digest FROM captures WHERE item=? AND url=? AND fetched=?", key
+            ).fetchone()
+            if digest != o.sha256:
+                raise ValueError("Capture conflict")
+            return cid
+
+    def interpret(self, capture, fact):
+        """A new parser version can replay the same capture without deciding any facts."""
+        with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            row = self.db.execute(
+                "SELECT item,url,fetched FROM captures WHERE id=?", (capture,)
+            ).fetchone()
+            if not fact.fetched or row != (fact.item, fact.url, stamp(fact.fetched)):
+                raise ValueError("Capture mismatch")
+            oid = self._observe(fact)
+            self.db.execute("INSERT OR IGNORE INTO interpretations VALUES(?,?)", (oid, capture))
+            return oid
 
     def _observe(self, fact):
         body = fact.model_dump_json()

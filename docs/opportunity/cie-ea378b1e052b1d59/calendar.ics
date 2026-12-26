@@ -7,15 +7,18 @@ X-WR-CALNAME:Open Opportunity Index deadlines
 X-WR-TIMEZONE:UTC
 BEGIN:VEVENT
 UID:cie-ea378b1e052b1d59-registration@openopportunityindex
-DTSTAMP:20261226T041645Z
-SEQUENCE:1798258605
+DTSTAMP:20261226T045359Z
+SEQUENCE:1798260839
 STATUS:CANCELLED
+X-OPIN-AVAILABILITY:unavailable
+X-OPIN-ZONE-BASIS:not_stated
 DTSTART;VALUE=DATE:20270222
 DTEND;VALUE=DATE:20270223
 SUMMARY:Unverified reminder removed — 关于公开征集2027年度第一
  批中国电子学会标准制修订项目提案的通知
-DESCRIPTION:https://www.cie.org.cn/list_43/17101.html Source grade B\; fee
-  stated as unknown.
+DESCRIPTION:Notice unavailable · historical dates only. Date only · time
+  and zone unspecified. https://www.cie.org.cn/list_43/17101.html Source gr
+ ade B\; fee stated as unknown.
 URL:https://www.cie.org.cn/list_43/17101.html
 TRANSP:TRANSPARENT
 END:VEVENT

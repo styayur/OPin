@@ -5,6 +5,7 @@ import csv
 import json
 from collections import Counter
 from datetime import datetime
+from hashlib import sha256
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -72,8 +73,13 @@ def expected(status, item, payload):
     return "upcoming" if start and not passed(start, False) else "open"
 
 
+def _bind_listing(core, target, origin, excerpt, cells, stamp):
+    fields = [core, target, origin, excerpt, cells, stamp]
+    return sha256(json.dumps(fields, sort_keys=True).encode()).hexdigest()
+
+
 def proof_digest(o):
-    from hashlib import sha256
+    from crawler.availability import LISTING_FIELDS
 
     evidence = {
         k: [v["source_url"], v.get("excerpt")]
@@ -93,12 +99,50 @@ def proof_digest(o):
     fields = [evidence, o["date_precision"], o["event_end"]]
     if o["source"]["source_id"] == "cern":
         fields.append(o["source"]["content_hash"])
-    return sha256(json.dumps(fields, sort_keys=True).encode()).hexdigest()
+    core = sha256(json.dumps(fields, sort_keys=True).encode()).hexdigest()
+    proofs = o["verification"]["field_evidence"]
+    listing = proofs.get("listing_status")
+    if not listing:
+        return core
+    # New observations are bound to the original cells. An older flat excerpt
+    # is usable only at the instant in the retained source receipt.
+    structured = any(k in proofs for k in LISTING_FIELDS)
+    return _bind_listing(
+        core,
+        o["source"]["canonical_url"],
+        listing["source_url"],
+        listing.get("excerpt"),
+        [proofs.get(k, {}).get("excerpt") for k in LISTING_FIELDS] if structured else None,
+        None if structured else listing["observed_at"].replace("Z", "+00:00"),
+    )
+
+
+def reviewed_proof(row, item):
+    from crawler.availability import LISTING_FIELDS, reviewed_cells, reviewed_listing
+
+    # The old reviewed CSV is immutable. Extend its expected digest with
+    # independently retained source material, never with the candidate text.
+    if not row["id"].startswith("esa-"):
+        return row["proof"]
+    cells = reviewed_cells(row["url"])
+    if not cells:
+        return row["proof"]
+    receipt = reviewed_listing()
+    structured = any(k in item["verification"]["field_evidence"] for k in LISTING_FIELDS)
+    return _bind_listing(
+        row["proof"],
+        row["url"],
+        receipt["source_url"],
+        " ".join(cells),
+        [cells[0], cells[3], cells[4]] if structured else None,
+        None if structured else receipt["observed_at"],
+    )
 
 
 def regressions(payload):
     from urllib.parse import urlsplit
 
+    from crawler.availability import availability, instant, listing_declaration
     from crawler.models.opportunity import Opportunity
     from crawler.record import stable_id
     from crawler.security.urls import normalize_url
@@ -129,6 +173,8 @@ def regressions(payload):
             )
             row["status"] = expected(row["status"], o, payload)
             for key, value in row.items():
+                if key == "proof":
+                    value = reviewed_proof(row, o)
                 if value != (actual[key] or ""):
                     yield f"{uid} review change in {key}"
     for uid in sorted(items.keys() - reviewed):
@@ -137,12 +183,18 @@ def regressions(payload):
         for label in csv.DictReader(stream):
             if label["opportunity"] == "no" and label["id"] in items:
                 yield label["id"] + " non-opportunity"
+    total_open = 0
+    now = instant(payload["generated_at"])
     for uid, o in items.items():
         try:
             record = Opportunity.model_validate(o)
         except ValueError:
             yield uid + " invalid schema"
             continue
+        info = availability(record, now)
+        if info != payload["quality"][uid].get("availability"):
+            yield uid + " availability mismatch"
+        total_open += info["verified_open"]
         source = record.source
         spec = sources.get(source.source_id)
         urls = [source.canonical_url] + [
@@ -165,6 +217,10 @@ def regressions(payload):
             ):
                 yield uid + " mismatched programme evidence"
         v = o["verification"]
+        if any(k.startswith("listing_") for k in v["field_evidence"]) and not listing_declaration(
+            record
+        ):
+            yield uid + " status cell does not match the application"
         verified = v["reviewed_at"]
         if (
             verified != o["source"]["last_verified_at"]
@@ -190,6 +246,8 @@ def regressions(payload):
             "excerpt"
         ):
             yield uid + " missing eligibility evidence"
+    if total_open != payload["counts"].get("verified_open"):
+        yield "unsupported verified opening count"
 
 
 def main():

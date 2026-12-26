@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 from crawler.models.opportunity import DATE_FIELDS, Opportunity
 from crawler.pipeline import pending_notices, run
 from crawler.record import stable_id
+from crawler.security.urls import normalize_url
 from crawler.site import build
 from crawler.sources import load_registry
 from crawler.storage.db import Database
@@ -130,6 +131,37 @@ def diagnostics(report):
     return receipts
 
 
+def observed_in_run(record, previous, report, spec):
+    """A changed timestamp alone cannot demonstrate that the detail was reached."""
+    if not record or report.mode != "live" or not report.finished_at:
+        return False
+    source = record.source
+    stamp = record.verification.reviewed_at
+    proof = record.verification.field_evidence.get("title")
+    return bool(
+        stamp
+        and source.source_id == spec.id
+        and source.health == "fresh"
+        and source.last_seen_at == source.last_verified_at == stamp
+        and (not previous or stamp > previous)
+        and datetime.fromisoformat(report.started_at)
+        <= stamp
+        <= datetime.fromisoformat(report.finished_at)
+        and stable_id(spec.id, source.canonical_url) == record.id
+        and proof
+        and proof.state == "observed"
+        and not proof.conflict
+        and proof.method != "carry_forward"
+        and proof.observed_at == stamp
+        and proof.excerpt == record.title
+        and (
+            proof.source_url in spec.entry_urls
+            if spec.id == "esa"
+            else normalize_url(proof.source_url) == source.canonical_url
+        )
+    )
+
+
 def guard(report, before, after, *, pending=(), missing_details=(), expected_sources=None):
     for receipt in diagnostics(report):
         print(json.dumps(receipt, sort_keys=True))
@@ -178,7 +210,14 @@ def refresh(site, output, checkpoint, *, now=None):
             print("Due", [s.id for s in due])
             if due and load_egress()["tunnel_ranges"]:
                 raise ValueError("Strict direct egress required")
+            policies = {s.id: s for s in due}
             programmes = {s.id for s in due if s.adapter == "programme"}
+            active = {"open", "rolling", "upcoming"}
+            expected_active = {
+                o.id
+                for o in db.iter_opportunities(publishable_only=True)
+                if o.source.source_id in programmes and o.status in active
+            }
             # An otherwise successful listing does not verify a previously
             # unavailable notice. Require a fresh, attributed detail observation.
             expected_details = (
@@ -216,23 +255,20 @@ def refresh(site, output, checkpoint, *, now=None):
                 update_cadence(state, report, due)
                 save()
                 after = {o.id: o for o in db.iter_opportunities(publishable_only=True)}
-                pending = {
+                expected_active.update(
                     uid
                     for uid, o in after.items()
-                    if o.source.source_id in programmes
-                    and o.status in {"open", "rolling", "upcoming"}
-                    and (
-                        not o.verification.reviewed_at
-                        or before.get(uid) == o.verification.reviewed_at
+                    if o.source.source_id in programmes and o.status in active
+                )
+                observed = {
+                    uid: after[uid].verification.reviewed_at.isoformat()
+                    for uid in sorted(expected_active | expected_details)
+                    if observed_in_run(
+                        after.get(uid), before.get(uid), report, policies[uid.rsplit("-", 1)[0]]
                     )
                 }
-                missing_details = {
-                    uid
-                    for uid in expected_details
-                    if uid not in after
-                    or not after[uid].verification.reviewed_at
-                    or before.get(uid) == after[uid].verification.reviewed_at
-                }
+                pending = expected_active - observed.keys()
+                missing_details = expected_details - observed.keys()
                 write_atomic(
                     checkpoint.with_name("collection.json"),
                     json.dumps(
@@ -241,6 +277,8 @@ def refresh(site, output, checkpoint, *, now=None):
                             "finished": report.finished_at,
                             "sources": diagnostics(report),
                             "expected_sources": sorted(s.id for s in due),
+                            "expected_active": sorted(expected_active),
+                            "observed": observed,
                             "missing_active": sorted(pending),
                             "expected_details": sorted(expected_details),
                             "missing_details": sorted(missing_details),

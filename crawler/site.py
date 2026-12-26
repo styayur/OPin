@@ -16,6 +16,7 @@ from html import escape
 from pathlib import Path
 from typing import Any
 
+from crawler.availability import LABELS, availability, cutoff_field, date_note
 from crawler.brand import BRAND
 from crawler.extraction.dates import source_day
 from crawler.models.opportunity import Opportunity
@@ -24,15 +25,6 @@ from crawler.sources import load_registry
 from crawler.storage.db import Database, effective_deadline
 
 MAX_CARDS = 400
-_STATUS_LABEL = {
-    "rolling": "Rolling",
-    "archived": "Archived",
-    "open": "Open",
-    "upcoming": "Announced",
-    "closed": "Closed",
-    "cancelled": "Cancelled",
-    "unknown": "Status not stated",
-}
 _FEE_LABEL = {
     "free": "Free",
     "paid": "Paid",
@@ -108,7 +100,7 @@ def _shell(
     up = "../" * depth
     nav = [
         ("index", "Discover", f"{up}index.html"),
-        ("open", "Open now", f"{up}open.html"),
+        ("open", "Calls to check", f"{up}open.html"),
         ("categories", "Categories", f"{up}categories.html"),
         ("method", "ⓘ", f"{up}method.html"),
     ]
@@ -159,10 +151,8 @@ def _shell(
 
 
 def _key_date(o):
-    for k in ("registration_deadline", "submission_deadline"):
-        if getattr(o, k):
-            return _day(getattr(o, k)) if o.date_precision.get(k) in {"date", "datetime"} else ""
-    return ""
+    field = cutoff_field(o)
+    return _day(getattr(o, field)) if o.date_precision.get(field) in {"date", "datetime"} else ""
 
 
 def _format(o):
@@ -186,7 +176,7 @@ def _intervals():
     }
 
 
-def _freshness(o):
+def _freshness(o, info=None):
     checked = o.verification.reviewed_at
     if o.status in {"unknown", "archived"} and o.source.health == "unavailable":
         return '<span class="warn">Notice unavailable. Historical dates only. Current status unknown.</span>'
@@ -197,6 +187,7 @@ def _freshness(o):
     now = datetime.now(UTC)
     pending = (
         not stamp <= now < expires
+        or (info is not None and not info["within_interval"])
         or o.source.health != "fresh"
         or o.status == "unknown"
         or any(e.conflict for e in o.verification.field_evidence.values())
@@ -209,8 +200,30 @@ def _freshness(o):
     )
 
 
-def _card(opp: Opportunity, *, depth: int = 0, hidden=False) -> str:
+def _badge(info):
+    basis = info["basis"]
+    style = "open" if info["verified_open"] else "unknown"
+    if basis in {"expired", "closed", "ended", "withdrawn", "cancelled"}:
+        style = "closed"
+    elif basis in {"scheduled", "upcoming"}:
+        style = "upcoming"
+    return f'<span class="badge badge-{style}" data-basis="{basis}">{esc(LABELS[basis])}</span>'
+
+
+def _context(o, info):
+    note = date_note(o, cutoff_field(o))
+    parts = [f'<span class="hint">{esc(note)}</span>'] if note else []
+    if declaration := info["declaration"]:
+        parts.append(
+            '<span class="hint"><span>Source wording</span> '
+            f"{esc(declaration['observed_at'][:10])} UTC · “{esc(declaration['text'])}”</span>"
+        )
+    return " ".join(parts)
+
+
+def _card(opp: Opportunity, *, now: datetime, depth: int = 0, hidden=False) -> str:
     up = "../" * depth
+    info = availability(opp, now)
     org = ", ".join(o.name for o in opp.organizers) or "Organiser unknown"
     e = opp.eligibility
     participation = (
@@ -223,6 +236,7 @@ def _card(opp: Opportunity, *, depth: int = 0, hidden=False) -> str:
     )
     attrs = {
         "status": opp.status,
+        "basis": info["basis"],
         "source": opp.source.source_id,
         "category": " ".join(opp.categories),
         "deadline": _key_date(opp),
@@ -236,8 +250,9 @@ def _card(opp: Opportunity, *, depth: int = 0, hidden=False) -> str:
     data = " ".join(f'data-{k}="{esc(v)}"' for k, v in attrs.items())
     cats = "".join(f'<span class="chip">{esc(c)}</span>' for c in opp.categories)
     return f"""<article class="card" {data} {"hidden" if hidden else ""}>
-    <div class="meta"><span class="badge badge-{esc(opp.status)}">{esc(_STATUS_LABEL[opp.status])}</span>
-    <strong class="cutoff">{esc(_deadline_text(opp))}</strong><span class="remaining"></span>{_freshness(opp)}</div>
+    <div class="meta">{_badge(info)}
+    <strong class="cutoff">{esc(_deadline_text(opp))}</strong><span class="remaining"></span>{_freshness(opp, info)}</div>
+    <div class="meta">{_context(opp, info)}</div>
     <h3><a href="{up}opportunity/{esc(opp.id)}/">{esc(opp.title)}</a></h3>
     <p class="sub"><a href="{esc(opp.source.canonical_url)}" rel="external nofollow noopener"><span>Original notice</span> ↗</a> · <a href="{up}source/{esc(opp.source.source_id)}/">{esc(org if opp.organizers else opp.source.source_id)}</a></p>
     <p class="sub"><span>{esc(e.note or "Eligibility unknown")}</span></p>
@@ -248,6 +263,7 @@ def _list_page(
     title: str,
     records: list[Opportunity],
     *,
+    now: datetime,
     intro: str,
     depth: int,
     active: str,
@@ -259,7 +275,7 @@ def _list_page(
     def hidden(o):
         return home and o.status not in {"open", "rolling", "upcoming"}
 
-    cards = "\n".join(_card(o, depth=depth, hidden=hidden(o)) for o in records)
+    cards = "\n".join(_card(o, depth=depth, hidden=hidden(o), now=now) for o in records)
     controls = f'<form class="filters" data-home="{int(home)}"></form>' if filters else ""
     shown = sum(not hidden(o) for o in records)
     body = f"""<section>
@@ -276,9 +292,10 @@ def _list_page(
     )
 
 
-def detail_page(opp: Opportunity, *, depth: int = 2) -> Page:
+def detail_page(opp: Opportunity, *, depth: int = 2, now: datetime | None = None) -> Page:
     # The page lands at opportunity/<id>/index.html, two levels below the root.
     up = "../" * depth
+    info = availability(opp, now or datetime.now(UTC))
     rows = []
     labels = (
         ("Published", "published_at"),
@@ -297,7 +314,9 @@ def detail_page(opp: Opportunity, *, depth: int = 2) -> Page:
                 if evidence
                 else ""
             )
-            rows.append(f"<tr><th>{esc(label)}</th><td>{esc(value)}{link}</td></tr>")
+            note = date_note(opp, field)
+            context = f'<br><span class="hint">{esc(note)}</span>' if note else ""
+            rows.append(f"<tr><th>{esc(label)}</th><td>{esc(value)}{link}{context}</td></tr>")
     if opp.deadline_note:
         rows.append(
             f"<tr><th>Deadline wording</th><td>“{esc(opp.deadline_note)}”"
@@ -343,21 +362,25 @@ def detail_page(opp: Opportunity, *, depth: int = 2) -> Page:
         f" <span class='hint'>seen {esc(str(a.first_seen_at)[:10])}</span></li>"
         for a in opp.alternates
     )
-    app = (
-        f"<li><a href='{esc(opp.source.application_url)}' rel='external nofollow noopener'>apply</a></li>"
-        if opp.source.application_url
-        else ""
+    unavailable = info["basis"] == "unavailable"
+    action = (
+        "Original notice · unavailable at last check"
+        if unavailable
+        else "Check details at the source"
     )
+    css = "src" if unavailable else "cta"
     body = f"""<article class="detail">
   <p class="crumbs"><a href="{up}index.html">Discover</a> / {esc(opp.source.source_id)}</p>
   <h1>{esc(opp.title)}</h1>
-  <p class="meta"><span class="badge badge-{esc(opp.status)}">{esc(_STATUS_LABEL[opp.status])}</span>
+  <p class="meta">{_badge(info)}
+    <span class="grade"><span>Grade</span> {esc(opp.verification.source_grade)}</span>
     <span>{esc(_deadline_text(opp))}</span></p>
-  {_freshness(opp)} {_save(opp)}
+  <div class="meta">{_context(opp, info)} {_freshness(opp, info)}</div>
+  {_save(opp)}
   <p><strong>Eligibility</strong> · <span>{esc(opp.eligibility.note or "Eligibility unknown")}</span></p>
   <p class="sub">{esc((opp.summary or "")[:220])}</p>
-  <a href="calendar.ics">ICS</a><ul>{app}</ul>
-  <p><a class="cta" href="{esc(opp.source.canonical_url)}" rel="external nofollow noopener">Read the notice at the source</a></p>
+  <a href="calendar.ics">ICS</a>
+  <p><a class="{css}" href="{esc(opp.source.canonical_url)}" rel="external nofollow noopener">{action}</a></p>
   <table class="fields">
 {chr(10).join(rows)}
   </table>
@@ -394,7 +417,8 @@ def build(
     now = datetime.now(UTC)
     override = today
     today = today or date.today()
-    generated = datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
+    generated = now.isoformat(timespec="seconds").replace("+00:00", "Z")
+    now = now.replace(microsecond=0)
     records = order_for_feed(list(db.iter_opportunities(publishable_only=True)), today=today)
     if not records:
         raise ValueError("Refusing to replace the portal with an empty dataset")
@@ -455,9 +479,7 @@ def build(
     counts.update(
         {
             "registered": len(db.source_rows()),
-            "verified_open": sum(
-                o.status == "open" and bool(o.verification.reviewed_at) for o in live
-            ),
+            "verified_open": sum(availability(o, now)["verified_open"] for o in live),
             "organizers": sum(bool(o.organizers) for o in records),
             "exact_deadlines": sum(bool(_key_date(o)) for o in records),
             "eligibility": sum(bool(o.eligibility.note) for o in records),
@@ -469,7 +491,11 @@ def build(
         for k, v in counts.items()
         if k in prior_counts and isinstance(prior_counts[k], int)
     }
-    intro = f"<b>{len(live)}</b> <span>active opportunities</span> · <span>Latest verification</span> {esc(str(checked or '—')[:16])} UTC"
+    intro = (
+        f"<b>{len(live)}</b> <span>calls to check</span> · "
+        f"<span>Latest page check</span> {esc(str(checked or '—')[:16])} UTC"
+        "<br><span>A future deadline alone does not confirm applications are open.</span>"
+    )
     pages: list[tuple[str, Page]] = []
     pages.append(
         (
@@ -477,6 +503,7 @@ def build(
             _list_page(
                 "Discover opportunities",
                 records,
+                now=now,
                 intro=intro,
                 depth=0,
                 active="index",
@@ -489,8 +516,9 @@ def build(
         (
             "open.html",
             _list_page(
-                "Open now",
+                "Calls to check",
                 live,
+                now=now,
                 intro=intro,
                 depth=0,
                 active="open",
@@ -540,6 +568,7 @@ def build(
                 _list_page(
                     f"Category: {cat}",
                     items,
+                    now=now,
                     intro=f'{len(items)} · <a href="feed.xml">RSS</a> · <a href="calendar.ics">ICS</a>',
                     depth=_depth(path),
                     active="categories",
@@ -556,6 +585,7 @@ def build(
                 _list_page(
                     f"Source: {source}",
                     items,
+                    now=now,
                     intro=f"{len(items)} <span>results</span>",
                     depth=_depth(path),
                     active="",
@@ -566,7 +596,7 @@ def build(
         )
     for opp in records:
         path = f"opportunity/{opp.id}/index.html"
-        pages.append((path, detail_page(opp, depth=_depth(path))))
+        pages.append((path, detail_page(opp, depth=_depth(path), now=now)))
 
     from crawler.legacy import EVENTS, RETIRED
 
@@ -592,6 +622,7 @@ def build(
                         _list_page(
                             name,
                             [],
+                            now=now,
                             intro="暂无可核验记录 · No verified records",
                             depth=2,
                             active="",
@@ -778,6 +809,8 @@ def _source_rows(db: Database) -> list[dict[str, Any]]:
 
 def _limits(counts: dict[str, Any]) -> list[str]:
     return [
+        "Open is a search filter. Verified open requires a matching source declaration "
+        "within its refresh interval. See each record's quality entry for the evidence.",
         f"{counts['publishable'] - counts['with_stated_deadline']} records have no extracted deadline; "
         "they stay undated rather than receiving an invented cutoff.",
         "GitHub Pages cannot send the security headers this project documents; the portal ships them as "
@@ -797,6 +830,8 @@ def _method(db: Database) -> str:
     return f"""<section><h1>Data status</h1>
 <p><a href="data/status.json">Status JSON</a> · <a href="data/changes.json">Changes</a> · <a href="data/schema.json">Schema</a></p>
 <div id="metrics"></div>
+<p>A future deadline alone does not confirm applications are open.</p>
+<p>Source settings provide default time zones. Date-only notices have no confirmed time or zone.</p>
 <table class="fields"><thead><tr><th>Source</th><th>Grade</th><th>Health</th><th>Error</th></tr></thead><tbody>{rows}</tbody></table>
 <p>Offline replay never verifies an announcement. Unknown fees may apply.</p>
 <p>Rules extract short quotes. Check the original notice for changes.</p></section>"""
