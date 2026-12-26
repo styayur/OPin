@@ -4,6 +4,8 @@
 
 [浏览公告](https://styayur.github.io/OPin/) · [数据集](docs/data/opportunities.json) · [RSS](https://styayur.github.io/OPin/feed.xml) · [日历](https://styayur.github.io/OPin/calendar.ics) · [English](README.md)
 
+[Horizon 开发接入指南](DISCOVERY.md) · [数据集规范](docs/data/dataset-v1-schema.json) · [快照质量](docs/data/quality.json)
+
 ## Compass 开发预览
 
 [开发指南](DISCOVERY.md)介绍自愿填写的本地资格资料和保存搜索。匹配仅供参考，请核对官方条件。资料不会写入网址，普通搜索词可能出现在分享链接中。另见[变更记录](CHANGELOG.md)。

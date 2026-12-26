@@ -1,3 +1,16 @@
+# Horizon 候选预筛 · 2026-12-26
+
+以下为官方公开页面检索线索。全部保持 HOLD。没有运行采集器、登录、下载附件或扩大来源白名单。表中预算是供审核的每周期请求上限建议，包含 robots 和详情。政策、实际成本、解析稳定性、独立事实核验和多周期运行均未验收。先确认获取和字段再分发许可，再决定是否允许试采。
+
+| P0 候选与出处 | 用途和主要风险 | 建议预算 |
+|---|---|---|
+| [哈尔滨工业大学赛事站](https://12umic.hit.edu.cn/2026/1215/c20012a409384/page.htm) | 机械设计、数字孪生。正式报名面向通过预报名的队伍，不能作为面向所有学生的新入口。与[首号通知](https://12umic.hit.edu.cn/2025/0321/c20012a364782/page.htm)按届次和分赛道核对。 | 3 |
+| [哈尔滨工程大学](https://qihang.hrbeu.edu.cn/2026/0626/c3223a350159/page.htm) | 海洋航行器东北区域赛。不得将分区要求外推到全国，也不能将[中国海洋大学宣讲会](https://coe.ouc.edu.cn/2026/1120/c29592a542225/page.htm)当作报名。 | 2 |
+| [湖南师范大学教务处](https://jwc.hunnu.edu.cn/info/1093/11074.htm) | 节能减排。校赛和省赛、国赛分开，校内推荐时间不代表全国截止。 | 2 |
+| [上海交通大学教务处](https://jwc.sjtu.edu.cn/info/1258/125971.htm) | 本科科研见习。将[院系岗位页](https://cs.sjtu.edu.cn/jxsj_kcsj_sqbks.html)作为待独立审批的另一主机。 | 2 |
+| [西湖大学理学院](https://science.westlake.edu.cn/newsevents/news/202601/t20260128_64481.shtml) | 物理科研实习。标题中的开放表述不能沿用到下一期。 | 2 |
+| [Caltech SURF](https://sfp.caltech.edu/undergraduate-research/programs/surf) | 本科研究。[申请说明](https://sfp.caltech.edu/undergraduate-research/programs/surf/application_information)要求导师事先支持，门户入口不能单独证明资格和开放状态。 | 3 |
+
 # Discovery candidate review • 2026-12-18
 
 Automated pre-screen by Codex. The table records one robots request per host and at most
