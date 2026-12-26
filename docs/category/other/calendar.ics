@@ -34,13 +34,13 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cie-ea378b1e052b1d59-registration@openopportunityindex
-DTSTAMP:20261226T040812Z
-SEQUENCE:1798258092
+DTSTAMP:20261226T041645Z
+SEQUENCE:1798258605
 STATUS:CANCELLED
 DTSTART;VALUE=DATE:20270222
 DTEND;VALUE=DATE:20270223
-SUMMARY:Registration closes — 关于公开征集2027年度第一批中国
- 电子学会标准制修订项目提案的通知
+SUMMARY:Unverified reminder removed — 关于公开征集2027年度第一
+ 批中国电子学会标准制修订项目提案的通知
 DESCRIPTION:https://www.cie.org.cn/list_43/17101.html Source grade B\; fee
   stated as unknown.
 URL:https://www.cie.org.cn/list_43/17101.html

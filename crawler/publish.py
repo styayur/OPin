@@ -213,6 +213,10 @@ def build_ics(records: list[Opportunity], *, generated_at: str) -> str:
                     f"DTEND;VALUE=DATE:{value + timedelta(days=1):%Y%m%d}",
                 ]
             suffix = "-registration" if kind == "registration" else ""
+            # Retract the reminder, not the underlying opportunity, when an
+            # unverified historical page is no longer available.
+            unavailable = opp.status == "unknown" and opp.source.health == "unavailable"
+            summary = "Unverified reminder removed" if unavailable else _deadline_label(kind)
             lines.extend(
                 [
                     "BEGIN:VEVENT",
@@ -225,10 +229,10 @@ def build_ics(records: list[Opportunity], *, generated_at: str) -> str:
                     f"DTSTAMP:{stamp.astimezone(UTC):%Y%m%dT%H%M%SZ}",
                     f"SEQUENCE:{int(stamp.timestamp())}",
                     "STATUS:CANCELLED"
-                    if opp.status in {"cancelled", "archived"}
+                    if unavailable or opp.status in {"cancelled", "archived"}
                     else "STATUS:CONFIRMED",
                     *timing,
-                    "SUMMARY:" + _fold(_deadline_label(kind) + " — " + opp.title),
+                    "SUMMARY:" + _fold(summary + " — " + opp.title),
                     "DESCRIPTION:" + _fold(_ics_description(opp, precision)),
                     "URL:" + opp.source.canonical_url,
                     "TRANSP:TRANSPARENT",
