@@ -259,13 +259,14 @@ def collect(key, spec):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--group", choices=["bulletins", "all"], default="all")
+    parser.add_argument("--group", choices=["enrolment", "all"], default="all")
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     stopped = set()
     for key, spec in registry().items():
-        if args.group == "bulletins" and not (
-            key in {"ukri", "grants-rss"} or key.startswith(("board-", "lever-"))
+        if (
+            args.group == "enrolment"
+            and key not in json.loads((SOURCES_DIR / "aperture.json").read_bytes())["enrolment"]
         ):
             continue
         host = parse_url(spec[0]).host

@@ -181,6 +181,110 @@
       "https://api.lever.co/v0/postings/bwxt?mode=json",
       "https://github.com/lever/postings-api",
       2
+    ],
+    "board-opensesame": [
+      "https://boards-api.greenhouse.io/v1/boards/opensesame/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-gusto": [
+      "https://boards-api.greenhouse.io/v1/boards/gusto/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-doordashusa": [
+      "https://boards-api.greenhouse.io/v1/boards/doordashusa/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-moloco": [
+      "https://boards-api.greenhouse.io/v1/boards/moloco/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-planetlabs": [
+      "https://boards-api.greenhouse.io/v1/boards/planetlabs/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-affirm": [
+      "https://boards-api.greenhouse.io/v1/boards/affirm/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-thealleninstitute": [
+      "https://boards-api.greenhouse.io/v1/boards/thealleninstitute/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-samsungresearchamericainternship": [
+      "https://boards-api.greenhouse.io/v1/boards/samsungresearchamericainternship/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-rocketlab": [
+      "https://boards-api.greenhouse.io/v1/boards/rocketlab/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-queracomputinginc": [
+      "https://boards-api.greenhouse.io/v1/boards/queracomputinginc/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-atoms": [
+      "https://boards-api.greenhouse.io/v1/boards/atoms/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-figureai": [
+      "https://boards-api.greenhouse.io/v1/boards/figureai/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-rendezvousrobotics": [
+      "https://boards-api.greenhouse.io/v1/boards/rendezvousrobotics/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-morph": [
+      "https://boards-api.greenhouse.io/v1/boards/morph/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "lever-tahoebio-ai": [
+      "https://api.lever.co/v0/postings/tahoebio-ai?mode=json",
+      "https://github.com/lever/postings-api",
+      2
+    ],
+    "lever-tri": [
+      "https://api.lever.co/v0/postings/tri?mode=json",
+      "https://github.com/lever/postings-api",
+      2
+    ],
+    "lever-SimbeRobotics": [
+      "https://api.lever.co/v0/postings/SimbeRobotics?mode=json",
+      "https://github.com/lever/postings-api",
+      2
     ]
-  }
+  },
+  "enrolment": [
+    "board-opensesame",
+    "board-gusto",
+    "board-doordashusa",
+    "board-moloco",
+    "board-planetlabs",
+    "board-affirm",
+    "board-thealleninstitute",
+    "board-samsungresearchamericainternship",
+    "board-rocketlab",
+    "board-queracomputinginc",
+    "board-atoms",
+    "board-figureai",
+    "board-rendezvousrobotics",
+    "board-morph",
+    "lever-tahoebio-ai",
+    "lever-tri",
+    "lever-SimbeRobotics"
+  ]
 }
