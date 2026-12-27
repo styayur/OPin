@@ -3,7 +3,8 @@
 import argparse
 import json
 import re
-from datetime import UTC, datetime
+import time
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from bs4 import BeautifulSoup
@@ -198,6 +199,9 @@ def project(key, body):
                 edition=c["id"],
                 place=c.get("place"),
                 deadlines=[t.get("deadline") for t in c.get("timeline") or []],
+                link=c.get("link")
+                if isinstance(c.get("link"), str) and c["link"].startswith("https://")
+                else None,
             )
             for r in data
             for c in r["confs"]
@@ -257,26 +261,63 @@ def collect(key, spec):
         return receipt
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--group", choices=["enrolment", "all"], default="all")
-    args = parser.parse_args()
-    OUT.mkdir(parents=True, exist_ok=True)
-    stopped = set()
-    for key, spec in registry().items():
-        if (
-            args.group == "enrolment"
-            and key not in json.loads((SOURCES_DIR / "aperture.json").read_bytes())["enrolment"]
-        ):
+def due(config, prior, now):
+    for key in registry():
+        if key in config["paused"]:
             continue
+        previous = prior.get(key)
+        if previous:
+            elapsed = now - datetime.fromisoformat(previous["attempted"])
+            interval = config["interval_hours"]
+            if previous.get("error"):
+                interval *= 2 if previous["error"] == "empty" else 4
+            if elapsed < timedelta(hours=interval):
+                continue
+        yield key
+
+
+def refresh(checkpoint, folder):
+    config = json.loads((SOURCES_DIR / "aperture.json").read_bytes())
+    prior = json.loads(Path("docs/api/v1/observations.json").read_bytes())
+    if checkpoint.exists():
+        for key, value in json.loads(checkpoint.read_bytes()).items():
+            if key not in prior or datetime.fromisoformat(
+                value["attempted"]
+            ) > datetime.fromisoformat(prior[key]["attempted"]):
+                prior[key] = value
+    candidates = list(due(config, prior, datetime.now(UTC)))
+    folder.mkdir(parents=True, exist_ok=True)
+    checkpoint.parent.mkdir(parents=True, exist_ok=True)
+    stopped = set()
+
+    def save():
+        write_atomic(
+            checkpoint,
+            json.dumps(
+                {
+                    k: {"attempted": v["attempted"], "error": v.get("error")}
+                    for k, v in prior.items()
+                }
+            ),
+        )
+
+    save()
+    print("Due:", candidates)
+    for key in candidates:
+        spec = registry()[key]
         host = parse_url(spec[0]).host
         if host in stopped:
             continue
         if key.startswith(("board-", "lever-")):
-            import time
-
             time.sleep(1.2)
+        prior[key] = {
+            "attempted": (datetime.now(UTC) + timedelta(minutes=35)).isoformat(),
+            "error": "interrupted",
+        }
+        save()
         result = collect(key, spec)
+        prior[key] = result
+        save()
         if result.get("error") in {
             "blocked_policy",
             "access_denied",
@@ -285,11 +326,19 @@ def main():
             "connect",
         }:
             stopped.add(host)
-        write_atomic(OUT / (key + ".json"), json.dumps(result, ensure_ascii=False))
+        write_atomic(folder / (key + ".json"), json.dumps(result, ensure_ascii=False))
         print(
             {k: v for k, v in result.items() if k != "pages"},
             sum(len(p["rows"]) for p in result["pages"]),
         )
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("run_id", type=int)
+    parser.add_argument("--checkpoint", type=Path, default=Path("dist/state/aperture.json"))
+    args = parser.parse_args()
+    refresh(args.checkpoint, OUT / str(args.run_id))
 
 
 if __name__ == "__main__":

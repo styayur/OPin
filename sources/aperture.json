@@ -268,23 +268,21 @@
       2
     ]
   },
-  "enrolment": [
-    "board-opensesame",
-    "board-gusto",
-    "board-doordashusa",
-    "board-moloco",
-    "board-planetlabs",
-    "board-affirm",
-    "board-thealleninstitute",
-    "board-samsungresearchamericainternship",
-    "board-rocketlab",
-    "board-queracomputinginc",
-    "board-atoms",
-    "board-figureai",
-    "board-rendezvousrobotics",
-    "board-morph",
-    "lever-tahoebio-ai",
-    "lever-tri",
-    "lever-SimbeRobotics"
-  ]
+  "paused": {
+    "board-allenai": "http_error",
+    "board-deepmind": "http_error",
+    "board-spacex": "oversize",
+    "eu-funding": "blocked_policy",
+    "grants-gov": "blocked_policy",
+    "grants-rss": "XMLSyntaxError",
+    "lever-bwxt": "http_error",
+    "lever-huggingface": "http_error",
+    "lever-mistral": "http_error",
+    "lever-nuro": "http_error",
+    "lever-palantir": "oversize",
+    "lever-stackadapt": "http_error",
+    "lever-zoox": "oversize"
+  },
+  "interval_hours": 24,
+  "valid_hours": 36
 }
