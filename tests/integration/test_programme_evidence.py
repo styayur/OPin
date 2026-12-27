@@ -104,6 +104,55 @@ def test_unconditional_request_cannot_validate_an_old_page(tmp_path, monkeypatch
         db.close()
 
 
+@pytest.mark.parametrize("redirect", [False, True])
+def test_a_validator_is_not_sent_after_a_redirect(tmp_path, monkeypatch, redirect):
+    monkeypatch.setattr(pipeline, "EVIDENCE_DIR", tmp_path / "cache")
+    db = Database(tmp_path / "db.sqlite3")
+    url = "https://www.mlh.com/old"
+    replies = [(200, {"Content-Type": "text/html", "etag": '"first"'}, b"old")]
+    if redirect:
+        replies.append((301, {"location": "/old/"}, b""))
+    replies.append((304, {}, b""))
+    client = make_client(replies)
+    try:
+        assert pipeline.read_document(client, db, url, "mlh") == ("old", "fresh")
+        prior = db.document_state(url)
+        outcome = pipeline.read_document(client, db, url, "mlh")
+        assert client._client.calls[1][1]["If-None-Match"] == '"first"'
+        if redirect:
+            assert "If-None-Match" not in client._client.calls[-1][1]
+            assert outcome == (None, "unexpected_304")
+            assert db.document_state(url) == prior
+        else:
+            assert outcome == ("old", "unchanged")
+    finally:
+        db.close()
+
+
+@pytest.mark.parametrize("target", ["/wdts/cci/Key-Dates", "/wdts/suli/Key-Dates/"])
+def test_a_redirect_must_not_move_a_deadline_between_programmes(tmp_path, monkeypatch, target):
+    from tests.integration.test_release import PROGRAMMES
+
+    spec = next(s for s in load_registry().enabled_sources() if s.id == "doe")
+    spec = spec.model_copy(update={"entry_urls": spec.entry_urls[:1]})
+    monkeypatch.setattr(pipeline, "EVIDENCE_DIR", tmp_path / "cache")
+    html = "<main><h1>Applications</h1>" + PROGRAMMES["doe"] + "</main>"
+    client = make_client(
+        [(301, {"location": target}, b""), (200, {"content-type": "text/html"}, html.encode())],
+        hosts=set(spec.allowed_hosts),
+    )
+    db = Database(tmp_path / "db.sqlite3")
+    try:
+        result = pipeline.run([spec], db, client=client)
+        if "/cci/" in target:
+            assert result.failed and result.outcomes[0].error == "fetch_error:identity_mismatch:200"
+            assert not db.count()
+        else:
+            assert not result.failed and db.count() == 1
+    finally:
+        db.close()
+
+
 def test_unexpected_304_does_not_fall_back_to_an_unverified_card(tmp_path, monkeypatch):
     monkeypatch.setattr(pipeline, "EVIDENCE_DIR", tmp_path / "cache")
     db = Database(tmp_path / "db.sqlite3")
