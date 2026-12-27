@@ -1,0 +1,531 @@
+"""Derive a versioned read model from the checked v1 snapshot and direct observations."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+from collections import Counter, defaultdict
+from datetime import UTC, date, datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from crawler.availability import cutoff_field
+from crawler.contract import DatasetV1
+from crawler.nexus import TERMS, Index, Record, classify, fold, moment
+from crawler.publish import write_atomic
+from crawler.security.urls import normalize_url, parse_url
+from crawler.site import match_rule
+from crawler.sources import load_registry
+from tools.intake import registry, requests_for
+
+ATTRIBUTION = [
+    "OPin • https://github.com/styayur/OPin • software AGPL-3.0-only. Source rights preserved.",
+    "CCFDDL © 2021 CCFDDL • MIT • https://github.com/ccfddl/ccf-deadlines/blob/main/LICENSE",
+    "UKRI • Funding finder • https://www.ukri.org/opportunity/ • "
+    "UKRI content CC BY-NC-SA 4.0 except where otherwise stated. Dates normalised by OPin.",
+    "This product uses the Grants.gov API but is not endorsed "
+    "or certified by the U.S. Department of Health and Human Services.",
+]
+CLOSED = {"expired", "closed", "ended", "withdrawn", "cancelled"}
+BOARD_HOSTS = {
+    "boards.greenhouse.io",
+    "job-boards.greenhouse.io",
+    "jobs.lever.co",
+    "databricks.com",
+    "careers.duolingo.com",
+    "www.pinterestcareers.com",
+    "stripe.com",
+}
+
+
+def uid(key, value):
+    return key.lower() + "-" + hashlib.sha256(value.encode()).hexdigest()[:16]
+
+
+def uk_date(value):
+    if value in ("N/A", "Open - no closing date", "To be confirmed"):
+        return ""
+    for fmt in ("%d %B %Y %I:%M%p UK time", "%d %B %Y"):
+        try:
+            dt = datetime.strptime(value, fmt)
+        except ValueError:
+            continue
+        if fmt.endswith("%Y"):
+            return dt.date().isoformat()
+        return dt.replace(tzinfo=ZoneInfo("Europe/London")).isoformat()
+    raise ValueError("Unexpected UK time")
+
+
+def legacy_records(payload):
+    data = DatasetV1.model_validate(payload)
+    for o in data.items:
+        q = data.quality[o.id].availability
+        field = cutoff_field(o)
+        end = getattr(o, field)
+        proofs = o.verification.field_evidence
+
+        def known(name, proofs=proofs):
+            p = proofs.get(name)
+            return (
+                p
+                and p.state == "observed"
+                and not p.conflict
+                and p.method != "carry_forward"
+                and p.excerpt
+            )
+
+        rules = {}
+        if known("entry_fee") and o.entry_fee.status in ("free", "paid"):
+            rules["fee"] = {
+                "allow": [o.entry_fee.status],
+                "exclusive": True,
+                "evidence": known("entry_fee"),
+            }
+        if known("eligibility") and "不限年龄" in o.eligibility.note:
+            rules["age"] = {"min": 0, "evidence": known("eligibility")}
+        if rule := match_rule(o):
+            note = o.eligibility.note
+            expiry = min(moment(rule["expires"]), moment(rule["until"])).isoformat()
+            rules["discipline"] = {"evidence": note.split(".")[0]}
+            for dim, phrase, extra in [
+                ("degree", "No PhD", {"deny": ["phd", "博士"]}),
+                (
+                    "nationality",
+                    "Pakistani, Lithuanian, Latvian, Cypriot, Croatian and Turkish",
+                    {"deny": ["pk", "lt", "lv", "cy", "hr", "tr"]},
+                ),
+                (
+                    "language",
+                    "Good English or French",
+                    {"allow": ["en", "fr", "english", "french", "英语", "法语"]},
+                ),
+            ]:
+                if phrase in note:
+                    rules[dim] = {**extra, "evidence": note, "expires": expiry}
+        basis = q.basis
+        info = {
+            "fields": {k: v.model_dump(mode="json", exclude_none=True) for k, v in proofs.items()},
+            "sha256": o.source.content_hash,
+            "basis": basis,
+        }
+        if q.verified_open:
+            info["declaration"] = q.declaration.text
+        if o.eligibility.note:
+            info["eligibility"] = o.eligibility.note
+        yield Record(
+            id=o.id,
+            source=o.source.source_id,
+            title=o.title,
+            url=o.source.canonical_url,
+            kind=" ".join(o.categories) or "other",
+            organizer=", ".join(x.name for x in o.organizers),
+            evidence=info,
+            rules=rules,
+            observed=o.verification.reviewed_at.isoformat() if o.verification.reviewed_at else "",
+            expires=q.refresh_due_at.isoformat() if q.refresh_due_at else "",
+            opens=o.registration_opens_at.isoformat()
+            if o.registration_opens_at and known("registration_opens_at")
+            else "",
+            deadline=end.isoformat() if end and known(field) else "",
+            official=o.source.type in {"organizer_official", "institution_official"},
+            status="closed"
+            if basis in CLOSED
+            else "open"
+            if q.verified_open
+            else basis
+            if basis in {"upcoming", "unavailable"}
+            else "unknown",
+            conflicts=[k for k, p in proofs.items() if p.conflict],
+            alternatives=[{"source": s.source_id, "url": s.canonical_url} for s in o.alternates],
+        )
+
+
+def from_row(key, raw, page, now):
+    observed = moment(page["observed"])
+    proof = {"url": page["url"], "sha256": page["sha256"], "fields": raw}
+    common = dict(
+        source=key,
+        observed=observed.isoformat(),
+        evidence=proof,
+        expires=(observed + timedelta(hours=36)).isoformat(),
+        official=key == "ukri",
+    )
+    if key == "ccfddl":
+        dates = sorted(
+            {
+                date.fromisoformat(v[:10])
+                for v in raw["deadlines"]
+                if isinstance(v, str) and re.match(r"^\d{4}-\d\d-\d\d ", v)
+            }
+        )
+        ends = next((d for d in dates if d >= now.date()), max(dates, default=None))
+        edition = str(raw["year"])
+        return Record(
+            **common,
+            id=uid(key, raw["edition"]),
+            title=f"{raw['title']} {edition} · {raw['name']}",
+            url="https://ccfddl.com/",
+            kind="conference",
+            location=raw["place"] or "",
+            field=raw["field"] or "",
+            series=raw["title"] + " · " + raw["name"],
+            edition=edition,
+            deadline=str(ends or ""),
+            status="closed" if not dates and int(edition) < now.year else "unknown",
+        )
+    if key in ("oist", "nlnet"):
+        line = raw["line"]
+        rules = {}
+        if key == "oist":
+            m = re.match(
+                r"((?:Spring|Fall) 20\d\d Internship) (\w+ \d+, 20\d\d, \d\d:\d\d) \(JST UTC\+9\)",
+                line,
+            )
+            if not m:
+                return None
+            end = datetime.strptime(m[2], "%B %d, %Y, %H:%M").replace(tzinfo=ZoneInfo("Asia/Tokyo"))
+            name = "OIST Research " + m[1]
+            evidence = next(
+                (
+                    r["line"]
+                    for r in page["rows"]
+                    if r["line"].startswith("Those who are currently enrolled")
+                ),
+                "",
+            )
+            if "last two years" in evidence and "any year of a master's degree" in evidence:
+                proof["eligibility"] = evidence
+                rules["degree"] = {"allow": ["master", "硕士"], "evidence": evidence}
+        else:
+            m = re.fullmatch(
+                r"Next deadline: (\w+ \d+) ?(?:st|nd|rd|th) (20\d\d \d\d:\d\d) CET(?: \(noon\))?",
+                line,
+            )
+            if not m:
+                raise ValueError("Unknown call")
+            end = datetime.strptime(m[1] + " " + m[2], "%B %d %Y %H:%M").replace(
+                tzinfo=ZoneInfo("Europe/Amsterdam")
+            )
+            if end.tzname() != "CET":
+                raise ValueError("Inconsistent CET")
+            name = "NLnet Open Source Grant"
+            rules["funding"] = {"allow": ["funded"], "evidence": name}
+        return Record(
+            **common,
+            id=uid(key, name if key == "oist" else end.isoformat()),
+            title=name,
+            url=page["url"],
+            kind="research internship" if key == "oist" else "open_source grant",
+            organizer=key.upper() if key == "oist" else "NLnet",
+            series=key,
+            edition=name.split("Research ")[-1] if key == "oist" else end.date().isoformat(),
+            deadline=end.isoformat(),
+            rules=rules,
+        )
+    if key == "ukri":
+        f = raw["fields"]
+        if not re.fullmatch(r"https://www\.ukri\.org/opportunity/[a-z0-9-]+/", raw["url"]):
+            raise ValueError("Invalid UKRI origin")
+        start = uk_date(f["Opening date"])
+        end = uk_date(f["Closing date"])
+        if start and end and moment(start[:10]) > moment(end[:10]):
+            raise ValueError("Inverted window")
+        status = f["Opportunity status"]
+        if status == "Open" and (end or f["Closing date"] == "Open - no closing date"):
+            proof["declaration"] = status
+        return Record(
+            **common,
+            id=uid(key, raw["url"]),
+            url=raw["url"],
+            title=raw["title"],
+            kind="research funding",
+            organizer=f.get("Funders", ""),
+            program=f.get("Funding type", ""),
+            status={"Open": "open", "Upcoming": "upcoming"}.get(status, "unknown"),
+            opens=start,
+            deadline=end,
+            rules={"funding": {"allow": ["funded"], "evidence": f["Funding type"]}}
+            if f.get("Funding type") in {"Grant", "Fellowship"}
+            else {},
+        )
+    if key.startswith(("lever-", "board-")):
+        host = parse_url(raw["url"]).host
+        org = key.split("-", 1)[1]
+        if not raw.get("id") or host not in BOARD_HOSTS or raw["id"] not in raw["url"]:
+            raise ValueError("Unreviewed job link")
+        if host.endswith("greenhouse.io") or host == "jobs.lever.co":
+            if not parse_url(raw["url"]).path.startswith("/" + org + "/"):
+                raise ValueError("Wrong board")
+        if re.search(r"intern program manager|internship coordinator", raw["title"], re.I):
+            return None
+        return Record(
+            **common,
+            id=uid(key, raw["id"]),
+            title=raw["title"],
+            url=raw["url"],
+            kind="internship",
+            rules={"location": {"evidence": raw["place"], "allow": [fold(raw["place"])]}}
+            if raw.get("place")
+            else {},
+            location=raw.get("place") or "",
+            organizer=org,
+        )
+    if key == "grants-gov":
+        if not re.fullmatch(r"\d+", str(raw["id"])) or raw["docType"] != "synopsis":
+            return None
+        start, end = [
+            datetime.strptime(raw[k], "%m/%d/%Y").date().isoformat() if raw[k] else ""
+            for k in ("openDate", "closeDate")
+        ]
+        if raw["oppStatus"] == "posted" and start and end and start <= end:
+            proof["declaration"] = "posted"
+        common["official"] = True
+        return Record(
+            **common,
+            id=uid(key, str(raw["id"])),
+            url="https://www.grants.gov/search-results-detail/" + str(raw["id"]),
+            title=raw["title"],
+            kind="grant",
+            program=raw["number"],
+            organizer=raw["agencyName"],
+            opens=start,
+            deadline=end,
+            status="open" if proof.get("declaration") else "unknown",
+        )
+    if key == "eu-funding":
+        (identifier,) = raw["identifier"]
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", identifier):
+            return None
+        return Record(
+            **common,
+            id=uid(key, identifier),
+            url="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/"
+            + identifier,
+            title=raw["title"][0],
+            kind="grant",
+            program=identifier,
+        )
+    if key == "grants-rss" and parse_url(raw["link"]).host in {"www.grants.gov", "grants.gov"}:
+        return Record(
+            **common, id=uid(key, raw["link"]), title=raw["title"], url=raw["link"], kind="grant"
+        )
+    raise ValueError("Unhandled observation")
+
+
+def import_feed(key, receipt, now):
+    url, _, limit = registry()[key]
+    pages = receipt["pages"]
+    if (
+        receipt["source"] != key
+        or not pages
+        or receipt.get("error")
+        or receipt.get("status") != 200
+        or receipt.get("egress") != "direct"
+        or not len(pages) < receipt["requests"] <= limit
+        or moment(receipt["attempted"]) > now
+        or len(pages) >= limit
+    ):
+        raise ValueError("No direct receipt")
+    records = []
+    rejected = 0
+    for page, (address, _) in zip(pages, requests_for(key, url, limit), strict=False):
+        if (
+            page["url"] != address
+            or not re.fullmatch("[0-9a-f]{64}", page["sha256"])
+            or moment(page["observed"]) > moment(receipt["attempted"])
+        ):
+            raise ValueError("Invalid observation")
+        for raw in page["rows"]:
+            try:
+                item = from_row(key, raw, page, now)
+                if item:
+                    records.append(item)
+            except (TypeError, KeyError, ValueError, IndexError):
+                rejected += 1
+    if not records:
+        raise ValueError("No valid records")
+    return records, rejected
+
+
+def consolidate(rows):
+    chosen = {}
+    for item in sorted(rows, key=lambda x: (not x.official, x.id)):
+        key = (item.series, item.edition) if item.series else (normalize_url(item.url),)
+        if item.source.startswith(("board-", "lever-")):
+            key = ("placement", fold(item.organizer), fold(item.title), fold(item.location))
+        if key not in chosen:
+            chosen[key] = item
+            continue
+        primary = chosen[key]
+        if primary.model_dump() == item.model_dump():
+            continue
+        primary.alternatives.append(
+            {
+                "id": item.id,
+                "url": item.url,
+                "source": item.source,
+                "observed": item.observed,
+                "evidence": item.evidence,
+            }
+        )
+        for k in ("opens", "deadline", "status"):
+            a, b = getattr(primary, k), getattr(item, k)
+            if a and b and a != b and "unknown" not in {a, b}:
+                primary.conflicts.append(k)
+    result = sorted(chosen.values(), key=lambda x: x.id)
+    if len({r.id for r in result}) != len(result):
+        raise ValueError("Identity collision")
+    return result
+
+
+def derive(site, receipts, now, previous=None):
+    payload = json.loads((site / "data/opportunities.json").read_bytes())
+    rows = list(legacy_records(payload))
+    sources = {
+        s.id: {"url": s.homepage, "origin": "horizon", "snapshot": payload["dataset_version"]}
+        for s in load_registry().enabled_sources()
+    }
+    for key, receipt in sorted(receipts.items()):
+        url, policy, _ = registry()[key]
+        info = sources[key] = {
+            "url": url,
+            "policy": policy,
+            "attempted": receipt["attempted"],
+            "run": receipt["run"],
+            "requests": receipt.get("requests", 0),
+        }
+        try:
+            extra, rejected = import_feed(key, receipt, now)
+        except (ValueError, TypeError, KeyError) as exc:
+            info["error"] = receipt.get("error", type(exc).__name__)
+            if previous:
+                for row in previous.items:
+                    if row.source == key:
+                        rows.append(row.model_copy(update={"status": "unavailable"}))
+            continue
+        info.update(rejected=rejected, complete=receipt["complete"])
+        rows.extend(extra)
+    old = {x.id: x for x in previous.items} if previous else {}
+    # A missing listing cannot establish withdrawal or cancellation.
+    current = {r.id for r in rows}
+    for item in old.values():
+        if item.id not in current and item.source in receipts:
+            rows.append(
+                item.model_copy(
+                    update={"status": "closed" if item.layer == "archive" else "unavailable"}
+                )
+            )
+    rows = consolidate(rows)
+    for row in rows:
+        row.layer = classify(row, now)
+        prior = old.get(row.id)
+        if prior and prior.model_dump(exclude={"updated"}) == row.model_dump(exclude={"updated"}):
+            row.updated = prior.updated
+        else:
+            row.updated = now.isoformat()
+    return Index(generated=now.isoformat(), sources=sources, items=rows, attribution=ATTRIBUTION)
+
+
+def graph(index):
+    entities = defaultdict(list)
+    for item in index.items:
+        for key in ("source", "organizer", "location", "field", "program", "series", "kind"):
+            value = getattr(item, key)
+            if value:
+                entities[key + ":" + fold(value)].append(item.id)
+    return dict(sorted(entities.items()))
+
+
+def measurements(index):
+    active = [i for i in index.items if i.layer != "archive"]
+    at = moment(index.generated)
+    return dict(
+        total=len(index.items),
+        active=len(active),
+        layers=Counter(i.layer for i in index.items),
+        sources=Counter(i.source for i in index.items),
+        conflicts=sum(bool(i.conflicts) for i in index.items),
+        evidence_fresh=sum(
+            bool(
+                i.observed
+                and i.expires
+                and moment(i.observed) <= at < moment(i.expires)
+                and i.status != "unavailable"
+            )
+            for i in active
+        ),
+        eligibility_notes=sum(bool(i.evidence.get("eligibility")) for i in active),
+        rule_fields=Counter(k for i in active for k in i.rules),
+    )
+
+
+def save(path, data):
+    write_atomic(
+        path, json.dumps(data, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n"
+    )
+
+
+def build(site, folders, now):
+    dest = site / "api/v1"
+    dest.mkdir(parents=True, exist_ok=True)
+    path = dest / "index.json"
+    history = dest / "observations.json"
+    previous = Index.read(path) if path.exists() else None
+    receipts = json.loads(history.read_bytes()) if history.exists() else {}
+    for folder in folders:
+        if not folder.name.isdigit() or not folder.is_dir():
+            raise ValueError("Use a numeric Actions run directory")
+        for file in sorted(folder.glob("*.json")):
+            obs = json.loads(file.read_bytes())
+            obs["run"] = folder.name
+            if file.stem in receipts and moment(receipts[file.stem]["attempted"]) >= moment(
+                obs["attempted"]
+            ):
+                if receipts[file.stem] != obs:
+                    raise ValueError("Refusing older or conflicting receipt")
+            receipts[file.stem] = obs
+    index = derive(site, receipts, now, previous)
+    old = {i.id: i for i in previous.items} if previous else {}
+    changes = []
+    for row in index.items:
+        prior = old.pop(row.id, None)
+        if prior != row:
+            changes.append(
+                dict(
+                    id=row.id,
+                    op="update" if prior else "insert",
+                    fields=[
+                        k
+                        for k, v in row.model_dump().items()
+                        if not prior or v != getattr(prior, k)
+                    ],
+                )
+            )
+    if not previous or changes or old:
+        save(
+            dest / "changes.json",
+            dict(
+                base=previous.generated if previous else None,
+                version=index.generated,
+                changes=changes + [dict(id=k, op="remove") for k in old],
+            ),
+        )
+    else:
+        index.generated = previous.generated
+    save(history, receipts)
+    save(dest / "graph.json", graph(index))
+    save(dest / "metrics.json", measurements(index))
+    save(dest / "terms.json", TERMS)
+    save(dest / "schema.json", Index.model_json_schema())
+    save(path, index.model_dump())
+    print(measurements(index))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("folders", type=Path, nargs="*")
+    parser.add_argument("--site", type=Path, default=Path("docs"))
+    args = parser.parse_args()
+    build(args.site, args.folders, datetime.now(UTC))

@@ -444,7 +444,10 @@ def build_parser() -> argparse.ArgumentParser:
         description=f"{BRAND.product_name} — public calls with traceable evidence",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    from crawler.agent import register
+
     sub = parser.add_subparsers(dest="command", required=True)
+    register(sub)
 
     status = sub.add_parser("status", help="environment, egress, registry and database summary")
     status.add_argument("--json", action="store_true")
