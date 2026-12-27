@@ -96,7 +96,7 @@ def test_a_month_only_deadline_stays_a_month():
 def test_the_dataset_round_trips_into_the_record_it_came_from():
     opp = tp._opp()
     payload = json.loads(build_dataset([opp], generated_at=GENERATED, counts={"publishable": 1}))
-    assert payload["license"] and payload["attribution"]
+    assert payload["license"] == "NOASSERTION" and payload["attribution"]
     restored = Opportunity.model_validate(payload["items"][0])
     assert restored == opp
     assert public_dict(opp)["id"] == opp.id
