@@ -258,6 +258,15 @@ def main() -> int:
     check_deadlines(problems, payload)
     check_status(problems, payload)
     check_availability(problems, payload)
+    from crawler.contract import dataset_schema, quality_report
+
+    for name, expected_file in (
+        ("dataset-v1-schema.json", dataset_schema()),
+        ("quality.json", quality_report(payload)),
+    ):
+        path = SITE / "data" / name
+        if not path.is_file() or json.loads(path.read_bytes()) != expected_file:
+            fail(problems, f"Missing or stale {name}")
     for problem in problems:
         print(f"! {problem}")
     if problems:

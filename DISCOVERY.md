@@ -2,6 +2,37 @@
 
 **BLOCKED** · [PR #5](https://github.com/styayur/OPin/pull/5) 仍在审核分支。未发布 Stable，未改动生产站点。[变更记录](CHANGELOG.md) · [设计与原始验收](ACCEPTANCE.md) · [历史 RC 记录](#discovery-v020-rc1)
 
+## Horizon 开发接入指南
+
+以下文件随开发分支构建，生产站仍以已部署版本为准。[原始设计](ACCEPTANCE.md) · [变更记录](CHANGELOG.md) · [来源筛查](docs/source-research.md)
+
+1. 从 [JSON 数据集](docs/data/opportunities.json) 读取 schema_version。仅接受已支持的主版本。用 [完整数据集 Schema](docs/data/dataset-v1-schema.json) 校验版本 1，单条记录继续使用 [原 Schema](docs/data/schema.json)。Schema 校验后还需检查 ID 唯一性、质量映射和核验依据。在本仓库可执行 `python tools/check_site.py`。
+2. dataset_version 是 UTC 构建时间。用 ID 合并，按 [变更记录](docs/data/changes.json) 核对最近 500 条事件，断档时重新比对全量快照。确认开放须同时核对 quality 下对应 ID 的 availability.verified_open、refresh_due_at 与申请截止。离线构建不会更新来源核验时间。日期精度缺少时区时请回到原文，粗粒度日期读 coarse_dates。
+3. [质量报告](docs/data/quality.json) 使用同一快照。by_source 是有公开条目的来源及条数，不能据此认定长期运行达标。active 是待查的三种活跃状态之和，active_within_interval 统计其中通过新鲜度检查的条目。observed_fields 按记录和字段计数，只接受有摘录、无冲突、非继承的 observed 证据，不表示现在仍然有效。eligibility_notes 只统计非空说明。盲测结果缺失或分母为零时用 null。
+4. [科研 RSS](docs/category/research_academic/feed.xml) 与 [科研日历](docs/category/research_academic/calendar.ics) 可替换为其他已生成的分类目录。RSS 按 GUID、日历按 UID 更新。收到撤销提醒时只移除对应提醒。是否取消活动以状态证据为准。
+5. 保留 OPin 版本和 attribution，展示主办方原始链接、字段出处及观察时间。仓库 [许可证](LICENSE) 不授予第三方网页、图片、附件或商标的额外使用权。接入方须核对来源的再分发许可。无授权时不镜像原文。
+
+以下示例读取本地构建，返回本次快照中有时效证据的开放记录，不将它们直接认定为浏览时仍开放。
+
+```python
+import json
+from pathlib import Path
+
+from crawler.contract import DatasetV1
+
+snapshot = DatasetV1.model_validate(json.loads(Path("docs/data/opportunities.json").read_bytes()))
+for item in snapshot.items:
+    status = snapshot.quality[item.id].availability
+    if status.verified_open:
+        print(item.id, status.refresh_due_at, item.source.canonical_url)
+```
+
+### 来源贡献与纠错
+
+使用 [来源提案](.github/ISSUE_TEMPLATE/source.md) 提供身份、政策和预算证据。解析器按来源登记主机和路径，识别字段对应的行、标题和时间范围。条件请求只复用相同记录与版本的验证器。结构变更、矛盾、空页或访问限制须留下诊断，暂停相关结论。测试至少包含成功、缺值、歧义、历史期次、跨域及异常空列表。私有样本只提交不可逆摘要和获准公开的最小摘录。另由独立审核人核对原文，锁定盲测集并完成真实周期验收后才能启用。
+
+发现错误时用 [纠错模板](.github/ISSUE_TEMPLATE/correction.md) 提交 ID、字段、公开网址和观察时间。先隔离争议字段，保留原始证据。独立比对后追加更正决定，回放受影响期次，同步复验网页、JSON、RSS 和日历。新快照通过审核后再发布，保留旧版本用于回滚。
+
 ## Compass 开发验证
 
 在“我的申请条件与已存搜索”填写明确条件并选择“按匹配度”。研究兴趣是本地文字筛选，不构成专业认定。普通搜索仍写入地址栏。资料由浏览器本地保存，导出文件含本人填写的条件，应自行保管。删除资料同时删除保存的搜索，收藏单独管理。
