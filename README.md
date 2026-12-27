@@ -107,4 +107,4 @@ lacks approval, and the publication gate fails any record whose claims are not b
 ## Licence
 
 AGPL-3.0-only for the code. Individual records link to and quote their sources; the underlying notices
-remain the property of whoever published them. See [LICENSE](LICENSE).
+remain the property of whoever published them. See [LICENSE](LICENSE). The dataset uses NOASSERTION for its license field. Check source.canonical_url and verification.field_evidence for each notice. Link to the publisher where redistribution rights are uncertain. Do not republish unverified extracts as an open corpus.

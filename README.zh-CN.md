@@ -34,4 +34,4 @@ uv run python -m pytest
 
 客户端仅访问获准主机的 HTTPS 443 端口，限制请求频率与响应大小，遇到访问限制或验证页面即停止。静态门户无账户、跟踪或第三方脚本，Pages 只能用 HTML 元标签提供部分安全策略。参阅[安全说明](SECURITY.md)和[收录方法](docs/method.html)。
 
-代码采用 [AGPL-3.0-only](LICENSE)，原始公告权利归各发布者所有。
+代码采用 [AGPL-3.0-only](LICENSE)，原始公告权利归各发布者所有。数据集的 license 字段使用 NOASSERTION，未向第三方公告统一授予许可。逐条核对 source.canonical_url 和 verification.field_evidence。未能确认转载权的内容只引用原始链接，不得作为开放语料再发布。

@@ -67,7 +67,8 @@ def build_dataset(records: list[Opportunity], *, generated_at: str, counts: dict
         "dataset_version": generated_at,
         "software_version": BRAND.version,
         "generated_at": generated_at,
-        "license": BRAND.license_id,
+        # Rights vary by notice. The software grant does not cover quotations.
+        "license": "NOASSERTION",
         "attribution": attribution(),
         "counts": counts,
         "status_semantics": (

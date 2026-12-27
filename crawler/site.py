@@ -123,7 +123,7 @@ def _shell(
 <title>{esc(title)}</title>
 <link rel="stylesheet" href="{up}assets/style.css">
 <link rel="alternate" type="application/rss+xml" title="{esc(BRAND.product_name)} feed" href="{up}feed.xml">
-<link rel="license" href="{esc(BRAND.repo_url)}/blob/main/LICENSE">
+<link title="Software license" rel="help" href="{esc(BRAND.repo_url)}/blob/main/LICENSE">
 {extra_head}
 </head>
 <body>
@@ -144,7 +144,8 @@ def _shell(
   <p>OPin · Discovery {esc(BRAND.version)} · <span>Check eligibility and dates at the source.</span></p>
   <p><a href="{esc(BRAND.repo_url)}">source</a> · <a href="{esc(BRAND.repo_url)}/security/policy">security policy</a> ·
   <a href="{up}data/opportunities.json">dataset (JSON)</a> · <a href="{up}feed.xml">RSS</a> ·
-  <a href="{up}calendar.ics">calendar (ICS)</a> · {esc(BRAND.license_id)}</p>
+  <a href="{up}calendar.ics">calendar (ICS)</a> · Software / 代码 {esc(BRAND.license_id)}</p>
+  <p>Notices retain publisher rights. 公告按原发布者条款使用。</p>
 </footer>
 <script src="{up}assets/locale.js" defer></script>
 <script src="{up}assets/app.js" defer></script>
