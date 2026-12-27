@@ -397,7 +397,7 @@ def _collect_entry(spec, adapter, db, entry, listing_url, today, outcome, client
     from crawler.adapters.programmes import programme_detail
 
     single = spec.adapter == "programme"
-    cached = None if client is None else _readable_page(db, entry.url, today)
+    cached = None if client is None or single else _readable_page(db, entry.url, today)
     if single:
         text = entry.fields["quote"]
     elif cached is not None:
@@ -458,11 +458,18 @@ def _collect_entry(spec, adapter, db, entry, listing_url, today, outcome, client
         parsed = None
     try:
         offline = base is not None
+        # A programme's listing is its evidence, even for multiple entries on a
+        # single timetable. Parsing can finish in a later second than the fetch.
+        stamp = (
+            datetime.fromisoformat(db.document_state(listing_url)["fetched_at"])
+            if single and client and not offline
+            else _now()
+        )
         record = build_record(
             spec,
             entry,
             parsed,
-            fetched_at=_now(),
+            fetched_at=stamp,
             health="unknown" if offline else "fresh",
             today=today,
         )
