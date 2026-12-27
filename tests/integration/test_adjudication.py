@@ -262,3 +262,92 @@ def test_recheck_binds_the_detail_to_its_live_run(defect):
     else:
         batch.mode = "offline"
     assert not observed_in_run(item, previous, batch, spec)
+
+
+@pytest.mark.parametrize(
+    "target",
+    ["/list_43/20000.html", "/list_43/", "/list_43/17101.html?edition=2029", None],
+)
+def test_a_redirect_to_a_different_notice_cannot_restore_the_missing_id(
+    tmp_path, monkeypatch, target
+):
+    from crawler import pipeline
+    from crawler.sources import source_path_prefixes
+    from tests.security.test_client import make_client
+    from tools.refresh import diagnostics, observed_in_run
+
+    monkeypatch.setattr(pipeline, "EVIDENCE_DIR", tmp_path / "cache")
+    specs = load_registry().enabled_sources()
+    spec = next(s for s in specs if s.id == "cie")
+    uid = "cie-ea378b1e052b1d59"
+    listing = (
+        '<ul class="headlines-list"><li><a href="/list_43/17101.html">Test notice</a></li></ul>'
+    )
+    detail = (
+        '<h1 class="headlines-news-title">合成创新大赛公告</h1>'
+        '<div class="headlines-news-content">主办单位：示例大学<br>'
+        "报名截止：2027年2月28日<br>赛事作品征集</div>"
+    )
+    headers = {"content-type": "text/html"}
+    replies = [(200, headers, listing.encode())]
+    if target:
+        replies.append((301, {"location": target}, b""))
+    replies.append((200, headers, detail.encode()))
+    client = make_client(replies, hosts=set(spec.allowed_hosts), paths=source_path_prefixes(spec))
+    db = Database(tmp_path / "case.db")
+    try:
+        restore(db, Path("docs"), specs)
+        before = db.get_opportunity(uid)
+        batch = pipeline.run([spec], db, client=client)
+        row = db.get_opportunity(uid)
+        assert observed_in_run(row, None, batch, spec) == (target is None)
+        if target:
+            assert row == before
+            assert not db.document_state(row.source.canonical_url)["local_path"]
+            (receipt,) = diagnostics(batch)
+            assert receipt["failed_details"] == {uid: "fetch_error:identity_mismatch:200"}
+            assert "edition=2029" not in json.dumps(receipt)
+    finally:
+        db.close()
+
+
+@pytest.mark.parametrize(
+    "source,requests,batch_egress,mode",
+    [
+        ("cern", 1, "direct", "live"),
+        ("cie", 1, "direct", "live"),
+        ("doe", 1, "direct", "live"),
+        ("esa", 2, "tunnel", "live"),
+        ("esa", 2, "direct", "offline"),
+        ("esa", 1000, "direct", "live"),
+    ],
+)
+def test_direct_counts_must_cover_registered_pages_and_pending_details(
+    source, requests, batch_egress, mode
+):
+    from crawler.pipeline import RunReport, SourceOutcome
+    from tools.refresh import guard
+
+    row = SourceOutcome(source, requests=requests, discovered=7, unchanged=7, egress_mode="direct")
+    stamp = "2026-12-26T03:00:00Z"
+    report = RunReport(1, mode, stamp, stamp, egress_mode=batch_egress, outcomes=[row])
+    kwargs = {"expected_sources": [source]}
+    if source == "cie":
+        kwargs["expected_details"] = ["cie-ea378b1e052b1d59"]
+    with pytest.raises(ValueError, match=r"direct|coverage"):
+        guard(report, set(), set(), **kwargs)
+    # Three ESA statuses may share the same timetable request.
+    row.requests = {"cern": 7, "doe": 2, "cie": 2, "esa": 1}[source]
+    report.mode, report.egress_mode = "live", "direct"
+    guard(report, set(), set(), **kwargs)
+
+
+@pytest.mark.parametrize("finish", ["", "invalid", "2026-12-26T02:59:59Z", "2026-12-26T03:00:01"])
+def test_a_legacy_only_batch_still_needs_a_complete_live_interval(finish):
+    from crawler.pipeline import RunReport, SourceOutcome
+    from tools.refresh import guard
+
+    row = SourceOutcome("mlh", requests=2, discovered=1, unchanged=1, egress_mode="direct")
+    report = RunReport(1, "live", "2026-12-26T03:00:00Z", finish, "direct", [row])
+    with pytest.raises(ValueError, match="interval"):
+        guard(report, set(), set(), expected_sources=["mlh"])

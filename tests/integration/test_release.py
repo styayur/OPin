@@ -84,10 +84,10 @@ def test_cycle():
 
 
 def test_loss_not_zero_open():
-    from types import SimpleNamespace
-
-    outcome = pipeline.SourceOutcome("test", discovered=1, requests=1, egress_mode="direct")
-    result = SimpleNamespace(failed=False, outcomes=[outcome])
+    outcome = pipeline.SourceOutcome(
+        "gsoc", discovered=1, unchanged=1, requests=1, egress_mode="direct"
+    )
+    result = pipeline.RunReport(1, "live", NOW.isoformat(), NOW.isoformat(), "direct", [outcome])
     guard(result, {"a"}, {"a"})
     with pytest.raises(ValueError, match="missing from refresh"):
         guard(result, {"a"}, {"a"}, pending={"a"})
