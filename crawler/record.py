@@ -200,6 +200,8 @@ def build_record(
     document = parsed or Parsed(url=entry.url)
     body = nfkc(document.body or "")
     hints = {**entry.fields, **document.fields}
+    if spec.id == "datafountain" and not entry.fields.get("date_range_quote"):
+        hints.pop("date_range", None)
 
     title = (document.title or entry.title or "").strip()[:_TITLE_MAX]
     if not title:
