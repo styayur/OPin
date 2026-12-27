@@ -467,6 +467,107 @@ def save(path, data):
     )
 
 
+def openapi():
+    files = {
+        "index": "Full snapshot, including evidence, source receipts and expiration times",
+        "schema": "JSON Schema for the snapshot",
+        "graph": "Entity keys to opportunity IDs",
+        "terms": "Cross-language search terms",
+        "metrics": "Quality and coverage as of the snapshot",
+        "changes": "Latest delta from base to version. Refetch the snapshot on base mismatch.",
+        "observations": "Redacted direct feed observations and page hashes",
+    }
+    return {
+        "openapi": "3.1.0",
+        "info": {
+            "title": "OPin static data",
+            "version": "1.0.0",
+            "description": "Static files. Query locally with opindex or MCP.",
+        },
+        "servers": [{"url": "./"}],
+        "paths": {
+            "/" + k + ".json": {
+                "get": {
+                    "operationId": "get" + k.title(),
+                    "summary": text,
+                    "responses": {
+                        "200": {
+                            "description": text,
+                            "content": {
+                                "application/json": {
+                                    "schema": {"$ref": "./schema.json"}
+                                    if k == "index"
+                                    else {"type": "object"}
+                                }
+                            },
+                        }
+                    },
+                }
+            }
+            for k, text in files.items()
+        },
+    }
+
+
+def portal(site):
+    source = Path(__file__).resolve().parents[1] / "crawler/static"
+    classic = site / "classic.html"
+    home = site / "index.html"
+    if b'id="results"' in home.read_bytes():
+        classic.write_bytes(home.read_bytes())
+    if not classic.exists():
+        raise ValueError("Missing Horizon snapshot")
+    home.write_bytes((source / "nexus.html").read_bytes())
+    for name in ("nexus.css", "nexus.js"):
+        (site / "assets" / name).write_bytes((source / name).read_bytes())
+    save(site / "api/v1/openapi.json", openapi())
+
+
+def verify(site):
+    dest = site / "api/v1"
+    source = Path(__file__).resolve().parents[1] / "crawler/static"
+    index = Index.read(dest / "index.json")
+    at = moment(index.generated)
+    if at.tzinfo is None or at > datetime.now(UTC) + timedelta(minutes=1):
+        raise ValueError("Invalid snapshot timestamp")
+    if any(
+        not r.updated
+        or moment(r.updated) > at
+        or (r.observed and moment(r.observed) > at)
+        or r.layer != classify(r, at)
+        for r in index.items
+    ):
+        raise ValueError("Inconsistent availability")
+    expected = derive(site, json.loads((dest / "observations.json").read_bytes()), at, index)
+    if expected != index:
+        raise ValueError("Index does not match evidence")
+    delta = json.loads((dest / "changes.json").read_bytes())
+    if delta["version"] != index.generated or (delta["base"] and moment(delta["base"]) >= at):
+        raise ValueError("Inconsistent change version")
+    seen = set()
+    for change in delta["changes"]:
+        if change["id"] in seen or change["op"] not in {"insert", "update", "remove"}:
+            raise ValueError("Ambiguous change")
+        seen.add(change["id"])
+    if {r.id for r in index.items if r.updated == index.generated} != {
+        c["id"] for c in delta["changes"] if c["op"] != "remove"
+    }:
+        raise ValueError("Change coverage mismatch")
+    for name, value in [
+        ("schema", Index.model_json_schema()),
+        ("metrics", measurements(index)),
+        ("terms", TERMS),
+        ("graph", graph(index)),
+        ("openapi", openapi()),
+    ]:
+        if json.loads((dest / (name + ".json")).read_bytes()) != value:
+            raise ValueError("Stale " + name)
+    for file in ("nexus.html", "nexus.js", "nexus.css"):
+        target = site / "index.html" if file == "nexus.html" else site / "assets" / file
+        if target.read_bytes() != (source / file).read_bytes():
+            raise ValueError("Stale asset " + file)
+
+
 def build(site, folders, now):
     dest = site / "api/v1"
     dest.mkdir(parents=True, exist_ok=True)
@@ -503,7 +604,7 @@ def build(site, folders, now):
                     ],
                 )
             )
-    if not previous or changes or old:
+    if not previous or changes or old or previous.sources != index.sources:
         save(
             dest / "changes.json",
             dict(
@@ -520,6 +621,7 @@ def build(site, folders, now):
     save(dest / "terms.json", TERMS)
     save(dest / "schema.json", Index.model_json_schema())
     save(path, index.model_dump())
+    portal(site)
     print(measurements(index))
 
 

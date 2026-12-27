@@ -7,6 +7,7 @@ from pathlib import Path
 
 from pydantic import Field, ValidationError
 
+from crawler import __version__
 from crawler.nexus import DEFAULT, Index, Profile, Query, Strict, classify, evaluate
 
 
@@ -85,7 +86,7 @@ def serve(index, stream, output):
                 response["result"] = {
                     "protocolVersion": "2025-06-18",
                     "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "opin", "version": "0.9.0.dev0"},
+                    "serverInfo": {"name": "opin", "version": __version__},
                 }
             elif method == "ping":
                 response["result"] = {}

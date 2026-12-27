@@ -246,26 +246,22 @@ class Index(Strict):
         for r in self.items:
             layer = classify(r, now)
             if (
-                (query.id
-                and r.id != query.id)
-                or (query.layer not in ("all", layer)
-                and not (query.layer == "active" and layer != "archive"))
-                or (query.source
-                and r.source != query.source)
-                or (query.kind
-                and query.kind != r.kind)
-                or (query.since
-                and moment(r.updated) <= query.since)
-                or (query.q
-                and not matches(r, query.q))
+                (query.id and r.id != query.id)
+                or (
+                    query.layer not in ("all", layer)
+                    and not (query.layer == "active" and layer != "archive")
+                )
+                or (query.source and r.source != query.source)
+                or (query.kind and query.kind != r.kind)
+                or (query.since and moment(r.updated) <= query.since)
+                or (query.q and not matches(r, query.q))
             ):
                 continue
             if (deadlines or query.before) and (
                 not r.deadline
                 or r.status == "unavailable"
                 or r.conflicts
-                or (query.before
-                and date.fromisoformat(r.deadline[:10]) > query.before)
+                or (query.before and date.fromisoformat(r.deadline[:10]) > query.before)
             ):
                 continue
             match = evaluate(r, profile, now) if profile else None
