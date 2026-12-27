@@ -207,6 +207,17 @@ def evaluate(row, profile, now):
         result[dim] = {"state": state, "reason": reason}
     states = {r["state"] for r in result.values()}
     summary = next((s for s in ("mismatch", "review", "unknown") if s in states), "match")
+    restriction = row.evidence.get("applicant_restriction")
+    if (
+        restriction
+        and summary != "mismatch"
+        and not row.conflicts
+        and row.status != "unavailable"
+        and row.observed
+        and row.expires
+        and moment(row.observed) <= now < moment(row.expires)
+    ):
+        return {"result": "review", "dimensions": result, "applicant_restriction": restriction}
     return {"result": summary, "dimensions": result}
 
 

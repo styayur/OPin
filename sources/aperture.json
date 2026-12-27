@@ -271,6 +271,16 @@
       "https://simpler.grants.gov/search",
       "https://www.grants.gov/help/search-grants/search-grants-tab",
       21
+    ],
+    "erasmus-mundus": [
+      "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+      "https://commission.europa.eu/legal-notice_en",
+      11
+    ],
+    "erasmus-guide": [
+      "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
+      "https://commission.europa.eu/legal-notice_en",
+      2
     ]
   },
   "paused": {

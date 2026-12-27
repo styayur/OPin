@@ -205,5 +205,30 @@ def test_public_grant_bound_to_row_and_opportunity_number():
     assert project(key, sample.replace(path, "https://example.org" + path).encode()) == []
     with pytest.raises(ValueError):
         from_row(key, raw | {"path": "//other" + path}, page, now)
+    restricted = from_row(
+        key, raw | {"status": "Open", "title": "Limited competition grant"}, page, now
+    )
+    assert evaluate(restricted, Profile(), now)["result"] == "review"
     other = event.model_copy(update={"source": "grants-gov", "id": "other"})
     assert len(consolidate([event, other])) == 1
+
+
+def test_programme_catalogue_does_not_prove_a_scholarship():
+    from tools.nexus import from_row
+
+    url = "https://erasmus-plus.ec.europa.eu/projects/search/details/123456789"
+    html = (
+        '<article><a href="https://university.example">Joint MSc</a>'
+        f'<div><a href="{url}">{url}</a></div></article>'
+    )
+    (raw,) = project("erasmus-mundus", html.encode())
+    assert raw == dict(title="Joint MSc", url=url)
+    now = datetime(2026, 12, 27, tzinfo=UTC)
+    page = {
+        "observed": now.isoformat(),
+        "url": "https://www.eacea.ec.europa.eu/",
+        "sha256": "a" * 64,
+    }
+    event = from_row("erasmus-mundus", raw, page, now)
+    assert classify(event, now) == "radar" and "funding" not in event.rules
+    assert project("erasmus-mundus", html.replace("europa.eu", "europaXeu").encode()) == []

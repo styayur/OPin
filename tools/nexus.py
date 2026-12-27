@@ -18,7 +18,7 @@ from crawler.publish import _fold, _wrap, write_atomic
 from crawler.security.urls import normalize_url, parse_url
 from crawler.site import match_rule
 from crawler.sources import load_registry
-from tools.intake import registry, requests_for
+from tools.intake import PROJECT, registry, requests_for
 
 ATTRIBUTION = [
     "OPin • https://github.com/styayur/OPin • software AGPL-3.0-only. Source rights preserved.",
@@ -26,8 +26,13 @@ ATTRIBUTION = [
     "UKRI • Funding finder • https://www.ukri.org/opportunity/ • "
     "UKRI content CC BY-NC-SA 4.0 except where otherwise stated. Dates normalised by OPin.",
     (Path(__file__).resolve().parents[1] / "docs/ccfddl-license.md").read_text(encoding="utf8"),
-    "This product uses the Grants.gov API but is not endorsed "
-    "or certified by the U.S. Department of Health and Human Services.",
+    "Simpler.Grants.gov • https://simpler.grants.gov/search • selected public metadata. "
+    "This product is not endorsed or certified by the U.S. Department of Health "
+    "and Human Services.",
+    "Erasmus Mundus Catalogue and programme guidance • European Union, EACEA, "
+    "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en • selected metadata "
+    "and normalised rules. EU-owned content CC BY 4.0 except where otherwise indicated "
+    "https://creativecommons.org/licenses/by/4.0/.",
 ]
 CLOSED = {"expired", "closed", "ended", "withdrawn", "cancelled"}
 
@@ -280,6 +285,17 @@ def from_row(key, raw, page, now):
             location=raw.get("place") or "",
             organizer=org,
         )
+    if key == "erasmus-mundus":
+        if not PROJECT.fullmatch(raw["url"]):
+            raise ValueError("Invalid EU project")
+        return Record(
+            **common,
+            id=uid(key, raw["url"]),
+            url=raw["url"],
+            title=raw["title"],
+            kind="exchange",
+            program="Erasmus Mundus Joint Masters",
+        )
     if key == "simpler-grants":
         from uuid import UUID
 
@@ -295,6 +311,14 @@ def from_row(key, raw, page, now):
             proof["declaration"] = raw["status"]
         elif raw["status"] != "Forecasted":
             return None
+        restriction = re.search(
+            r"\b(invited to apply|invitation only|limited competition|single source)\b",
+            raw["title"],
+            re.I,
+        )
+        if restriction:
+            proof["applicant_restriction"] = restriction[0]
+            proof["eligibility"] = restriction[0]
         common["official"] = True
         return Record(
             **common,
@@ -349,7 +373,7 @@ def from_row(key, raw, page, now):
     raise ValueError("Unhandled observation")
 
 
-def import_feed(key, receipt, now):
+def checked_pages(key, receipt, now):
     url, _, limit = registry()[key]
     pages = receipt["pages"]
     if (
@@ -363,15 +387,41 @@ def import_feed(key, receipt, now):
         or len(pages) >= limit
     ):
         raise ValueError("No direct receipt")
-    records = []
-    rejected = 0
-    for page, (address, _) in zip(pages, requests_for(key, url, limit), strict=False):
+    requests = list(requests_for(key, url, limit))
+    if len(pages) > len(requests):
+        raise ValueError("Unexpected page")
+    for page, (address, _) in zip(pages, requests, strict=False):
         if (
             page["url"] != address
             or not re.fullmatch("[0-9a-f]{64}", page["sha256"])
             or moment(page["observed"]) > moment(receipt["attempted"])
+            or not isinstance(page["rows"], list)
+            or not page["rows"]
         ):
             raise ValueError("Invalid observation")
+    return pages
+
+
+def erasmus_terms(receipt, now):
+    (page,) = checked_pages("erasmus-guide", receipt, now)
+    lines = [r["line"] for r in page["rows"]]
+    study = next((x for x in lines if "last year of bachelor studies" in x), "")
+    graduate = next((x for x in lines if x.startswith("graduate before the master")), "")
+    equivalent = next((x for x in lines if "equivalent level of learning" in x), "")
+    if not (study and graduate and equivalent):
+        raise ValueError("Incomplete degree requirements")
+    return {
+        "url": page["url"],
+        "sha256": page["sha256"],
+        "observed": page["observed"],
+        "degree": " · ".join([study, graduate, equivalent]),
+    }
+
+
+def import_feed(key, receipt, now):
+    records = []
+    rejected = 0
+    for page in checked_pages(key, receipt, now):
         for raw in page["rows"]:
             try:
                 item = from_row(key, raw, page, now)
@@ -424,6 +474,7 @@ def derive(site, receipts, now, previous=None):
         s.id: {"url": s.homepage, "origin": "horizon", "snapshot": payload["dataset_version"]}
         for s in load_registry().enabled_sources()
     }
+    guide = None
     for key, receipt in sorted(receipts.items()):
         url, policy, _ = registry()[key]
         info = sources[key] = {
@@ -434,6 +485,10 @@ def derive(site, receipts, now, previous=None):
             "requests": receipt.get("requests", 0),
         }
         try:
+            if key == "erasmus-guide":
+                guide = erasmus_terms(receipt, now)
+                info["scope"] = "programme_guidance"
+                continue
             extra, rejected = import_feed(key, receipt, now)
         except (ValueError, TypeError, KeyError) as exc:
             info["error"] = receipt.get("error", type(exc).__name__)
@@ -443,6 +498,16 @@ def derive(site, receipts, now, previous=None):
                         rows.append(row.model_copy(update={"status": "unavailable"}))
             continue
         info.update(rejected=rejected, complete=receipt["complete"])
+        if key == "erasmus-mundus" and guide:
+            for row in extra:
+                row.evidence.update(eligibility=guide["degree"], guidance=guide)
+                # Undergraduate year and equivalence are not profile fields.
+                row.rules["degree"] = {
+                    "evidence": guide["degree"],
+                    "expires": min(
+                        moment(row.expires), moment(guide["observed"]) + timedelta(hours=36)
+                    ).isoformat(),
+                }
         rows.extend(extra)
     old = {x.id: x for x in previous.items} if previous else {}
     # A missing listing cannot establish withdrawal or cancellation.

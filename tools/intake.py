@@ -62,6 +62,8 @@ def requests_for(key, url, limit):
                 url + f"?apiKey=SEDIA&text=***&pageSize=100&pageNumber={page}",
                 {k: (k + ".json", json.dumps(v), "application/json") for k, v in params.items()},
             )
+        elif key == "erasmus-mundus":
+            yield (url if page == 1 else f"{url}?page={page - 1}"), None
         elif key == "simpler-grants":
             yield (url if page == 1 else f"{url}?page={page}"), None
         elif key == "ukri":
@@ -113,7 +115,46 @@ def grants_table(body):
     return rows
 
 
+PROJECT = re.compile(r"https://erasmus-plus\.ec\.europa\.eu/projects/search/details/[0-9]{9}")
+
+
+def erasmus_catalogue(body):
+    soup = BeautifulSoup(body, "lxml")
+    rows = []
+    for link in soup.select("a[href]"):
+        url = link["href"]
+        if not PROJECT.fullmatch(url):
+            continue
+        # Bound each name to one project. Consortium website links are not fetched.
+        title = link.find_previous("a", href=True)
+        if not title or PROJECT.fullmatch(title["href"]):
+            continue
+        box = next((p for p in link.parents if p.find("a", href=title["href"])), None)
+        if not box or len(box.find_all("a", href=PROJECT)) != 1:
+            continue
+        text = " ".join(title.stripped_strings)
+        if not 4 <= len(text) <= 300 or text.startswith("http"):
+            continue
+        rows.append(dict(title=text, url=url))
+    return rows
+
+
 def project(key, body):
+    if key == "erasmus-mundus":
+        return erasmus_catalogue(body)
+    if key == "erasmus-guide":
+        soup = BeautifulSoup(body, "lxml")
+        lines = [" ".join(x.stripped_strings) for x in soup.select("li,p")]
+        return [
+            {"line": x}
+            for x in lines
+            if len(x) < 240
+            and re.match(
+                "have a bachelor|graduate before the master|"
+                "You may also apply if you demonstrate|Masters may also offer full scholarships",
+                x,
+            )
+        ]
     if key == "simpler-grants":
         return grants_table(body)
     if key == "ukri":
@@ -265,7 +306,7 @@ def collect(key, spec):
     with RestrictedClient(
         policy,
         max_requests=limit,
-        requests_per_second=0.5 if key == "simpler-grants" else 1.0,
+        requests_per_second=0.5 if key in {"simpler-grants", "erasmus-mundus"} else 1.0,
         max_redirects=0,
         max_bytes=8000000 if key == "ccfddl" else 2500000,
     ) as client:
@@ -297,7 +338,7 @@ def collect(key, spec):
                 receipt["pages"].append(
                     dict(url=address, observed=when, sha256=response.content_hash, rows=rows)
                 )
-                if key == "simpler-grants":
+                if key in {"simpler-grants", "erasmus-mundus"}:
                     # A bounded window. A page with fewer extracted rows may be incomplete.
                     continue
                 if key == "ukri" and len(rows) == 10:

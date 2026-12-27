@@ -18,7 +18,7 @@
   const states={match:t("符合","Match"),mismatch:t("不符合","Mismatch"),review:t("请人工确认","Review"),
     unknown:t("未知","Unknown")};
   const layers={active:t("近期","Recent"),verified:t("确认开放","Verified"),radar:t("待核实","Radar"),archive:t("已归档","Archive")};
-  const labels={conference:t("会议征稿","Conferences"),internship:t("实习","Internships"),
+  const labels={grant:t("公共资助","Public grants"),exchange:t("国际交流","International exchange"),conference:t("会议征稿","Conferences"),internship:t("实习","Internships"),
     "research funding":t("科研资助","Research funding"),"research internship":t("科研实习","Research internships"),
     "open_source grant":t("开源资助","Open source grants"),academic_competition:t("学科竞赛","Academic competitions"),
     research_academic:t("学术研究","Research"),literature:t("文学","Literature"),
@@ -82,12 +82,21 @@
     add(node("h3",r.title),node("p",layers[classify(r,Date.now())]+" · "+r.source));
     if(r.conflicts.length||r.status==="unavailable")
       add(node("p",t("来源失效或存在冲突，下列日期仅供回溯。","Unavailable or conflicting evidence. Dates are historical only.")));
+    if(r.source==="simpler-grants" || r.source==="ukri"){
+      add(node("p",t("公告开放不代表个人可申报。请核对机构、地区与提名条件。","An open call may be limited to organisations. Check geography and nomination requirements.")));
+      if(r.evidence.applicant_restriction)add(node("strong",t("限受邀或指定申请人，请核对原文。","Restricted call. Check the invitation or applicant requirements.")));
+    }
+    if(r.source==="erasmus-mundus"){
+      add(node("p",t("联合硕士项目。申请时间和奖学金名额由各项目公布。","Joint master’s programme. Check the consortium for dates and scholarship availability.")));
+      if(r.evidence.guidance)add(link(t("通用学位条件","General degree requirements"),r.evidence.guidance.url));
+    }
+    if(r.program)add(node("p",r.program,"hint"));
     if(r.source==="ccfddl")add(node("p",t("会议日历线索，时区与多轮截稿须查官网。","Calendar lead. Confirm time zone and submission rounds with the conference.")));
     if(r.organizer||r.location)add(node("p",[r.organizer,r.location].filter(Boolean).join(" · "),"hint"));
     if(r.opens) add(node("p",t("开始","Opens")+" · "+r.opens));
     add(node("p",t("截止","Deadline")+" · "+(r.deadline||t("未给出","Unspecified"))),
         node("p",t("采集","Observed")+" · "+timestamp(r.observed)+" · "+t("复核到期","Recheck")+" · "+timestamp(r.expires),"hint"));
-    if(r.evidence.eligibility)add(node("p",r.evidence.eligibility));
+    if(r.evidence.eligibility&&!r.evidence.applicant_restriction)add(node("p",r.evidence.eligibility));
     const a=link(r.source==="ccfddl"?t("查看会议日历 ↗","Conference calendar ↗"):t("查看原始公告 ↗","View source ↗"),r.url,"primary");
     a.target="_blank";add(a);
     if(data.sources[r.source].origin==="horizon")
@@ -141,7 +150,7 @@
       const entry=node("article",null,"entry"), date=node("time",r.deadline?short(r.deadline):t("未列截止","No deadline"));
       if(r.deadline)date.append(node("small",r.deadline.length>10?r.deadline.slice(11,16)+" "+r.deadline.slice(19):t("仅日期","Date only")));
       const div=node("div"),title=node("h3");title.append(button(r.title,()=>details(r)));
-      div.append(title,node("p",[labels[r.kind]||r.kind,r.organizer||r.source,r.location].filter(Boolean).join(" · "),"meta"));
+      div.append(title,node("p",[r.evidence.applicant_restriction?t("限制申请","Restricted"):"",labels[r.kind]||r.kind,r.source==="simpler-grants"?r.program:"",r.organizer||r.source,r.location].filter(Boolean).join(" · "),"meta"));
       const mark=button("",()=>{saved=saved.includes(r.id)?saved.filter(k=>k!==r.id):[...saved,r.id];write("saved",saved);render(false);},"mark");
       mark.setAttribute("aria-pressed",saved.includes(r.id));mark.setAttribute("aria-label",t("收藏 ","Save ")+r.title);
       mark.append($("bookmark").content.cloneNode(true));
