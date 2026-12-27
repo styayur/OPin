@@ -8,6 +8,7 @@ silently publishing a weak record is not an option here.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from datetime import date
 
@@ -66,18 +67,45 @@ def decide(
     blocked = sorted({w.code for w in warnings if w.code in BLOCKING})
     if blocked:
         reasons.extend(blocked)
+    if "deadline_conflict" in opp.verification.field_evidence:
+        reasons.append("conflicting_deadlines")
+    if "organizer_conflict" in opp.verification.field_evidence:
+        reasons.append("conflicting_organizers")
+    period = opp.verification.field_evidence.get("event_period")
+    if period and period.state == "needs_review":
+        reasons.append("uncertain_event_period")
     if grade == "D":
         reasons.append("grade_d_source")
     if opp.source.canonical_url.lower().startswith("http://"):
         reasons.append("insecure_origin")
     if not opp.categories:
         reasons.append("no_category")
-    if opp.status == "cancelled":
-        reasons.append("cancelled")
+    if re.search(
+        r"名单|评审结果|评选结果|获奖公告|颁奖典礼|回顾|圆满|公示|"
+        r"决赛结果|议程发布|获奖情况|获奖作品展|winners announced|recap",
+        opp.title,
+        re.I,
+    ):
+        reasons.append("non_opportunity")
+    for field in ("title", "registration_deadline", "submission_deadline", "registration_opens_at"):
+        proof = opp.verification.field_evidence.get(field)
+        if getattr(opp, field) and not (proof and proof.excerpt):
+            reasons.append("missing_proof_" + field)
+    if opp.status == "open" and any(
+        opp.date_precision.get(field) in {"month", "year"}
+        for field in ("registration_deadline", "submission_deadline")
+    ):
+        reasons.append("coarse_active_date")
+    if opp.status == "open" and not (
+        opp.registration_deadline
+        or opp.submission_deadline
+        or "status" in opp.verification.field_evidence
+    ):
+        reasons.append("unproven_open")
     undated = not value_is_set(opp.submission_deadline) and not value_is_set(
         opp.registration_deadline
     )
-    if not reasons and grade == "C" and undated:
+    if not reasons and grade == "C" and undated and opp.status not in {"rolling", "cancelled"}:
         # A C-grade record nobody can time is a news item, not an opportunity.
         reasons.append("unactionable_c_grade")
     return GateDecision(publishable=not reasons, reasons=reasons)

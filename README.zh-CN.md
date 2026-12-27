@@ -4,6 +4,12 @@
 
 [浏览公告](https://styayur.github.io/OPin/) · [数据集](docs/data/opportunities.json) · [RSS](https://styayur.github.io/OPin/feed.xml) · [日历](https://styayur.github.io/OPin/calendar.ics) · [English](README.md)
 
+## Discovery v0.2.0-rc.1 候选版
+
+开发分支默认展示开放及即将开放的机会。切换状态可查看历史与未知记录。筛选条件保存在网址中。
+收藏只保存在本机浏览器，可导出 JSON 备份。界面支持中英文与浅色、深色和系统主题，公告保留原文。
+切换数据库前请阅读[数据接口与部署说明](DISCOVERY.md)和[变更记录](CHANGELOG.md)。
+
 ## 本地检查
 
 使用 Python 3.12–3.15 与 uv。在仓库根目录完成安装后，下列检查无需访问公告来源。
@@ -18,7 +24,7 @@ uv run python -m pytest
 
 ## 收录边界
 
-仅抓取[登记并经人工审核的来源](sources/registry.json)。每项提取值都附原文依据，证据缺失或冲突时隔离记录。新克隆不包含第三方网页快照，需完成获准的在线采集后才能重建完整索引。请勿用空数据库覆盖已发布目录。
+仅抓取[已登记并通过审核的来源](sources/registry.json)。新增五个来源标记为自动审核。提取值附原文依据，证据缺失或冲突时隔离记录。新克隆不包含第三方网页快照，需完成获准的在线采集后才能重建完整索引。请勿用空数据库覆盖已发布目录。
 
 客户端仅访问获准主机的 HTTPS 443 端口，限制请求频率与响应大小，遇到访问限制或验证页面即停止。静态门户无账户、跟踪或第三方脚本，Pages 只能用 HTML 元标签提供部分安全策略。参阅[安全说明](SECURITY.md)和[收录方法](docs/method.html)。
 

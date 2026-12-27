@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -39,7 +40,7 @@ def read_json(path: Path) -> dict:
 
 def load_egress(path: Path = EGRESS_PATH) -> dict:
     """Local network-egress allowances. Missing file means the strict default."""
-    if not path.exists():
+    if os.environ.get("CI") or not path.exists():
         return {"tunnel_ranges": [], "reason": "strict default", "residual_risk": "none"}
     payload = read_json(path)
     ranges = payload.get("tunnel_ranges") or []

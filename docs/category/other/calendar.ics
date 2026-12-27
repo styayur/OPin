@@ -1,0 +1,190 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Open Opportunity Index//openopportunityindex//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Open Opportunity Index deadlines
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:cie-7828eddade8b2a32-registration@openopportunityindex
+DTSTAMP:20261226T045359Z
+SEQUENCE:1798260839
+STATUS:TENTATIVE
+X-OPIN-AVAILABILITY:deadline_only
+X-OPIN-ZONE-BASIS:not_stated
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Registration closes — 中国电子学会关于2026年第四季度
+ 高级会员评定的通知
+DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Date o
+ nly · time and zone unspecified. https://www.cie.org.cn/list_43/17108.htm
+ l Source grade B\; fee stated as unknown.
+URL:https://www.cie.org.cn/list_43/17108.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cie-f35833a718634b53@openopportunityindex
+DTSTAMP:20261226T045359Z
+SEQUENCE:1798260839
+STATUS:TENTATIVE
+X-OPIN-AVAILABILITY:deadline_only
+X-OPIN-ZONE-BASIS:source_default
+DTSTART:20270120T090000Z
+SUMMARY:Submissions close — 中国电子学会关于提名2026年度会
+ 士候选人的通知
+DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Time z
+ one assumed from source settings. https://www.cie.org.cn/list_43/17107.htm
+ l Source grade B\; fee stated as unknown.
+URL:https://www.cie.org.cn/list_43/17107.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cie-ea378b1e052b1d59-registration@openopportunityindex
+DTSTAMP:20261226T045359Z
+SEQUENCE:1798260839
+STATUS:CANCELLED
+X-OPIN-AVAILABILITY:unavailable
+X-OPIN-ZONE-BASIS:not_stated
+DTSTART;VALUE=DATE:20270222
+DTEND;VALUE=DATE:20270223
+SUMMARY:Unverified reminder removed — 关于公开征集2027年度第一
+ 批中国电子学会标准制修订项目提案的通知
+DESCRIPTION:Notice unavailable · historical dates only. Date only · time
+  and zone unspecified. https://www.cie.org.cn/list_43/17101.html Source gr
+ ade B\; fee stated as unknown.
+URL:https://www.cie.org.cn/list_43/17101.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:drivendata-d5a21b78fd043be0@openopportunityindex
+DTSTAMP:20261226T045359Z
+SEQUENCE:1798260839
+STATUS:TENTATIVE
+X-OPIN-AVAILABILITY:deadline_only
+X-OPIN-ZONE-BASIS:stated
+DTSTART:20270223T235900Z
+SUMMARY:Submissions close — Competition: Data to Discovery: Advancing Spa
+ ce Crops & Astronaut Health
+DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. https:
+ //www.drivendata.org/competitions/314/data-to-discovery-propose Source gra
+ de B\; fee stated as unknown.
+URL:https://www.drivendata.org/competitions/314/data-to-discovery-propose
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:drivendata-03191c9d2dde1594@openopportunityindex
+DTSTAMP:20261226T045359Z
+SEQUENCE:1798260839
+STATUS:TENTATIVE
+X-OPIN-AVAILABILITY:deadline_only
+X-OPIN-ZONE-BASIS:not_stated
+DTSTART;VALUE=DATE:20280403
+DTEND;VALUE=DATE:20280404
+SUMMARY:Submissions close — Competition: What's Up\, Docs? Document Summa
+ rization with LLMs
+DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Date o
+ nly · time and zone unspecified. https://www.drivendata.org/competitions/
+ 297/whats-up-docs Source grade B\; fee stated as unknown.
+URL:https://www.drivendata.org/competitions/297/whats-up-docs
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:drivendata-cb6bd5f9bbbe86e1@openopportunityindex
+DTSTAMP:20261226T045359Z
+SEQUENCE:1798260839
+STATUS:TENTATIVE
+X-OPIN-AVAILABILITY:deadline_only
+X-OPIN-ZONE-BASIS:not_stated
+DTSTART;VALUE=DATE:20280703
+DTEND;VALUE=DATE:20280704
+SUMMARY:Submissions close — Competition: Flu Shot Learning: Predict H1N1
+  and Seasonal Flu Vaccines
+DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Date o
+ nly · time and zone unspecified. https://www.drivendata.org/competitions/
+ 66/flu-shot-learning Source grade B\; fee stated as unknown.
+URL:https://www.drivendata.org/competitions/66/flu-shot-learning
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:drivendata-4e0e7da8b7f28ba8@openopportunityindex
+DTSTAMP:20261226T045359Z
+SEQUENCE:1798260839
+STATUS:TENTATIVE
+X-OPIN-AVAILABILITY:deadline_only
+X-OPIN-ZONE-BASIS:not_stated
+DTSTART;VALUE=DATE:20281002
+DTEND;VALUE=DATE:20281003
+SUMMARY:Submissions close — Competition: Richter's Predictor: Modeling Ea
+ rthquake Damage
+DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Date o
+ nly · time and zone unspecified. https://www.drivendata.org/competitions/
+ 57/nepal-earthquake Source grade B\; fee stated as unknown.
+URL:https://www.drivendata.org/competitions/57/nepal-earthquake
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:drivendata-a781fc2c0793fa48@openopportunityindex
+DTSTAMP:20261226T045359Z
+SEQUENCE:1798260839
+STATUS:TENTATIVE
+X-OPIN-AVAILABILITY:deadline_only
+X-OPIN-ZONE-BASIS:not_stated
+DTSTART;VALUE=DATE:20281002
+DTEND;VALUE=DATE:20281003
+SUMMARY:Submissions close — Competition: Conser-vision Practice Area: Ima
+ ge Classification
+DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Date o
+ nly · time and zone unspecified. https://www.drivendata.org/competitions/
+ 87/competition-image-classification-wildlife-conservation Source grade B\;
+  fee stated as unknown.
+URL:https://www.drivendata.org/competitions/87/competition-image-classifica
+ tion-wildlife-conservation
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:drivendata-c3b292fd42dffdf2@openopportunityindex
+DTSTAMP:20261226T045359Z
+SEQUENCE:1798260839
+STATUS:TENTATIVE
+X-OPIN-AVAILABILITY:deadline_only
+X-OPIN-ZONE-BASIS:not_stated
+DTSTART;VALUE=DATE:20281002
+DTEND;VALUE=DATE:20281003
+SUMMARY:Submissions close — Competition: DengAI: Predicting Disease Sprea
+ d
+DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Date o
+ nly · time and zone unspecified. https://www.drivendata.org/competitions/
+ 44/dengai-predicting-disease-spread Source grade B\; fee stated as unknown
+ .
+URL:https://www.drivendata.org/competitions/44/dengai-predicting-disease-sp
+ read
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:drivendata-e6c9e5e1ce22c27f@openopportunityindex
+DTSTAMP:20261226T045359Z
+SEQUENCE:1798260839
+STATUS:TENTATIVE
+X-OPIN-AVAILABILITY:deadline_only
+X-OPIN-ZONE-BASIS:not_stated
+DTSTART;VALUE=DATE:20281002
+DTEND;VALUE=DATE:20281003
+SUMMARY:Submissions close — Competition: Pump it Up: Data Mining the Wate
+ r Table
+DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Date o
+ nly · time and zone unspecified. https://www.drivendata.org/competitions/
+ 7/pump-it-up-data-mining-the-water-table Source grade B\; fee stated as un
+ known.
+URL:https://www.drivendata.org/competitions/7/pump-it-up-data-mining-the-wa
+ ter-table
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:drivendata-78ec621c09c24c38@openopportunityindex
+DTSTAMP:20261218T080000Z
+SEQUENCE:1797580800
+DTSTART;VALUE=DATE:20240501
+STATUS:CANCELLED
+SUMMARY:Withdrawn deadline
+END:VEVENT
+END:VCALENDAR

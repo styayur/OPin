@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Open Opportunity Index//openopportunityindex//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Open Opportunity Index deadlines
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:cie-7828eddade8b2a32-registration@openopportunityindex
+DTSTAMP:20261226T045359Z
+SEQUENCE:1798260839
+STATUS:TENTATIVE
+X-OPIN-AVAILABILITY:deadline_only
+X-OPIN-ZONE-BASIS:not_stated
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Registration closes — 中国电子学会关于2026年第四季度
+ 高级会员评定的通知
+DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Date o
+ nly · time and zone unspecified. https://www.cie.org.cn/list_43/17108.htm
+ l Source grade B\; fee stated as unknown.
+URL:https://www.cie.org.cn/list_43/17108.html
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

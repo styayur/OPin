@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Open Opportunity Index//openopportunityindex//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Open Opportunity Index deadlines
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:chinawriter-e6edd9ea6110980c@openopportunityindex
+DTSTAMP:20261226T045359Z
+SEQUENCE:1798260839
+STATUS:TENTATIVE
+X-OPIN-AVAILABILITY:expired
+X-OPIN-ZONE-BASIS:not_stated
+DTSTART;VALUE=DATE:20260531
+DTEND;VALUE=DATE:20260601
+SUMMARY:Submissions close — “东北超酷——我与足球的故事”
+ 主题征文活动通知
+DESCRIPTION:Deadline passed. Date only · time and zone unspecified. https:
+ //www.chinawriter.com.cn/n1/2026/0424/c403988-40708202.html Source grade C
+ \; fee stated as free.
+URL:https://www.chinawriter.com.cn/n1/2026/0424/c403988-40708202.html
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

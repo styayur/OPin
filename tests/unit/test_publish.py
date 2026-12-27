@@ -76,7 +76,10 @@ def test_the_rss_item_points_at_https_and_keeps_the_source_id():
 def test_the_calendar_holds_only_stated_dates_and_survives_republishing():
     dated = tp._opp()
     text = build_ics([dated, _undated()], generated_at=GENERATED)
-    assert text.count("BEGIN:VEVENT") == 1
+    assert text.count("BEGIN:VEVENT") == 2
+    assert f"DTSTART;VALUE=DATE:{dated.registration_deadline:%Y%m%d}" in text
+    assert _undated().id == dated.id  # same fixture URL
+    assert "Registration closes" in text and "Submissions close" in text
     day = dated.submission_deadline.strftime("%Y%m%d")
     assert f"DTSTART;VALUE=DATE:{day}" in text
     assert "\r\n" in text

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Open Opportunity Index//openopportunityindex//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Open Opportunity Index deadlines
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:amgen-6588440a3498f4ba-registration@openopportunityindex
+DTSTAMP:20261226T045359Z
+SEQUENCE:1798260839
+STATUS:TENTATIVE
+X-OPIN-AVAILABILITY:deadline_only
+X-OPIN-ZONE-BASIS:not_stated
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Registration closes — Amgen Scholars 2027 — Kyoto University (J
+ apan)
+DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Date o
+ nly · time and zone unspecified. https://amgenscholars.com/university/kyo
+ to-university Source grade B\; fee stated as unknown.
+URL:https://amgenscholars.com/university/kyoto-university
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

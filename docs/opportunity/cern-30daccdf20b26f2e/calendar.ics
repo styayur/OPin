@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Open Opportunity Index//openopportunityindex//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Open Opportunity Index deadlines
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:cern-30daccdf20b26f2e-registration@openopportunityindex
+DTSTAMP:20261226T045359Z
+SEQUENCE:1798260839
+STATUS:TENTATIVE
+X-OPIN-AVAILABILITY:deadline_only
+X-OPIN-ZONE-BASIS:stated
+DTSTART:20270121T225900Z
+SUMMARY:Registration closes — CERN Summer Student Programme 2027 (Member
+  and Non-Member State)
+DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. https:
+ //careers.cern/jobs/cern-summer-student-programme-2026-member-and-non-memb
+ er-state Source grade B\; fee stated as unknown.
+URL:https://careers.cern/jobs/cern-summer-student-programme-2026-member-and
+ -non-member-state
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

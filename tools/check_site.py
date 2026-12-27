@@ -78,6 +78,36 @@ def check_ics(problems: list[str]) -> None:
         fail(problems, "calendar.ics repeats an event UID")
 
 
+def check_subscriptions(problems: list[str], payload: dict) -> None:
+    """Check the same snapshot reaches every RSS and category ICS subscription."""
+    from crawler.models.opportunity import Opportunity
+    from crawler.publish import build_ics, build_rss
+    from crawler.security.urls import validate_public_url
+
+    feed = SITE / "feed.xml"
+    if not feed.is_file():
+        fail(problems, "missing root subscription")
+        return
+    root = ET.fromstring(feed.read_bytes())  # noqa: S314 - the local export
+    site_url = validate_public_url(root.findtext("channel/link") or "")
+    stamp = payload["generated_at"]
+    records = [Opportunity.model_validate(o) for o in payload["items"]]
+    groups = {SITE: records}
+    for record in records:
+        for category in record.categories:
+            groups.setdefault(SITE / "category" / category, []).append(record)
+    for folder, items in groups.items():
+        rss = folder / "feed.xml"
+        expected = build_rss(items, site_url=site_url, generated_at=stamp)
+        if not rss.is_file() or rss.read_text(encoding="utf-8") != expected:
+            fail(problems, f"{rss.relative_to(SITE)} does not match dataset")
+        if folder != SITE:
+            calendar = folder / "calendar.ics"
+            events = build_ics(items, generated_at=stamp).encode()
+            if not calendar.is_file() or calendar.read_bytes() != events:
+                fail(problems, f"{calendar.relative_to(SITE)} does not match dataset")
+
+
 def check_pages(problems: list[str]) -> None:
     pages = sorted(SITE.rglob("*.html"))
     if not pages:
@@ -114,6 +144,100 @@ def check_status(problems: list[str], payload: dict) -> None:
         fail(problems, "status.json claims a run where nothing was ever held back")
     if counts.get("publishable") != len(payload.get("items", [])):
         fail(problems, "status.json and the dataset disagree on the record count")
+    if counts != payload.get("counts"):
+        fail(problems, "status and dataset counts disagree")
+
+
+def check_availability(problems: list[str], payload: dict) -> None:
+    from crawler.availability import availability, instant
+    from crawler.models.opportunity import DATE_FIELDS, Opportunity
+    from crawler.site import _card, detail_page
+
+    now = instant(payload["generated_at"])
+    total = 0
+    groups = {"index.html": [], "open.html": []}
+    for row in payload["items"]:
+        # Restore private padding only to render month/year text as the builder
+        # did. The actual availability check still uses the public record.
+        fields = dict(row)
+        for key, value in payload.get("coarse_dates", {}).get(row["id"], {}).items():
+            if key not in DATE_FIELDS:
+                fail(problems, f"{row['id']}: unexpected coarse date")
+                continue
+            fields[key] = value + ("-01-01" if len(value) == 4 else "-01")
+        item = Opportunity.model_validate(fields)
+        info = availability(item, now)
+        if info != payload["quality"][item.id].get("availability") or info != availability(
+            Opportunity.model_validate(row), now
+        ):
+            fail(problems, f"{item.id}: availability does not match evidence")
+        total += info["verified_open"]
+        page = SITE / "opportunity" / item.id / "index.html"
+        if not page.is_file() or page.read_text(encoding="utf8") != detail_page(item, now=now).html:
+            fail(problems, f"{item.id}: detail does not match availability")
+        active = item.status in {"open", "rolling", "upcoming"}
+        groups["index.html"].append(_card(item, now=now, hidden=not active))
+        if active:
+            groups["open.html"].append(_card(item, now=now))
+        nested = _card(item, now=now, depth=2)
+        groups.setdefault(f"source/{item.source.source_id}/index.html", []).append(nested)
+        for category in item.categories:
+            groups.setdefault(f"category/{category}/index.html", []).append(nested)
+    for path, cards in groups.items():
+        target = SITE / path
+        markup = target.read_text(encoding="utf8") if target.is_file() else ""
+        rendered = markup.partition('<div id="results">\n')[2].partition('\n</div><p id="empty"')[0]
+        if rendered != "\n".join(cards) or markup.count('<article class="card"') != len(cards):
+            fail(problems, f"{path}: listing cards do not match the dataset")
+    if total != payload["counts"].get("verified_open"):
+        fail(problems, "unsupported verified opening count")
+
+
+def check_deadlines(problems: list[str], payload: dict) -> None:
+    """Every exact cutoff has one event. Coarse dates have none."""
+    from datetime import UTC, datetime
+
+    from crawler.models.opportunity import Opportunity
+    from crawler.publish import build_ics
+
+    events = (SITE / "calendar.ics").read_bytes().decode().replace("\r\n ", "")
+    expected = 0
+    for row in payload["items"]:
+        record = Opportunity.model_validate(row)
+        if (
+            record.status in {"open", "rolling", "upcoming"}
+            and record.verification.reviewed_at is None
+        ):
+            fail(problems, f"{record.id}: {record.status} without live verification")
+        for field in ("registration_deadline", "submission_deadline"):
+            precision = record.date_precision.get(field)
+            value = getattr(record, field)
+            if precision in {"month", "year"}:
+                if value or not payload["coarse_dates"].get(record.id, {}).get(field):
+                    fail(problems, f"{record.id}: invalid coarse date")
+            elif value:
+                expected += 1
+                stamp = (
+                    value.astimezone(UTC).strftime("%Y%m%dT%H%M%SZ")
+                    if isinstance(value, datetime)
+                    else value.strftime("%Y%m%d")
+                )
+                if stamp not in events:
+                    fail(problems, f"{record.id}: calendar time missing")
+        single = SITE / "opportunity" / record.id / "calendar.ics"
+        if (
+            single.read_bytes()
+            != build_ics([record], generated_at=payload["generated_at"]).encode()
+        ):
+            fail(problems, f"{record.id}: stale single-event calendar")
+    expected += events.count("SUMMARY:Withdrawn deadline")
+    if (SITE / "calendar.ics").read_bytes().decode().replace("\r\n", "\n") != build_ics(
+        [Opportunity.model_validate(o) for o in payload["items"]],
+        generated_at=payload["generated_at"],
+    ).replace("\r\n", "\n"):
+        fail(problems, "calendar does not match dataset")
+    if expected != events.count("BEGIN:VEVENT"):
+        fail(problems, "dataset and calendar disagree on exact cutoff count")
 
 
 def main() -> int:
@@ -129,8 +253,11 @@ def main() -> int:
     expected = len(payload.get("items", []))
     check_rss(problems, expected)
     check_ics(problems)
+    check_subscriptions(problems, payload)
     check_pages(problems)
+    check_deadlines(problems, payload)
     check_status(problems, payload)
+    check_availability(problems, payload)
     for problem in problems:
         print(f"! {problem}")
     if problems:

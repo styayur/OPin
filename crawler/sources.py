@@ -147,10 +147,12 @@ class CheckReport:
         if not self.probed:
             # Nothing was fetched, so no claim about reachability is available.
             return "REVIEW"
-        if not self.reachable:
-            return "UNREACHABLE"
         if self.robots_allowed is False:
             return "DISALLOWED"
+        if self.robots_allowed is None:
+            return "REVIEW"
+        if not self.reachable:
+            return "UNREACHABLE"
         if self.robots_allowed and self.entry_status == 200:
             return "OK"
         return "REVIEW"
@@ -259,6 +261,8 @@ def check_source(
                 report.robots_note = "no robots.txt seen for any allowed host"
                 report.robots_allowed = None
 
+        if report.robots_allowed is not True:
+            return report
         for url in spec.entry_urls:
             result = client.get(url)
             report.entry_status = result.status

@@ -1,0 +1,45 @@
+{
+  "artifact": "https://github.com/styayur/OPin/actions/runs/50255103857/artifacts/17208136057",
+  "archive_sha256": "221920e389c20d41e96a08961fe5e2ae20d712a39564a58e0592d2b1e54a180e",
+  "source_url": "https://education.esa.int/training_current_opportunities/",
+  "observed_at": "2026-12-18T08:16:03.528934+00:00",
+  "columns": [
+    "Date of activity",
+    "Programme",
+    "Deadline of application",
+    "Type",
+    "Status"
+  ],
+  "entries": [
+    {
+      "target": "https://education.esa.int/apply-for-the-space-weather-training-course-2027/",
+      "cells": [
+        "8–12 March 2027",
+        "Space Weather Training Course 2027",
+        "27 December 2026, 23:55 CET",
+        "Training course",
+        "Open"
+      ]
+    },
+    {
+      "target": "https://education.esa.int/apply-for-the-first-edition-of-the-climate-action-training-course/",
+      "cells": [
+        "12–16 April 2027",
+        "Climate Action Training Course 2027",
+        "24 January 2027, 23:55 CET",
+        "Training course",
+        "Open"
+      ]
+    },
+    {
+      "target": "https://education.esa.int/apply-for-the-space-standards-training-course-2027/",
+      "cells": [
+        "10–14 May 2027",
+        "Space Standards Training Course 2027",
+        "28 February 2027, 23:55 CET",
+        "Training course",
+        "Open"
+      ]
+    }
+  ]
+}

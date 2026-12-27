@@ -19,7 +19,9 @@ SchemaVersion = Literal[1]
 
 TriState = Literal["yes", "no", "unknown"]
 DatePrecisionLevel = Literal["datetime", "date", "month", "year", "unknown"]
-OpportunityStatus = Literal["upcoming", "open", "closed", "cancelled", "unknown"]
+OpportunityStatus = Literal[
+    "upcoming", "open", "closed", "cancelled", "unknown", "rolling", "archived"
+]
 SourceHealth = Literal["fresh", "stale", "unavailable", "quarantined", "unknown"]
 SourceGrade = Literal["A", "B", "C", "D", "unknown"]
 FeeStatus = Literal["free", "paid", "unknown", "not_applicable"]

@@ -158,7 +158,11 @@ class GuardPolicy:
         # when the review is scoped to a couple of channels.
         if path == "/robots.txt":
             return
-        if not any(path == p or path.startswith(p) for p in self.allowed_paths):
+        # A reviewed page is exact. Only directory entries authorize descendants.
+        # A same-host redirect must not turn /competitions into /competitions-old.
+        if not any(
+            path == p or (p.endswith("/") and path.startswith(p)) for p in self.allowed_paths
+        ):
             raise BlockedTarget(f"path {path!r} is outside the approved prefix set")
 
     def classify(self, ip: IP) -> str:

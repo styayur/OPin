@@ -385,7 +385,6 @@ def command_crawl(args: argparse.Namespace) -> int:
         report = run(specs, db, mode="offline" if args.offline else "live", limit=args.limit)
     finally:
         db.close()
-        db.close()
 
     _emit(report.as_dict(), args.json)
     if not args.json:

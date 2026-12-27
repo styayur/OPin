@@ -1,38 +1,79 @@
 {
   "dataset": "openopportunityindex",
   "schema_version": 1,
-  "generated_at": "2026-12-13T14:52:18Z",
+  "dataset_version": "2026-12-26T04:53:59Z",
+  "software_version": "0.2.0rc1",
+  "generated_at": "2026-12-26T04:53:59Z",
   "last_run": {
-    "id": 15,
-    "started_at": "2026-12-13T14:47:25Z",
-    "finished_at": "2026-12-13T14:47:42Z",
-    "mode": "offline",
-    "sources": "mlh,cie,drivendata,pku-iie,chinawriter,datafountain,bjp-astro",
-    "discovered": 139,
+    "id": 1,
+    "started_at": "2026-12-21T09:41:24Z",
+    "finished_at": "2026-12-21T09:41:55Z",
+    "mode": "live",
+    "sources": "amgen,gsoc,cern,esa,doe",
+    "discovered": 16,
     "inserted": 0,
     "updated": 0,
-    "unchanged": 136,
-    "rejected": 3,
-    "requests": 0,
-    "bytes_read": 0,
-    "egress_mode": "offline",
+    "unchanged": 16,
+    "rejected": 0,
+    "requests": 19,
+    "bytes_read": 1632135,
+    "egress_mode": "direct",
     "status": "ok",
-    "notes": ""
+    "last_live_at": "2026-12-21T09:41:55+00:00",
+    "last_replay_at": null,
+    "published_at": null
   },
   "counts": {
-    "publishable": 113,
-    "open_or_upcoming": 4,
-    "with_stated_deadline": 11,
-    "sources": 6,
-    "quarantined": 24
+    "publishable": 87,
+    "open_or_upcoming": 33,
+    "with_stated_deadline": 47,
+    "sources": 11,
+    "quarantined": 70,
+    "registered": 12,
+    "verified_open": 0,
+    "organizers": 12,
+    "exact_deadlines": 45,
+    "eligibility": 24,
+    "open": 31,
+    "change_since_prior": {
+      "publishable": 0,
+      "open_or_upcoming": 0,
+      "with_stated_deadline": 0,
+      "sources": 0,
+      "quarantined": 0,
+      "registered": 0,
+      "verified_open": -31,
+      "organizers": 0,
+      "exact_deadlines": 0,
+      "eligibility": 0,
+      "open": 0
+    }
   },
   "sources": [
+    {
+      "id": "amgen",
+      "health": "fresh",
+      "grade": "A",
+      "review_status": "approved",
+      "last_run_at": "2026-12-21T09:41:30+00:00",
+      "consecutive_failures": 0,
+      "last_error": null
+    },
     {
       "id": "bjp-astro",
       "health": "fresh",
       "grade": "B",
       "review_status": "approved",
-      "last_run_at": "2026-12-13T14:47:42+00:00",
+      "last_run_at": "2026-12-18T07:36:04+00:00",
+      "consecutive_failures": 0,
+      "last_error": null
+    },
+    {
+      "id": "cern",
+      "health": "fresh",
+      "grade": "A",
+      "review_status": "approved",
+      "last_run_at": "2026-12-21T09:41:47+00:00",
       "consecutive_failures": 0,
       "last_error": null
     },
@@ -41,7 +82,7 @@
       "health": "fresh",
       "grade": "B",
       "review_status": "approved",
-      "last_run_at": "2026-12-13T14:47:39+00:00",
+      "last_run_at": "2026-12-20T11:02:30+00:00",
       "consecutive_failures": 0,
       "last_error": null
     },
@@ -50,7 +91,7 @@
       "health": "fresh",
       "grade": "A",
       "review_status": "approved",
-      "last_run_at": "2026-12-13T14:47:29+00:00",
+      "last_run_at": "2026-12-20T11:01:49+00:00",
       "consecutive_failures": 0,
       "last_error": null
     },
@@ -59,7 +100,16 @@
       "health": "fresh",
       "grade": "B",
       "review_status": "approved",
-      "last_run_at": "2026-12-13T14:47:42+00:00",
+      "last_run_at": "2026-12-20T11:02:48+00:00",
+      "consecutive_failures": 0,
+      "last_error": null
+    },
+    {
+      "id": "doe",
+      "health": "fresh",
+      "grade": "A",
+      "review_status": "approved",
+      "last_run_at": "2026-12-21T09:41:55+00:00",
       "consecutive_failures": 0,
       "last_error": null
     },
@@ -68,7 +118,25 @@
       "health": "fresh",
       "grade": "A",
       "review_status": "approved",
-      "last_run_at": "2026-12-13T14:47:34+00:00",
+      "last_run_at": "2026-12-20T11:02:03+00:00",
+      "consecutive_failures": 0,
+      "last_error": null
+    },
+    {
+      "id": "esa",
+      "health": "fresh",
+      "grade": "A",
+      "review_status": "approved",
+      "last_run_at": "2026-12-21T09:41:50+00:00",
+      "consecutive_failures": 0,
+      "last_error": null
+    },
+    {
+      "id": "gsoc",
+      "health": "fresh",
+      "grade": "A",
+      "review_status": "approved",
+      "last_run_at": "2026-12-21T09:41:32+00:00",
       "consecutive_failures": 0,
       "last_error": null
     },
@@ -77,7 +145,7 @@
       "health": "fresh",
       "grade": "A",
       "review_status": "approved",
-      "last_run_at": "2026-12-13T14:47:28+00:00",
+      "last_run_at": "2026-12-20T11:01:35+00:00",
       "consecutive_failures": 0,
       "last_error": null
     },
@@ -86,15 +154,16 @@
       "health": "fresh",
       "grade": "B",
       "review_status": "approved",
-      "last_run_at": "2026-12-13T14:47:37+00:00",
+      "last_run_at": "2026-12-20T11:02:16+00:00",
       "consecutive_failures": 0,
       "last_error": null
     }
   ],
   "known_limits": [
-    "102 publishable records state no deadline; they stay undated rather than receiving an invented cutoff.",
+    "Open is a search filter. Verified open requires a matching source declaration within its refresh interval. See each record's quality entry for the evidence.",
+    "40 records have no extracted deadline; they stay undated rather than receiving an invented cutoff.",
     "GitHub Pages cannot send the security headers this project documents; the portal ships them as <meta> tags where the platform honours them, and frame protection relies on the origin's own policy.",
-    "Egress protection is host allowlisting plus TLS plus a resolver check; on this development machine a fake-IP tunnel narrows the IP-range defence, which is declared in sources/egress.json.",
-    "Six source families are covered. Sites that need JavaScript to list their notices are marked unsupported rather than scraped around."
+    "Legacy observations used a development tunnel. Five new programme sources were checked directly on GitHub Ubuntu. Offline rows have no verification timestamp.",
+    "Sites that need JavaScript to list their notices are marked unsupported rather than scraped around."
   ]
 }

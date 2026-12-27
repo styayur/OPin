@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Open Opportunity Index//openopportunityindex//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Open Opportunity Index deadlines
+X-WR-TIMEZONE:UTC
+BEGIN:VEVENT
+UID:cern-16dd63d83502f19f-registration@openopportunityindex
+DTSTAMP:20261226T045359Z
+SEQUENCE:1798260839
+STATUS:TENTATIVE
+X-OPIN-AVAILABILITY:deadline_only
+X-OPIN-ZONE-BASIS:stated
+DTSTART:20270121T225900Z
+SUMMARY:Registration closes — CERN OPENLAB Summer Student Programme 2027
+DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. https:
+ //careers.cern/jobs/cern-openlab-summer-student-programme-2027 Source grad
+ e B\; fee stated as unknown.
+URL:https://careers.cern/jobs/cern-openlab-summer-student-programme-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
