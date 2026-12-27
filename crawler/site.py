@@ -10,7 +10,8 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
+from functools import lru_cache
 from html import escape
 from pathlib import Path
 from typing import Any
@@ -20,6 +21,7 @@ from crawler.brand import BRAND
 from crawler.extraction.dates import source_day
 from crawler.models.opportunity import Opportunity
 from crawler.publish import build_dataset, build_ics, build_rss, build_status, order_for_feed
+from crawler.sources import load_registry
 from crawler.storage.db import Database, effective_deadline
 
 MAX_CARDS = 400
@@ -100,10 +102,10 @@ def _shell(
         ("index", "Discover", f"{up}index.html"),
         ("open", "Calls to check", f"{up}open.html"),
         ("categories", "Categories", f"{up}categories.html"),
-        ("method", "Data status", f"{up}method.html"),
+        ("method", "ⓘ", f"{up}method.html"),
     ]
     links = "".join(
-        f'<a href="{esc(href)}"{' aria-current="page"' if key == active else ""}>{esc(text)}</a>'
+        f'<a href="{esc(href)}"{' aria-label="Information" title="Information"' if key == "method" else ""}{' aria-current="page"' if key == active else ""}>{esc(text)}</a>'
         for key, text, href in nav
     )
     return f"""<!doctype html>
@@ -167,15 +169,34 @@ def _save(o):
     return f'<button class="save" data-id="{esc(o.id)}" data-state="{esc(o.status)}|{esc(_key_date(o))}" aria-pressed="false">☆ Save</button>'
 
 
-def _freshness(o, info):
+@lru_cache(maxsize=1)
+def _intervals():
+    return {
+        s.id: timedelta(hours=s.crawl_interval_hours) for s in load_registry().enabled_sources()
+    }
+
+
+def _freshness(o, info=None):
     checked = o.verification.reviewed_at
     if o.status in {"unknown", "archived"} and o.source.health == "unavailable":
         return '<span class="warn">Notice unavailable. Historical dates only. Current status unknown.</span>'
     if not checked:
         return '<span class="warn">No live verification</span>'
-    if o.status in {"upcoming", "open", "rolling"} and not info["within_interval"]:
-        return '<span class="warn">Recheck at source</span>'
-    return ""
+    stamp = checked.astimezone(UTC)
+    expires = stamp + _intervals().get(o.source.source_id, timedelta())
+    now = datetime.now(UTC)
+    pending = (
+        (not info["within_interval"] if info is not None else not stamp <= now < expires)
+        or o.source.health != "fresh"
+        or o.status == "unknown"
+        or any(e.conflict for e in o.verification.field_evidence.values())
+    )
+    label = "Needs confirmation" if pending else "Source checked"
+    return (
+        f'<span class="{"warn" if pending else "hint"}" data-recheck="{expires.isoformat()}">'
+        f'<span>{label}</span> <time datetime="{stamp.isoformat()}">'
+        f"{stamp:%Y-%m-%d %H:%M} UTC</time></span>"
+    )
 
 
 def _badge(info):
@@ -195,11 +216,6 @@ def _context(o, info):
         parts.append(
             '<span class="hint"><span>Source wording</span> '
             f"{esc(declaration['observed_at'][:10])} UTC · “{esc(declaration['text'])}”</span>"
-        )
-    if o.verification.reviewed_at:
-        parts.append(
-            '<span class="hint"><span>Page checked</span> '
-            f"{o.verification.reviewed_at.astimezone(UTC):%Y-%m-%d} UTC</span>"
         )
     return " ".join(parts)
 
@@ -237,8 +253,8 @@ def _card(opp: Opportunity, *, now: datetime, depth: int = 0, hidden=False) -> s
     <strong class="cutoff">{esc(_deadline_text(opp))}</strong><span class="remaining"></span>{_freshness(opp, info)}</div>
     <div class="meta">{_context(opp, info)}</div>
     <h3><a href="{up}opportunity/{esc(opp.id)}/">{esc(opp.title)}</a></h3>
-    <p class="sub"><span>{esc(org)}</span> · <a href="{up}source/{esc(opp.source.source_id)}/">{esc(opp.source.source_id)}</a></p>
-    <p class="sub"><span>{esc((e.note or "Eligibility unknown")[:75])}{"…" if len(e.note or "") > 75 else ""}</span> · <span>{_FEE_LABEL[opp.entry_fee.status]}</span> · <span>{_format(opp) if _format(opp) != "unknown" else "Format unknown"}</span></p>
+    <p class="sub"><a href="{esc(opp.source.canonical_url)}" rel="external nofollow noopener"><span>Original notice</span> ↗</a> · <a href="{up}source/{esc(opp.source.source_id)}/">{esc(org if opp.organizers else opp.source.source_id)}</a></p>
+    <p class="sub"><span>{esc(e.note or "Eligibility unknown")}</span></p>
     <div class="bottom"><div>{cats}</div>{_save(opp)}</div></article>"""
 
 
@@ -367,7 +383,7 @@ def detail_page(opp: Opportunity, *, depth: int = 2, now: datetime | None = None
   <table class="fields">
 {chr(10).join(rows)}
   </table>
-  <details><summary>ⓘ Evidence and limitations</summary><p>{esc(opp.source.health)} · {esc(str(opp.date_precision))}</p>
+  <details><summary>ⓘ Evidence and limitations</summary><p><span>Grade</span> {esc(opp.verification.source_grade)} · {esc(opp.source.health)} · {esc(str(opp.date_precision))}</p>
   <table class="fields">
 {evidence_rows}
   </table>
@@ -396,6 +412,7 @@ def build(
     db: Database, out_dir: Path, *, today: date | None = None, site_url: str = ""
 ) -> dict[str, Any]:
     """Write the portal and the open feeds. Returns what was published."""
+    _intervals.cache_clear()
     now = datetime.now(UTC)
     override = today
     today = today or date.today()

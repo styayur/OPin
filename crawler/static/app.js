@@ -12,7 +12,20 @@
   document.querySelector("header").after(storage);
   const zh=(new URLSearchParams(location.search).get("lang")||read("lang") || navigator.language).startsWith("zh");
   root.lang=zh?"zh-CN":"en";
+  const info=document.querySelector('nav a[href$="method.html"]');
+  if(info && zh) { info.title="信息与核验说明"; info.setAttribute("aria-label",info.title) }
   const tr=s=>zh && Object.hasOwn(OPIN_ZH,s)?OPIN_ZH[s]:s;
+  function markExpired() {
+    const now=Date.now();
+    for(const check of document.querySelectorAll(".hint[data-recheck]")) {
+      if(Date.parse(check.dataset.recheck)>now) continue;
+      check.classList.replace("hint","warn");
+      check.querySelector("span").textContent=tr("Needs confirmation");
+    }
+  }
+  markExpired();
+  document.addEventListener("visibilitychange",markExpired);
+  setInterval(markExpired,60000);
   const filterLabels={
     active:"Calls to check",open:"Potential openings",rolling:"Rolling notices",
     upcoming:"Scheduled to open",verified_open:"Open declaration within interval",
@@ -28,7 +41,7 @@
     if(storage.hidden) url.searchParams.set("lang",next); else url.searchParams.delete("lang");
     location.assign(url);
   };
-  root.dataset.theme=$("theme").value=read("theme")||"system";
+  root.dataset.theme=$("theme").value=read("theme")||"light";
   $("theme").onchange=e=>{root.dataset.theme=e.target.value;write("theme",e.target.value)};
   if(zh) {
     const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
