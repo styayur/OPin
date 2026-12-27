@@ -266,6 +266,11 @@
       "https://api.lever.co/v0/postings/SimbeRobotics?mode=json",
       "https://github.com/lever/postings-api",
       2
+    ],
+    "simpler-grants": [
+      "https://simpler.grants.gov/search",
+      "https://www.grants.gov/help/search-grants/search-grants-tab",
+      21
     ]
   },
   "paused": {

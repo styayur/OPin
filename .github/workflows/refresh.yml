@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   aperture:
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/codex/nexus'
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/codex/nexus' || github.ref == 'refs/heads/codex/nexus-feeds'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:

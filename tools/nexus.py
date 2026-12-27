@@ -280,6 +280,33 @@ def from_row(key, raw, page, now):
             location=raw.get("place") or "",
             organizer=org,
         )
+    if key == "simpler-grants":
+        from uuid import UUID
+
+        path = raw["path"]
+        identifier = str(UUID(path.removeprefix("/opportunity/")))
+        if path != f"/opportunity/{identifier}" or not raw["number"] or not raw["agency"]:
+            raise ValueError("Invalid public opportunity link")
+        posted = datetime.strptime(raw["posted"], "%b %d, %Y").date()
+        closing = datetime.strptime(raw["closing"], "%b %d, %Y").date()
+        if closing < posted or posted > observed.date():
+            raise ValueError("Invalid public opportunity dates")
+        if raw["status"] == "Open":
+            proof["declaration"] = raw["status"]
+        elif raw["status"] != "Forecasted":
+            return None
+        common["official"] = True
+        return Record(
+            **common,
+            id=uid(key, identifier),
+            url="https://simpler.grants.gov" + path,
+            title=raw["title"],
+            kind="grant",
+            program=raw["number"],
+            organizer=raw["agency"],
+            deadline=closing.isoformat(),
+            status="open" if proof.get("declaration") else "upcoming",
+        )
     if key == "grants-gov":
         if not re.fullmatch(r"\d+", str(raw["id"])) or raw["docType"] != "synopsis":
             return None
@@ -361,6 +388,8 @@ def consolidate(rows):
     chosen = {}
     for item in sorted(rows, key=lambda x: (not x.official, x.id)):
         key = (item.series, item.edition) if item.series else (normalize_url(item.url),)
+        if item.source in {"simpler-grants", "grants-gov"} and item.program:
+            key = ("us-grant", fold(item.program))
         if item.source.startswith(("board-", "lever-")):
             key = ("placement", fold(item.organizer), fold(item.title), fold(item.location))
         if key not in chosen:

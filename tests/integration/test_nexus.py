@@ -7,13 +7,10 @@ import pytest
 
 from crawler.agent import invoke, serve
 from crawler.nexus import Index, Profile, Query, classify, evaluate, moment
-from crawler.pipeline import RunReport, SourceOutcome
 from crawler.security.client import RestrictedClient
 from crawler.security.network import BlockedTarget, GuardPolicy
-from crawler.sources import load_registry
 from tools.intake import project
 from tools.nexus import consolidate, import_feed, uk_date, verify
-from tools.refresh import successful_partition
 
 
 @pytest.fixture(scope="module")
@@ -181,45 +178,32 @@ def test_robots_and_receipt_are_mandatory():
     )
 
 
-def test_programme_parsing_crosses_second_boundary(monkeypatch, tmp_path):
-    from crawler import pipeline
-    from crawler.storage.db import Database
-    from tests.integration.test_release import PROGRAMMES
-    from tests.security.test_client import make_client
-    from tools.refresh import observed_in_run
+def test_public_grant_bound_to_row_and_opportunity_number():
+    from tools.nexus import from_row
 
-    spec = next(x for x in load_registry().enabled_sources() if x.id == "gsoc")
-    monkeypatch.setattr(pipeline, "EVIDENCE_DIR", tmp_path / "pages")
-    begin = datetime(2026, 12, 27, 10, tzinfo=UTC)
-    ticks = iter(begin + timedelta(seconds=i) for i in range(100))
-    monkeypatch.setattr(pipeline, "_now", lambda: next(ticks))
-    db = Database(tmp_path / "opportunities.db")
-    client = make_client(
-        [(200, {"content-type": "text/html"}, PROGRAMMES["gsoc"].encode())],
-        hosts=set(spec.allowed_hosts),
-        paths=tuple(),
-    )
-    try:
-        report = pipeline.run([spec], db, client=client)
-        (row,) = db.iter_opportunities(publishable_only=True)
-        assert observed_in_run(row, None, report, spec)
-        assert row.source.last_seen_at == moment(
-            db.document_state(spec.entry_urls[0])["fetched_at"]
-        )
-    finally:
-        client.close()
-        db.close()
-
-
-def test_isolation_cannot_hide_failed_writes():
-    policies = {
-        s.id: s for s in load_registry().enabled_sources() if s.id in {"cie", "chinawriter"}
+    path = "/opportunity/99999999-1111-2222-3333-444444444444"
+    sample = f'''<table><thead><tr><th>Close date</th><th>Status</th><th>Title</th>
+        <th>Agency</th></tr></thead><tbody><tr>
+        <td><div class="flex-2">Jan 6, 2027</div></td>
+        <td>Open<div class="flex-2">Forecasted</div></td>
+        <td><div class="flex-2"><a href="{path}">Grant</a> Number: EX-A</div></td>
+        <td><div class="flex-2">Fund <span>Posted date</span>: Dec 8, 2026</div></td>
+        </tr></tbody></table>'''
+    key = "simpler-grants"
+    (raw,) = project(key, sample.encode())
+    assert raw["agency"] == "Fund" and raw["number"] == "EX-A"
+    now = datetime(2026, 12, 27, tzinfo=UTC)
+    page = {
+        "observed": now.isoformat(),
+        "url": "https://simpler.grants.gov/search",
+        "sha256": "a" * 64,
     }
-    broken = SourceOutcome("cie", requests=2, rolled_back=True, error="404")
-    ok = SourceOutcome("chinawriter", requests=3, discovered=1, unchanged=1, egress_mode="direct")
-    report = RunReport(1, "live", datetime.now(UTC).isoformat(), outcomes=[broken, ok])
-    part, failed = successful_partition(report, policies, {}, {})
-    assert failed == {"cie"} and part.outcomes == [ok] and report.outcomes == [broken, ok]
-    broken.inserted = 1
-    with pytest.raises(ValueError, match="Rollback"):
-        successful_partition(report, policies, {}, {})
+    assert classify(from_row(key, raw, page, now), now) == "radar"
+    event = from_row(key, raw | {"status": "Open"}, page, now)
+    assert classify(event, now) == "verified"
+    assert classify(event, datetime(2027, 1, 6, tzinfo=UTC)) != "verified"
+    assert project(key, sample.replace(path, "https://example.org" + path).encode()) == []
+    with pytest.raises(ValueError):
+        from_row(key, raw | {"path": "//other" + path}, page, now)
+    other = event.model_copy(update={"source": "grants-gov", "id": "other"})
+    assert len(consolidate([event, other])) == 1

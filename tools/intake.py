@@ -62,6 +62,8 @@ def requests_for(key, url, limit):
                 url + f"?apiKey=SEDIA&text=***&pageSize=100&pageNumber={page}",
                 {k: (k + ".json", json.dumps(v), "application/json") for k, v in params.items()},
             )
+        elif key == "simpler-grants":
+            yield (url if page == 1 else f"{url}?page={page}"), None
         elif key == "ukri":
             yield (url if page == 1 else url + f"page/{page}/"), None
         else:
@@ -69,7 +71,51 @@ def requests_for(key, url, limit):
             break
 
 
+def grants_table(body):
+    """Use one responsive table row at a time. Never infer status from search filters."""
+    soup = BeautifulSoup(body, "lxml")
+    rows = []
+    for table in soup.select("table"):
+        labels = [" ".join(h.stripped_strings) for h in table.select("thead th")]
+        if labels[:4] != ["Close date", "Status", "Title", "Agency"]:
+            continue
+        for tr in table.select("tbody tr"):
+            cols = tr.find_all("td", recursive=False)
+            if len(cols) != len(labels):
+                continue
+            anchors = cols[2].select("a[href]")
+            if len(anchors) != 1:
+                continue
+            href = anchors[0]["href"]
+            if not re.fullmatch(r"/opportunity/[a-f0-9-]{36}", href):
+                continue
+            # Select the data column, not the duplicated mobile header.
+            cells = [c.select_one("div.flex-2") for c in cols[:4]]
+            if not all(cells) or not cells[2].find("a", href=href):
+                continue
+            fields = [" ".join(c.stripped_strings) for c in cells]
+            agency, sep, extra = fields[3].partition(" Posted date")
+            posted = re.match(r"\s*:\s*([A-Z][a-z]{2} \d{1,2}, 20\d\d)\b", extra)
+            number = re.search(r"Number\s*:\s*(\S.{0,99})$", fields[2])
+            if not sep or not posted or not number or not agency:
+                continue
+            rows.append(
+                dict(
+                    path=href,
+                    title=" ".join(anchors[0].stripped_strings),
+                    number=number[1],
+                    agency=agency,
+                    posted=posted[1],
+                    status=fields[1],
+                    closing=fields[0],
+                )
+            )
+    return rows
+
+
 def project(key, body):
+    if key == "simpler-grants":
+        return grants_table(body)
     if key == "ukri":
         soup = BeautifulSoup(body, "lxml")
         rows = []
@@ -219,6 +265,7 @@ def collect(key, spec):
     with RestrictedClient(
         policy,
         max_requests=limit,
+        requests_per_second=0.5 if key == "simpler-grants" else 1.0,
         max_redirects=0,
         max_bytes=8000000 if key == "ccfddl" else 2500000,
     ) as client:
@@ -250,6 +297,9 @@ def collect(key, spec):
                 receipt["pages"].append(
                     dict(url=address, observed=when, sha256=response.content_hash, rows=rows)
                 )
+                if key == "simpler-grants":
+                    # A bounded window. A page with fewer extracted rows may be incomplete.
+                    continue
                 if key == "ukri" and len(rows) == 10:
                     continue
                 if not payload or len(rows) < 100:
