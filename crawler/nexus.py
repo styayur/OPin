@@ -26,7 +26,7 @@ DIMENSIONS = (
 )
 TERMS = {
     "科研": ["research", "science", "科学"],
-    "实习": ["intern", "internship", "student programme", "co-op"],
+    "实习": ["intern", "interns", "internship", "internships", "student programme", "co-op"],
     "开源": ["open source", "open_source", "nlnet", "gsoc"],
     "资助": ["grant", "funding", "fellowship", "fund", "奖助"],
     "奖学金": ["scholarship", "scholars"],
@@ -151,7 +151,7 @@ def matches(row, q):
         choices = next(([k, *v] for k, v in TERMS.items() if word in [k, *v]), [word])
         if not any(
             re.search(r"\b" + re.escape(w) + r"\b", text)
-            if w.isascii() and len(w) <= 3
+            if w in {"intern", "interns", "co-op"} or (w.isascii() and len(w) <= 3)
             else w in text
             for w in choices
         ):

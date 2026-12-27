@@ -117,7 +117,7 @@
     const text=fold([r.title,r.kind,r.location,r.organizer,r.source,r.program,r.field,r.series,r.edition].join(" "));
     return words.every(word=>{
       const group=Object.entries(terms).find(([k,v])=>word===k||v.includes(word));
-      return (group?[group[0],...group[1]]:[word]).some(w=>/^[a-z]{1,3}$/.test(w)?
+      return (group?[group[0],...group[1]]:[word]).some(w=>/^(?:[a-z]{1,3}|interns?|co-op)$/.test(w)?
         new RegExp("\\b"+w+"\\b").test(text):text.includes(w));
     });
   }

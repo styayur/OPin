@@ -35,6 +35,13 @@ def check(page, base, output, name):
     page.click("#close")
     page.click("#discover")
     page.fill("#q", "实习")
+    assert page.locator(".entry h3").count() > 0
+    assert all(
+        "International Conference" not in s for s in page.locator(".entry h3").all_text_contents()
+    )
+    page.select_option("#kind", "conference")
+    expect(page.locator(".entry")).to_have_count(0)
+    page.select_option("#kind", "")
     page.wait_for_selector(".entry")
     page.click("#remember")
     page.click("#close")

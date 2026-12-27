@@ -274,3 +274,25 @@ def test_duration_requires_consistent_clocks_and_uninterrupted_probes():
     rows[70]["elapsed"] -= 125
     rows[70]["hashes"]["index"] = "changed"
     assert assess(rows)["status"] == "INTERRUPTED"
+
+
+def test_bilingual_intern_query_uses_word_boundaries(index):
+    from crawler.nexus import matches
+
+    row = index.items[0].model_copy(
+        update=dict(
+            source="example",
+            kind="conference",
+            organizer="",
+            location="",
+            field="",
+            program="",
+            series="",
+            edition="",
+            title="International Conference on Internal Medicine",
+        )
+    )
+    for q in ("intern", "实习", "internships"):
+        assert not matches(row, q)
+        for title in ["UK intern, policy", "2027 Interns", "Science Internship", "Research Co-op"]:
+            assert matches(row.model_copy(update={"title": title}), q)
