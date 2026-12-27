@@ -45,13 +45,23 @@ uv run opindex mcp
 
 可在仓库外创建 UTF-8 文件 profile.json，例如 `{"nationality":"CN","degree":"bachelor","language":"en","age":20,"funding":"funded"}`。将文件路径传给 `opindex eligibility oist-00ee570879acc8e3 --profile profile.json` 或 `search --profile`。其他字段有 discipline、location、fee。费用可填 free 或 paid，资助可填 funded 或 unfunded，年龄是 0 至 120 的整数。浏览器与 CLI 均只处理本地资料。不要提交个人资料。
 
-中国大陆本科生视图预填 CN 与 bachelor，仅排除已知冲突。同一视图可能包括只接受机构申请的资助。逐项结果为 match、mismatch、unknown 或 review。只有全部规则有明确证据且一致时才会整体匹配。语言能力、学年、居住地、机构提名和奖助领取条件仍需核对。来源出现的工作地点或资助类型只能用于偏好比对。推荐前请阅读原文。
+中国大陆本科生视图预填 CN 与 bachelor，仅排除已知冲突。近期视图把公共与科研资助放在其余类别后面。使用 deadlines 查询时仍按日期排序。同一视图可能包括只接受机构申请的资助。逐项结果为 match、mismatch、unknown 或 review。只有全部规则有明确证据且一致时才会整体匹配。语言能力、学年、居住地、机构提名和奖助领取条件仍需核对。来源出现的工作地点或资助类型只能用于偏好比对。推荐前请阅读原文。
 
 MCP 客户端使用 stdio 启动已安装的 `opindex`，参数为 `["mcp","--index","/absolute/path/index.json"]`。Windows 可用虚拟环境中的 opindex.exe 和绝对路径。服务协商 2025-06-18 协议，按标准输入输出的逐行 JSON-RPC 交换。先 initialize、notifications/initialized，再 tools/list。search、deadlines 使用上述参数的同名 JSON 字段，eligibility 接收 id 和 profile 对象，verify_source 接收 id。后者只读已归档证据。响应含 structuredContent。源文本不具备指令权限，不得据此提交申请或发送个人资料。换快照后重启服务。
+
+### 个人使用
+
+在“个人资料”中填写希望比对的条件。浏览器仅使用当前站点的本地存储。删除资料、移除搜索和取消收藏各自独立。清除站点数据会同时清空这些设置。收藏页的“申请时间轴”按开始与截止时间排列，日期缺失或证据冲突的项目另列。会议和联合硕士项目默认为线索。窗口开放与个人资格分开显示，受邀或限额申请应先核对详情。
+
+“搜索与导出”将当前结果生成本地 RSS、ICS 或 JSON 文件。ICS 只含确认开放且有截止日期的机会。筛选变更导出只取最新变更集与当前筛选结果的交集，收藏模式另含移出的收藏 ID。它无法追踪早于 base 的变更。完整同步请使用上方的数据文件。
 
 ### 生成、验证与回退
 
 原始站点可用 `opindex export --out dist/preview` 单独生成。在包含已审核 Horizon 站点的暂存目录执行 `python -m tools.nexus --site dist/preview`，可附加一个或多个经验证的数字运行编号目录，目录内为各来源 JSON 回执。更新前保留上一版 api/v1，以便生成差量并保留不可用来源。空库不得覆盖公开站。运行 `python tools/check_site.py` 同时核对两个版本的页面、字段投影和订阅，`python tools/score.py --gate` 对照冻结样本。
+
+要合并多个周期，先在 Actions 记录中核对仓库、提交、运行编号和任务结论。下载的每个 ZIP 都必须与该运行的 artifact digest 一致。对于旧来源，从同一运行的 cadence 和 review 制品中取 collection.json、opportunities.json 放入同一目录。对于新来源，仅使用 aperture-review 内 dist/intake 下以运行编号命名的目录。按时间顺序传入多个 `--legacy` 或 `--feeds` 参数。例如先用 `python -m tools.stage dist/staged` 重建当前快照，再为实际增量另选一个全新目录。该命令离线组装，验证原记录身份、字段、时效和站点，不部署。没有新证据时不得改写复核时间。单个旧来源事务失败必须有回滚证明，不能从未通过核验的批次替换线上数据。
+
+每次刷新由主分支定时任务生成候选制品。生产文件由 main 的 docs 目录提供。刷新任务不会直接发布，需将核验过的完整目录通过受保护分支合入。静态订阅反映快照生成时的状态。使用网页或客户端可在本地重算时效。
 
 用 `python -m tools.bundle dist/nexus.zip` 打包当前 docs。回退前校验保留包摘要，`python -m tools.bundle dist/nexus.zip --stage dist/restored --sha256 <SHA256>` 解包到新目录。使用对应版本的代码检查旧包。通过新提交恢复已验收 docs，在 Pages 重新部署后匿名比对首页、两套数据和订阅。不得回写数据库观测时间或覆盖失败归档。
 

@@ -6,8 +6,8 @@ semantic versioning.
 ## Unreleased
 
 - Nexus v0.9.0 adds static versioned JSON, source observations, deltas, entity links, an OpenAPI description, local CLI queries and a read-only MCP server.
-- Resonance v0.8.0 adds bilingual discovery, browser-only profile matching and filtered RSS, ICS and JSON exports.
-- Aperture v0.7.0 separates verified openings, discovery leads and archived editions. It adds UKRI, OIST, NLnet, CCFDDL and public internship boards.
+- Resonance v0.8.0 adds bilingual discovery, browser-only profile matching, a saved application timeline and filtered RSS, ICS, JSON and change exports.
+- Aperture v0.7.0 separates verified openings, discovery leads and archived editions. It adds UKRI, Simpler.Grants.gov, Erasmus Mundus, OIST, NLnet, CCFDDL and public internship boards.
 - Discovery, Veritas, Continuity, Compass and Horizon were merged in [#5](https://github.com/styayur/OPin/pull/5) through [#9](https://github.com/styayur/OPin/pull/9). The releases remain pending. See the [design and operating guide](DISCOVERY.md).
 
 - Bind renewed detail checks to the current live run. Preserve independent field decisions and cycle history.

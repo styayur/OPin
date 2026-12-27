@@ -436,7 +436,7 @@ def import_feed(key, receipt, now):
 
 def consolidate(rows):
     chosen = {}
-    for item in sorted(rows, key=lambda x: (not x.official, x.id)):
+    for item in sorted(rows, key=lambda x: (x.status == "unavailable", not x.official, x.id)):
         key = (item.series, item.edition) if item.series else (normalize_url(item.url),)
         if item.source in {"simpler-grants", "grants-gov"} and item.program:
             key = ("us-grant", fold(item.program))
@@ -446,7 +446,7 @@ def consolidate(rows):
             chosen[key] = item
             continue
         primary = chosen[key]
-        if primary.model_dump() == item.model_dump():
+        if primary.model_dump() == item.model_dump() or item.status == "unavailable":
             continue
         primary.alternatives.append(
             {
@@ -495,7 +495,13 @@ def derive(site, receipts, now, previous=None):
             if previous:
                 for row in previous.items:
                     if row.source == key:
-                        rows.append(row.model_copy(update={"status": "unavailable"}))
+                        rows.append(
+                            row.model_copy(
+                                update={
+                                    "status": "closed" if row.status == "closed" else "unavailable"
+                                }
+                            )
+                        )
             continue
         info.update(rejected=rejected, complete=receipt["complete"])
         if key == "erasmus-mundus" and guide:
@@ -516,7 +522,7 @@ def derive(site, receipts, now, previous=None):
         if item.id not in current and item.source in receipts:
             rows.append(
                 item.model_copy(
-                    update={"status": "closed" if item.layer == "archive" else "unavailable"}
+                    update={"status": "closed" if item.status == "closed" else "unavailable"}
                 )
             )
     rows = consolidate(rows)

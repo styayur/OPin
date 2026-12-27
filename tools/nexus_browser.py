@@ -30,6 +30,9 @@ def check(page, base, output, name):
     page.wait_for_selector(".entry")
     page.click("#saved")
     expect(page.locator(".entry")).to_have_count(1)
+    page.click("#timeline")
+    expect(page.locator("#body button").first).to_be_visible()
+    page.click("#close")
     page.click("#discover")
     page.fill("#q", "实习")
     page.wait_for_selector(".entry")
@@ -45,6 +48,12 @@ def check(page, base, output, name):
     page.select_option("#profile-degree", "bachelor")
     page.click("#body .primary")
     page.check("#cn")
+    page.click("#manage")
+    with page.expect_download() as updates:
+        page.locator("#body button.secondary").last.click()
+    diff = updates.value.path().read_bytes()
+    assert b"PrivateExample" not in diff and json.loads(diff)["scope"] == "filtered"
+    page.click("#close")
     page.locator(".entry h3 button").first.click()
     expect(page.locator("#body details")).to_be_visible()
     page.click("#body summary")

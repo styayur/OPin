@@ -15,7 +15,7 @@ Find competitions, grants, hackathons and calls for submissions. Follow the sour
 
 The published release is [Discovery v0.2.0-rc.1](https://github.com/styayur/OPin/releases/tag/v0.2.0-rc.1), a prerelease. The merged Discovery through Horizon changes are in main. This branch previews v0.9.0. Check the release history for production availability.
 
-Nexus separates fresh explicit openings, unconfirmed leads and past editions. The browser applies bilingual search, saved searches, bookmarks and optional profile matching locally. Unknown conditions remain unknown. Filtered RSS, ICS and JSON downloads are snapshots. The original [Horizon dataset](docs/data/opportunities.json) and [classic view](docs/classic.html) remain available separately.
+Nexus separates fresh explicit openings, unconfirmed leads and past editions. The browser applies bilingual search, saved searches, bookmarks and optional profile matching locally. Unknown conditions remain unknown. The saved view includes an application timeline. Filtered RSS, ICS, JSON and change downloads are snapshots. The original [Horizon dataset](docs/data/opportunities.json) and [classic view](docs/classic.html) remain available separately.
 
 Run `uv sync --locked --extra dev` and `uv run opindex search --q internship --limit 5` at the repository root. Use `uv run opindex mcp` for read-only stdio access. Pages serves files. Filtering and matching run in the client.
 

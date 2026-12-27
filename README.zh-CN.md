@@ -10,7 +10,7 @@
 
 当前已发布的 [Discovery v0.2.0-rc.1](https://github.com/styayur/OPin/releases/tag/v0.2.0-rc.1) 为预发行版。Discovery 至 Horizon 的研发变更已合入 main。本分支预览 v0.9.0，正式上线情况以发行记录为准。
 
-首页区分时效内明确开放的机会、待核实线索与历史届次。中英文检索、收藏、保存搜索和自愿填写的资格资料均在浏览器本地处理。缺证条件保留未知。按筛选结果导出的 RSS、ICS 和 JSON 是本地快照。另保留[经典视图](docs/classic.html)和 [Horizon 数据集](docs/data/opportunities.json)。
+首页区分时效内明确开放的机会、待核实线索与历史届次。中英文检索、收藏、保存搜索和自愿填写的资格资料均在浏览器本地处理。缺证条件保留未知。收藏页提供申请时间轴。按筛选结果导出的 RSS、ICS、JSON 和变更集是本地快照。另保留[经典视图](docs/classic.html)和 [Horizon 数据集](docs/data/opportunities.json)。
 
 从仓库根目录运行 `uv sync --locked --extra dev`，再试用 `uv run opindex search --q 实习 --limit 5`。只读 MCP 使用 `uv run opindex mcp`。Pages 提供静态文件，查询和匹配由客户端执行。
 

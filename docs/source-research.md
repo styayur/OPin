@@ -3,6 +3,8 @@
 | 来源 | 实测和收录界限 |
 |---|---|
 | [UKRI Funding finder](https://www.ukri.org/opportunity/) | 逐行绑定标题、详情、开放状态和日期。英国时间按 Europe/London 转换。页面明确无截止时保留空值。UKRI 内容按[使用条款](https://www.ukri.org/about-us/terms-of-use/)标注归属，第三方材料另计。 |
+| [Simpler.Grants.gov](https://simpler.grants.gov/search) | 限前 20 页公开目录，每两秒最多一次请求。单独保存公告编号、详情 UUID、机构、发布日期、状态和截止日期。按资助编号跨渠道去重。同名不同编号项目保留编号区别。只有同一行明确 Open 才进入时效判定，受邀和定向申请单独提示。[状态释义](https://www.grants.gov/help/search-grants/search-grants-tab)。 |
+| [Erasmus Mundus](https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en) | 目录中只保留可唯一配对的项目名称和欧盟项目链接。另取[一般学位要求](https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters)。年级、等效学位、报名时间和奖学金名额需向项目方确认。仅入雷达。归属与许可参见[欧盟说明](https://commission.europa.eu/legal-notice_en)。 |
 | [CCF-Deadlines](https://github.com/ccfddl/ccf-deadlines) | 公开数据集按[MIT 许可](ccfddl-license.md)引用。按全名、简称和年度区分届次。默认时间与多轮截稿不能作为官方确认。 |
 | [OIST](https://www.oist.jp/admissions/research-internship/apply-research-internship) 和 [NLnet](https://nlnet.nl/propose/) | 仅记录申请周期、资格片段或截止日期。资格年级与欧洲关联要求需另行核实。 |
 | [Greenhouse](https://developers.greenhouse.io/job-board.html) 和 [Lever](https://github.com/lever/postings-api) | 各单位公开职位板只收实习等线索。去除项目管理岗位和重复条目，无开放声明时仅入雷达。来源数按独立单位板统计，同时披露共享平台。 |

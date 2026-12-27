@@ -106,12 +106,13 @@ def bounds(value):
 
 
 def classify(row, now):
-    if row.conflicts or row.status == "unavailable":
+    if row.conflicts:
         return "radar"
     if row.status == "closed" or (row.deadline and now >= bounds(row.deadline)[1]):
         return "archive"
     if not (
-        row.official
+        row.status != "unavailable"
+        and row.official
         and row.observed
         and row.expires
         and moment(row.observed) <= now < moment(row.expires)
@@ -179,7 +180,7 @@ def evaluate(row, profile, now):
         reason = "no_rule"
         if rule:
             expiry = rule.get("expires") or row.expires
-            if row.conflicts or row.status == "unavailable":
+            if row.conflicts:
                 reason = "conflict_or_unavailable"
             elif not expiry or not row.observed or not moment(row.observed) <= now < moment(expiry):
                 reason = "expired"
@@ -295,6 +296,12 @@ class Index(Strict):
         else:
             hits.sort(
                 key=lambda h: (
+                    bool(
+                        query.mainland
+                        and not deadlines
+                        and query.layer == "active"
+                        and h[0].kind in {"grant", "research funding"}
+                    ),
                     h[1] != "verified" if query.layer == "active" and not deadlines else False,
                     bounds(h[0].deadline)[0] if h[0].deadline else datetime.max.replace(tzinfo=UTC),
                 )

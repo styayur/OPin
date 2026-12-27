@@ -49,7 +49,7 @@
     return Date.parse(s)+(s.length===10?(late?36:-14)*3600000:0);
   }
   function classify(r,now){
-    if(r.status==="unavailable"||r.conflicts.length)return "radar";
+    if(r.conflicts.length)return "radar";
     if(r.status==="closed"||(r.deadline && now>=bound(r.deadline,true)))return "archive";
     if(r.official && r.status==="open" && r.evidence.declaration && Date.parse(r.observed)<=now &&
       now<Date.parse(r.expires) && (!r.opens||Date.parse(r.observed)>=bound(r.opens,true)) &&
@@ -127,8 +127,9 @@
     const words=fold($("q").value).split(/\s+/).filter(Boolean), now=Date.now(), cn=$("cn").checked;
     $("discover").setAttribute("aria-pressed",!savedOnly);
     $("saved").setAttribute("aria-pressed",savedOnly);
+    $("timeline").hidden=!savedOnly;
     $("explain").hidden=!cn && layer!=="radar";
-    $("explain").textContent=cn?t("按中国国籍和本科学历预筛，保留资格未知项。机构资助仍须核对申报主体。","CN citizenship and undergraduate degree preset. Unknowns retained. Check institutional restrictions."):
+    $("explain").textContent=cn?t("按中国国籍和本科学历预筛，保留资格未知项。近期视图优先列出非机构资助类机会。","CN undergraduate preset. Unknowns retained. Public and research funding follow other recent opportunities."):
       t("来源未明确开放、证据已过期或仍需核对。","These leads need confirmation. A listed deadline does not establish availability.");
     const pool=items.filter(r=>(!savedOnly||saved.includes(r.id))&&(!$("source").value||r.source===$("source").value)
       &&(!$("kind").value||r.kind===$("kind").value)&&matchText(r,words)
@@ -142,6 +143,7 @@
     filtered=byLayer(layer);
     const sort=$("sort").value;
     filtered.sort((a,b)=>sort==="title"?a.title.localeCompare(b.title):sort==="updated"?Date.parse(b.updated)-Date.parse(a.updated):
+      (cn&&layer==="active"?Number(["grant","research funding"].includes(a.kind))-Number(["grant","research funding"].includes(b.kind)):0)||
       (layer==="active"?Number(b.current==="verified")-Number(a.current==="verified"):0)||
       (bound(a.deadline,false)||Infinity)-(bound(b.deadline,false)||Infinity)||a.title.localeCompare(b.title));
     $("count").textContent=filtered.length?filtered.length+t(" 条结果 · 时间按来源标注"," results · dates as published"):t("没有匹配项，试试重置筛选或切换分区。","No matches. Reset filters or switch sections.");
@@ -186,10 +188,47 @@
     return out;
   }
   const utc=s=>new Date(s).toISOString().slice(0,19).replace(/[-:]/g,"")+"Z";
-  function download(type){
+  function timeline(){
+    panel(t("申请时间轴","Application timeline"));
+    const milestones=[],undated=[];
+    for(const r of items.filter(row=>saved.includes(row.id))){
+      if(r.status==="unavailable"||r.conflicts.length||(!r.opens&&!r.deadline)){
+        undated.push(r);continue;
+      }
+      for(const date of ["opens","deadline"])if(r[date])milestones.push({r,date,when:r[date]});
+    }
+    const now=Date.now();
+    const describe=(r,when="",label="")=>{
+      const layerName=layers[classify(r,now)];
+      const b=button(r.title,()=>details(r),"secondary");
+      add(node("p",[when,label,layerName].filter(Boolean).join(" · "),"hint"),b);
+    };
+    if(!milestones.length&&!undated.length)add(node("p",t("收藏项目后即可在这里按日期查看。","Save opportunities to see their dates here.")));
+    for(const past of [false,true]){
+      const group=milestones.filter(m=>(bound(m.when,true)<=now)===past)
+        .sort((a,b)=>(past?-1:1)*(bound(a.when,false)-bound(b.when,false)));
+      if(group.length)add(node("h3",past?t("历史节点","Past dates"):t("即将到来","Upcoming dates")));
+      for(const {r,date,when} of group)describe(r,when,date==="opens"?t("开始","Opens"):t("截止","Deadline"));
+    }
+    if(undated.length)add(node("h3",t("日期待核对","Dates to confirm")));
+    for(const r of undated)describe(r);
+  }
+  async function download(type){
     render(false);
     let text, mime;
-    if(type==="ics"){
+    if(type==="changes"){
+      try{
+        const delta=await load("changes");
+        if(delta.version!==data.generated)throw Error();
+        const ids=new Set(filtered.map(r=>r.id));
+        const changes=delta.changes.filter(c=>ids.has(c.id)||(savedOnly&&c.op==="remove"&&saved.includes(c.id)));
+        text=JSON.stringify({base:delta.base,version:delta.version,scope:"filtered",changes},null,2);
+        mime="application/json";
+      }catch{
+        add(node("p",t("变更集暂不可用或版本不一致，请刷新。","Change set unavailable or version changed. Refresh this page.")));
+        return;
+      }
+    }else if(type==="ics"){
       const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//OPin//Nexus//EN"];
       for(const r of filtered.filter(r=>r.deadline && r.current==="verified")){
         lines.push("BEGIN:VEVENT","UID:"+r.id+"@opin","DTSTAMP:"+utc(data.generated),
@@ -204,7 +243,7 @@
     }else{
       text=JSON.stringify({version:1,snapshot:data.generated,attribution:data.attribution,items:filtered.map(({current,...r})=>({...r,layer:current}))},null,2);mime="application/json";
     }
-    const a=node("a");a.download="opin."+type;a.href=URL.createObjectURL(new Blob([text],{type:mime+";charset=utf-8"}));
+    const a=node("a");a.download=type==="changes"?"opin-changes.json":"opin."+type;a.href=URL.createObjectURL(new Blob([text],{type:mime+";charset=utf-8"}));
     a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
   }
   function manage(){
@@ -221,7 +260,8 @@
     add(node("h3",t("导出当前筛选结果","Export filtered results")),
         node("p",t("本地快照不会自动更新。日历只导出已确认开放且列明截止日期的项目。","Local snapshots do not refresh. Calendars include verified openings with a known deadline only."),"hint"));
     for(const [type,label] of [["xml","RSS"],["ics","ICS"],["json","JSON"]])add(button(label,()=>download(type),"secondary"));
-    add(link(t("下载最近一次变更集","Download latest changes"),"api/v1/changes.json"));
+    add(button(t("导出筛选结果的最新变更","Export changes for these results"),()=>download("changes"),"secondary"),
+      link(t("完整变更集","Full change set"),"api/v1/changes.json"));
   }
   function reset(){for(const k of ["q","kind","source"])$(k).value="";$("sort").value="deadline";$("cn").checked=false;layer="active";render();}
   document.documentElement.lang=zh?"zh-CN":"en";
@@ -231,6 +271,7 @@
   $("lang").onclick=()=>{write("zh",!zh);location.reload();};
   $("close").onclick=()=>$("panel").close();
   $("pref").onclick=preferences;
+  $("timeline").onclick=timeline;
   $("manage").onclick=manage;
   $("info").onclick=()=>{
     panel(t("关于 OPin","About OPin"));

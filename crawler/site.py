@@ -141,7 +141,7 @@ def _shell(
 {body}
 </main>
 <footer class="site">
-  <p>OPin · Discovery {esc(BRAND.version)} · <span>Check eligibility and dates at the source.</span></p>
+  <p>OPin · {esc(BRAND.release_name)} {esc(BRAND.version)} · <span>Check eligibility and dates at the source.</span></p>
   <p><a href="{esc(BRAND.repo_url)}">source</a> · <a href="{esc(BRAND.repo_url)}/security/policy">security policy</a> ·
   <a href="{up}data/opportunities.json">dataset (JSON)</a> · <a href="{up}feed.xml">RSS</a> ·
   <a href="{up}calendar.ics">calendar (ICS)</a> · {esc(BRAND.license_id)}</p>

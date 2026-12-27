@@ -31,6 +31,9 @@ def test_date_semantics(index):
     assert classify(r, now) == "verified"
     assert classify(r, moment(r.expires)) != "verified"
     assert classify(r, moment(r.deadline)) == "archive"
+    unavailable = r.model_copy(update={"status": "unavailable"})
+    assert classify(unavailable, now) == "radar"
+    assert classify(unavailable, moment(r.deadline)) == "archive"
     assert classify(r, moment(r.observed) - timedelta(seconds=1)) != "verified"
     assert classify(r.model_copy(update={"conflicts": ["status"]}), now) == "radar"
     assert classify(r.model_copy(update={"evidence": {}}), now) == "radar"
@@ -232,3 +235,42 @@ def test_programme_catalogue_does_not_prove_a_scholarship():
     event = from_row("erasmus-mundus", raw, page, now)
     assert classify(event, now) == "radar" and "funding" not in event.rules
     assert project("erasmus-mundus", html.replace("europa.eu", "europaXeu").encode()) == []
+
+
+def test_failed_feed_does_not_refresh_evidence_or_cause_replay_drift(index):
+    from tools.nexus import derive
+
+    feeds = json.loads(Path("docs/api/v1/observations.json").read_bytes())
+    failed = "simpler-grants"
+    feeds[failed]["error"] = "timeout"
+    at = moment(index.generated)
+    original = next(i for i in index.items if i.source == failed and i.layer == "verified")
+    rebuilt = derive(Path("docs"), feeds, at, index)
+    held = next(i for i in rebuilt.items if i.id == original.id)
+    assert held.status == "unavailable" and held.observed == original.observed
+    assert held.layer == "radar" and held.evidence == original.evidence
+    assert any(i.layer == "verified" and i.source != "simpler-grants" for i in rebuilt.items)
+    assert derive(Path("docs"), feeds, at, rebuilt) == rebuilt
+
+
+def test_duration_requires_consistent_clocks_and_uninterrupted_probes():
+    from tools.soak import assess
+
+    start = datetime(2026, 1, 1, tzinfo=UTC)
+    rows = [
+        dict(
+            utc=(start + timedelta(seconds=i * 600)).isoformat(),
+            sequence=i,
+            elapsed=i * 600,
+            hashes={},
+            commit="test",
+        )
+        for i in range(433)
+    ]
+    assert assess(rows[:-1])["status"] == "RUNNING"
+    assert assess(rows)["status"] == "DURATION_MET"
+    rows[70]["elapsed"] += 125
+    assert assess(rows)["status"] == "INTERRUPTED"
+    rows[70]["elapsed"] -= 125
+    rows[70]["hashes"]["index"] = "changed"
+    assert assess(rows)["status"] == "INTERRUPTED"

@@ -19,6 +19,9 @@ from tools.nexus import verify
 
 HOURS = 72
 INTERVAL = 600
+# Leave one extra interval between runs to account for runner setup and actual fetch times.
+# The collector independently checks the real last attempt of each feed.
+DISPATCH_SAMPLES = (144, 289, 434)
 ROUTES = (
     "/",
     "/assets/nexus.js",
@@ -105,10 +108,10 @@ def assess(rows):
     )
 
 
-def remote(folder, elapsed, commit):
+def remote(folder, sequence, commit):
     """Only the new feeds use this dispatch. The main cron owns Horizon collection."""
     # A ticket is reserved before submitting a request. Ambiguous writes require reconciliation.
-    batch = int(elapsed // (24 * 3600))
+    batch = sum(sequence >= tick for tick in DISPATCH_SAMPLES)
     events = folder / "actions.jsonl"
     run_list = gh(
         "run",
@@ -162,15 +165,19 @@ def run(folder, commit, dispatch):
                 append(log, row)
                 rows.append(row)
                 status = assess(rows)
-                if dispatch and seq % 6 == 0 and "error" not in row:
+                poll_remote = seq % 6 == 0 or seq in DISPATCH_SAMPLES
+                if dispatch and poll_remote and status["status"] != "INTERRUPTED":
                     try:
-                        remote(folder, row["elapsed"], commit)
+                        remote(folder, seq, commit)
                     except Exception as exc:
                         append(
                             folder / "actions.jsonl",
                             dict(utc=datetime.now(UTC).isoformat(), error=type(exc).__name__),
                         )
-                if status["status"] != "RUNNING":
+                if status["status"] == "INTERRUPTED" or (
+                    status["status"] == "DURATION_MET"
+                    and (not dispatch or seq >= DISPATCH_SAMPLES[-1])
+                ):
                     append(folder / "outcome.jsonl", status)
                     return int(status["status"] != "DURATION_MET")
                 time.sleep(max(0, INTERVAL * (seq + 1) - (time.monotonic() - start)))
