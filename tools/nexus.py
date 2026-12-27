@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 from crawler.availability import cutoff_field
 from crawler.contract import DatasetV1
 from crawler.nexus import TERMS, Index, Record, classify, fold, moment
-from crawler.publish import write_atomic
+from crawler.publish import _fold, _wrap, write_atomic
 from crawler.security.urls import normalize_url, parse_url
 from crawler.site import match_rule
 from crawler.sources import load_registry
@@ -25,6 +25,7 @@ ATTRIBUTION = [
     "CCFDDL © 2021 CCFDDL • MIT • https://github.com/ccfddl/ccf-deadlines/blob/main/LICENSE",
     "UKRI • Funding finder • https://www.ukri.org/opportunity/ • "
     "UKRI content CC BY-NC-SA 4.0 except where otherwise stated. Dates normalised by OPin.",
+    (Path(__file__).resolve().parents[1] / "docs/ccfddl-license.md").read_text(encoding="utf8"),
     "This product uses the Grants.gov API but is not endorsed "
     "or certified by the U.S. Department of Health and Human Services.",
 ]
@@ -461,6 +462,60 @@ def measurements(index):
     )
 
 
+def subscriptions(index):
+    from email.utils import format_datetime
+    from xml.etree.ElementTree import Element, SubElement, tostring
+
+    root = Element("rss", version="2.0")
+    channel = SubElement(root, "channel")
+    SubElement(channel, "title").text = "OPin · Verified Index"
+    SubElement(channel, "link").text = "https://styayur.github.io/OPin/"
+    SubElement(channel, "description").text = (
+        "Declarations at " + index.generated + ". Check expiry before applying."
+    )
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//OPin//Nexus v1//EN", "METHOD:PUBLISH"]
+    stamp = moment(index.generated).astimezone(UTC).strftime("%Y%m%dT%H%M%SZ")
+    for r in sorted(index.items, key=lambda r: (r.deadline or "9999", r.id)):
+        if r.layer != "verified":
+            continue
+        item = SubElement(channel, "item")
+        SubElement(item, "guid", isPermaLink="false").text = r.id
+        SubElement(item, "title").text = r.title
+        SubElement(item, "link").text = r.url
+        SubElement(item, "description").text = (
+            f"{r.source} • observed {r.observed} • recheck {r.expires}"
+            f" • deadline {r.deadline or 'unspecified'}"
+        )
+        SubElement(item, "pubDate").text = format_datetime(
+            moment(r.updated).astimezone(UTC), usegmt=True
+        )
+        if not r.deadline:
+            continue
+        start = (
+            "DTSTART;VALUE=DATE:" + r.deadline.replace("-", "")
+            if len(r.deadline) == 10
+            else "DTSTART:" + moment(r.deadline).astimezone(UTC).strftime("%Y%m%dT%H%M%SZ")
+        )
+        lines.extend(
+            [
+                "BEGIN:VEVENT",
+                "UID:" + r.id + "@opin",
+                "DTSTAMP:" + stamp,
+                start,
+                "SUMMARY:" + _fold(r.title),
+                "URL:" + r.url,
+                "TRANSP:TRANSPARENT",
+                "DESCRIPTION:" + _fold(f"{r.source} • recheck {r.expires}"),
+                "END:VEVENT",
+            ]
+        )
+    lines.append("END:VCALENDAR")
+    return {
+        "feed.xml": tostring(root, encoding="utf-8", xml_declaration=True).decode(),
+        "calendar.ics": "\r\n".join(_wrap(line) for line in lines) + "\r\n",
+    }
+
+
 def save(path, data):
     write_atomic(
         path, json.dumps(data, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n"
@@ -562,6 +617,9 @@ def verify(site):
     ]:
         if json.loads((dest / (name + ".json")).read_bytes()) != value:
             raise ValueError("Stale " + name)
+    for name, content in subscriptions(index).items():
+        if (dest / name).read_bytes() != content.encode():
+            raise ValueError("Stale subscription " + name)
     for file in ("nexus.html", "nexus.js", "nexus.css"):
         target = site / "index.html" if file == "nexus.html" else site / "assets" / file
         if target.read_bytes() != (source / file).read_bytes():
@@ -604,7 +662,13 @@ def build(site, folders, now):
                     ],
                 )
             )
-    if not previous or changes or old or previous.sources != index.sources:
+    if (
+        not previous
+        or changes
+        or old
+        or previous.sources != index.sources
+        or previous.attribution != index.attribution
+    ):
         save(
             dest / "changes.json",
             dict(
@@ -615,6 +679,8 @@ def build(site, folders, now):
         )
     else:
         index.generated = previous.generated
+    for name, content in subscriptions(index).items():
+        write_atomic(dest / name, content)
     save(history, receipts)
     save(dest / "graph.json", graph(index))
     save(dest / "metrics.json", measurements(index))

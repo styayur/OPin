@@ -52,7 +52,7 @@
     if(r.status==="unavailable"||r.conflicts.length)return "radar";
     if(r.status==="closed"||(r.deadline && now>=bound(r.deadline,true)))return "archive";
     if(r.official && r.status==="open" && r.evidence.declaration && Date.parse(r.observed)<=now &&
-      now<Date.parse(r.expires) && (!r.opens||now>=bound(r.opens,true)) &&
+      now<Date.parse(r.expires) && (!r.opens||Date.parse(r.observed)>=bound(r.opens,true)) &&
       (!r.deadline||now<bound(r.deadline,false))) return "verified";
     return "radar";
   }
@@ -227,6 +227,7 @@
     panel(t("关于 OPin","About OPin"));
     add(node("p",t("仅在主办方明确声明开放且核验未过期时标记确认开放。个人资格仍以主办方为准。","Verified requires a current, explicit opening. Check your eligibility with the organiser.")),
       link(t("收录方法与原始数据","Method and original dataset"),"method.html"),
+      link("RSS · "+layers.verified,"api/v1/feed.xml"),link("ICS · "+layers.verified,"api/v1/calendar.ics"),
       link("OpenAPI","api/v1/openapi.json"),link("GitHub · CLI · MCP","https://github.com/styayur/OPin/blob/main/DISCOVERY.md"),
       ...((data?.attribution||[]).map(s=>node("p",s,"hint"))));
   };

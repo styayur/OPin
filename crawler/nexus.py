@@ -35,6 +35,14 @@ TERMS = {
     "创业": ["entrepreneurship", "innovation", "startup", "创新"],
     "会议": ["conference", "symposium", "workshop", "征稿", "cfp"],
     "人工智能": ["artificial intelligence", "machine learning", "机器学习", "ai"],
+    "机械": ["mechanical", "mechanics"],
+    "机器人": ["robotics", "robot"],
+    "量子": ["quantum"],
+    "环境": ["environment", "climate", "气候"],
+    "工程": ["engineering", "engineer"],
+    "数学": ["mathematics", "math"],
+    "物理": ["physics", "physical"],
+    "日本": ["japan", "oist", "kyoto", "tokyo"],
     "计算机": ["computer science", "computing"],
 }
 
@@ -111,7 +119,7 @@ def classify(row, now):
         and row.evidence.get("declaration")
     ):
         return "radar"
-    if (row.opens and now < bounds(row.opens)[1]) or (
+    if (row.opens and moment(row.observed) < bounds(row.opens)[1]) or (
         row.deadline and now >= bounds(row.deadline)[0]
     ):
         return "radar"
