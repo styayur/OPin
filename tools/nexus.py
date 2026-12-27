@@ -30,15 +30,26 @@ ATTRIBUTION = [
     "or certified by the U.S. Department of Health and Human Services.",
 ]
 CLOSED = {"expired", "closed", "ended", "withdrawn", "cancelled"}
-BOARD_HOSTS = {
-    "boards.greenhouse.io",
-    "job-boards.greenhouse.io",
-    "jobs.lever.co",
-    "databricks.com",
-    "careers.duolingo.com",
-    "www.pinterestcareers.com",
-    "stripe.com",
-}
+
+
+def valid_posting(source, job, url):
+    provider, org = source.split("-", 1)
+    if provider == "lever":
+        return bool(
+            re.fullmatch("[0-9a-f-]{36}", job) and url == f"https://jobs.lever.co/{org}/{job}"
+        )
+    if provider != "board" or not re.fullmatch("[0-9]{1,15}", job):
+        return False
+    direct = {
+        "databricks": f"https://databricks.com/company/careers/open-positions/job?gh_jid={job}",
+        "duolingo": f"https://careers.duolingo.com/jobs/{job}?gh_jid={job}",
+        "pinterest": f"https://www.pinterestcareers.com/jobs/?gh_jid={job}",
+        "stripe": f"https://stripe.com/jobs/search?gh_jid={job}",
+    }
+    return url in {
+        f"https://boards.greenhouse.io/{org}/jobs/{job}?gh_jid={job}",
+        f"https://job-boards.greenhouse.io/{org}/jobs/{job}",
+    } or (org in direct and url == direct[org])
 
 
 def uid(key, value):
@@ -252,13 +263,9 @@ def from_row(key, raw, page, now):
             else {},
         )
     if key.startswith(("lever-", "board-")):
-        host = parse_url(raw["url"]).host
         org = key.split("-", 1)[1]
-        if not raw.get("id") or host not in BOARD_HOSTS or raw["id"] not in raw["url"]:
+        if not valid_posting(key, raw["id"], raw["url"]):
             raise ValueError("Unreviewed job link")
-        if host.endswith("greenhouse.io") or host == "jobs.lever.co":
-            if not parse_url(raw["url"]).path.startswith("/" + org + "/"):
-                raise ValueError("Wrong board")
         if re.search(r"intern program manager|internship coordinator", raw["title"], re.I):
             return None
         return Record(

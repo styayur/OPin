@@ -143,6 +143,21 @@ def test_match_states(index):
     assert evaluate(record, Profile(age=17), now)["result"] == "mismatch"
 
 
+def test_projected_links_bind_source_and_posting():
+    from tools.nexus import valid_posting
+
+    assert valid_posting("board-test", "123", "https://job-boards.greenhouse.io/test/jobs/123")
+    assert not valid_posting("board-test", "123", "https://stripe.com/jobs/search?gh_jid=123")
+    assert not valid_posting("board-test", "123", "https://job-boards.greenhouse.io/test/jobs/1234")
+    assert (
+        project(
+            "ukri",
+            b'<h3><a href="https://wwwXukri.org/opportunity/call/">Test</a></h3><dl><dt>Funders</dt><dd>A</dd></dl>',
+        )
+        == []
+    )
+
+
 def test_unregistered_post_is_refused():
     with RestrictedClient(GuardPolicy()) as client:
         client.enforce_robots = True

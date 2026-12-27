@@ -74,7 +74,7 @@ def project(key, body):
         soup = BeautifulSoup(body, "lxml")
         rows = []
         for link in soup.select("h3 a[href]"):
-            if not re.fullmatch("https://www.ukri.org/opportunity/[a-z0-9-]+/", link["href"]):
+            if not re.fullmatch(r"https://www\.ukri\.org/opportunity/[a-z0-9-]+/", link["href"]):
                 continue
             section = next((p for p in link.parents if p.find("dt")), None)
             if not section or len(section.select("h3 a[href]")) != 1:
