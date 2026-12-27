@@ -1,5 +1,6 @@
 """Capture only the whitelisted fields from public feeds. Never persist API tokens."""
 
+import argparse
 import json
 import re
 from datetime import UTC, datetime
@@ -60,12 +61,59 @@ def requests_for(key, url, limit):
                 url + f"?apiKey=SEDIA&text=***&pageSize=100&pageNumber={page}",
                 {k: (k + ".json", json.dumps(v), "application/json") for k, v in params.items()},
             )
+        elif key == "ukri":
+            yield (url if page == 1 else url + f"page/{page}/"), None
         else:
             yield url, None
             break
 
 
 def project(key, body):
+    if key == "ukri":
+        soup = BeautifulSoup(body, "lxml")
+        rows = []
+        for link in soup.select("h3 a[href]"):
+            if not re.fullmatch("https://www.ukri.org/opportunity/[a-z0-9-]+/", link["href"]):
+                continue
+            section = next((p for p in link.parents if p.find("dt")), None)
+            if not section or len(section.select("h3 a[href]")) != 1:
+                continue
+            fields = {
+                dt.get_text(strip=True).rstrip(":"): " ".join(
+                    dt.find_next_sibling("dd").stripped_strings
+                )
+                for dt in section.select("dt")
+                if dt.find_next_sibling("dd")
+            }
+            rows.append(
+                dict(
+                    title=" ".join(link.stripped_strings),
+                    url=link["href"],
+                    fields={
+                        k: v
+                        for k, v in fields.items()
+                        if k
+                        in {
+                            "Opening date",
+                            "Closing date",
+                            "Opportunity status",
+                            "Funders",
+                            "Funding type",
+                        }
+                    },
+                )
+            )
+        return rows
+    if key == "grants-rss":
+        from lxml import etree
+
+        root = etree.fromstring(
+            body, parser=etree.XMLParser(resolve_entities=False, no_network=True)
+        )
+        return [
+            {k: item.findtext(k) for k in ("title", "link", "pubDate")}
+            for item in root.iter("item")
+        ]
     if key in {"oist", "nlnet"}:
         soup = BeautifulSoup(body, "lxml")
         lines = [" ".join(p.stripped_strings) for p in soup.select("tr,p,h1,h2,h3,li")]
@@ -84,6 +132,26 @@ def project(key, body):
             and len(x) < 650
         ]
     data = json.loads(body)
+    if key.startswith(("board-", "lever-")):
+        rows = []
+        for post in data["jobs"] if key.startswith("board-") else data:
+            title = post.get("title") or post.get("text") or ""
+            if re.search(
+                r"\b(interns?|internships?|fellowships?|co-op|working student|research fellow|"
+                r"research resident|summer student|apprenticeship)\b",
+                title,
+                re.I,
+            ):
+                rows.append(
+                    dict(
+                        id=str(post["id"]),
+                        title=title,
+                        url=post.get("absolute_url") or post.get("hostedUrl"),
+                        place=(post.get("location") or {}).get("name")
+                        or post.get("categories", {}).get("location"),
+                    )
+                )
+        return rows
     if key == "grants-gov":
         if data["errorcode"] != 0:
             raise ValueError("Search failed")
@@ -141,7 +209,8 @@ def project(key, body):
 def collect(key, spec):
     url, _, limit = spec
     parts = parse_url(url)
-    policy = GuardPolicy(frozenset([parts.host]), (parts.path,))
+    paths = tuple(parse_url(u).path for u, _ in requests_for(key, url, limit))
+    policy = GuardPolicy(frozenset([parts.host]), paths)
     receipt = {"source": key, "pages": [], "complete": False}
     with RestrictedClient(
         policy,
@@ -177,6 +246,8 @@ def collect(key, spec):
                 receipt["pages"].append(
                     dict(url=address, observed=when, sha256=response.content_hash, rows=rows)
                 )
+                if key == "ukri" and len(rows) == 10:
+                    continue
                 if not payload or len(rows) < 100:
                     receipt["complete"] = True
                     break
@@ -187,9 +258,32 @@ def collect(key, spec):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--group", choices=["bulletins", "all"], default="all")
+    args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
+    stopped = set()
     for key, spec in registry().items():
+        if args.group == "bulletins" and not (
+            key in {"ukri", "grants-rss"} or key.startswith(("board-", "lever-"))
+        ):
+            continue
+        host = parse_url(spec[0]).host
+        if host in stopped:
+            continue
+        if key.startswith(("board-", "lever-")):
+            import time
+
+            time.sleep(1.2)
         result = collect(key, spec)
+        if result.get("error") in {
+            "blocked_policy",
+            "access_denied",
+            "rate_limited",
+            "timeout",
+            "connect",
+        }:
+            stopped.add(host)
         write_atomic(OUT / (key + ".json"), json.dumps(result, ensure_ascii=False))
         print(
             {k: v for k, v in result.items() if k != "pages"},

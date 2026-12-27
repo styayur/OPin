@@ -31,6 +31,156 @@
       "https://nlnet.nl/propose/",
       "https://nlnet.nl/foundation/",
       2
+    ],
+    "ukri": [
+      "https://www.ukri.org/opportunity/",
+      "https://www.ukri.org/about-us/terms-of-use/",
+      15
+    ],
+    "grants-rss": [
+      "https://www.grants.gov/rss/GG_NewOppByAgency.xml",
+      "https://www.grants.gov/connect/rss-feeds",
+      2
+    ],
+    "board-deepmind": [
+      "https://boards-api.greenhouse.io/v1/boards/deepmind/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-allenai": [
+      "https://boards-api.greenhouse.io/v1/boards/allenai/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-anthropic": [
+      "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-cloudflare": [
+      "https://boards-api.greenhouse.io/v1/boards/cloudflare/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-databricks": [
+      "https://boards-api.greenhouse.io/v1/boards/databricks/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-neuralink": [
+      "https://boards-api.greenhouse.io/v1/boards/neuralink/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-spacex": [
+      "https://boards-api.greenhouse.io/v1/boards/spacex/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-duolingo": [
+      "https://boards-api.greenhouse.io/v1/boards/duolingo/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-discord": [
+      "https://boards-api.greenhouse.io/v1/boards/discord/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-stripe": [
+      "https://boards-api.greenhouse.io/v1/boards/stripe/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-figma": [
+      "https://boards-api.greenhouse.io/v1/boards/figma/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-scaleai": [
+      "https://boards-api.greenhouse.io/v1/boards/scaleai/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-reddit": [
+      "https://boards-api.greenhouse.io/v1/boards/reddit/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-pinterest": [
+      "https://boards-api.greenhouse.io/v1/boards/pinterest/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "lever-zoox": [
+      "https://api.lever.co/v0/postings/zoox?mode=json",
+      "https://github.com/lever/postings-api",
+      2
+    ],
+    "lever-palantir": [
+      "https://api.lever.co/v0/postings/palantir?mode=json",
+      "https://github.com/lever/postings-api",
+      2
+    ],
+    "lever-shieldai": [
+      "https://api.lever.co/v0/postings/shieldai?mode=json",
+      "https://github.com/lever/postings-api",
+      2
+    ],
+    "lever-weride": [
+      "https://api.lever.co/v0/postings/weride?mode=json",
+      "https://github.com/lever/postings-api",
+      2
+    ],
+    "lever-nuro": [
+      "https://api.lever.co/v0/postings/nuro?mode=json",
+      "https://github.com/lever/postings-api",
+      2
+    ],
+    "lever-mistral": [
+      "https://api.lever.co/v0/postings/mistral?mode=json",
+      "https://github.com/lever/postings-api",
+      2
+    ],
+    "lever-huggingface": [
+      "https://api.lever.co/v0/postings/huggingface?mode=json",
+      "https://github.com/lever/postings-api",
+      2
+    ],
+    "lever-quantcast": [
+      "https://api.lever.co/v0/postings/quantcast?mode=json",
+      "https://github.com/lever/postings-api",
+      2
+    ],
+    "lever-spotify": [
+      "https://api.lever.co/v0/postings/spotify?mode=json",
+      "https://github.com/lever/postings-api",
+      2
+    ],
+    "lever-matchgroup": [
+      "https://api.lever.co/v0/postings/matchgroup?mode=json",
+      "https://github.com/lever/postings-api",
+      2
+    ],
+    "lever-stackadapt": [
+      "https://api.lever.co/v0/postings/stackadapt?mode=json",
+      "https://github.com/lever/postings-api",
+      2
+    ],
+    "lever-lumafield": [
+      "https://api.lever.co/v0/postings/lumafield?mode=json",
+      "https://github.com/lever/postings-api",
+      2
+    ],
+    "lever-appen": [
+      "https://api.lever.co/v0/postings/appen?mode=json",
+      "https://github.com/lever/postings-api",
+      2
+    ],
+    "lever-bwxt": [
+      "https://api.lever.co/v0/postings/bwxt?mode=json",
+      "https://github.com/lever/postings-api",
+      2
     ]
   }
 }
