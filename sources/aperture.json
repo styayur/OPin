@@ -1,0 +1,36 @@
+{
+  "review": {
+    "reviewed_by": "OPin automated policy review",
+    "reviewed_at": "2026-12-27",
+    "decision": "approved",
+    "robots": "require live allow or HTTP 404/410 before any listing",
+    "scope": "Exact endpoints only. No authentication or applications. Only short public metadata and field evidence. Official status required for verified opening."
+  },
+  "feeds": {
+    "grants-gov": [
+      "https://api.grants.gov/v1/api/search2",
+      "https://www.grants.gov/api/terms-conditions",
+      15
+    ],
+    "eu-funding": [
+      "https://api.tech.ec.europa.eu/search-api/prod/rest/search",
+      "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/support/apis",
+      15
+    ],
+    "ccfddl": [
+      "https://ccfddl.com/conference/allconf.json",
+      "https://github.com/ccfddl/ccf-deadlines/blob/main/LICENSE",
+      2
+    ],
+    "oist": [
+      "https://www.oist.jp/admissions/research-internship/apply-research-internship",
+      "https://www.oist.jp/admissions/research-internship",
+      2
+    ],
+    "nlnet": [
+      "https://nlnet.nl/propose/",
+      "https://nlnet.nl/foundation/",
+      2
+    ]
+  }
+}
