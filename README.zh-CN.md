@@ -4,9 +4,11 @@
 
 [浏览公告](https://styayur.github.io/OPin/) · [数据集](docs/data/opportunities.json) · [RSS](https://styayur.github.io/OPin/feed.xml) · [日历](https://styayur.github.io/OPin/calendar.ics) · [English](README.md)
 
-## v0.5.0 · Compass
+[Horizon 开发接入指南](DISCOVERY.md) · [数据集规范](docs/data/dataset-v1-schema.json) · [快照质量](docs/data/quality.json)
 
-本地资格资料、条件解释与保存搜索。
+## v0.6.0 · Horizon
+
+第一版数据契约、覆盖率与证据恢复。
 
 [设计和数据指南](DISCOVERY.md) · [变更记录](CHANGELOG.md)
 

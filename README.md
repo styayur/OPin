@@ -9,9 +9,11 @@
 
 Find competitions, grants, hackathons and calls for submissions. Follow the source link beside each extracted field to check its wording. An unstated fee is unknown. A prize pool may cover several awards. Verify deadlines with the organizer.
 
-## v0.5.0 · Compass
+[Horizon development guide](DISCOVERY.md) · [Dataset schema](docs/data/dataset-v1-schema.json) · [Snapshot quality](docs/data/quality.json)
 
-Local eligibility profiles, explanations and saved searches.
+## v0.6.0 · Horizon
+
+The v1 dataset contract, coverage and evidence recovery.
 
 [Design and data guide](DISCOVERY.md) · [Change history](CHANGELOG.md)
 

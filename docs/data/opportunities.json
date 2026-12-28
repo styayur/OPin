@@ -1,11 +1,11 @@
 {
   "dataset": "openopportunityindex",
   "schema_version": 1,
-  "dataset_version": "2026-12-28T04:47:43Z",
-  "software_version": "0.5.0",
-  "generated_at": "2026-12-28T04:47:43Z",
+  "dataset_version": "2026-12-28T04:48:27Z",
+  "software_version": "0.6.0",
+  "generated_at": "2026-12-28T04:48:27Z",
   "license": "NOASSERTION",
-  "attribution": "Open Opportunity Index v0.5.0 — https://github.com/styayur/OPin",
+  "attribution": "Open Opportunity Index v0.6.0 — https://github.com/styayur/OPin",
   "counts": {
     "publishable": 87,
     "open_or_upcoming": 32,

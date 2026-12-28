@@ -219,6 +219,38 @@ def guard(
             raise ValueError(f"Invalid request coverage for {spec.id}")
 
 
+def successful_partition(report, expected, before, after):
+    """Only omit a failed source if the transaction provably left every record intact."""
+    from dataclasses import replace
+
+    if sorted(o.source_id for o in report.outcomes) != sorted(expected):
+        raise ValueError("Source receipts do not match the due sources")
+    failed = set()
+    for o in report.outcomes:
+        if not o.rolled_back:
+            continue
+        failed.add(o.source_id)
+        prior = {k: v for k, v in before.items() if v.source.source_id == o.source_id}
+        current = {k: v for k, v in after.items() if v.source.source_id == o.source_id}
+        if (
+            not o.error
+            or o.inserted
+            or o.updated
+            or o.merged
+            or prior != current
+            or o.requests > expected[o.source_id].max_requests_per_run
+        ):
+            raise ValueError("Rollback verification failed")
+    if not failed:
+        return report, failed
+    remaining = [o for o in report.outcomes if o.source_id not in failed]
+    if not remaining:
+        raise ValueError("No source succeeded")
+    return replace(
+        report, outcomes=remaining, egress_mode=",".join(sorted({o.egress_mode for o in remaining}))
+    ), failed
+
+
 def recovery_records(report, before, after, policies, pending):
     """Save review material only. Never restore these rows into the trusted public tree."""
     from crawler.publish import public_dict
@@ -290,10 +322,8 @@ def refresh(site, output, checkpoint, *, now=None):
                 if any(spec.id == "cie" for spec in due)
                 else set()
             )
-            before = {
-                o.id: o.verification.reviewed_at
-                for o in db.iter_opportunities(publishable_only=True)
-            }
+            baseline = {o.id: o for o in db.iter_opportunities(publishable_only=True)}
+            before = {uid: o.verification.reviewed_at for uid, o in baseline.items()}
             held = json.loads(Path("sources/held.json").read_text())
             for uid, reason in held.items():
                 if uid not in before:
@@ -361,15 +391,18 @@ def refresh(site, output, checkpoint, *, now=None):
                             checkpoint.with_name("recovery.json"),
                             json.dumps(dict(published=False, requires_review=True, items=rows)),
                         )
+                accepted, failed = successful_partition(report, policies, baseline, after)
                 guard(
-                    report,
+                    accepted,
                     before.keys(),
                     after.keys(),
-                    pending=pending,
-                    missing_details=missing_details,
+                    pending={uid for uid in pending if uid.rsplit("-", 1)[0] not in failed},
+                    missing_details=missing_details if "cie" not in failed else set(),
                     expected_details=expected_details,
-                    expected_sources=[s.id for s in due],
+                    expected_sources=policies.keys() - failed,
                 )
+                for sid in sorted(failed):
+                    print(f"::warning::Source {sid} isolated, observations not advanced")
                 state["validators"] = validators(db)
             save()
             staged = Path(folder) / "docs"

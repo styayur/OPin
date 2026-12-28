@@ -2,10 +2,12 @@
 
 import argparse
 import hashlib
+import json
 import re
+from datetime import UTC, datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from zipfile import ZIP_DEFLATED, ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from tools import check_site
 
@@ -27,12 +29,18 @@ def digest(path):
 def package(site, target):
     verify(site)
     target.parent.mkdir(parents=True, exist_ok=True)
+    metadata = json.loads((site / "data/opportunities.json").read_bytes())
+    built = datetime.fromisoformat(metadata["generated_at"]).astimezone(UTC)
     with ZipFile(target, "w", compression=ZIP_DEFLATED) as archive:
-        for p in sorted(site.rglob("*")):
+        for p in sorted(site.rglob("*"), key=lambda path: path.relative_to(site).as_posix()):
             if p.is_file() and p.suffix != ".md":
                 if p.is_symlink():
                     raise ValueError("Symlink in site")
-                archive.write(p, p.relative_to(site).as_posix())
+                # Use the actual snapshot build time, never checkout mtimes or review times.
+                info = ZipInfo(p.relative_to(site).as_posix(), built.timetuple()[:6])
+                info.create_system = 3
+                info.external_attr = 0o100644 << 16
+                archive.writestr(info, p.read_bytes(), compress_type=ZIP_DEFLATED)
     sha = digest(target)
     target.with_suffix(".sha256").write_text(f"{sha}  {target.name}\n", encoding="ascii")
     return sha

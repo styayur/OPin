@@ -3,10 +3,17 @@
 All dates are the date the work landed. Format follows Keep a Changelog; the project follows
 semantic versioning.
 
-## v0.5.0 · Compass
+## v0.6.0 · Horizon
 
-- Local eligibility profiles, explanations and saved searches.
-- [Source milestone](https://github.com/styayur/OPin/commit/57bc1e7873e2e3a93069f540a9cd43723478ac28) and [design guide](DISCOVERY.md).
+- The v1 dataset contract, coverage and evidence recovery.
+- [Source milestone](https://github.com/styayur/OPin/commit/6ef0ce42a4c9908ad6179a91e8f43dfd8c6f77e7) and [design guide](DISCOVERY.md).
+
+## Development history
+
+- Bind renewed detail checks to the current live run. Preserve independent field decisions and cycle history.
+- Isolate failed source writes and retain successful observations for review.
+- Preview browser-local profiles, search preferences and eligibility explanations in Compass.
+- Add the Horizon v1 dataset schema, snapshot quality report and reproducible ZIP metadata. No new source has been enabled by the pre-screen.
 
 ## v0.2.0-rc.1 • Discovery preview
 

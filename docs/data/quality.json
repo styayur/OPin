@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "dataset_version": "2026-12-28T04:48:27Z",
+  "records": 87,
+  "by_source": {
+    "amgen": 3,
+    "bjp-astro": 1,
+    "cern": 7,
+    "chinawriter": 16,
+    "cie": 7,
+    "doe": 2,
+    "drivendata": 8,
+    "esa": 3,
+    "gsoc": 1,
+    "mlh": 38,
+    "pku-iie": 1
+  },
+  "by_basis": {
+    "closed": 1,
+    "deadline_only": 27,
+    "declared_rolling": 1,
+    "ended": 39,
+    "expired": 13,
+    "scheduled": 3,
+    "unavailable": 1,
+    "unknown": 1,
+    "upcoming": 1
+  },
+  "active": 32,
+  "active_within_interval": 0,
+  "verified_open": 0,
+  "eligibility_notes": 24,
+  "observed_fields": {
+    "eligibility": 23,
+    "event_end": 39,
+    "event_start": 38,
+    "format": 38,
+    "listing_status": 3,
+    "organizers": 12,
+    "published_at": 24,
+    "registration_deadline": 18,
+    "registration_opens_at": 4,
+    "status": 40,
+    "submission_deadline": 28,
+    "title": 86
+  },
+  "blind_accuracy": null,
+  "false_open_rate": null
+}
