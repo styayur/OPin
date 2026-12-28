@@ -144,7 +144,8 @@ def _shell(
   <p>OPin · Discovery {esc(BRAND.version)} · <span>Check eligibility and dates at the source.</span></p>
   <p><a href="{esc(BRAND.repo_url)}">source</a> · <a href="{esc(BRAND.repo_url)}/security/policy">security policy</a> ·
   <a href="{up}data/opportunities.json">dataset (JSON)</a> · <a href="{up}feed.xml">RSS</a> ·
-  <a href="{up}calendar.ics">calendar (ICS)</a> · Software / 代码 {esc(BRAND.license_id)}</p>
+  <a href="{up}calendar.ics">calendar (ICS)</a> · Software / 代码 <a href="{esc(BRAND.repo_url)}/blob/main/LICENSE">{esc(BRAND.license_id)}</a></p>
+  <p><a href="{esc(BRAND.repo_url)}/commits/main/docs/index.html">Web 2026.12.28</a> · <a href="{esc(BRAND.repo_url)}/releases">Releases / 发行</a> · <a href="{esc(BRAND.repo_url)}/blob/main/README.md#licence">Rights / 权利说明</a></p>
   <p>Notices retain publisher rights. 公告按原发布者条款使用。</p>
 </footer>
 <script src="{up}assets/locale.js" defer></script>
