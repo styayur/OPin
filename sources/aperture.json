@@ -1,0 +1,303 @@
+{
+  "review": {
+    "reviewed_by": "OPin automated policy review",
+    "reviewed_at": "2026-12-27",
+    "decision": "approved",
+    "robots": "require live allow or HTTP 404/410 before any listing",
+    "scope": "Exact endpoints only. No authentication or applications. Only short public metadata and field evidence. Official status required for verified opening."
+  },
+  "feeds": {
+    "grants-gov": [
+      "https://api.grants.gov/v1/api/search2",
+      "https://www.grants.gov/api/terms-conditions",
+      15
+    ],
+    "eu-funding": [
+      "https://api.tech.ec.europa.eu/search-api/prod/rest/search",
+      "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/support/apis",
+      15
+    ],
+    "ccfddl": [
+      "https://ccfddl.com/conference/allconf.json",
+      "https://github.com/ccfddl/ccf-deadlines/blob/main/LICENSE",
+      2
+    ],
+    "oist": [
+      "https://www.oist.jp/admissions/research-internship/apply-research-internship",
+      "https://www.oist.jp/admissions/research-internship",
+      2
+    ],
+    "nlnet": [
+      "https://nlnet.nl/propose/",
+      "https://nlnet.nl/foundation/",
+      2
+    ],
+    "ukri": [
+      "https://www.ukri.org/opportunity/",
+      "https://www.ukri.org/about-us/terms-of-use/",
+      15
+    ],
+    "grants-rss": [
+      "https://www.grants.gov/rss/GG_NewOppByAgency.xml",
+      "https://www.grants.gov/connect/rss-feeds",
+      2
+    ],
+    "board-deepmind": [
+      "https://boards-api.greenhouse.io/v1/boards/deepmind/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-allenai": [
+      "https://boards-api.greenhouse.io/v1/boards/allenai/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-anthropic": [
+      "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-cloudflare": [
+      "https://boards-api.greenhouse.io/v1/boards/cloudflare/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-databricks": [
+      "https://boards-api.greenhouse.io/v1/boards/databricks/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-neuralink": [
+      "https://boards-api.greenhouse.io/v1/boards/neuralink/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-spacex": [
+      "https://boards-api.greenhouse.io/v1/boards/spacex/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-duolingo": [
+      "https://boards-api.greenhouse.io/v1/boards/duolingo/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-discord": [
+      "https://boards-api.greenhouse.io/v1/boards/discord/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-stripe": [
+      "https://boards-api.greenhouse.io/v1/boards/stripe/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-figma": [
+      "https://boards-api.greenhouse.io/v1/boards/figma/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-scaleai": [
+      "https://boards-api.greenhouse.io/v1/boards/scaleai/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-reddit": [
+      "https://boards-api.greenhouse.io/v1/boards/reddit/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-pinterest": [
+      "https://boards-api.greenhouse.io/v1/boards/pinterest/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "lever-zoox": [
+      "https://api.lever.co/v0/postings/zoox?mode=json",
+      "https://github.com/lever/postings-api",
+      2
+    ],
+    "lever-palantir": [
+      "https://api.lever.co/v0/postings/palantir?mode=json",
+      "https://github.com/lever/postings-api",
+      2
+    ],
+    "lever-shieldai": [
+      "https://api.lever.co/v0/postings/shieldai?mode=json",
+      "https://github.com/lever/postings-api",
+      2
+    ],
+    "lever-weride": [
+      "https://api.lever.co/v0/postings/weride?mode=json",
+      "https://github.com/lever/postings-api",
+      2
+    ],
+    "lever-nuro": [
+      "https://api.lever.co/v0/postings/nuro?mode=json",
+      "https://github.com/lever/postings-api",
+      2
+    ],
+    "lever-mistral": [
+      "https://api.lever.co/v0/postings/mistral?mode=json",
+      "https://github.com/lever/postings-api",
+      2
+    ],
+    "lever-huggingface": [
+      "https://api.lever.co/v0/postings/huggingface?mode=json",
+      "https://github.com/lever/postings-api",
+      2
+    ],
+    "lever-quantcast": [
+      "https://api.lever.co/v0/postings/quantcast?mode=json",
+      "https://github.com/lever/postings-api",
+      2
+    ],
+    "lever-spotify": [
+      "https://api.lever.co/v0/postings/spotify?mode=json",
+      "https://github.com/lever/postings-api",
+      2
+    ],
+    "lever-matchgroup": [
+      "https://api.lever.co/v0/postings/matchgroup?mode=json",
+      "https://github.com/lever/postings-api",
+      2
+    ],
+    "lever-stackadapt": [
+      "https://api.lever.co/v0/postings/stackadapt?mode=json",
+      "https://github.com/lever/postings-api",
+      2
+    ],
+    "lever-lumafield": [
+      "https://api.lever.co/v0/postings/lumafield?mode=json",
+      "https://github.com/lever/postings-api",
+      2
+    ],
+    "lever-appen": [
+      "https://api.lever.co/v0/postings/appen?mode=json",
+      "https://github.com/lever/postings-api",
+      2
+    ],
+    "lever-bwxt": [
+      "https://api.lever.co/v0/postings/bwxt?mode=json",
+      "https://github.com/lever/postings-api",
+      2
+    ],
+    "board-opensesame": [
+      "https://boards-api.greenhouse.io/v1/boards/opensesame/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-gusto": [
+      "https://boards-api.greenhouse.io/v1/boards/gusto/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-doordashusa": [
+      "https://boards-api.greenhouse.io/v1/boards/doordashusa/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-moloco": [
+      "https://boards-api.greenhouse.io/v1/boards/moloco/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-planetlabs": [
+      "https://boards-api.greenhouse.io/v1/boards/planetlabs/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-affirm": [
+      "https://boards-api.greenhouse.io/v1/boards/affirm/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-thealleninstitute": [
+      "https://boards-api.greenhouse.io/v1/boards/thealleninstitute/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-samsungresearchamericainternship": [
+      "https://boards-api.greenhouse.io/v1/boards/samsungresearchamericainternship/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-rocketlab": [
+      "https://boards-api.greenhouse.io/v1/boards/rocketlab/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-queracomputinginc": [
+      "https://boards-api.greenhouse.io/v1/boards/queracomputinginc/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-atoms": [
+      "https://boards-api.greenhouse.io/v1/boards/atoms/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-figureai": [
+      "https://boards-api.greenhouse.io/v1/boards/figureai/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-rendezvousrobotics": [
+      "https://boards-api.greenhouse.io/v1/boards/rendezvousrobotics/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-morph": [
+      "https://boards-api.greenhouse.io/v1/boards/morph/jobs",
+      "https://developers.greenhouse.io/job-board.html",
+      2
+    ],
+    "lever-tahoebio-ai": [
+      "https://api.lever.co/v0/postings/tahoebio-ai?mode=json",
+      "https://github.com/lever/postings-api",
+      2
+    ],
+    "lever-tri": [
+      "https://api.lever.co/v0/postings/tri?mode=json",
+      "https://github.com/lever/postings-api",
+      2
+    ],
+    "lever-SimbeRobotics": [
+      "https://api.lever.co/v0/postings/SimbeRobotics?mode=json",
+      "https://github.com/lever/postings-api",
+      2
+    ],
+    "simpler-grants": [
+      "https://simpler.grants.gov/search",
+      "https://www.grants.gov/help/search-grants/search-grants-tab",
+      21
+    ],
+    "erasmus-mundus": [
+      "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+      "https://commission.europa.eu/legal-notice_en",
+      11
+    ],
+    "erasmus-guide": [
+      "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
+      "https://commission.europa.eu/legal-notice_en",
+      2
+    ]
+  },
+  "paused": {
+    "board-allenai": "http_error",
+    "board-deepmind": "http_error",
+    "board-spacex": "oversize",
+    "eu-funding": "blocked_policy",
+    "grants-gov": "blocked_policy",
+    "grants-rss": "XMLSyntaxError",
+    "lever-bwxt": "http_error",
+    "lever-huggingface": "http_error",
+    "lever-mistral": "http_error",
+    "lever-nuro": "http_error",
+    "lever-palantir": "oversize",
+    "lever-stackadapt": "http_error",
+    "lever-zoox": "oversize"
+  },
+  "interval_hours": 24,
+  "valid_hours": 36
+}

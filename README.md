@@ -9,29 +9,23 @@
 
 Find competitions, grants, hackathons and calls for submissions. Follow the source link beside each extracted field to check its wording. An unstated fee is unknown. A prize pool may cover several awards. Verify deadlines with the organizer.
 
-[Horizon development guide](DISCOVERY.md) · [Dataset schema](docs/data/dataset-v1-schema.json) · [Snapshot quality](docs/data/quality.json)
+## v0.7.0 · Aperture
 
-## v0.6.0 · Horizon
+Layered opportunities, leads and archives across structured sources. This integrated build includes previews of subsequent milestones. See the release history for production status.
 
-The v1 dataset contract, coverage and evidence recovery.
+[Design and data guide](DISCOVERY.md) · [Change history](CHANGELOG.md) · [Nexus snapshot](docs/api/v1/index.json) · [OpenAPI](docs/api/v1/openapi.json) · [Coverage](docs/api/v1/metrics.json)
 
-[Design and data guide](DISCOVERY.md) · [Change history](CHANGELOG.md)
+Nexus separates fresh explicit openings, unconfirmed leads and past editions. The browser applies bilingual search, saved searches, bookmarks and optional profile matching locally. Unknown conditions remain unknown. The saved view includes an application timeline. Filtered RSS, ICS, JSON and change downloads are snapshots. The original [Horizon dataset](docs/data/opportunities.json) and [classic view](docs/classic.html) remain available separately.
 
-This is a historical snapshot. Check evidence dates and the official notice before applying.
+Run `uv sync --locked --extra dev` and `uv run opindex search --q internship --limit 5` at the repository root. Use `uv run opindex mcp` for read-only stdio access. Pages serves files. Filtering and matching run in the client.
 
-## Public records
+## Classic pipeline
 
-The portal builds a short summary from the source ID, categories and precise deadline dates. It omits copied summaries, copyright paragraphs and their evidence, and removes excerpts used for category, fee and prize extraction. Consult the linked notice for the full conditions. The local database retains the original observations. Eligibility notes and the evidence required to check reviewed fields, opening claims and dates remain source material. Do not treat the resulting dataset as a freely licensed corpus.
-
-The AGPL-3.0-only licence covers the code. The dataset specifies NOASSERTION. Check publisher terms and the original notices for conditions.
-
-## What it does
-
-1. **Collect** from reviewed sources in [`sources/registry.json`](sources/registry.json). One
-   entry = one host allowlist, one set of entry URLs, one adapter, one review record with a dated
+1. **Collect** from reviewed sources in [`sources/registry.json`](sources/registry.json). The [feed registry](sources/aperture.json) covers structured imports. A classic
+   entry has one host allowlist, one set of entry URLs, one adapter, one review record with a dated
    robots.txt decision.
 2. **Extract** structured fields with deterministic rules — no model at runtime, ever — attaching a
-   source URL, observation time and a ≤280-character excerpt to each populated field.
+   source URL, observation time and a bounded excerpt to each populated field.
 3. **Grade and gate** every record. Conflicting or missing proof quarantines the record instead of
    guessing at it, and the previous good snapshot stays published.
 4. **Publish** a static portal plus JSON, RSS and ICS feeds, written atomically and committed to
@@ -40,7 +34,7 @@ The AGPL-3.0-only licence covers the code. The dataset specifies NOASSERTION. Ch
 ## Reading the output
 
 Each record page shows three things a reader normally has to reconstruct: the **field table**, the
-**retained evidence** for reviewed fields with a link back to the notice, and **what a reader
+**source links** and retained evidence for reviewed fields with a link back to the notice, and **what a reader
 should doubt** — the risk flags raised during extraction, in plain words. The footer of the index
 links to the dataset, the feeds and the [method page](docs/method.html), which lists every source,
 its grade and the commands that rebuilt this snapshot.
@@ -59,7 +53,7 @@ opindex sources check --notes     # polite live probe; writes sources/policies/<
 opindex net probe --source mlh    # resolve + classify hosts, fetches no page
 opindex crawl                     # collect from the approved registry into the local index
 opindex crawl --source mlh        # one source only
-opindex export --out docs         # rebuild the portal, the feeds and the dataset
+opindex export --out dist/preview # build a separate classic portal
 opindex validate                  # registry gate + every stored record re-parsed
 python -m pytest                  # no network access required
 ```
@@ -106,7 +100,11 @@ configuration and a `policy_review` block that records who checked robots.txt, w
 found — then run `opindex sources check --notes`. `opindex validate` fails on any enabled source that
 lacks approval, and the publication gate fails any record whose claims are not backed by evidence.
 
+## Public records
+
+The portal builds a short summary from the source ID, categories and precise deadline dates. It omits copied summaries, copyright paragraphs and their evidence, and removes excerpts used for category, fee and prize extraction. Consult the linked notice for the full conditions. The local database retains the original observations. Eligibility notes and the evidence required to check reviewed fields, opening claims and dates remain source material. Do not treat the resulting dataset as a freely licensed corpus.
+
 ## Licence
 
 AGPL-3.0-only for the code. Individual records link to and quote their sources; the underlying notices
-remain the property of whoever published them. See [LICENSE](LICENSE).
+remain the property of whoever published them. See [LICENSE](LICENSE). The dataset uses NOASSERTION for its license field. Check source.canonical_url and verification.field_evidence for each notice. Link to the publisher where redistribution rights are uncertain. Do not republish unverified extracts as an open corpus.

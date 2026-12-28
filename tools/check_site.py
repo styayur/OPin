@@ -161,7 +161,8 @@ def check_availability(problems: list[str], payload: dict) -> None:
 
     now = instant(payload["generated_at"])
     total = 0
-    groups = {"index.html": [], "open.html": []}
+    home = "classic.html" if (SITE / "api/v1/index.json").exists() else "index.html"
+    groups = {home: [], "open.html": []}
     for row in payload["items"]:
         # Restore private padding only to render month/year text as the builder
         # did. The actual availability check still uses the public record.
@@ -182,7 +183,7 @@ def check_availability(problems: list[str], payload: dict) -> None:
         if not page.is_file() or page.read_text(encoding="utf8") != detail_page(item, now=now).html:
             fail(problems, f"{item.id}: detail does not match availability")
         active = item.status in {"open", "rolling", "upcoming"}
-        groups["index.html"].append(_card(item, now=now, hidden=not active))
+        groups[home].append(_card(item, now=now, hidden=not active))
         if active:
             groups["open.html"].append(_card(item, now=now))
         nested = _card(item, now=now, depth=2)
@@ -264,6 +265,10 @@ def main() -> int:
     check_deadlines(problems, payload)
     check_status(problems, payload)
     check_availability(problems, payload)
+    if (SITE / "api/v1").exists() or (SITE / "classic.html").exists():
+        from tools.nexus import verify
+
+        verify(SITE)
     from crawler.contract import dataset_schema, quality_report
 
     for name, expected_file in (

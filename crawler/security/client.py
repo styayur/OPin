@@ -304,8 +304,29 @@ class RestrictedClient:
         result.elapsed_ms = int((self._clock() - started) * 1000)
         return result
 
+    def search(self, url: str, *, payload: dict) -> FetchResult:
+        """Read-only public searches. Never forward a POST across a redirect."""
+        if not self.enforce_robots or url.partition("?")[0] not in {
+            "https://api.grants.gov/v1/api/search2",
+            "https://api.tech.ec.europa.eu/search-api/prod/rest/search",
+        }:
+            raise BlockedTarget("Unregistered search")
+        result, stop = self._attempt(
+            url, FetchResult(url=url), etag=None, last_modified=None, search=payload
+        )
+        if not stop:
+            result.error = FetchError.BLOCKED_POLICY
+            result.detail = "Search redirect denied"
+        return result
+
     def _attempt(
-        self, url: str, result: FetchResult, *, etag: str | None, last_modified: str | None
+        self,
+        url: str,
+        result: FetchResult,
+        *,
+        etag: str | None,
+        last_modified: str | None,
+        search: dict | None = None,
     ):
         from crawler.security.urls import parse_url
 
@@ -355,7 +376,11 @@ class RestrictedClient:
             headers["If-Modified-Since"] = last_modified
 
         try:
-            with self._client.stream("GET", url, headers=headers) as response:
+            method = "POST" if search is not None else "GET"
+            options = {}
+            if search is not None:
+                options["json" if parts.host == "api.grants.gov" else "files"] = search
+            with self._client.stream(method, url, headers=headers, **options) as response:
                 result.status = response.status_code
                 result.headers = {k.lower(): v for k, v in response.headers.items()}
                 result.url = str(response.url)

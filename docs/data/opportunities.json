@@ -1,17 +1,17 @@
 {
   "dataset": "openopportunityindex",
   "schema_version": 1,
-  "dataset_version": "2026-12-28T04:48:27Z",
-  "software_version": "0.6.0",
-  "generated_at": "2026-12-28T04:48:27Z",
+  "dataset_version": "2026-12-28T04:49:16Z",
+  "software_version": "0.7.0",
+  "generated_at": "2026-12-28T04:49:16Z",
   "license": "NOASSERTION",
-  "attribution": "Open Opportunity Index v0.6.0 — https://github.com/styayur/OPin",
+  "attribution": "Open Opportunity Index v0.7.0 — https://github.com/styayur/OPin",
   "counts": {
     "publishable": 87,
     "open_or_upcoming": 32,
     "with_stated_deadline": 47,
     "sources": 11,
-    "quarantined": 70,
+    "quarantined": 71,
     "registered": 12,
     "verified_open": 0,
     "organizers": 12,
@@ -20,7 +20,7 @@
     "open": 30,
     "change_since_prior": {
       "publishable": 0,
-      "open_or_upcoming": -1,
+      "open_or_upcoming": 0,
       "with_stated_deadline": 0,
       "sources": 0,
       "quarantined": 0,
@@ -29,7 +29,7 @@
       "organizers": 0,
       "exact_deadlines": 0,
       "eligibility": 0,
-      "open": -1
+      "open": 0
     }
   },
   "status_semantics": "items.status is a search filter. See quality[id].availability for the evidence at generated_at. items.timezone is a source setting. Only dates[field].stated_timezone records a time zone from the notice.",
@@ -637,13 +637,13 @@
       ]
     },
     "drivendata-d5a21b78fd043be0": {
-      "last_verified": "2026-12-20T11:01:52Z",
+      "last_verified": "2026-12-28T04:12:48Z",
       "evidenced_fields": 4,
       "availability": {
         "basis": "deadline_only",
         "verified_open": false,
-        "within_interval": false,
-        "refresh_due_at": "2026-12-22T11:01:52+00:00",
+        "within_interval": true,
+        "refresh_due_at": "2026-12-30T04:12:48+00:00",
         "declaration": null,
         "dates": {
           "submission_deadline": {
@@ -932,13 +932,13 @@
       ]
     },
     "drivendata-03191c9d2dde1594": {
-      "last_verified": "2026-12-20T11:01:53Z",
+      "last_verified": "2026-12-28T04:12:50Z",
       "evidenced_fields": 3,
       "availability": {
         "basis": "deadline_only",
         "verified_open": false,
-        "within_interval": false,
-        "refresh_due_at": "2026-12-22T11:01:53+00:00",
+        "within_interval": true,
+        "refresh_due_at": "2026-12-30T04:12:50+00:00",
         "declaration": null,
         "dates": {
           "submission_deadline": {
@@ -954,13 +954,13 @@
       ]
     },
     "drivendata-cb6bd5f9bbbe86e1": {
-      "last_verified": "2026-12-20T11:01:55Z",
+      "last_verified": "2026-12-28T04:12:51Z",
       "evidenced_fields": 3,
       "availability": {
         "basis": "deadline_only",
         "verified_open": false,
-        "within_interval": false,
-        "refresh_due_at": "2026-12-22T11:01:55+00:00",
+        "within_interval": true,
+        "refresh_due_at": "2026-12-30T04:12:51+00:00",
         "declaration": null,
         "dates": {
           "submission_deadline": {
@@ -976,13 +976,13 @@
       ]
     },
     "drivendata-4e0e7da8b7f28ba8": {
-      "last_verified": "2026-12-20T11:01:57Z",
+      "last_verified": "2026-12-28T04:12:54Z",
       "evidenced_fields": 3,
       "availability": {
         "basis": "deadline_only",
         "verified_open": false,
-        "within_interval": false,
-        "refresh_due_at": "2026-12-22T11:01:57+00:00",
+        "within_interval": true,
+        "refresh_due_at": "2026-12-30T04:12:54+00:00",
         "declaration": null,
         "dates": {
           "submission_deadline": {
@@ -998,13 +998,13 @@
       ]
     },
     "drivendata-a781fc2c0793fa48": {
-      "last_verified": "2026-12-20T11:01:56Z",
+      "last_verified": "2026-12-28T04:12:53Z",
       "evidenced_fields": 3,
       "availability": {
         "basis": "deadline_only",
         "verified_open": false,
-        "within_interval": false,
-        "refresh_due_at": "2026-12-22T11:01:56+00:00",
+        "within_interval": true,
+        "refresh_due_at": "2026-12-30T04:12:53+00:00",
         "declaration": null,
         "dates": {
           "submission_deadline": {
@@ -1020,13 +1020,13 @@
       ]
     },
     "drivendata-c3b292fd42dffdf2": {
-      "last_verified": "2026-12-20T11:01:58Z",
+      "last_verified": "2026-12-28T04:12:55Z",
       "evidenced_fields": 3,
       "availability": {
         "basis": "deadline_only",
         "verified_open": false,
-        "within_interval": false,
-        "refresh_due_at": "2026-12-22T11:01:58+00:00",
+        "within_interval": true,
+        "refresh_due_at": "2026-12-30T04:12:55+00:00",
         "declaration": null,
         "dates": {
           "submission_deadline": {
@@ -1042,13 +1042,13 @@
       ]
     },
     "drivendata-e6c9e5e1ce22c27f": {
-      "last_verified": "2026-12-20T11:02:00Z",
+      "last_verified": "2026-12-28T04:12:56Z",
       "evidenced_fields": 3,
       "availability": {
         "basis": "deadline_only",
         "verified_open": false,
-        "within_interval": false,
-        "refresh_due_at": "2026-12-22T11:02:00+00:00",
+        "within_interval": true,
+        "refresh_due_at": "2026-12-30T04:12:56+00:00",
         "declaration": null,
         "dates": {
           "submission_deadline": {
@@ -5071,11 +5071,11 @@
       "source": {
         "application_url": null,
         "canonical_url": "https://www.drivendata.org/competitions/314/data-to-discovery-propose",
-        "content_hash": null,
+        "content_hash": "a1dcd3d29ea8a4f531f1cb389303ce799ea5ac69cc700650dfd5dc4f6f8a0cf7",
         "first_seen_at": "2026-12-18T07:35:05Z",
         "health": "fresh",
-        "last_seen_at": "2026-12-20T11:01:52Z",
-        "last_verified_at": "2026-12-20T11:01:52Z",
+        "last_seen_at": "2026-12-28T04:12:48Z",
+        "last_verified_at": "2026-12-28T04:12:48Z",
         "source_id": "drivendata",
         "type": "organizer_official"
       },
@@ -5085,7 +5085,7 @@
       "timezone": "UTC",
       "title": "Competition: Data to Discovery: Advancing Space Crops & Astronaut Health",
       "title_norm": "competition data to discovery advancing space crops & astronaut health",
-      "updated_at": "2026-12-18T07:35:05Z",
+      "updated_at": "2026-12-28T04:12:48Z",
       "verification": {
         "field_evidence": {
           "categories": {
@@ -5093,7 +5093,7 @@
             "conflict_note": null,
             "excerpt": null,
             "method": "regex",
-            "observed_at": "2026-12-20T11:01:52Z",
+            "observed_at": "2026-12-28T04:12:48Z",
             "source_url": "https://www.drivendata.org/competitions/314/data-to-discovery-propose/",
             "state": "needs_review"
           },
@@ -5102,7 +5102,7 @@
             "conflict_note": null,
             "excerpt": null,
             "method": "regex",
-            "observed_at": "2026-12-20T11:01:52Z",
+            "observed_at": "2026-12-28T04:12:48Z",
             "source_url": "https://www.drivendata.org/competitions/314/data-to-discovery-propose/",
             "state": "needs_review"
           },
@@ -5111,7 +5111,7 @@
             "conflict_note": null,
             "excerpt": "Final proposal deadline – February 23, 2027 at 11:59 p.m. UTC",
             "method": "regex",
-            "observed_at": "2026-12-20T11:01:52Z",
+            "observed_at": "2026-12-28T04:12:48Z",
             "source_url": "https://www.drivendata.org/competitions/314/data-to-discovery-propose/",
             "state": "observed"
           },
@@ -5120,13 +5120,13 @@
             "conflict_note": null,
             "excerpt": "Competition: Data to Discovery: Advancing Space Crops & Astronaut Health",
             "method": "selector",
-            "observed_at": "2026-12-20T11:01:52Z",
+            "observed_at": "2026-12-28T04:12:48Z",
             "source_url": "https://www.drivendata.org/competitions/314/data-to-discovery-propose/",
             "state": "observed"
           }
         },
         "review_note": "all checks passed",
-        "reviewed_at": "2026-12-20T11:01:52Z",
+        "reviewed_at": "2026-12-28T04:12:48Z",
         "source_grade": "B",
         "warnings": [
           {
@@ -6697,11 +6697,11 @@
       "source": {
         "application_url": null,
         "canonical_url": "https://www.drivendata.org/competitions/297/whats-up-docs",
-        "content_hash": null,
+        "content_hash": "a9a8518c1522c7a3086a8065ebe848505f0b730623506f0784fdb5ab59e68fd9",
         "first_seen_at": "2026-12-18T07:35:07Z",
         "health": "fresh",
-        "last_seen_at": "2026-12-20T11:01:53Z",
-        "last_verified_at": "2026-12-20T11:01:53Z",
+        "last_seen_at": "2026-12-28T04:12:50Z",
+        "last_verified_at": "2026-12-28T04:12:50Z",
         "source_id": "drivendata",
         "type": "organizer_official"
       },
@@ -6711,7 +6711,7 @@
       "timezone": "UTC",
       "title": "Competition: What's Up, Docs? Document Summarization with LLMs",
       "title_norm": "competition what's up docs document summarization with llms",
-      "updated_at": "2026-12-18T07:35:07Z",
+      "updated_at": "2026-12-28T04:12:50Z",
       "verification": {
         "field_evidence": {
           "categories": {
@@ -6719,7 +6719,7 @@
             "conflict_note": null,
             "excerpt": null,
             "method": "regex",
-            "observed_at": "2026-12-20T11:01:53Z",
+            "observed_at": "2026-12-28T04:12:50Z",
             "source_url": "https://www.drivendata.org/competitions/297/whats-up-docs/",
             "state": "needs_review"
           },
@@ -6728,7 +6728,7 @@
             "conflict_note": null,
             "excerpt": "-120280403",
             "method": "regex",
-            "observed_at": "2026-12-20T11:01:53Z",
+            "observed_at": "2026-12-28T04:12:50Z",
             "source_url": "https://www.drivendata.org/competitions/",
             "state": "observed"
           },
@@ -6737,13 +6737,13 @@
             "conflict_note": null,
             "excerpt": "Competition: What's Up, Docs? Document Summarization with LLMs",
             "method": "selector",
-            "observed_at": "2026-12-20T11:01:53Z",
+            "observed_at": "2026-12-28T04:12:50Z",
             "source_url": "https://www.drivendata.org/competitions/297/whats-up-docs/",
             "state": "observed"
           }
         },
         "review_note": "all checks passed",
-        "reviewed_at": "2026-12-20T11:01:53Z",
+        "reviewed_at": "2026-12-28T04:12:50Z",
         "source_grade": "B",
         "warnings": [
           {
@@ -6803,11 +6803,11 @@
       "source": {
         "application_url": null,
         "canonical_url": "https://www.drivendata.org/competitions/66/flu-shot-learning",
-        "content_hash": null,
+        "content_hash": "8f7030e47863a6e7fd21c86efe82b14fcc81325e72d6147b5ac04b6b19f947b5",
         "first_seen_at": "2026-12-18T07:35:08Z",
         "health": "fresh",
-        "last_seen_at": "2026-12-20T11:01:55Z",
-        "last_verified_at": "2026-12-20T11:01:55Z",
+        "last_seen_at": "2026-12-28T04:12:51Z",
+        "last_verified_at": "2026-12-28T04:12:51Z",
         "source_id": "drivendata",
         "type": "organizer_official"
       },
@@ -6817,7 +6817,7 @@
       "timezone": "UTC",
       "title": "Competition: Flu Shot Learning: Predict H1N1 and Seasonal Flu Vaccines",
       "title_norm": "competition flu shot learning predict h1n1 and seasonal flu vaccines",
-      "updated_at": "2026-12-18T07:35:08Z",
+      "updated_at": "2026-12-28T04:12:51Z",
       "verification": {
         "field_evidence": {
           "categories": {
@@ -6825,7 +6825,7 @@
             "conflict_note": null,
             "excerpt": null,
             "method": "regex",
-            "observed_at": "2026-12-20T11:01:55Z",
+            "observed_at": "2026-12-28T04:12:51Z",
             "source_url": "https://www.drivendata.org/competitions/66/flu-shot-learning/",
             "state": "needs_review"
           },
@@ -6834,7 +6834,7 @@
             "conflict_note": null,
             "excerpt": "-120280703",
             "method": "regex",
-            "observed_at": "2026-12-20T11:01:55Z",
+            "observed_at": "2026-12-28T04:12:51Z",
             "source_url": "https://www.drivendata.org/competitions/",
             "state": "observed"
           },
@@ -6843,13 +6843,13 @@
             "conflict_note": null,
             "excerpt": "Competition: Flu Shot Learning: Predict H1N1 and Seasonal Flu Vaccines",
             "method": "selector",
-            "observed_at": "2026-12-20T11:01:55Z",
+            "observed_at": "2026-12-28T04:12:51Z",
             "source_url": "https://www.drivendata.org/competitions/66/flu-shot-learning/",
             "state": "observed"
           }
         },
         "review_note": "all checks passed",
-        "reviewed_at": "2026-12-20T11:01:55Z",
+        "reviewed_at": "2026-12-28T04:12:51Z",
         "source_grade": "B",
         "warnings": [
           {
@@ -6909,11 +6909,11 @@
       "source": {
         "application_url": null,
         "canonical_url": "https://www.drivendata.org/competitions/57/nepal-earthquake",
-        "content_hash": null,
+        "content_hash": "12704f98801ebbc0524d89f810f49f56458e8f833f68cdbf6020a3136b25fa9e",
         "first_seen_at": "2026-12-18T07:35:10Z",
         "health": "fresh",
-        "last_seen_at": "2026-12-20T11:01:57Z",
-        "last_verified_at": "2026-12-20T11:01:57Z",
+        "last_seen_at": "2026-12-28T04:12:54Z",
+        "last_verified_at": "2026-12-28T04:12:54Z",
         "source_id": "drivendata",
         "type": "organizer_official"
       },
@@ -6923,7 +6923,7 @@
       "timezone": "UTC",
       "title": "Competition: Richter's Predictor: Modeling Earthquake Damage",
       "title_norm": "competition richter's predictor modeling earthquake damage",
-      "updated_at": "2026-12-18T07:35:10Z",
+      "updated_at": "2026-12-28T04:12:54Z",
       "verification": {
         "field_evidence": {
           "categories": {
@@ -6931,7 +6931,7 @@
             "conflict_note": null,
             "excerpt": null,
             "method": "regex",
-            "observed_at": "2026-12-20T11:01:57Z",
+            "observed_at": "2026-12-28T04:12:54Z",
             "source_url": "https://www.drivendata.org/competitions/57/nepal-earthquake/",
             "state": "needs_review"
           },
@@ -6940,7 +6940,7 @@
             "conflict_note": null,
             "excerpt": "-120281002",
             "method": "regex",
-            "observed_at": "2026-12-20T11:01:57Z",
+            "observed_at": "2026-12-28T04:12:54Z",
             "source_url": "https://www.drivendata.org/competitions/",
             "state": "observed"
           },
@@ -6949,13 +6949,13 @@
             "conflict_note": null,
             "excerpt": "Competition: Richter's Predictor: Modeling Earthquake Damage",
             "method": "selector",
-            "observed_at": "2026-12-20T11:01:57Z",
+            "observed_at": "2026-12-28T04:12:54Z",
             "source_url": "https://www.drivendata.org/competitions/57/nepal-earthquake/",
             "state": "observed"
           }
         },
         "review_note": "all checks passed",
-        "reviewed_at": "2026-12-20T11:01:57Z",
+        "reviewed_at": "2026-12-28T04:12:54Z",
         "source_grade": "B",
         "warnings": [
           {
@@ -7015,11 +7015,11 @@
       "source": {
         "application_url": null,
         "canonical_url": "https://www.drivendata.org/competitions/87/competition-image-classification-wildlife-conservation",
-        "content_hash": null,
+        "content_hash": "ed6cf1b96db2face692541fed9f0afc3cad837b40941f75bef257983b285deab",
         "first_seen_at": "2026-12-18T07:35:09Z",
         "health": "fresh",
-        "last_seen_at": "2026-12-20T11:01:56Z",
-        "last_verified_at": "2026-12-20T11:01:56Z",
+        "last_seen_at": "2026-12-28T04:12:53Z",
+        "last_verified_at": "2026-12-28T04:12:53Z",
         "source_id": "drivendata",
         "type": "organizer_official"
       },
@@ -7029,7 +7029,7 @@
       "timezone": "UTC",
       "title": "Competition: Conser-vision Practice Area: Image Classification",
       "title_norm": "competition conser vision practice area image classification",
-      "updated_at": "2026-12-18T07:35:09Z",
+      "updated_at": "2026-12-28T04:12:53Z",
       "verification": {
         "field_evidence": {
           "categories": {
@@ -7037,7 +7037,7 @@
             "conflict_note": null,
             "excerpt": null,
             "method": "regex",
-            "observed_at": "2026-12-20T11:01:56Z",
+            "observed_at": "2026-12-28T04:12:53Z",
             "source_url": "https://www.drivendata.org/competitions/87/competition-image-classification-wildlife-conservation/",
             "state": "needs_review"
           },
@@ -7046,7 +7046,7 @@
             "conflict_note": null,
             "excerpt": "-120281002",
             "method": "regex",
-            "observed_at": "2026-12-20T11:01:56Z",
+            "observed_at": "2026-12-28T04:12:53Z",
             "source_url": "https://www.drivendata.org/competitions/",
             "state": "observed"
           },
@@ -7055,13 +7055,13 @@
             "conflict_note": null,
             "excerpt": "Competition: Conser-vision Practice Area: Image Classification",
             "method": "selector",
-            "observed_at": "2026-12-20T11:01:56Z",
+            "observed_at": "2026-12-28T04:12:53Z",
             "source_url": "https://www.drivendata.org/competitions/87/competition-image-classification-wildlife-conservation/",
             "state": "observed"
           }
         },
         "review_note": "all checks passed",
-        "reviewed_at": "2026-12-20T11:01:56Z",
+        "reviewed_at": "2026-12-28T04:12:53Z",
         "source_grade": "B",
         "warnings": [
           {
@@ -7121,11 +7121,11 @@
       "source": {
         "application_url": null,
         "canonical_url": "https://www.drivendata.org/competitions/44/dengai-predicting-disease-spread",
-        "content_hash": null,
+        "content_hash": "5f2322fd2e3c1bf1de13ad0275d7d74c10217860d4b235b1458d0cb1291e3773",
         "first_seen_at": "2026-12-18T07:35:12Z",
         "health": "fresh",
-        "last_seen_at": "2026-12-20T11:01:58Z",
-        "last_verified_at": "2026-12-20T11:01:58Z",
+        "last_seen_at": "2026-12-28T04:12:55Z",
+        "last_verified_at": "2026-12-28T04:12:55Z",
         "source_id": "drivendata",
         "type": "organizer_official"
       },
@@ -7135,7 +7135,7 @@
       "timezone": "UTC",
       "title": "Competition: DengAI: Predicting Disease Spread",
       "title_norm": "competition dengai predicting disease spread",
-      "updated_at": "2026-12-18T07:35:12Z",
+      "updated_at": "2026-12-28T04:12:55Z",
       "verification": {
         "field_evidence": {
           "categories": {
@@ -7143,7 +7143,7 @@
             "conflict_note": null,
             "excerpt": null,
             "method": "regex",
-            "observed_at": "2026-12-20T11:01:58Z",
+            "observed_at": "2026-12-28T04:12:55Z",
             "source_url": "https://www.drivendata.org/competitions/44/dengai-predicting-disease-spread/",
             "state": "needs_review"
           },
@@ -7152,7 +7152,7 @@
             "conflict_note": null,
             "excerpt": "-120281002",
             "method": "regex",
-            "observed_at": "2026-12-20T11:01:58Z",
+            "observed_at": "2026-12-28T04:12:55Z",
             "source_url": "https://www.drivendata.org/competitions/",
             "state": "observed"
           },
@@ -7161,13 +7161,13 @@
             "conflict_note": null,
             "excerpt": "Competition: DengAI: Predicting Disease Spread",
             "method": "selector",
-            "observed_at": "2026-12-20T11:01:58Z",
+            "observed_at": "2026-12-28T04:12:55Z",
             "source_url": "https://www.drivendata.org/competitions/44/dengai-predicting-disease-spread/",
             "state": "observed"
           }
         },
         "review_note": "all checks passed",
-        "reviewed_at": "2026-12-20T11:01:58Z",
+        "reviewed_at": "2026-12-28T04:12:55Z",
         "source_grade": "B",
         "warnings": [
           {
@@ -7227,11 +7227,11 @@
       "source": {
         "application_url": null,
         "canonical_url": "https://www.drivendata.org/competitions/7/pump-it-up-data-mining-the-water-table",
-        "content_hash": null,
+        "content_hash": "99aba20d902d5587503c21af7bf25da98fe90f8dc31c4538d2d472f5c6a6e033",
         "first_seen_at": "2026-12-18T07:35:13Z",
         "health": "fresh",
-        "last_seen_at": "2026-12-20T11:02:00Z",
-        "last_verified_at": "2026-12-20T11:02:00Z",
+        "last_seen_at": "2026-12-28T04:12:56Z",
+        "last_verified_at": "2026-12-28T04:12:56Z",
         "source_id": "drivendata",
         "type": "organizer_official"
       },
@@ -7241,7 +7241,7 @@
       "timezone": "UTC",
       "title": "Competition: Pump it Up: Data Mining the Water Table",
       "title_norm": "competition pump it up data mining the water table",
-      "updated_at": "2026-12-18T07:35:13Z",
+      "updated_at": "2026-12-28T04:12:56Z",
       "verification": {
         "field_evidence": {
           "categories": {
@@ -7249,7 +7249,7 @@
             "conflict_note": null,
             "excerpt": null,
             "method": "regex",
-            "observed_at": "2026-12-20T11:02:00Z",
+            "observed_at": "2026-12-28T04:12:56Z",
             "source_url": "https://www.drivendata.org/competitions/7/pump-it-up-data-mining-the-water-table/",
             "state": "needs_review"
           },
@@ -7258,7 +7258,7 @@
             "conflict_note": null,
             "excerpt": "-120281002",
             "method": "regex",
-            "observed_at": "2026-12-20T11:02:00Z",
+            "observed_at": "2026-12-28T04:12:56Z",
             "source_url": "https://www.drivendata.org/competitions/",
             "state": "observed"
           },
@@ -7267,13 +7267,13 @@
             "conflict_note": null,
             "excerpt": "Competition: Pump it Up: Data Mining the Water Table",
             "method": "selector",
-            "observed_at": "2026-12-20T11:02:00Z",
+            "observed_at": "2026-12-28T04:12:56Z",
             "source_url": "https://www.drivendata.org/competitions/7/pump-it-up-data-mining-the-water-table/",
             "state": "observed"
           }
         },
         "review_note": "all checks passed",
-        "reviewed_at": "2026-12-20T11:02:00Z",
+        "reviewed_at": "2026-12-28T04:12:56Z",
         "source_grade": "B",
         "warnings": [
           {

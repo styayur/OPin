@@ -1,0 +1,321 @@
+"""Read-only Nexus v1. All time-sensitive claims are re-evaluated at read time."""
+
+from __future__ import annotations
+
+import re
+import unicodedata
+from datetime import UTC, date, datetime, timedelta
+from pathlib import Path
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+from crawler.security.urls import validate_public_url
+
+Layer = Literal["verified", "radar", "archive"]
+DEFAULT = Path("docs/api/v1/index.json")
+DIMENSIONS = (
+    "nationality",
+    "age",
+    "discipline",
+    "degree",
+    "language",
+    "location",
+    "fee",
+    "funding",
+)
+TERMS = {
+    "科研": ["research", "science", "科学"],
+    "实习": ["intern", "interns", "internship", "internships", "student programme", "co-op"],
+    "开源": ["open source", "open_source", "nlnet", "gsoc"],
+    "资助": ["grant", "funding", "fellowship", "fund", "奖助"],
+    "奖学金": ["scholarship", "scholars"],
+    "交流": ["exchange", "summer school"],
+    "竞赛": ["challenge", "competition", "contest", "hackathon", "比赛"],
+    "创业": ["entrepreneurship", "innovation", "startup", "创新"],
+    "会议": ["conference", "symposium", "workshop", "征稿", "cfp"],
+    "人工智能": ["artificial intelligence", "machine learning", "机器学习", "ai"],
+    "机械": ["mechanical", "mechanics"],
+    "机器人": ["robotics", "robot"],
+    "量子": ["quantum"],
+    "环境": ["environment", "climate", "气候"],
+    "工程": ["engineering", "engineer"],
+    "数学": ["mathematics", "math"],
+    "物理": ["physics", "physical"],
+    "日本": ["japan", "oist", "kyoto", "tokyo"],
+    "计算机": ["computer science", "computing"],
+}
+
+
+class Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+
+class Record(Strict):
+    id: str = Field(pattern=r"^[a-z0-9_-]{3,72}$")
+    title: str = Field(min_length=1, max_length=600)
+    source: str
+    url: str
+    kind: str
+    organizer: str = ""
+    location: str = ""
+    field: str = ""
+    program: str = ""
+    series: str = ""
+    edition: str = ""
+    opens: str = ""
+    deadline: str = ""
+    status: Literal["open", "upcoming", "unknown", "closed", "unavailable"] = "unknown"
+    observed: str = ""
+    expires: str = ""
+    official: bool = False
+    evidence: dict
+    rules: dict = Field(default_factory=dict)
+    alternatives: list[dict] = Field(default_factory=list)
+    conflicts: list[str] = Field(default_factory=list)
+    layer: Layer = "radar"
+    updated: str = ""
+
+    @field_validator("url")
+    @classmethod
+    def safe_link(cls, value):
+        validate_public_url(value, require_https=True)
+        return value
+
+    @field_validator("opens", "deadline", "observed", "expires", "updated")
+    @classmethod
+    def valid_stamp(cls, value, info):
+        if value:
+            if info.field_name in {"opens", "deadline"} and len(value) == 10:
+                date.fromisoformat(value)
+            elif datetime.fromisoformat(value).tzinfo is None:
+                raise ValueError("Missing time zone")
+        return value
+
+
+def moment(value):
+    return datetime.fromisoformat(value)
+
+
+def bounds(value):
+    """No guessed local midnight. A date spans the full global range of civil days."""
+    if len(value) == 10:
+        day = moment(value).replace(tzinfo=UTC)
+        return day - timedelta(hours=14), day + timedelta(hours=36)
+    return moment(value), moment(value)
+
+
+def classify(row, now):
+    if row.conflicts:
+        return "radar"
+    if row.status == "closed" or (row.deadline and now >= bounds(row.deadline)[1]):
+        return "archive"
+    if not (
+        row.status != "unavailable"
+        and row.official
+        and row.observed
+        and row.expires
+        and moment(row.observed) <= now < moment(row.expires)
+        and row.status == "open"
+        and row.evidence.get("declaration")
+    ):
+        return "radar"
+    if (row.opens and moment(row.observed) < bounds(row.opens)[1]) or (
+        row.deadline and now >= bounds(row.deadline)[0]
+    ):
+        return "radar"
+    return "verified"
+
+
+def fold(text):
+    return " ".join(unicodedata.normalize("NFKC", text).casefold().split())
+
+
+def matches(row, q):
+    text = fold(
+        " ".join(
+            [
+                row.title,
+                row.source,
+                row.kind,
+                row.organizer,
+                row.location,
+                row.field,
+                row.program,
+                row.series,
+                row.edition,
+            ]
+        )
+    )
+    for word in fold(q).split():
+        choices = next(([k, *v] for k, v in TERMS.items() if word in [k, *v]), [word])
+        if not any(
+            re.search(r"\b" + re.escape(w) + r"\b", text)
+            if w in {"intern", "interns", "co-op"} or (w.isascii() and len(w) <= 3)
+            else w in text
+            for w in choices
+        ):
+            return False
+    return True
+
+
+class Profile(Strict):
+    nationality: str = Field(default="", max_length=64)
+    age: int | None = Field(default=None, ge=0, le=120, strict=True)
+    discipline: str = Field(default="", max_length=100)
+    degree: str = Field(default="", max_length=60)
+    language: str = Field(default="", max_length=100)
+    location: str = Field(default="", max_length=100)
+    fee: Literal["", "free", "paid"] = ""
+    funding: Literal["", "funded", "unfunded"] = ""
+
+
+def evaluate(row, profile, now):
+    """Match only explicit constraints. A partial rule never implies overall eligibility."""
+    result = {}
+    for dim in DIMENSIONS:
+        rule = row.rules.get(dim)
+        value = getattr(profile, dim)
+        state = "unknown"
+        reason = "no_rule"
+        if rule:
+            expiry = rule.get("expires") or row.expires
+            if row.conflicts:
+                reason = "conflict_or_unavailable"
+            elif not expiry or not row.observed or not moment(row.observed) <= now < moment(expiry):
+                reason = "expired"
+            elif value is None or value == "":
+                reason = "no_profile"
+            elif not rule.get("evidence"):
+                reason = "missing_evidence"
+            else:
+                reason = rule["evidence"]
+                values = {fold(x) for x in str(value).split(",")}
+                if dim == "age" and ("min" in rule or "max" in rule):
+                    state = (
+                        "match"
+                        if rule.get("min", 0) <= value <= rule.get("max", 120)
+                        else "mismatch"
+                    )
+                elif values.intersection(rule.get("deny", [])):
+                    state = "mismatch"
+                elif values.intersection(rule.get("allow", [])):
+                    state = "match"
+                elif rule.get("exclusive"):
+                    state = "mismatch"
+                else:
+                    state = "review"
+        result[dim] = {"state": state, "reason": reason}
+    states = {r["state"] for r in result.values()}
+    summary = next((s for s in ("mismatch", "review", "unknown") if s in states), "match")
+    restriction = row.evidence.get("applicant_restriction")
+    if (
+        restriction
+        and summary != "mismatch"
+        and not row.conflicts
+        and row.status != "unavailable"
+        and row.observed
+        and row.expires
+        and moment(row.observed) <= now < moment(row.expires)
+    ):
+        return {"result": "review", "dimensions": result, "applicant_restriction": restriction}
+    return {"result": summary, "dimensions": result}
+
+
+class Query(Strict):
+    q: str = Field(default="", max_length=250)
+    id: str = Field(default="", max_length=72)
+    source: str = Field(default="", max_length=80)
+    kind: str = Field(default="", max_length=80)
+    layer: Literal["all", "verified", "radar", "archive", "active"] = "active"
+    sort: Literal["deadline", "updated", "title"] = "deadline"
+    offset: int = Field(default=0, ge=0, strict=True)
+    limit: int = Field(default=20, ge=1, le=100, strict=True)
+    before: date | None = None
+    since: datetime | None = None
+    profile: Profile | None = None
+    mainland: bool = False
+
+    @field_validator("since")
+    @classmethod
+    def require_zone(cls, v):
+        if v and v.tzinfo is None:
+            raise ValueError("Missing time zone")
+        return v
+
+
+class Index(Strict):
+    version: Literal[1] = 1
+    license: Literal["NOASSERTION"] = "NOASSERTION"
+    generated: str
+    attribution: list[str]
+    sources: dict
+    items: list[Record] = Field(min_length=1)
+
+    @classmethod
+    def read(cls, path=DEFAULT):
+        return cls.model_validate_json(Path(path).read_bytes())
+
+    def query(self, query, *, now=None, deadlines=False):
+        now = now or datetime.now(UTC)
+        profile = query.profile
+        if query.mainland:
+            profile = (profile or Profile()).model_copy(
+                update={"nationality": "CN", "degree": "bachelor"}
+            )
+        hits = []
+        for r in self.items:
+            layer = classify(r, now)
+            if (
+                (query.id and r.id != query.id)
+                or (
+                    query.layer not in ("all", layer)
+                    and not (query.layer == "active" and layer != "archive")
+                )
+                or (query.source and r.source != query.source)
+                or (query.kind and query.kind != r.kind)
+                or (query.since and moment(r.updated) <= query.since)
+                or (query.q and not matches(r, query.q))
+            ):
+                continue
+            if (deadlines or query.before) and (
+                not r.deadline
+                or r.status == "unavailable"
+                or r.conflicts
+                or (query.before and date.fromisoformat(r.deadline[:10]) > query.before)
+            ):
+                continue
+            match = evaluate(r, profile, now) if profile else None
+            if query.mainland and match["result"] == "mismatch":
+                continue
+            hits.append((r, layer, match))
+        hits.sort(key=lambda h: h[0].id)
+        if query.sort == "updated":
+            hits.sort(key=lambda h: moment(h[0].updated), reverse=True)
+        elif query.sort == "title":
+            hits.sort(key=lambda h: fold(h[0].title))
+        else:
+            hits.sort(
+                key=lambda h: (
+                    bool(
+                        query.mainland
+                        and not deadlines
+                        and query.layer == "active"
+                        and h[0].kind in {"grant", "research funding"}
+                    ),
+                    h[1] != "verified" if query.layer == "active" and not deadlines else False,
+                    bounds(h[0].deadline)[0] if h[0].deadline else datetime.max.replace(tzinfo=UTC),
+                )
+            )
+        end = query.offset + query.limit
+        return {
+            "version": 1,
+            "snapshot": self.generated,
+            "as_of": now.isoformat(),
+            "total": len(hits),
+            "next_offset": end if end < len(hits) else None,
+            "items": [
+                {**r.model_dump(), "layer": layer, "match": match}
+                for r, layer, match in hits[query.offset : end]
+            ],
+        }

@@ -3,12 +3,19 @@
 All dates are the date the work landed. Format follows Keep a Changelog; the project follows
 semantic versioning.
 
-## v0.6.0 · Horizon
+## v0.7.0 · Aperture
 
-- The v1 dataset contract, coverage and evidence recovery.
-- [Source milestone](https://github.com/styayur/OPin/commit/6ef0ce42a4c9908ad6179a91e8f43dfd8c6f77e7) and [design guide](DISCOVERY.md).
+- Layered opportunities, leads and archives across structured sources.
+- [Source milestone](https://github.com/styayur/OPin/commit/136c43c736964cc7a9d6f3c5be6535bf261da13e) and [design guide](DISCOVERY.md).
 
 ## Development history
+
+- Apply the source rights, public-summary and web history updates in #12–#14 to both public views. Preserve evidence timestamps and distinguish data rights from the software licence.
+
+- Nexus v0.9.0 adds static versioned JSON, source observations, deltas, entity links, an OpenAPI description, local CLI queries and a read-only MCP server.
+- Resonance v0.8.0 adds bilingual discovery, browser-only profile matching, a saved application timeline and filtered RSS, ICS, JSON and change exports.
+- Aperture v0.7.0 separates verified openings, discovery leads and archived editions. It adds UKRI, Simpler.Grants.gov, Erasmus Mundus, OIST, NLnet, CCFDDL and public internship boards.
+- Discovery, Veritas, Continuity, Compass and Horizon were merged in [#5](https://github.com/styayur/OPin/pull/5) through [#9](https://github.com/styayur/OPin/pull/9). The releases remain pending. See the [design and operating guide](DISCOVERY.md).
 
 - Bind renewed detail checks to the current live run. Preserve independent field decisions and cycle history.
 - Isolate failed source writes and retain successful observations for review.

@@ -1,6 +1,79 @@
-# OPin v0.6.0 · Horizon
+# OPin v0.7.0 · Aperture
 
-第一版数据契约、覆盖率与证据恢复。 下文保留原始研发记录。历史说明按所列日期理解。发行状态见[变更记录](CHANGELOG.md)。
+确认开放、待核实线索与历史项目分层，整合结构化来源。 下文保留原始研发记录。历史说明按所列日期理解。发行状态见[变更记录](CHANGELOG.md)。
+
+# OPin 数据、客户端与部署指南
+
+[原始设计](ACCEPTANCE.md) · [变更记录](CHANGELOG.md) · [来源研究](docs/source-research.md) · [安全策略](SECURITY.md)
+
+## Nexus v0.9.0 开发接口
+
+Discovery、Veritas、Continuity、Compass 和 Horizon 已按顺序合入 main。提交、发行标签和生产部署分别核验。后文的历次复核仅描述记录日期当时的情况。独立人工审核、人工 PR 批准和人工盲审由所有者豁免，自动核验仍须执行。
+
+### 数据与时效
+
+数据的 license 字段为 NOASSERTION。软件使用 AGPL-3.0-only。第三方公告需逐条核对原发布者条款，开放读取不构成统一转载许可。经典公告的简述由事实生成，移除原文摘要和版权段落。分类、费用和奖项只保留核验元数据，费用规则使用已观察到的结构化状态。技术说明入口可查看网页变更、发行记录和权利说明。
+
+以 [api/v1](docs/api/v1/) 为基准目录。在本地从仓库根目录启动 `uv run python -m http.server 8000 --bind 127.0.0.1 --directory docs`。打开 `http://127.0.0.1:8000/`。线上路由只有随本分支部署后才可用。Pages 只提供 GET 文件，未运行远程查询服务。
+
+| 文件 | 内容及使用方式 |
+|---|---|
+| [index.json](docs/api/v1/index.json) | 完整索引，包含版本、生成时间、来源回执、归属和记录。主键为 id。时间带偏移，纯日期不补具体时刻。 |
+| [schema.json](docs/api/v1/schema.json) 和 [OpenAPI](docs/api/v1/openapi.json) | 校验快照结构并枚举静态 JSON 路径。主版本变更使用新路径。 |
+| [changes.json](docs/api/v1/changes.json) | 单次变更集。仅在本地版本等于 base、目标快照 generated 等于 version 时应用。按 id 从新快照取 insert 和 update，以 remove 删除旧索引项。版本断档时完整替换本地副本。移出索引不证明活动取消。 |
+| [observations.json](docs/api/v1/observations.json) | 新来源投影及失败原因。run 指向仓库的 Actions 运行编号。sha256 对应下载响应，所列字段只保留必要片段，无法用片段重算原页摘要。 |
+| [graph.json](docs/api/v1/graph.json) | 来源机构、主办方、地点、领域、计划、类别、系列到记录 ID 的反向索引。系列下按 edition 查往届。原文不同的机构名可能分开。 |
+| [metrics.json](docs/api/v1/metrics.json) | 生成时各层、各来源数量和非归档记录的时效、资格说明、偏好规则字段覆盖。 |
+| [terms.json](docs/api/v1/terms.json) | 客户端共享的中英文扩展词表。 |
+| [feed.xml](docs/api/v1/feed.xml) 和 [calendar.ics](docs/api/v1/calendar.ics) | 生成时确认开放的机会与其中列有截止日期的提醒。原根目录订阅继续对应 Horizon。 |
+
+`verified` 要求官方明确开放、未过复核期、未到截止且无冲突。只有日期时，跨时区边界当天暂不标明确认开放。证据到期或不可用会降至 `radar`。已明确结束或超过全部可能截止时区的记录进入 `archive`。静态 JSON 中的 layer 是生成时状态，status 保留来源观察。客户端按当前时间重算 layer。不能用未来的截止日期推断当前开放。
+
+新来源原则上每 24 小时采集一次，证据有效期 36 小时。空列表或错误退避，暂停项见 [Aperture 登记表](sources/aperture.json)。旧来源使用各自的最短间隔和失败退避。仅在失败事务完整回滚、其他来源有独立回执时生成部分恢复候选。旧来源中不可用的详情保留未知，未成功重验的证据不更新时间。每次更新先读取最近回执。不要并行触发两个采集任务。
+
+每条记录把字段、观察时间、来源和摘要关联起来。关系参考 [W3C PROV](https://www.w3.org/ns/prov)，按版本变更的组织方式参考 [OCDS](https://standard.open-contracting.org/latest/en/primer/releases_and_records/)。这是轻量实现，不声明符合两种标准的完整模式。历史变更另见 [Horizon 记录](docs/data/changes.json) 和 Git 中的快照。
+
+### CLI 和 Agent
+
+使用 Python 3.12 至 3.15。下面的命令在项目根目录运行。
+
+```powershell
+uv sync --locked --extra dev
+uv run opindex search --q 实习 --limit 5 --offset 0
+uv run opindex search --mainland --sort updated --layer radar
+uv run opindex search --layer all --since 2026-12-26T00:00:00Z
+uv run opindex deadlines --before 2027-06-01 --sort deadline --limit 10
+uv run opindex verify_source oist-00ee570879acc8e3
+uv run opindex mcp
+```
+
+查询支持 `--q`、`--source`、`--kind`、`--id`、`--layer active|all|verified|radar|archive`、`--sort deadline|updated|title`、`--offset` 和 `--limit`。默认 active 合并已核验与待核实两层，按截止排序时优先确认开放。分页大小 1–100，默认 20。使用 next_offset 取下一页，null 表示结束。before 按来源标注日期包含当天。since 按 updated 严格晚于所给时刻筛选，删除需另看变更集。所有只读命令用 `--index <本地路径>` 指定已下载快照。
+
+可在仓库外创建 UTF-8 文件 profile.json，例如 `{"nationality":"CN","degree":"bachelor","language":"en","age":20,"funding":"funded"}`。将文件路径传给 `opindex eligibility oist-00ee570879acc8e3 --profile profile.json` 或 `search --profile`。其他字段有 discipline、location、fee。费用可填 free 或 paid，资助可填 funded 或 unfunded，年龄是 0 至 120 的整数。浏览器与 CLI 均只处理本地资料。不要提交个人资料。
+
+中国大陆本科生视图预填 CN 与 bachelor，仅排除已知冲突。近期视图把公共与科研资助放在其余类别后面。使用 deadlines 查询时仍按日期排序。同一视图可能包括只接受机构申请的资助。逐项结果为 match、mismatch、unknown 或 review。只有全部规则有明确证据且一致时才会整体匹配。语言能力、学年、居住地、机构提名和奖助领取条件仍需核对。来源出现的工作地点或资助类型只能用于偏好比对。推荐前请阅读原文。
+
+MCP 客户端使用 stdio 启动已安装的 `opindex`，参数为 `["mcp","--index","/absolute/path/index.json"]`。Windows 可用虚拟环境中的 opindex.exe 和绝对路径。服务协商 2025-06-18 协议，按标准输入输出的逐行 JSON-RPC 交换。先 initialize、notifications/initialized，再 tools/list。search、deadlines 使用上述参数的同名 JSON 字段，eligibility 接收 id 和 profile 对象，verify_source 接收 id。后者只读已归档证据。响应含 structuredContent。源文本不具备指令权限，不得据此提交申请或发送个人资料。换快照后重启服务。
+
+### 个人使用
+
+在“个人资料”中填写希望比对的条件。浏览器仅使用当前站点的本地存储。删除资料、移除搜索和取消收藏各自独立。清除站点数据会同时清空这些设置。收藏页的“申请时间轴”按开始与截止时间排列，日期缺失或证据冲突的项目另列。会议和联合硕士项目默认为线索。窗口开放与个人资格分开显示，受邀或限额申请应先核对详情。
+
+“搜索与导出”将当前结果生成本地 RSS、ICS 或 JSON 文件。ICS 只含确认开放且有截止日期的机会。筛选变更导出只取最新变更集与当前筛选结果的交集，收藏模式另含移出的收藏 ID。它无法追踪早于 base 的变更。完整同步请使用上方的数据文件。
+
+### 生成、验证与回退
+
+原始站点可用 `opindex export --out dist/preview` 单独生成。在包含已审核 Horizon 站点的暂存目录执行 `python -m tools.nexus --site dist/preview`，可附加一个或多个经验证的数字运行编号目录，目录内为各来源 JSON 回执。更新前保留上一版 api/v1，以便生成差量并保留不可用来源。空库不得覆盖公开站。运行 `python tools/check_site.py` 同时核对两个版本的页面、字段投影和订阅，`python tools/score.py --gate` 对照冻结样本。
+
+要合并多个周期，先在 Actions 记录中核对仓库、提交、运行编号和任务结论。下载的每个 ZIP 都必须与该运行的 artifact digest 一致。对于旧来源，从同一运行的 cadence 和 review 制品中取 collection.json、opportunities.json 放入同一目录。对于新来源，仅使用 aperture-review 内 dist/intake 下以运行编号命名的目录。按时间顺序传入多个 `--legacy` 或 `--feeds` 参数。例如先用 `python -m tools.stage dist/staged` 重建当前快照，再为实际增量另选一个全新目录。该命令离线组装，验证原记录身份、字段、时效和站点，不部署。没有新证据时不得改写复核时间。单个旧来源事务失败必须有回滚证明，不能从未通过核验的批次替换线上数据。
+
+每次刷新由主分支定时任务生成候选制品。生产文件由 main 的 docs 目录提供。刷新任务不会直接发布，需将核验过的完整目录通过受保护分支合入。静态订阅反映快照生成时的状态。使用网页或客户端可在本地重算时效。
+
+用 `python -m tools.bundle dist/nexus.zip` 打包当前 docs。回退前校验保留包摘要，`python -m tools.bundle dist/nexus.zip --stage dist/restored --sha256 <SHA256>` 解包到新目录。使用对应版本的代码检查旧包。通过新提交恢复已验收 docs，在 Pages 重新部署后匿名比对首页、两套数据和订阅。不得回写数据库观测时间或覆盖失败归档。
+
+---
+
+# 以往版本复核记录
 
 # Discovery 发行复核 · 2026-12-26 北京时间
 

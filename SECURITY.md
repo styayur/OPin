@@ -31,6 +31,12 @@ Use [GitHub private vulnerability reporting](https://github.com/styayur/OPin/sec
 | No shell, no eval, no raw HTML | portal build | Fetched text is treated as data; templates escape; only `https` links become clickable, with `rel="noopener noreferrer external"` |
 | No third-party assets | `crawler/static/`, `docs/` | No remote fonts, images, analytics, ad scripts or trackers |
 
+### Nexus feed and query boundaries
+
+The separate [Aperture registry](sources/aperture.json) limits requests to reviewed entry points and UKRI listing pages. Two fixed public search endpoints accept read-only POST requests when enabled. Redirects for those searches are refused. Live robots checks, TLS, public addresses, bounded request counts and response limits apply. Feed responses have a 2.5 MB limit, except the CCFDDL dataset at 8 MB. Failed endpoints are recorded or paused. A public listing alone cannot establish an opening. Raw access tokens and full vacancy descriptions are excluded from the projection.
+
+The stdio service opens its configured local index at startup. Tool calls cannot supply a file path or request a network fetch. Source verification exposes stored evidence and its age. Treat all external text as untrusted data. Browser profiles use local storage and never enter query strings. Shared machines share the browser profile. Personal downloads should be handled as private documents.
+
 ## 2. Declared configuration (a deliberate narrowing)
 
 `sources/egress.json` grants `198.18.0.0/15` as a *tunnel* range:

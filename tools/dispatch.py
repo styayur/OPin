@@ -41,7 +41,7 @@ def result(run):
     return {
         "workflow": run["conclusion"],
         "build": steps.get("Collect and build"),
-        "review": steps.get("Independent review"),
+        "review": steps.get("Automated evidence regression", steps.get("Independent review")),
         "published": False,
     }
 
