@@ -23,7 +23,14 @@ from crawler.contract import dataset_schema, quality_report
 from crawler.extraction.dates import source_day
 from crawler.facts import Fact
 from crawler.models.opportunity import Opportunity
-from crawler.publish import build_dataset, build_ics, build_rss, build_status, order_for_feed
+from crawler.publish import (
+    build_dataset,
+    build_ics,
+    build_rss,
+    build_status,
+    order_for_feed,
+    portal_record,
+)
 from crawler.sources import load_registry
 from crawler.storage.db import Database, effective_deadline
 
@@ -461,7 +468,9 @@ def build(
     today = today or date.today()
     generated = now.isoformat(timespec="seconds").replace("+00:00", "Z")
     now = now.replace(microsecond=0)
-    records = order_for_feed(list(db.iter_opportunities(publishable_only=True)), today=today)
+    records = order_for_feed(
+        [portal_record(o) for o in db.iter_opportunities(publishable_only=True)], today=today
+    )
     if not records:
         raise ValueError("Refusing to replace the portal with an empty dataset")
     prior_counts = {}
@@ -557,7 +566,7 @@ def build(
                 intro=intro,
                 depth=0,
                 active="index",
-                description="Public calls, competitions and funding with the source sentence attached.",
+                description="Public calls, competitions and funding with links to original notices.",
                 filters=True,
             ),
         )
