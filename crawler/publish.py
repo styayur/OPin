@@ -8,6 +8,7 @@ worse than yesterday's feed.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -50,6 +51,66 @@ def attribution(brand: Any = BRAND) -> str:
     return f"{brand.product_name} v{brand.version} — {brand.repo_url}"
 
 
+# These are editorial notes. Only the short locator is quoted from the source.
+# Bind both raw inputs so that changed criteria require a new review.
+_CIE = {
+    "cie-f35833a718634b53": (
+        "e0796a16d038d698fec0ffa032dddb96bf2e805d9d771b1c3f9d2078f17a654a",
+        "10cdf80ba0e167f7317aa2cddabb96a372cdadb4833407a1cd850395dadab447",
+        "资格摘要：高级会员满三年（入会级别截止日见原文），须符合诚信纪律要求，"
+        "并有突出的电子信息研究成果或技术产业贡献。两院院士可免会龄与级别要求。",
+        "2023年12月31日",
+    ),
+    "cie-b54ffff576d5d866": (
+        "4bf5ba3781371ba2236e430d616ea0b8057fae75c4059f3c45a2dfa9333cdc1e",
+        "e218312b191256ac919820f77dc96ac14749999e308c939607b1b1faf4b549b5",
+        "资格摘要：面向科研和学术影响力较强的国内高校、科研机构或骨干企业。"
+        "须有办会经验，并能为论坛提供人员及相关保障。",
+        "承办单位资质",
+    ),
+}
+
+
+def project_eligibility(item: Opportunity) -> None:
+    if item.source.source_id != "cie" or item.id not in _CIE:
+        return
+    evidence = item.verification.field_evidence.get("eligibility")
+    if not evidence or not evidence.excerpt or not item.eligibility.note:
+        raise ValueError("CIE eligibility requires review")
+    note_hash, excerpt_hash, summary, locator = _CIE[item.id]
+    if (item.eligibility.note, evidence.excerpt) == (summary, locator):
+        return
+    if (
+        hashlib.sha256(item.eligibility.note.encode()).hexdigest() != note_hash
+        or hashlib.sha256(evidence.excerpt.encode()).hexdigest() != excerpt_hash
+        or locator not in evidence.excerpt
+    ):
+        raise ValueError("CIE criteria changed")
+    item.eligibility.note = summary
+    evidence.excerpt = locator
+
+
+def portal_record(original: Opportunity) -> Opportunity:
+    """Project a private observation for the portal without rewriting its evidence."""
+    item = original.model_copy(deep=True)
+    project_eligibility(item)
+    fields = item.verification.field_evidence
+    # A generated summary must not be presented as a quote or attributed to the publisher.
+    fields.pop("summary", None)
+    fields.pop("copyright_terms", None)
+    item.copyright_terms = None
+    for key in ("categories", "entry_fee", "prize"):
+        if key in fields:
+            fields[key].excerpt = None
+    facts = [item.source.source_id, ", ".join(c.replace("_", " ") for c in item.categories)]
+    for key in ("registration_deadline", "submission_deadline"):
+        value = getattr(item, key)
+        if value and item.date_precision.get(key) in {"date", "datetime"}:
+            facts.append(f"{key.replace('_', ' ')} {value.isoformat()[:10]}")
+    item.summary = " · ".join(facts) + ". Check eligibility and rights at the original source."
+    return item
+
+
 def public_dict(opp: Opportunity) -> dict[str, Any]:
     """The record exactly as stored, so a consumer can diff it against the index."""
     item = json.loads(canonical_json(opp))
@@ -67,7 +128,8 @@ def build_dataset(records: list[Opportunity], *, generated_at: str, counts: dict
         "dataset_version": generated_at,
         "software_version": BRAND.version,
         "generated_at": generated_at,
-        "license": BRAND.license_id,
+        # Rights vary by notice. The software grant does not cover quotations.
+        "license": "NOASSERTION",
         "attribution": attribution(),
         "counts": counts,
         "status_semantics": (

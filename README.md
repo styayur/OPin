@@ -9,13 +9,19 @@
 
 Find competitions, grants, hackathons and calls for submissions. Follow the source link beside each extracted field to check its wording. An unstated fee is unknown. A prize pool may cover several awards. Verify deadlines with the organizer.
 
-## Discovery v0.2.0-rc.1
+## v0.2.0 · Discovery
 
-The development branch adds active opportunities, combined filters, local saves with JSON
-backup, Chinese and English controls, and light, dark and system themes. Original notices
-stay in their published language. Use the status filter to include closed or undated notices.
-Check [data contracts and deployment](DISCOVERY.md) before switching databases.
-[Change history](CHANGELOG.md) distinguishes this candidate from released builds.
+Opportunity discovery, field evidence, feeds and the classic portal.
+
+[Design and data guide](DISCOVERY.md) · [Change history](CHANGELOG.md)
+
+This is a historical snapshot. Check evidence dates and the official notice before applying.
+
+## Public records
+
+The portal builds a short summary from the source ID, categories and precise deadline dates. It omits copied summaries, copyright paragraphs and their evidence, and removes excerpts used for category, fee and prize extraction. Consult the linked notice for the full conditions. The local database retains the original observations. Eligibility notes and the evidence required to check reviewed fields, opening claims and dates remain source material. Do not treat the resulting dataset as a freely licensed corpus.
+
+The AGPL-3.0-only licence covers the code. The dataset specifies NOASSERTION. Check publisher terms and the original notices for conditions.
 
 ## What it does
 
@@ -32,7 +38,7 @@ Check [data contracts and deployment](DISCOVERY.md) before switching databases.
 ## Reading the output
 
 Each record page shows three things a reader normally has to reconstruct: the **field table**, the
-**quoted evidence** behind each populated field with a link back to the notice, and **what a reader
+**retained evidence** for reviewed fields with a link back to the notice, and **what a reader
 should doubt** — the risk flags raised during extraction, in plain words. The footer of the index
 links to the dataset, the feeds and the [method page](docs/method.html), which lists every source,
 its grade and the commands that rebuilt this snapshot.

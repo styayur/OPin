@@ -3,6 +3,11 @@
 All dates are the date the work landed. Format follows Keep a Changelog; the project follows
 semantic versioning.
 
+## v0.2.0 · Discovery
+
+- Opportunity discovery, field evidence, feeds and the classic portal.
+- [Source milestone](https://github.com/styayur/OPin/commit/ac35fbf7b144b20d0a8ee1f884cde6a0456e6861) and [design guide](DISCOVERY.md).
+
 ## v0.2.0-rc.1 • Discovery preview
 
 - Add five reviewed programme sources and recover eight active calls from quarantine.

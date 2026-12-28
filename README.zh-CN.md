@@ -4,11 +4,19 @@
 
 [浏览公告](https://styayur.github.io/OPin/) · [数据集](docs/data/opportunities.json) · [RSS](https://styayur.github.io/OPin/feed.xml) · [日历](https://styayur.github.io/OPin/calendar.ics) · [English](README.md)
 
-## Discovery v0.2.0-rc.1 候选版
+## v0.2.0 · Discovery
 
-开发分支默认展示开放及即将开放的机会。切换状态可查看历史与未知记录。筛选条件保存在网址中。
-收藏只保存在本机浏览器，可导出 JSON 备份。界面支持中英文与浅色、深色和系统主题，公告保留原文。
-切换数据库前请阅读[数据接口与部署说明](DISCOVERY.md)和[变更记录](CHANGELOG.md)。
+多源机会发现、字段依据、订阅和经典门户。
+
+[设计和数据指南](DISCOVERY.md) · [变更记录](CHANGELOG.md)
+
+这是本版本的历史快照。使用前请核对官方公告和核验时效。
+
+## 公开摘录范围
+
+网页、订阅和公开数据使用来源编号、类别与精确截止日期组合简述。公开导出移除原文摘要、版权条款及其摘录，分类、费用和奖项证据仅保留来源等元数据。完整条件请到原公告核对。本地采集库仍保留原始观察。资格说明、字段复核及日期和开放状态所依赖的证据仍涉及原发布者内容，不能把整个数据集视作可自由再分发的语料。
+
+代码采用 AGPL-3.0-only。数据许可标为 NOASSERTION，按原发布者条款使用公告，完整条件以原公告为准。
 
 ## 本地检查
 

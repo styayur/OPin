@@ -19,7 +19,7 @@ from crawler.storage.db import Database
 def restore(db, site, specs):
     payload = json.loads((site / "data/opportunities.json").read_text(encoding="utf-8"))
     status = json.loads((site / "data/status.json").read_text(encoding="utf-8"))
-    if not payload.get("software_version", "").startswith("0.2."):
+    if payload.get("schema_version") != 1 or "quality" not in payload:
         raise ValueError("Re-extract legacy data before refreshing")
     db.set_meta("extraction_version", "discovery")
     prior = {s["id"]: s for s in status["sources"]}

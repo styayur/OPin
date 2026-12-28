@@ -1,3 +1,7 @@
+# OPin v0.2.0 · Discovery
+
+多源机会发现、字段依据、订阅和经典门户。 下文保留原始研发记录。历史说明按所列日期理解。发行状态见[变更记录](CHANGELOG.md)。
+
 # Discovery 发行复核 · 2026-12-26 北京时间
 
 **BLOCKED** · [PR #5](https://github.com/styayur/OPin/pull/5) 仍在审核分支。未发布 Stable，未改动生产站点。[变更记录](CHANGELOG.md) · [设计与原始验收](ACCEPTANCE.md) · [历史 RC 记录](#discovery-v020-rc1)

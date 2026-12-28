@@ -96,7 +96,7 @@ def test_a_month_only_deadline_stays_a_month():
 def test_the_dataset_round_trips_into_the_record_it_came_from():
     opp = tp._opp()
     payload = json.loads(build_dataset([opp], generated_at=GENERATED, counts={"publishable": 1}))
-    assert payload["license"] and payload["attribution"]
+    assert payload["license"] == "NOASSERTION" and payload["attribution"]
     restored = Opportunity.model_validate(payload["items"][0])
     assert restored == opp
     assert public_dict(opp)["id"] == opp.id
@@ -182,3 +182,61 @@ def test_every_generated_link_resolves_inside_the_built_site(tmp_path):
             target = (base / ref).resolve()
             assert target.exists() or (target / "index.html").exists(), f"{page.name}: {ref}"
     assert checked > 20
+
+
+def test_public_exports_keep_private_prose_out_of_all_formats(tmp_path):
+    from crawler.models.opportunity import FieldEvidence
+    from crawler.publish import portal_record
+
+    db = Database(tmp_path / "private.db")
+    db.init_schema()
+    item = tp._opp()
+    secret = "LOCAL-PUBLISHER-TEXT-ONLY"
+    item.summary = item.copyright_terms = secret
+    for field in ("categories", "entry_fee", "prize", "copyright_terms", "summary"):
+        item.verification.field_evidence[field] = FieldEvidence(
+            source_url=item.source.canonical_url, observed_at=tp.NOW, excerpt=secret
+        )
+    projected = portal_record(item)
+    assert portal_record(projected) == projected
+    assert item.summary == item.copyright_terms == secret
+    assert item.verification.field_evidence["categories"].excerpt == secret
+    assert (
+        projected.verification.field_evidence["categories"].source_url == item.source.canonical_url
+    )
+    out = tmp_path / "site"
+    try:
+        db.upsert_opportunity(item, publishable=True, source_id=item.source.source_id)
+        build(db, out, today=TODAY, site_url=SITE)
+        stored = next(iter(db.iter_opportunities(publishable_only=True)))
+        assert stored.summary == stored.copyright_terms == secret
+    finally:
+        db.close()
+    for path in out.rglob("*"):
+        if path.is_file():
+            assert secret.encode() not in path.read_bytes(), path
+    exported = json.loads((out / "data/opportunities.json").read_bytes())["items"][0]
+    assert exported["summary"] == projected.summary
+    assert exported["copyright_terms"] is None
+    assert exported["source"]["canonical_url"] == item.source.canonical_url
+
+
+def test_public_dataset_gate_rejects_unsanitized_text(tmp_path, monkeypatch):
+    from tools import check_site
+
+    db = _seed(tmp_path)
+    out = tmp_path / "site"
+    try:
+        build(db, out, today=TODAY, site_url=SITE)
+    finally:
+        db.close()
+    monkeypatch.setattr(check_site, "SITE", out)
+    problems = []
+    check_site.check_dataset(problems)
+    assert not problems
+    path = out / "data/opportunities.json"
+    payload = json.loads(path.read_bytes())
+    payload["items"][0]["summary"] = "Copied publisher prose"
+    path.write_text(json.dumps(payload), encoding="utf8")
+    check_site.check_dataset(problems)
+    assert any("unfiltered publisher prose" in p for p in problems)
