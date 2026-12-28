@@ -1,9 +1,9 @@
 {
   "dataset": "openopportunityindex",
   "schema_version": 1,
-  "dataset_version": "2026-12-28T04:25:34Z",
+  "dataset_version": "2026-12-28T04:42:35Z",
   "software_version": "0.9.0",
-  "generated_at": "2026-12-28T04:25:34Z",
+  "generated_at": "2026-12-28T04:42:35Z",
   "last_run": {
     "status": "unknown",
     "last_live_at": "2026-12-28T04:13:13+00:00",
@@ -24,16 +24,16 @@
     "open": 30,
     "change_since_prior": {
       "publishable": 0,
-      "open_or_upcoming": -1,
+      "open_or_upcoming": 0,
       "with_stated_deadline": 0,
       "sources": 0,
-      "quarantined": 1,
+      "quarantined": 0,
       "registered": 0,
       "verified_open": 0,
       "organizers": 0,
       "exact_deadlines": 0,
       "eligibility": 0,
-      "open": -1
+      "open": 0
     }
   },
   "sources": [
