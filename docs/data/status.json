@@ -1,9 +1,9 @@
 {
   "dataset": "openopportunityindex",
   "schema_version": 1,
-  "dataset_version": "2026-12-28T04:46:16Z",
-  "software_version": "0.3.0",
-  "generated_at": "2026-12-28T04:46:16Z",
+  "dataset_version": "2026-12-28T04:46:57Z",
+  "software_version": "0.4.0",
+  "generated_at": "2026-12-28T04:46:57Z",
   "last_run": {
     "status": "unknown",
     "last_live_at": "2026-12-21T09:41:55+00:00",

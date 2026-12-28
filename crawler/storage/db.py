@@ -230,6 +230,17 @@ class Database:
     @contextmanager
     def transaction(self) -> Iterator[sqlite3.Connection]:
         """One atomic unit of work; a failure leaves the previous data intact."""
+        if self._conn.in_transaction:
+            # SQLite resolves repeated savepoint names from the innermost scope.
+            self._conn.execute("SAVEPOINT nested_write")
+            try:
+                yield self._conn
+            except BaseException:
+                self._conn.execute("ROLLBACK TO nested_write")
+                raise
+            finally:
+                self._conn.execute("RELEASE nested_write")
+            return
         self._conn.execute("BEGIN IMMEDIATE")
         try:
             yield self._conn

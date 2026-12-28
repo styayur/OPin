@@ -3,10 +3,10 @@
 All dates are the date the work landed. Format follows Keep a Changelog; the project follows
 semantic versioning.
 
-## v0.3.0 · Veritas
+## v0.4.0 · Continuity
 
-- Field evidence, observation times, conflicts and history.
-- [Source milestone](https://github.com/styayur/OPin/commit/03f8fdd77a9dcc87eb620ee5271395f6862ae67a) and [design guide](DISCOVERY.md).
+- Source backoff, transaction isolation and failure receipts.
+- [Source milestone](https://github.com/styayur/OPin/commit/97d8656bcc31f0b242508148805eda018ac14e5b) and [design guide](DISCOVERY.md).
 
 ## v0.2.0-rc.1 • Discovery preview
 

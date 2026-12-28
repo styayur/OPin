@@ -9,9 +9,9 @@
 
 Find competitions, grants, hackathons and calls for submissions. Follow the source link beside each extracted field to check its wording. An unstated fee is unknown. A prize pool may cover several awards. Verify deadlines with the organizer.
 
-## v0.3.0 · Veritas
+## v0.4.0 · Continuity
 
-Field evidence, observation times, conflicts and history.
+Source backoff, transaction isolation and failure receipts.
 
 [Design and data guide](DISCOVERY.md) · [Change history](CHANGELOG.md)
 
