@@ -51,6 +51,9 @@ def _competition_fields(fields, row, cfg):
             continue
         raw = text_of(nodes[0], limit=281)
         match = re.fullmatch(label + r"\s*[:：]\s*(.+)", raw, re.I)
+        if key == "date_range" and not match and 0 < len(raw) <= 280:
+            # Keep the raw cell for parser replay. Only a labelled quote can date an event.
+            fields[key] = raw
         if not match or len(raw) > 280:
             continue
         value = match[1].strip()

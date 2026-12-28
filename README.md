@@ -9,9 +9,9 @@
 
 Find competitions, grants, hackathons and calls for submissions. Follow the source link beside each extracted field to check its wording. An unstated fee is unknown. A prize pool may cover several awards. Verify deadlines with the organizer.
 
-## v0.2.0 · Discovery
+## v0.3.0 · Veritas
 
-Opportunity discovery, field evidence, feeds and the classic portal.
+Field evidence, observation times, conflicts and history.
 
 [Design and data guide](DISCOVERY.md) · [Change history](CHANGELOG.md)
 

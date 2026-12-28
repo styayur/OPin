@@ -1,0 +1,721 @@
+{
+  "reviewer": "independent source review (automated)",
+  "basis": "DISCOVERY.md · 2026-12-26 independent comparison of seven CERN Careers profiles and eligibility sections and seven Geneva deadlines next to Apply now",
+  "facts": [
+    {
+      "item": "cern-732b3ebcde600732",
+      "url": "https://careers.cern/jobs/tsc-me/",
+      "digest": "07b03ed3e8a9c6ce7b2b9cb8a9f1972a77eaf2883100f6bf61090f9d3065ae71",
+      "field": "eligibility",
+      "locator": "Your profile · 1 + eligibility criteria · 1–4",
+      "excerpt": "18 months of your studies (3 semesters) … Pakistani, Lithuanian, Latvian, Cypriot, Croatian and Turkish nationals",
+      "value": "Mechanical Engineering or a related field. CERN Member or Associate Member nationality required. Currently excluded (Pakistani, Lithuanian, Latvian, Cypriot, Croatian and Turkish nationals). At selection, 18+ months (3 semesters) in field. No PhD students or holders. Full-time enrolment throughout. Good English or French.",
+      "adapter": "independent-section-review/1",
+      "fetched": "2026-12-26T04:10:36.268179+00:00",
+      "verified": "2026-12-26T04:11:00.031721+00:00",
+      "valid_from": null,
+      "valid_to": "2027-03-03T23:59:00+01:00",
+      "expires": "2026-12-29T04:10:36.268179+00:00",
+      "rule": {
+        "op": "all",
+        "children": [
+          {
+            "dimension": "discipline",
+            "meaning": "restricted",
+            "value": "Mechanical Engineering or a related field",
+            "evidence": "Your profile · 1"
+          },
+          {
+            "dimension": "enrolment",
+            "meaning": "restricted",
+            "value": "full-time throughout",
+            "evidence": "full-time student"
+          },
+          {
+            "dimension": "cycle",
+            "meaning": "restricted",
+            "value": "2027-2",
+            "evidence": "h1"
+          },
+          {
+            "dimension": "residence",
+            "meaning": "unknown"
+          },
+          {
+            "dimension": "age",
+            "meaning": "unknown"
+          },
+          {
+            "dimension": "location",
+            "meaning": "unknown"
+          },
+          {
+            "op": "except",
+            "children": [
+              {
+                "dimension": "nationality",
+                "meaning": "restricted",
+                "value": "CERN member or associate member",
+                "evidence": "eligibility · 1"
+              },
+              {
+                "dimension": "nationality",
+                "meaning": "restricted",
+                "value": "PK, LT, LV, CY, HR, TR",
+                "evidence": "eligibility · 1, temporary ceiling"
+              }
+            ]
+          },
+          {
+            "op": "any",
+            "children": [
+              {
+                "dimension": "language",
+                "meaning": "restricted",
+                "value": "good English",
+                "evidence": "eligibility · 3"
+              },
+              {
+                "dimension": "language",
+                "meaning": "restricted",
+                "value": "good French",
+                "evidence": "eligibility · 3"
+              }
+            ]
+          },
+          {
+            "dimension": "degree",
+            "meaning": "restricted",
+            "value": "exclude PhD students and holders",
+            "evidence": "eligibility · 2"
+          },
+          {
+            "dimension": "study_duration",
+            "meaning": "restricted",
+            "value": "at least 18 months at selection",
+            "evidence": "3 semesters"
+          }
+        ]
+      }
+    },
+    {
+      "item": "cern-cd015f8a1f4c2dd3",
+      "url": "https://careers.cern/jobs/tsc-co/",
+      "digest": "8f2bdb9491503a78b560eedc4344a02b9629feee483df7838dcbc2e48358fe96",
+      "field": "eligibility",
+      "locator": "Your profile · 1 + eligibility criteria · 1–4",
+      "excerpt": "18 months of your studies (3 semesters) … Pakistani, Lithuanian, Latvian, Cypriot, Croatian and Turkish nationals",
+      "value": "Computer Science, Mathematics, Robotics, Engineering, or a related field. CERN Member or Associate Member nationality required. Currently excluded (Pakistani, Lithuanian, Latvian, Cypriot, Croatian and Turkish nationals). At selection, 18+ months (3 semesters) in field. No PhD students or holders. Full-time enrolment throughout. Good English or French.",
+      "adapter": "independent-section-review/1",
+      "fetched": "2026-12-26T04:10:36.268179+00:00",
+      "verified": "2026-12-26T04:11:00.031772+00:00",
+      "valid_from": null,
+      "valid_to": "2027-03-03T23:59:00+01:00",
+      "expires": "2026-12-29T04:10:36.268179+00:00",
+      "rule": {
+        "op": "all",
+        "children": [
+          {
+            "dimension": "discipline",
+            "meaning": "restricted",
+            "value": "Computer Science, Mathematics, Robotics, Engineering, or a related field",
+            "evidence": "Your profile · 1"
+          },
+          {
+            "dimension": "enrolment",
+            "meaning": "restricted",
+            "value": "full-time throughout",
+            "evidence": "full-time student"
+          },
+          {
+            "dimension": "cycle",
+            "meaning": "restricted",
+            "value": "2027-2",
+            "evidence": "h1"
+          },
+          {
+            "dimension": "residence",
+            "meaning": "unknown"
+          },
+          {
+            "dimension": "age",
+            "meaning": "unknown"
+          },
+          {
+            "dimension": "location",
+            "meaning": "unknown"
+          },
+          {
+            "op": "except",
+            "children": [
+              {
+                "dimension": "nationality",
+                "meaning": "restricted",
+                "value": "CERN member or associate member",
+                "evidence": "eligibility · 1"
+              },
+              {
+                "dimension": "nationality",
+                "meaning": "restricted",
+                "value": "PK, LT, LV, CY, HR, TR",
+                "evidence": "eligibility · 1, temporary ceiling"
+              }
+            ]
+          },
+          {
+            "op": "any",
+            "children": [
+              {
+                "dimension": "language",
+                "meaning": "restricted",
+                "value": "good English",
+                "evidence": "eligibility · 3"
+              },
+              {
+                "dimension": "language",
+                "meaning": "restricted",
+                "value": "good French",
+                "evidence": "eligibility · 3"
+              }
+            ]
+          },
+          {
+            "dimension": "degree",
+            "meaning": "restricted",
+            "value": "exclude PhD students and holders",
+            "evidence": "eligibility · 2"
+          },
+          {
+            "dimension": "study_duration",
+            "meaning": "restricted",
+            "value": "at least 18 months at selection",
+            "evidence": "3 semesters"
+          }
+        ]
+      }
+    },
+    {
+      "item": "cern-5c663e4313a36f9d",
+      "url": "https://careers.cern/jobs/tsc-admin/",
+      "digest": "53ce5375bd104c3ca4e2c0ad59d62e25dbad9128d40ae7e66adfc448178b1896",
+      "field": "eligibility",
+      "locator": "Your profile · 1 + eligibility criteria · 1–4",
+      "excerpt": "18 months of your studies (3 semesters) … Pakistani, Lithuanian, Latvian, Cypriot, Croatian and Turkish nationals",
+      "value": "Administration, Communication, Finance, Human Resources, Law, Logistics, Procurement, or a related field. CERN Member or Associate Member nationality required. Currently excluded (Pakistani, Lithuanian, Latvian, Cypriot, Croatian and Turkish nationals). At selection, 18+ months (3 semesters) in field. No PhD students or holders. Full-time enrolment throughout. Good English or French.",
+      "adapter": "independent-section-review/1",
+      "fetched": "2026-12-26T04:10:36.268179+00:00",
+      "verified": "2026-12-26T04:11:00.031810+00:00",
+      "valid_from": null,
+      "valid_to": "2027-03-03T23:59:00+01:00",
+      "expires": "2026-12-29T04:10:36.268179+00:00",
+      "rule": {
+        "op": "all",
+        "children": [
+          {
+            "dimension": "discipline",
+            "meaning": "restricted",
+            "value": "Administration, Communication, Finance, Human Resources, Law, Logistics, Procurement, or a related field",
+            "evidence": "Your profile · 1"
+          },
+          {
+            "dimension": "enrolment",
+            "meaning": "restricted",
+            "value": "full-time throughout",
+            "evidence": "full-time student"
+          },
+          {
+            "dimension": "cycle",
+            "meaning": "restricted",
+            "value": "2027-2",
+            "evidence": "h1"
+          },
+          {
+            "dimension": "residence",
+            "meaning": "unknown"
+          },
+          {
+            "dimension": "age",
+            "meaning": "unknown"
+          },
+          {
+            "dimension": "location",
+            "meaning": "unknown"
+          },
+          {
+            "op": "except",
+            "children": [
+              {
+                "dimension": "nationality",
+                "meaning": "restricted",
+                "value": "CERN member or associate member",
+                "evidence": "eligibility · 1"
+              },
+              {
+                "dimension": "nationality",
+                "meaning": "restricted",
+                "value": "PK, LT, LV, CY, HR, TR",
+                "evidence": "eligibility · 1, temporary ceiling"
+              }
+            ]
+          },
+          {
+            "op": "any",
+            "children": [
+              {
+                "dimension": "language",
+                "meaning": "restricted",
+                "value": "good English",
+                "evidence": "eligibility · 3"
+              },
+              {
+                "dimension": "language",
+                "meaning": "restricted",
+                "value": "good French",
+                "evidence": "eligibility · 3"
+              }
+            ]
+          },
+          {
+            "dimension": "degree",
+            "meaning": "restricted",
+            "value": "exclude PhD students and holders",
+            "evidence": "eligibility · 2"
+          },
+          {
+            "dimension": "study_duration",
+            "meaning": "restricted",
+            "value": "at least 18 months at selection",
+            "evidence": "3 semesters"
+          }
+        ]
+      }
+    },
+    {
+      "item": "cern-16dd63d83502f19f",
+      "url": "https://careers.cern/jobs/cern-openlab-summer-student-programme-2027/",
+      "digest": "3e0f369d48e280d58107f23a4c51206785bb37fd3006352199ab2273587e2430",
+      "field": "eligibility",
+      "locator": "Your profile · 1 + eligibility criteria · 1–4",
+      "excerpt": "6 semesters (3 academic years) … more than 3 months … full-time student",
+      "value": "IT, Computer Science or related field. Bachelor’s or master’s, no PhD candidates. At least 6 full-time semesters in field by summer start. Full-time enrolment throughout. Good English. At most 3 months of prior CERN work under other status. No previous CERN Summer Student participation.",
+      "adapter": "independent-section-review/1",
+      "fetched": "2026-12-26T04:10:36.268179+00:00",
+      "verified": "2026-12-26T04:11:00.031846+00:00",
+      "valid_from": null,
+      "valid_to": "2027-01-21T23:59:00+01:00",
+      "expires": "2026-12-29T04:10:36.268179+00:00",
+      "rule": {
+        "op": "all",
+        "children": [
+          {
+            "dimension": "discipline",
+            "meaning": "restricted",
+            "value": "IT, Computer Science or related field",
+            "evidence": "Your profile · 1"
+          },
+          {
+            "dimension": "enrolment",
+            "meaning": "restricted",
+            "value": "full-time throughout",
+            "evidence": "full-time student"
+          },
+          {
+            "dimension": "cycle",
+            "meaning": "restricted",
+            "value": "2027",
+            "evidence": "h1"
+          },
+          {
+            "dimension": "residence",
+            "meaning": "unknown"
+          },
+          {
+            "dimension": "age",
+            "meaning": "unknown"
+          },
+          {
+            "dimension": "location",
+            "meaning": "unknown"
+          },
+          {
+            "dimension": "nationality",
+            "meaning": "unstated"
+          },
+          {
+            "dimension": "degree",
+            "meaning": "restricted",
+            "value": "bachelor or master, excluding PhD",
+            "evidence": "eligibility · 1"
+          },
+          {
+            "dimension": "study_duration",
+            "meaning": "restricted",
+            "value": "at least six semesters before summer",
+            "evidence": "6 semesters"
+          },
+          {
+            "dimension": "language",
+            "meaning": "restricted",
+            "value": "good English",
+            "evidence": "eligibility · 3"
+          },
+          {
+            "dimension": "prior_participation",
+            "meaning": "restricted",
+            "value": "no previous summer programme and at most three months of other CERN work",
+            "evidence": "eligibility · 2"
+          }
+        ]
+      }
+    },
+    {
+      "item": "cern-30daccdf20b26f2e",
+      "url": "https://careers.cern/jobs/cern-summer-student-programme-2026-member-and-non-member-state/",
+      "digest": "ce9326e0f562c80cfc9e50924b834131aaa24522b81ac391f0fded338733d321",
+      "field": "eligibility",
+      "locator": "Your profile · 1 + eligibility criteria · 1–4",
+      "excerpt": "6 semesters (3 academic years) … more than 3 months … full-time student",
+      "value": "Physics, Engineering, Computer Science or a related field. Bachelor’s or master’s, no PhD candidates. At least 6 full-time semesters in field by summer start. Full-time enrolment throughout. Good English. At most 3 months of prior CERN work under other status. No previous CERN Summer Student participation.",
+      "adapter": "independent-section-review/1",
+      "fetched": "2026-12-26T04:10:36.268179+00:00",
+      "verified": "2026-12-26T04:11:00.031871+00:00",
+      "valid_from": null,
+      "valid_to": "2027-01-21T23:59:00+01:00",
+      "expires": "2026-12-29T04:10:36.268179+00:00",
+      "rule": {
+        "op": "all",
+        "children": [
+          {
+            "dimension": "discipline",
+            "meaning": "restricted",
+            "value": "Physics, Engineering, Computer Science or a related field",
+            "evidence": "Your profile · 1"
+          },
+          {
+            "dimension": "enrolment",
+            "meaning": "restricted",
+            "value": "full-time throughout",
+            "evidence": "full-time student"
+          },
+          {
+            "dimension": "cycle",
+            "meaning": "restricted",
+            "value": "2027",
+            "evidence": "h1"
+          },
+          {
+            "dimension": "residence",
+            "meaning": "unknown"
+          },
+          {
+            "dimension": "age",
+            "meaning": "unknown"
+          },
+          {
+            "dimension": "location",
+            "meaning": "unknown"
+          },
+          {
+            "dimension": "nationality",
+            "meaning": "unstated"
+          },
+          {
+            "dimension": "degree",
+            "meaning": "restricted",
+            "value": "bachelor or master, excluding PhD",
+            "evidence": "eligibility · 1"
+          },
+          {
+            "dimension": "study_duration",
+            "meaning": "restricted",
+            "value": "at least six semesters before summer",
+            "evidence": "6 semesters"
+          },
+          {
+            "dimension": "language",
+            "meaning": "restricted",
+            "value": "good English",
+            "evidence": "eligibility · 3"
+          },
+          {
+            "dimension": "prior_participation",
+            "meaning": "restricted",
+            "value": "no previous summer programme and at most three months of other CERN work",
+            "evidence": "eligibility · 2"
+          }
+        ]
+      }
+    },
+    {
+      "item": "cern-fdef4d81d06c57e4",
+      "url": "https://careers.cern/jobs/short-term-internship-2027-mechanical-engineering/",
+      "digest": "481389376e8d5bcb34d27f1db85bac3e0043fd8813b9efed4aeb14b6f089cbd7",
+      "field": "eligibility",
+      "locator": "Your profile · 1 + eligibility criteria · 1–4",
+      "excerpt": "post-secondary education degree … Pakistani, Lithuanian, Latvian, Cypriot, Croatian and Turkish nationals",
+      "value": "a technical or engineering field. CERN Member or Associate Member nationality required. Currently excluded (Pakistani, Lithuanian, Latvian, Cypriot, Croatian and Turkish nationals). Pursuing a technical/administrative diploma, bachelor’s or master’s. Full-time enrolment throughout. Good English or French.",
+      "adapter": "independent-section-review/1",
+      "fetched": "2026-12-26T04:10:36.268179+00:00",
+      "verified": "2026-12-26T04:11:00.031891+00:00",
+      "valid_from": null,
+      "valid_to": "2027-11-01T23:59:00+01:00",
+      "expires": "2026-12-29T04:10:36.268179+00:00",
+      "rule": {
+        "op": "all",
+        "children": [
+          {
+            "dimension": "discipline",
+            "meaning": "restricted",
+            "value": "a technical or engineering field",
+            "evidence": "Your profile · 1"
+          },
+          {
+            "dimension": "enrolment",
+            "meaning": "restricted",
+            "value": "full-time throughout",
+            "evidence": "full-time student"
+          },
+          {
+            "dimension": "cycle",
+            "meaning": "restricted",
+            "value": "2027",
+            "evidence": "h1"
+          },
+          {
+            "dimension": "residence",
+            "meaning": "unknown"
+          },
+          {
+            "dimension": "age",
+            "meaning": "unknown"
+          },
+          {
+            "dimension": "location",
+            "meaning": "unknown"
+          },
+          {
+            "op": "except",
+            "children": [
+              {
+                "dimension": "nationality",
+                "meaning": "restricted",
+                "value": "CERN member or associate member",
+                "evidence": "eligibility · 1"
+              },
+              {
+                "dimension": "nationality",
+                "meaning": "restricted",
+                "value": "PK, LT, LV, CY, HR, TR",
+                "evidence": "eligibility · 1, temporary ceiling"
+              }
+            ]
+          },
+          {
+            "op": "any",
+            "children": [
+              {
+                "dimension": "language",
+                "meaning": "restricted",
+                "value": "good English",
+                "evidence": "eligibility · 3"
+              },
+              {
+                "dimension": "language",
+                "meaning": "restricted",
+                "value": "good French",
+                "evidence": "eligibility · 3"
+              }
+            ]
+          },
+          {
+            "dimension": "degree",
+            "meaning": "restricted",
+            "value": "technical or administrative diploma, bachelor or master",
+            "evidence": "eligibility · 2"
+          }
+        ]
+      }
+    },
+    {
+      "item": "cern-f84184bc14e5e57a",
+      "url": "https://careers.cern/jobs/short-term-internship-2027-data-science-ai-analytics/",
+      "digest": "9a302f255fd25f0ffb5c0fa08d9e199cb1ce72ee0612db46b5c89fa39f1e8c0d",
+      "field": "eligibility",
+      "locator": "Your profile · 1 + eligibility criteria · 1–4",
+      "excerpt": "post-secondary education degree … Pakistani, Lithuanian, Latvian, Cypriot, Croatian and Turkish nationals",
+      "value": "computer science, IT, or a related field. CERN Member or Associate Member nationality required. Currently excluded (Pakistani, Lithuanian, Latvian, Cypriot, Croatian and Turkish nationals). Pursuing a technical/administrative diploma, bachelor’s or master’s. Full-time enrolment throughout. Good English or French.",
+      "adapter": "independent-section-review/1",
+      "fetched": "2026-12-26T04:10:36.268179+00:00",
+      "verified": "2026-12-26T04:11:00.031910+00:00",
+      "valid_from": null,
+      "valid_to": "2027-11-01T23:59:00+01:00",
+      "expires": "2026-12-29T04:10:36.268179+00:00",
+      "rule": {
+        "op": "all",
+        "children": [
+          {
+            "dimension": "discipline",
+            "meaning": "restricted",
+            "value": "computer science, IT, or a related field",
+            "evidence": "Your profile · 1"
+          },
+          {
+            "dimension": "enrolment",
+            "meaning": "restricted",
+            "value": "full-time throughout",
+            "evidence": "full-time student"
+          },
+          {
+            "dimension": "cycle",
+            "meaning": "restricted",
+            "value": "2027",
+            "evidence": "h1"
+          },
+          {
+            "dimension": "residence",
+            "meaning": "unknown"
+          },
+          {
+            "dimension": "age",
+            "meaning": "unknown"
+          },
+          {
+            "dimension": "location",
+            "meaning": "unknown"
+          },
+          {
+            "op": "except",
+            "children": [
+              {
+                "dimension": "nationality",
+                "meaning": "restricted",
+                "value": "CERN member or associate member",
+                "evidence": "eligibility · 1"
+              },
+              {
+                "dimension": "nationality",
+                "meaning": "restricted",
+                "value": "PK, LT, LV, CY, HR, TR",
+                "evidence": "eligibility · 1, temporary ceiling"
+              }
+            ]
+          },
+          {
+            "op": "any",
+            "children": [
+              {
+                "dimension": "language",
+                "meaning": "restricted",
+                "value": "good English",
+                "evidence": "eligibility · 3"
+              },
+              {
+                "dimension": "language",
+                "meaning": "restricted",
+                "value": "good French",
+                "evidence": "eligibility · 3"
+              }
+            ]
+          },
+          {
+            "dimension": "degree",
+            "meaning": "restricted",
+            "value": "technical or administrative diploma, bachelor or master",
+            "evidence": "eligibility · 2"
+          }
+        ]
+      }
+    },
+    {
+      "item": "cern-732b3ebcde600732",
+      "url": "https://careers.cern/jobs/tsc-me/",
+      "digest": "2dfff90bc5a71a97bd32ea5b634bf7ebf3e1e53c76a913aac12440e827a41748",
+      "field": "registration_deadline",
+      "locator": "Apply now · Before (Geneva Time)",
+      "excerpt": "Before 03/03/2027 at 23:59 (Geneva Time)",
+      "value": "2027-03-03T23:59:00+01:00",
+      "adapter": "independent-section-review/1",
+      "fetched": "2026-12-26T04:20:26+00:00",
+      "verified": "2026-12-26T04:24:14.437246+00:00",
+      "expires": "2026-12-29T04:20:26+00:00"
+    },
+    {
+      "item": "cern-cd015f8a1f4c2dd3",
+      "url": "https://careers.cern/jobs/tsc-co/",
+      "digest": "2dfff90bc5a71a97bd32ea5b634bf7ebf3e1e53c76a913aac12440e827a41748",
+      "field": "registration_deadline",
+      "locator": "Apply now · Before (Geneva Time)",
+      "excerpt": "Before 03/03/2027 at 23:59 (Geneva Time)",
+      "value": "2027-03-03T23:59:00+01:00",
+      "adapter": "independent-section-review/1",
+      "fetched": "2026-12-26T04:20:26+00:00",
+      "verified": "2026-12-26T04:24:14.437370+00:00",
+      "expires": "2026-12-29T04:20:26+00:00"
+    },
+    {
+      "item": "cern-5c663e4313a36f9d",
+      "url": "https://careers.cern/jobs/tsc-admin/",
+      "digest": "2dfff90bc5a71a97bd32ea5b634bf7ebf3e1e53c76a913aac12440e827a41748",
+      "field": "registration_deadline",
+      "locator": "Apply now · Before (Geneva Time)",
+      "excerpt": "Before 03/03/2027 at 23:59 (Geneva Time)",
+      "value": "2027-03-03T23:59:00+01:00",
+      "adapter": "independent-section-review/1",
+      "fetched": "2026-12-26T04:20:26+00:00",
+      "verified": "2026-12-26T04:24:14.437403+00:00",
+      "expires": "2026-12-29T04:20:26+00:00"
+    },
+    {
+      "item": "cern-16dd63d83502f19f",
+      "url": "https://careers.cern/jobs/cern-openlab-summer-student-programme-2027/",
+      "digest": "a45f9c48987549d4c23baa38b3a8d264fc4e27649c6e465d9bffb3091ae959a7",
+      "field": "registration_deadline",
+      "locator": "Apply now · Before (Geneva Time)",
+      "excerpt": "Before 21/01/2027 at 23:59 (Geneva Time)",
+      "value": "2027-01-21T23:59:00+01:00",
+      "adapter": "independent-section-review/1",
+      "fetched": "2026-12-26T04:20:26+00:00",
+      "verified": "2026-12-26T04:24:14.437425+00:00",
+      "expires": "2026-12-29T04:20:26+00:00"
+    },
+    {
+      "item": "cern-30daccdf20b26f2e",
+      "url": "https://careers.cern/jobs/cern-summer-student-programme-2026-member-and-non-member-state/",
+      "digest": "a45f9c48987549d4c23baa38b3a8d264fc4e27649c6e465d9bffb3091ae959a7",
+      "field": "registration_deadline",
+      "locator": "Apply now · Before (Geneva Time)",
+      "excerpt": "Before 21/01/2027 at 23:59 (Geneva Time)",
+      "value": "2027-01-21T23:59:00+01:00",
+      "adapter": "independent-section-review/1",
+      "fetched": "2026-12-26T04:20:26+00:00",
+      "verified": "2026-12-26T04:24:14.437447+00:00",
+      "expires": "2026-12-29T04:20:26+00:00"
+    },
+    {
+      "item": "cern-fdef4d81d06c57e4",
+      "url": "https://careers.cern/jobs/short-term-internship-2027-mechanical-engineering/",
+      "digest": "408f21be87681623cb5d50de07c469a8d678968744d8c1e57a79e63a0d507001",
+      "field": "registration_deadline",
+      "locator": "Apply now · Before (Geneva Time)",
+      "excerpt": "Before 01/11/2027 at 23:59 (Geneva Time)",
+      "value": "2027-11-01T23:59:00+01:00",
+      "adapter": "independent-section-review/1",
+      "fetched": "2026-12-26T04:20:26+00:00",
+      "verified": "2026-12-26T04:24:14.437469+00:00",
+      "expires": "2026-12-29T04:20:26+00:00"
+    },
+    {
+      "item": "cern-f84184bc14e5e57a",
+      "url": "https://careers.cern/jobs/short-term-internship-2027-data-science-ai-analytics/",
+      "digest": "408f21be87681623cb5d50de07c469a8d678968744d8c1e57a79e63a0d507001",
+      "field": "registration_deadline",
+      "locator": "Apply now · Before (Geneva Time)",
+      "excerpt": "Before 01/11/2027 at 23:59 (Geneva Time)",
+      "value": "2027-11-01T23:59:00+01:00",
+      "adapter": "independent-section-review/1",
+      "fetched": "2026-12-26T04:20:26+00:00",
+      "verified": "2026-12-26T04:24:14.437487+00:00",
+      "expires": "2026-12-29T04:20:26+00:00"
+    }
+  ]
+}

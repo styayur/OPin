@@ -1,0 +1,51 @@
+[
+  {
+    "source": "mlh",
+    "url": "https://www.mlh.com/seasons/2026/events.md",
+    "sha256": "0616e883a908f1178146821b62f46174510400ff07ddf2c2afa2295b25a0622a",
+    "detail": "https://www.mlh.com/events/hackprix-season-3.md",
+    "title": "HackPrix Season 3"
+  },
+  {
+    "source": "cie",
+    "url": "https://www.cie.org.cn/list_43/",
+    "sha256": "5dcd76c6e66906ae6535f41f1e82fcd9194adb9c043c99ba16bbd7b6c0c61bad",
+    "detail": "https://www.cie.org.cn/list_43/17105.html",
+    "title": "第二十一届高校电子信息学院院长（系主任）年会暨第四届高校电子信息学科建设大会教育征文通知"
+  },
+  {
+    "source": "drivendata",
+    "url": "https://www.drivendata.org/competitions/",
+    "sha256": "09ccf1c8caca01730c8a0a7785452230399854ea2c98f413768008cc5e979049",
+    "detail": "https://www.drivendata.org/competitions/314/data-to-discovery-propose/",
+    "title": "Data to Discovery: Advancing Space Crops & Astronaut Health"
+  },
+  {
+    "source": "pku-iie",
+    "url": "https://sie.pku.edu.cn/xwgg/tzgg/index.htm",
+    "sha256": "8aec93f7a89b7287e5ced3e89940a500822b9cea2f478f23b8dd2499bdfbba0a",
+    "detail": "https://sie.pku.edu.cn/xwgg/tzgg/9be2e321938044d9b10611cee56d707a.htm",
+    "title": "未名科创汇｜让北大的硬科技，被世界看见（常态报名）"
+  },
+  {
+    "source": "chinawriter",
+    "url": "https://www.chinawriter.com.cn/403982/403988/index.html",
+    "sha256": "01cc9587eb8f4cd3123642f6a6a50df343566e6f758c5ba5720dfecb1f098103",
+    "detail": "https://www.chinawriter.com.cn/n1/2026/1118/c403988-40836546.html",
+    "title": "“心归大理”主题征文启事"
+  },
+  {
+    "source": "datafountain",
+    "url": "https://www.datafountain.cn/competitions",
+    "sha256": "b144741af86d6d3085eb3aa4714a6546d5b5564d18bfdfb715d64e2d199a7dc1",
+    "detail": "https://www.datafountain.cn/competitions/1169",
+    "title": "AI新睿人才“星探计划”"
+  },
+  {
+    "source": "bjp-astro",
+    "url": "https://www.bjp.org.cn/kphd/sy/list.shtml",
+    "sha256": "1df344f0a2bc7859847a566e825519f3f38d3696a70aabda674f35dd5b8024d0",
+    "detail": "https://www.bjp.org.cn/kphd/sy/4028c136a0cfe3f301a0d276fa47000a.shtml",
+    "title": "“‘一带一路’的星空”特别展示单元征稿即将结束"
+  }
+]

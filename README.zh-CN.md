@@ -4,9 +4,9 @@
 
 [浏览公告](https://styayur.github.io/OPin/) · [数据集](docs/data/opportunities.json) · [RSS](https://styayur.github.io/OPin/feed.xml) · [日历](https://styayur.github.io/OPin/calendar.ics) · [English](README.md)
 
-## v0.2.0 · Discovery
+## v0.3.0 · Veritas
 
-多源机会发现、字段依据、订阅和经典门户。
+字段级证据、核验时间、冲突与历史追溯。
 
 [设计和数据指南](DISCOVERY.md) · [变更记录](CHANGELOG.md)
 

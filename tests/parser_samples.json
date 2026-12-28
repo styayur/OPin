@@ -1,0 +1,81 @@
+[
+  {
+    "source": "mlh",
+    "input": "## Upcoming Events\n| [Winter lab](/events/test.md) | Dec 5 | Online | Virtual |",
+    "expected": {
+      "title": "Winter lab",
+      "path": "/events/test.md",
+      "fields": {
+        "event": "[Winter lab](/events/test.md)", "date_range": "Dec 5",
+        "location": "Online",
+        "format": "Virtual"
+      },
+      "published": null
+    }
+  },
+  {
+    "source": "cie",
+    "input": "<ul class=\"headlines-list\"><li><span>2026-11-30</span><a href=\"/list_43/111.html\">征集测试项目</a></li></ul>",
+    "expected": {
+      "title": "征集测试项目",
+      "path": "/list_43/111.html",
+      "fields": {},
+      "published": "2026-11-30"
+    }
+  },
+  {
+    "source": "pku-iie",
+    "input": "<ul class=\"block-list64\"><li><a class=\"gpTextArea\" href=\"test.htm\"><p class=\"gpArticleTitle\">项目征集通知</p></a><span class=\"gpArticleDate\">2026-12-01</span></li></ul>",
+    "expected": {
+      "title": "项目征集通知",
+      "path": "/xwgg/tzgg/test.htm",
+      "fields": {},
+      "published": "2026-12-01"
+    }
+  },
+  {
+    "source": "drivendata",
+    "input": "<div class=\"panel-container\"><a class=\"image\" title=\"Practice contest\" href=\"/competitions/1/\"></a><div class=\"end-date\">Dec 31</div></div>",
+    "expected": {
+      "title": "Practice contest",
+      "path": "/competitions/1/",
+      "fields": {
+        "submission_deadline": "Dec 31"
+      },
+      "published": null
+    }
+  },
+  {
+    "source": "datafountain",
+    "input": "<div class=\"compt-item\"><a class=\"compt__title\" href=\"/competitions/2\">竞赛测试项目</a><div class=\"state-join\">已结束</div><div class=\"cmp-date\">2025-12</div></div>",
+    "expected": {
+      "title": "竞赛测试项目",
+      "path": "/competitions/2",
+      "fields": {
+        "status": "已结束",
+        "date_range": "2025-12"
+      },
+      "published": null
+    }
+  },
+  {
+    "source": "chinawriter",
+    "input": "<ul class=\"previous_list\"><li><a href=\"/n1/example.html\">冬季作品征稿</a></li></ul>",
+    "expected": {
+      "title": "冬季作品征稿",
+      "path": "/n1/example.html",
+      "fields": {},
+      "published": null
+    }
+  },
+  {
+    "source": "bjp-astro",
+    "input": "<ul class=\"block_list\"><li><a class=\"linex1\" href=\"/kphd/test.shtml\"><span>2026-11-12</span>星空摄影征集</a></li></ul>",
+    "expected": {
+      "title": "星空摄影征集",
+      "path": "/kphd/test.shtml",
+      "fields": {},
+      "published": "2026-11-12"
+    }
+  }
+]
