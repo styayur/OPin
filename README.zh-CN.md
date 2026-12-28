@@ -4,9 +4,9 @@
 
 [浏览公告](https://styayur.github.io/OPin/) · [数据集](docs/data/opportunities.json) · [RSS](https://styayur.github.io/OPin/feed.xml) · [日历](https://styayur.github.io/OPin/calendar.ics) · [English](README.md)
 
-## v0.7.0 · Aperture
+## v0.8.0 · Resonance
 
-确认开放、待核实线索与历史项目分层，整合结构化来源。 本次统一构建还包含后续里程碑的开发预览。生产状态以发行记录为准。
+双语检索、本地资料与收藏、申请时间轴和个性化导出。 本次统一构建还包含后续里程碑的开发预览。生产状态以发行记录为准。
 
 [设计与数据指南](DISCOVERY.md) · [变更记录](CHANGELOG.md) · [Nexus 快照](docs/api/v1/index.json) · [OpenAPI](docs/api/v1/openapi.json) · [覆盖率](docs/api/v1/metrics.json)
 

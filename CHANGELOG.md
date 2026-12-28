@@ -3,9 +3,9 @@
 All dates are the date the work landed. Format follows Keep a Changelog; the project follows
 semantic versioning.
 
-## v0.7.0 · Aperture
+## v0.8.0 · Resonance
 
-- Layered opportunities, leads and archives across structured sources.
+- Bilingual search, local profiles and saves, timelines and filtered exports.
 - [Source milestone](https://github.com/styayur/OPin/commit/136c43c736964cc7a9d6f3c5be6535bf261da13e) and [design guide](DISCOVERY.md).
 
 ## Development history

@@ -9,9 +9,9 @@
 
 Find competitions, grants, hackathons and calls for submissions. Follow the source link beside each extracted field to check its wording. An unstated fee is unknown. A prize pool may cover several awards. Verify deadlines with the organizer.
 
-## v0.7.0 · Aperture
+## v0.8.0 · Resonance
 
-Layered opportunities, leads and archives across structured sources. This integrated build includes previews of subsequent milestones. See the release history for production status.
+Bilingual search, local profiles and saves, timelines and filtered exports. This integrated build includes previews of subsequent milestones. See the release history for production status.
 
 [Design and data guide](DISCOVERY.md) · [Change history](CHANGELOG.md) · [Nexus snapshot](docs/api/v1/index.json) · [OpenAPI](docs/api/v1/openapi.json) · [Coverage](docs/api/v1/metrics.json)
 
