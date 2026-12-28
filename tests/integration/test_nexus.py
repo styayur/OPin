@@ -296,3 +296,20 @@ def test_bilingual_intern_query_uses_word_boundaries(index):
         assert not matches(row, q)
         for title in ["UK intern, policy", "2027 Interns", "Science Internship", "Research Co-op"]:
             assert matches(row.model_copy(update={"title": title}), q)
+
+
+def test_public_projection_excludes_withheld_prose(index):
+    assert index.license == "NOASSERTION"
+    data = json.loads(Path("docs/data/opportunities.json").read_bytes())
+    assert data["license"] == "NOASSERTION"
+    for row in index.items:
+        if index.sources[row.source].get("origin") != "horizon":
+            continue
+        fields = row.evidence["fields"]
+        assert not set(fields).intersection({"summary", "copyright_terms"})
+        assert all("excerpt" not in fields.get(k, {}) for k in ("entry_fee", "prize", "categories"))
+        if "fee" in row.rules:
+            assert row.rules["fee"]["evidence"] in {
+                "entry_fee.status = paid",
+                "entry_fee.status = free",
+            }

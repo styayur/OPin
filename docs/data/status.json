@@ -1,39 +1,39 @@
 {
   "dataset": "openopportunityindex",
   "schema_version": 1,
-  "dataset_version": "2026-12-27T11:13:00Z",
+  "dataset_version": "2026-12-28T04:25:34Z",
   "software_version": "0.9.0",
-  "generated_at": "2026-12-27T11:13:00Z",
+  "generated_at": "2026-12-28T04:25:34Z",
   "last_run": {
     "status": "unknown",
-    "last_live_at": "2026-12-21T09:41:55+00:00",
+    "last_live_at": "2026-12-28T04:13:13+00:00",
     "last_replay_at": null,
     "published_at": null
   },
   "counts": {
     "publishable": 87,
-    "open_or_upcoming": 33,
+    "open_or_upcoming": 32,
     "with_stated_deadline": 47,
     "sources": 11,
-    "quarantined": 70,
+    "quarantined": 71,
     "registered": 12,
     "verified_open": 0,
     "organizers": 12,
     "exact_deadlines": 45,
     "eligibility": 24,
-    "open": 31,
+    "open": 30,
     "change_since_prior": {
       "publishable": 0,
-      "open_or_upcoming": 0,
+      "open_or_upcoming": -1,
       "with_stated_deadline": 0,
       "sources": 0,
-      "quarantined": 0,
+      "quarantined": 1,
       "registered": 0,
       "verified_open": 0,
       "organizers": 0,
       "exact_deadlines": 0,
       "eligibility": 0,
-      "open": 0
+      "open": -1
     }
   },
   "sources": [
@@ -105,7 +105,7 @@
       "health": "fresh",
       "grade": "A",
       "review_status": "approved",
-      "last_run_at": "2026-12-20T11:02:03+00:00",
+      "last_run_at": "2026-12-28T04:13:13+00:00",
       "consecutive_failures": 0,
       "last_error": null
     },
@@ -132,7 +132,7 @@
       "health": "fresh",
       "grade": "A",
       "review_status": "approved",
-      "last_run_at": "2026-12-20T11:01:35+00:00",
+      "last_run_at": "2026-12-28T04:13:13+00:00",
       "consecutive_failures": 0,
       "last_error": null
     },
@@ -141,7 +141,7 @@
       "health": "fresh",
       "grade": "B",
       "review_status": "approved",
-      "last_run_at": "2026-12-20T11:02:16+00:00",
+      "last_run_at": "2026-12-28T04:13:13+00:00",
       "consecutive_failures": 0,
       "last_error": null
     }

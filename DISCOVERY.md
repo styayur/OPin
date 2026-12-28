@@ -8,6 +8,8 @@ Discovery、Veritas、Continuity、Compass 和 Horizon 已按顺序合入 main�
 
 ### 数据与时效
 
+数据的 license 字段为 NOASSERTION。软件使用 AGPL-3.0-only。第三方公告需逐条核对原发布者条款，开放读取不构成统一转载许可。经典公告的简述由事实生成，移除原文摘要和版权段落。分类、费用和奖项只保留核验元数据，费用规则使用已观察到的结构化状态。技术说明入口可查看网页变更、发行记录和权利说明。
+
 以 [api/v1](docs/api/v1/) 为基准目录。在本地从仓库根目录启动 `uv run python -m http.server 8000 --bind 127.0.0.1 --directory docs`。打开 `http://127.0.0.1:8000/`。线上路由只有随本分支部署后才可用。Pages 只提供 GET 文件，未运行远程查询服务。
 
 | 文件 | 内容及使用方式 |

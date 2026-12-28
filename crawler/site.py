@@ -23,7 +23,14 @@ from crawler.contract import dataset_schema, quality_report
 from crawler.extraction.dates import source_day
 from crawler.facts import Fact
 from crawler.models.opportunity import Opportunity
-from crawler.publish import build_dataset, build_ics, build_rss, build_status, order_for_feed
+from crawler.publish import (
+    build_dataset,
+    build_ics,
+    build_rss,
+    build_status,
+    order_for_feed,
+    portal_record,
+)
 from crawler.sources import load_registry
 from crawler.storage.db import Database, effective_deadline
 
@@ -123,7 +130,7 @@ def _shell(
 <title>{esc(title)}</title>
 <link rel="stylesheet" href="{up}assets/style.css">
 <link rel="alternate" type="application/rss+xml" title="{esc(BRAND.product_name)} feed" href="{up}feed.xml">
-<link rel="license" href="{esc(BRAND.repo_url)}/blob/main/LICENSE">
+<link title="Software license" rel="help" href="{esc(BRAND.repo_url)}/blob/main/LICENSE">
 {extra_head}
 </head>
 <body>
@@ -144,7 +151,9 @@ def _shell(
   <p>OPin · {esc(BRAND.release_name)} {esc(BRAND.version)} · <span>Check eligibility and dates at the source.</span></p>
   <p><a href="{esc(BRAND.repo_url)}">source</a> · <a href="{esc(BRAND.repo_url)}/security/policy">security policy</a> ·
   <a href="{up}data/opportunities.json">dataset (JSON)</a> · <a href="{up}feed.xml">RSS</a> ·
-  <a href="{up}calendar.ics">calendar (ICS)</a> · {esc(BRAND.license_id)}</p>
+  <a href="{up}calendar.ics">calendar (ICS)</a> · Software / 代码 <a href="{esc(BRAND.repo_url)}/blob/main/LICENSE">{esc(BRAND.license_id)}</a></p>
+  <p><a href="{esc(BRAND.repo_url)}/commits/main/docs/index.html">Web 2026.12.28</a> · <a href="{esc(BRAND.repo_url)}/releases">Releases / 发行</a> · <a href="{esc(BRAND.repo_url)}/blob/main/README.md#licence">Rights / 权利说明</a></p>
+  <p>Notices retain publisher rights. 公告按原发布者条款使用。</p>
 </footer>
 <script src="{up}assets/locale.js" defer></script>
 <script src="{up}assets/app.js" defer></script>
@@ -459,7 +468,9 @@ def build(
     today = today or date.today()
     generated = now.isoformat(timespec="seconds").replace("+00:00", "Z")
     now = now.replace(microsecond=0)
-    records = order_for_feed(list(db.iter_opportunities(publishable_only=True)), today=today)
+    records = order_for_feed(
+        [portal_record(o) for o in db.iter_opportunities(publishable_only=True)], today=today
+    )
     if not records:
         raise ValueError("Refusing to replace the portal with an empty dataset")
     prior_counts = {}
@@ -555,7 +566,7 @@ def build(
                 intro=intro,
                 depth=0,
                 active="index",
-                description="Public calls, competitions and funding with the source sentence attached.",
+                description="Public calls, competitions and funding with links to original notices.",
                 filters=True,
             ),
         )

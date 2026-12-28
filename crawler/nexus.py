@@ -246,6 +246,7 @@ class Query(Strict):
 
 class Index(Strict):
     version: Literal[1] = 1
+    license: Literal["NOASSERTION"] = "NOASSERTION"
     generated: str
     attribution: list[str]
     sources: dict

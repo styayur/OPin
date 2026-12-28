@@ -94,11 +94,21 @@ def legacy_records(payload):
             )
 
         rules = {}
-        if known("entry_fee") and o.entry_fee.status in ("free", "paid"):
+        fee = proofs.get("entry_fee")
+        # Public category, fee and prize proofs retain metadata without publisher prose.
+        if (
+            fee
+            and fee.state == "observed"
+            and not fee.conflict
+            and fee.method != "carry_forward"
+            and fee.source_url
+            and fee.observed_at
+            and o.entry_fee.status in ("free", "paid")
+        ):
             rules["fee"] = {
                 "allow": [o.entry_fee.status],
                 "exclusive": True,
-                "evidence": known("entry_fee"),
+                "evidence": f"entry_fee.status = {o.entry_fee.status}",
             }
         if known("eligibility") and "不限年龄" in o.eligibility.note:
             rules["age"] = {"min": 0, "evidence": known("eligibility")}

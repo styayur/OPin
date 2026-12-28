@@ -7,8 +7,8 @@ X-WR-CALNAME:Open Opportunity Index deadlines
 X-WR-TIMEZONE:UTC
 BEGIN:VEVENT
 UID:drivendata-c3b292fd42dffdf2@openopportunityindex
-DTSTAMP:20261227T111300Z
-SEQUENCE:1798369980
+DTSTAMP:20261228T042534Z
+SEQUENCE:1798431934
 STATUS:TENTATIVE
 X-OPIN-AVAILABILITY:deadline_only
 X-OPIN-ZONE-BASIS:not_stated
@@ -16,10 +16,9 @@ DTSTART;VALUE=DATE:20281002
 DTEND;VALUE=DATE:20281003
 SUMMARY:Submissions close — Competition: DengAI: Predicting Disease Sprea
  d
-DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Date o
- nly · time and zone unspecified. https://www.drivendata.org/competitions/
- 44/dengai-predicting-disease-spread Source grade B\; fee stated as unknown
- .
+DESCRIPTION:Deadline only · opening unconfirmed. Date only · time and zon
+ e unspecified. https://www.drivendata.org/competitions/44/dengai-predictin
+ g-disease-spread Source grade B\; fee stated as unknown.
 URL:https://www.drivendata.org/competitions/44/dengai-predicting-disease-sp
  read
 TRANSP:TRANSPARENT

@@ -50,6 +50,26 @@ def attribution(brand: Any = BRAND) -> str:
     return f"{brand.product_name} v{brand.version} — {brand.repo_url}"
 
 
+def portal_record(original: Opportunity) -> Opportunity:
+    """Project a private observation for the portal without rewriting its evidence."""
+    item = original.model_copy(deep=True)
+    fields = item.verification.field_evidence
+    # A generated summary must not be presented as a quote or attributed to the publisher.
+    fields.pop("summary", None)
+    fields.pop("copyright_terms", None)
+    item.copyright_terms = None
+    for key in ("categories", "entry_fee", "prize"):
+        if key in fields:
+            fields[key].excerpt = None
+    facts = [item.source.source_id, ", ".join(c.replace("_", " ") for c in item.categories)]
+    for key in ("registration_deadline", "submission_deadline"):
+        value = getattr(item, key)
+        if value and item.date_precision.get(key) in {"date", "datetime"}:
+            facts.append(f"{key.replace('_', ' ')} {value.isoformat()[:10]}")
+    item.summary = " · ".join(facts) + ". Check eligibility and rights at the original source."
+    return item
+
+
 def public_dict(opp: Opportunity) -> dict[str, Any]:
     """The record exactly as stored, so a consumer can diff it against the index."""
     item = json.loads(canonical_json(opp))
@@ -67,7 +87,8 @@ def build_dataset(records: list[Opportunity], *, generated_at: str, counts: dict
         "dataset_version": generated_at,
         "software_version": BRAND.version,
         "generated_at": generated_at,
-        "license": BRAND.license_id,
+        # Rights vary by notice. The software grant does not cover quotations.
+        "license": "NOASSERTION",
         "attribution": attribution(),
         "counts": counts,
         "status_semantics": (

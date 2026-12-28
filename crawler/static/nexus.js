@@ -277,6 +277,11 @@
     panel(t("关于 OPin","About OPin"));
     add(node("p",t("仅在主办方明确声明开放且核验未过期时标记确认开放。个人资格仍以主办方为准。","Verified requires a current, explicit opening. Check your eligibility with the organiser.")),
       link(t("收录方法与原始数据","Method and original dataset"),"method.html"),
+      link(t("网页变更历史","Web history"),"https://github.com/styayur/OPin/commits/main/docs/index.html"),
+      link(t("发行记录","Releases"),"https://github.com/styayur/OPin/releases"),
+      link(t("软件许可","Software licence"),"https://github.com/styayur/OPin/blob/main/LICENSE"),
+      link(t("公告权利说明","Notice rights"),"https://github.com/styayur/OPin/blob/main/README.md#licence"),
+      node("p",t("公告按各发布者条款使用。公开数据未统一授权。","Publisher terms apply to notices. No blanket data licence is granted."),"hint"),
       link("RSS · "+layers.verified,"api/v1/feed.xml"),link("ICS · "+layers.verified,"api/v1/calendar.ics"),
       link("OpenAPI","api/v1/openapi.json"),link("GitHub · CLI · MCP","https://github.com/styayur/OPin/blob/main/DISCOVERY.md"),
       ...((data?.attribution||[]).map(s=>node("p",s,"hint"))));

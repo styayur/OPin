@@ -7,17 +7,16 @@ X-WR-CALNAME:Open Opportunity Index deadlines
 X-WR-TIMEZONE:UTC
 BEGIN:VEVENT
 UID:esa-2e910add32beef5a-registration@openopportunityindex
-DTSTAMP:20261227T111300Z
-SEQUENCE:1798369980
+DTSTAMP:20261228T042534Z
+SEQUENCE:1798431934
 STATUS:TENTATIVE
-X-OPIN-AVAILABILITY:deadline_only
+X-OPIN-AVAILABILITY:expired
 X-OPIN-ZONE-BASIS:stated
 DTSTART:20261227T225500Z
 SUMMARY:Registration closes — Space Weather Training Course 2027
-DESCRIPTION:Deadline only · opening unconfirmed. Source wording on 2026-12
- -18 UTC — Open. Recheck at source. https://education.esa.int/apply-for-t
- he-space-weather-training-course-2027 Source grade B\; fee stated as unkno
- wn.
+DESCRIPTION:Deadline passed. Source wording on 2026-12-18 UTC — Open. htt
+ ps://education.esa.int/apply-for-the-space-weather-training-course-2027 So
+ urce grade B\; fee stated as unknown.
 URL:https://education.esa.int/apply-for-the-space-weather-training-course-2
  027
 TRANSP:TRANSPARENT

@@ -7,17 +7,17 @@ X-WR-CALNAME:Open Opportunity Index deadlines
 X-WR-TIMEZONE:UTC
 BEGIN:VEVENT
 UID:drivendata-d5a21b78fd043be0@openopportunityindex
-DTSTAMP:20261227T111300Z
-SEQUENCE:1798369980
+DTSTAMP:20261228T042534Z
+SEQUENCE:1798431934
 STATUS:TENTATIVE
 X-OPIN-AVAILABILITY:deadline_only
 X-OPIN-ZONE-BASIS:stated
 DTSTART:20270223T235900Z
 SUMMARY:Submissions close — Competition: Data to Discovery: Advancing Spa
  ce Crops & Astronaut Health
-DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. https:
- //www.drivendata.org/competitions/314/data-to-discovery-propose Source gra
- de B\; fee stated as unknown.
+DESCRIPTION:Deadline only · opening unconfirmed. https://www.drivendata.or
+ g/competitions/314/data-to-discovery-propose Source grade B\; fee stated a
+ s unknown.
 URL:https://www.drivendata.org/competitions/314/data-to-discovery-propose
 TRANSP:TRANSPARENT
 END:VEVENT

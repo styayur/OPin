@@ -34,7 +34,7 @@ Run `uv sync --locked --extra dev` and `uv run opindex search --q internship --l
 ## Reading the output
 
 Each record page shows three things a reader normally has to reconstruct: the **field table**, the
-**quoted evidence** behind each populated field with a link back to the notice, and **what a reader
+**source links** and retained evidence for reviewed fields with a link back to the notice, and **what a reader
 should doubt** — the risk flags raised during extraction, in plain words. The footer of the index
 links to the dataset, the feeds and the [method page](docs/method.html), which lists every source,
 its grade and the commands that rebuilt this snapshot.
@@ -100,7 +100,11 @@ configuration and a `policy_review` block that records who checked robots.txt, w
 found — then run `opindex sources check --notes`. `opindex validate` fails on any enabled source that
 lacks approval, and the publication gate fails any record whose claims are not backed by evidence.
 
+## Public records
+
+The portal builds a short summary from the source ID, categories and precise deadline dates. It omits copied summaries, copyright paragraphs and their evidence, and removes excerpts used for category, fee and prize extraction. Consult the linked notice for the full conditions. The local database retains the original observations. Eligibility notes and the evidence required to check reviewed fields, opening claims and dates remain source material. Do not treat the resulting dataset as a freely licensed corpus.
+
 ## Licence
 
 AGPL-3.0-only for the code. Individual records link to and quote their sources; the underlying notices
-remain the property of whoever published them. See [LICENSE](LICENSE).
+remain the property of whoever published them. See [LICENSE](LICENSE). The dataset uses NOASSERTION for its license field. Check source.canonical_url and verification.field_evidence for each notice. Link to the publisher where redistribution rights are uncertain. Do not republish unverified extracts as an open corpus.

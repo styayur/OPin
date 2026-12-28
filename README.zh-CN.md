@@ -14,6 +14,10 @@
 
 从仓库根目录运行 `uv sync --locked --extra dev`，再试用 `uv run opindex search --q 实习 --limit 5`。只读 MCP 使用 `uv run opindex mcp`。Pages 提供静态文件，查询和匹配由客户端执行。
 
+## 公开摘录范围
+
+网页、订阅和公开数据使用来源编号、类别与精确截止日期组合简述。公开导出移除原文摘要、版权条款及其摘录，分类、费用和奖项证据仅保留来源等元数据。完整条件请到原公告核对。本地采集库仍保留原始观察。资格说明、字段复核及日期和开放状态所依赖的证据仍涉及原发布者内容，不能把整个数据集视作可自由再分发的语料。
+
 ## 本地检查
 
 使用 Python 3.12–3.15 与 uv。在仓库根目录完成安装后，下列检查无需访问公告来源。
@@ -32,4 +36,4 @@ uv run python -m pytest
 
 客户端仅访问获准主机的 HTTPS 443 端口，限制请求频率与响应大小，遇到访问限制或验证页面即停止。静态门户无账户、跟踪或第三方脚本，Pages 只能用 HTML 元标签提供部分安全策略。参阅[安全说明](SECURITY.md)和[收录方法](docs/method.html)。
 
-代码采用 [AGPL-3.0-only](LICENSE)，原始公告权利归各发布者所有。
+代码采用 [AGPL-3.0-only](LICENSE)，原始公告权利归各发布者所有。数据集的 license 字段使用 NOASSERTION，未向第三方公告统一授予许可。逐条核对 source.canonical_url 和 verification.field_evidence。未能确认转载权的内容只引用原始链接，不得作为开放语料再发布。

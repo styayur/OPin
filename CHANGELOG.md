@@ -5,6 +5,8 @@ semantic versioning.
 
 ## Unreleased
 
+- Apply the source rights, public-summary and web history updates in #12–#14 to both public views. Preserve evidence timestamps and distinguish data rights from the software licence.
+
 - Nexus v0.9.0 adds static versioned JSON, source observations, deltas, entity links, an OpenAPI description, local CLI queries and a read-only MCP server.
 - Resonance v0.8.0 adds bilingual discovery, browser-only profile matching, a saved application timeline and filtered RSS, ICS, JSON and change exports.
 - Aperture v0.7.0 separates verified openings, discovery leads and archived editions. It adds UKRI, Simpler.Grants.gov, Erasmus Mundus, OIST, NLnet, CCFDDL and public internship boards.
