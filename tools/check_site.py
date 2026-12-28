@@ -24,6 +24,9 @@ def fail(problems: list[str], message: str) -> None:
 
 
 def check_dataset(problems: list[str]) -> dict:
+    from crawler.models.opportunity import Opportunity
+    from crawler.publish import portal_record
+
     path = SITE / "data" / "opportunities.json"
     if not path.exists():
         fail(problems, "missing docs/data/opportunities.json")
@@ -37,6 +40,9 @@ def check_dataset(problems: list[str]) -> dict:
     for item in items:
         if not str(item["source"]["canonical_url"]).startswith("https://"):
             fail(problems, f"{item['id']}: canonical url is not https")
+        record = Opportunity.model_validate(item)
+        if record != portal_record(record):
+            fail(problems, f"{record.id}: unfiltered publisher prose in the public dataset")
         grade = item["verification"]["source_grade"]
         if grade not in {"A", "B", "C"}:
             fail(problems, f"{item['id']}: grade {grade} was published")
