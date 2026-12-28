@@ -3,10 +3,10 @@
 All dates are the date the work landed. Format follows Keep a Changelog; the project follows
 semantic versioning.
 
-## v0.4.0 · Continuity
+## v0.5.0 · Compass
 
-- Source backoff, transaction isolation and failure receipts.
-- [Source milestone](https://github.com/styayur/OPin/commit/97d8656bcc31f0b242508148805eda018ac14e5b) and [design guide](DISCOVERY.md).
+- Local eligibility profiles, explanations and saved searches.
+- [Source milestone](https://github.com/styayur/OPin/commit/57bc1e7873e2e3a93069f540a9cd43723478ac28) and [design guide](DISCOVERY.md).
 
 ## v0.2.0-rc.1 • Discovery preview
 

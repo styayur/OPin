@@ -9,9 +9,9 @@
 
 Find competitions, grants, hackathons and calls for submissions. Follow the source link beside each extracted field to check its wording. An unstated fee is unknown. A prize pool may cover several awards. Verify deadlines with the organizer.
 
-## v0.4.0 · Continuity
+## v0.5.0 · Compass
 
-Source backoff, transaction isolation and failure receipts.
+Local eligibility profiles, explanations and saved searches.
 
 [Design and data guide](DISCOVERY.md) · [Change history](CHANGELOG.md)
 

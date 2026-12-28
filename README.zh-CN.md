@@ -4,9 +4,9 @@
 
 [浏览公告](https://styayur.github.io/OPin/) · [数据集](docs/data/opportunities.json) · [RSS](https://styayur.github.io/OPin/feed.xml) · [日历](https://styayur.github.io/OPin/calendar.ics) · [English](README.md)
 
-## v0.4.0 · Continuity
+## v0.5.0 · Compass
 
-来源退避、事务隔离与失败回执。
+本地资格资料、条件解释与保存搜索。
 
 [设计和数据指南](DISCOVERY.md) · [变更记录](CHANGELOG.md)
 

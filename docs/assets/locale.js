@@ -1,4 +1,5 @@
 const OPIN_ZH = {
+  newest:"最近收录", match:"按匹配度", "Funding not stated":"资助未注明",
   "Needs confirmation":"待确认，上次核验", "Source checked":"原文核验于", "Original notice":"查看原文",
   "Deadline only · opening unconfirmed":"仅有截止日期 · 开放待核实",
   "Within listed dates · check availability":"处于所列时段 · 开放待核实",

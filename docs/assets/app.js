@@ -118,7 +118,7 @@
   select("category","Category",["",...unique("category")],true);
   select("status","Search scope",["","active","open","rolling","upcoming","unknown","closed","cancelled","archived"],true,form.dataset.home==="1"?"active":"");
   select("basis","Evidence",["",...unique("basis")],true);
-  select("sort","Sort",["deadline","title","source"],true,"deadline");
+  select("sort","Sort",["deadline","newest","match","title","source"],true,"deadline");
   select("source","Source",["",...unique("source")]);
   select("deadline","Days left",["","7","30","90","unknown"]);
   select("student","Students only",["","yes","no","unknown"]);
@@ -126,6 +126,152 @@
   select("fee","Fee",["","free","paid","unknown","not_applicable"]);
   select("format","Format",["","online","offline","hybrid","unknown"]);
   select("region","Region",["",...unique("region")]);
+  const local=(en,cn)=>zh?cn:en;
+  const profile=document.createElement("details");
+  profile.id="compass";
+  profile.innerHTML='<summary></summary><p class="sub"></p><div class="tools"></div><div class="tools actions"><button type="button" id="remember"></button><button type="button" id="restore"></button><button type="button" id="exportProfile"></button><label><span></span><input type="file" accept=".json" id="importProfile"></label><button type="button" id="forget"></button></div><output role="status"></output>';
+  form.after(profile);
+  profile.querySelector("summary").textContent=local("My eligibility & saved search","我的申请条件与已存搜索");
+  profile.querySelector("p").textContent=local("Optional. Answer only what you know. Answers stay in this browser. Check the official notice before applying.","自愿填写，仅保存在本浏览器。只回答你确定的条件。匹配仅供参考，最终资格以官方认定为准。");
+  const message=profile.querySelector("output");
+  const interest=document.createElement("input");
+  interest.maxLength=80;interest.type="search";interest.id="interest";
+  const fieldLabel=document.createElement("label");
+  fieldLabel.append(local("Field or research interest (text filter)","专业或研究兴趣（按关键词筛选）"),interest);
+  profile.querySelector(".tools").before(fieldLabel);
+  const answers=new Map();
+  const evidence=new Map();
+  const values=["","yes","no"];
+  const words=[local("Unsure","不确定"),local("Yes","是"),local("No","否")];
+  const labels={MATCHED:local("Meets stated conditions","符合已列条件"),INDETERMINATE:local("More information needed","条件待确认"),NOT_MATCHED:local("Requirement unmet","有条件未满足")};
+  const questions={
+    "full-time throughout":"全程全日制在读",
+    "good English":"英语良好",
+    "good French":"法语良好",
+    "CERN member or associate member":"具有 CERN 成员国或准成员国国籍",
+    "PK, LT, LV, CY, HR, TR":"具有以下国家之一的国籍（巴基斯坦、立陶宛、拉脱维亚、塞浦路斯、克罗地亚、土耳其）",
+    "at least 18 months at selection":"选拔时已完成至少 18 个月相关专业学习",
+    "at least six semesters before summer":"暑期开始前完成至少六学期相关全日制学习",
+    "bachelor or master, excluding PhD":"本科或硕士在读，非博士生",
+    "exclude PhD students and holders":"既非博士在读也未获博士学位",
+    "technical or administrative diploma, bachelor or master":"攻读技术或行政文凭、本科或硕士学位",
+    "no previous summer programme and at most three months of other CERN work":"未参加过 CERN 暑期学生项目，其他身份在 CERN 工作不超过三个月",
+    "Mechanical Engineering or a related field":"机械工程或相关专业",
+    "IT, Computer Science or related field":"信息技术、计算机科学或相关专业",
+    "computer science, IT, or a related field":"计算机科学、信息技术或相关专业",
+    "a technical or engineering field":"技术或工程专业",
+    "Physics, Engineering, Computer Science or a related field":"物理、工程、计算机科学或相关专业",
+    "Computer Science, Mathematics, Robotics, Engineering, or a related field":"计算机科学、数学、机器人、工程或相关专业",
+    "Administration, Communication, Finance, Human Resources, Law, Logistics, Procurement, or a related field":"行政、传播、金融、人力资源、法律、物流、采购或相关专业"
+  };
+  const wording=q=>zh&&Object.hasOwn(questions,q)?questions[q]:q;
+  function ask(rule){
+    if(rule.children?.length){rule.children.forEach(ask);return}
+    if(rule.dimension==="cycle"||rule.meaning!=="restricted"||answers.has(rule.value))return;
+    const field=document.createElement("select"), label=document.createElement("label");
+    values.forEach((v,i)=>field.add(new Option(words[i],v)));
+    label.append(wording(rule.value),field);
+    profile.querySelector(".tools").append(label);
+    answers.set(rule.value,field);
+  }
+  for(const value of Object.keys(questions))ask({value,meaning:'restricted'});
+  for(const c of cards){
+    const fact=JSON.parse(c.dataset.rule);
+    if(fact){ask(fact.rule);evidence.set(c,fact)}
+  }
+  // 1 = supported, -1 = contradicted, 0 = not enough evidence.
+  function evaluate(rule,answer){
+    if(rule.children?.length){
+      const terms=rule.children.map(x=>evaluate(x,answer));
+      if(rule.op==="except")return Math.min(terms[0],-terms[1]);
+      if(rule.op==="any")return Math.max(...terms);
+      return rule.op==="all"?Math.min(...terms):0;
+    }
+    if(rule.dimension==="cycle"||rule.meaning==="unrestricted")return 1;
+    if(rule.meaning!=="restricted")return 0;
+    const a=answer(rule.value);
+    return a==="yes"?1:a==="no"?-1:0;
+  }
+  const selected=()=>Object.fromEntries([...answers].filter(([,f])=>f.value).map(([q,f])=>[q,f.value]));
+  function loadProfile(data){
+    if(!data||data.version!==1||!data.answers||Array.isArray(data.answers)||typeof data.answers!=="object"||
+       !Object.entries(data.answers).every(([q,v])=>answers.has(q)&&values.includes(v)))throw Error();
+    if(data.interest!==undefined&&(typeof data.interest!=="string"||data.interest.length>80))throw Error();
+    interest.value=data.interest||"";
+    for(const [q,field] of answers)field.value=Object.hasOwn(data.answers,q)?data.answers[q]:"";
+  }
+  const serialize=()=>JSON.stringify({version:1,answers:selected(),interest:interest.value});
+  try{if(read("profile"))loadProfile(JSON.parse(read("profile")))}catch{message.textContent=tr("Invalid file")}
+  function classify(card,now,enabled){
+    const fact=evidence.get(card);
+    let node=card.querySelector(".match");
+    if(!node){
+      node=document.createElement("p");node.className="sub match";
+      card.querySelector(".bottom").before(node);
+    }
+    node.hidden=!enabled;
+    if(!enabled)return 0;
+    const reasons=[];
+    const active=fact&&Date.parse(fact.verified)<=now&&now<Date.parse(fact.expires)&&now<Date.parse(fact.until);
+    const score=active?evaluate(fact.rule,q=>{
+      const v=answers.get(q)?.value;
+      if(v)reasons.push(wording(q)+" · "+words[values.indexOf(v)]);
+      return v;
+    }):0;
+    const result=score===1?"MATCHED":score===-1?"NOT_MATCHED":"INDETERMINATE";
+    const link=document.createElement("a");
+    link.href=card.querySelector("a[rel~=external]").href;
+    link.textContent=local("Official criteria","官方条件");
+    const explanation=!fact?local("No reviewed rules","尚无已复核的结构化条件"):
+      !active?local("Evidence needs review","证据已过期或需复查"):
+      (reasons.join(" / ")+(score===0?local(" · Some requirements are unknown"," · 仍有条件未知"):""));
+    node.replaceChildren(labels[result]+" · "+explanation+" · ",link);
+    node.dataset.result=result;
+    return score;
+  }
+  const verified=document.createElement("label");
+  verified.innerHTML='<input type="checkbox" id="verifiedOnly">';
+  verified.append(local("Verified open only","仅看已核实开放"));
+  $("more").append(verified);
+  $("remember").textContent=local("Save search","保存搜索");
+  $("restore").textContent=local("Load search","载入搜索");
+  $("exportProfile").textContent=local("Export profile","导出资料");
+  $("forget").textContent=local("Delete profile & search","删除资料和搜索");
+  profile.querySelector("label span").textContent=local("Import profile","导入资料");
+  $("remember").onclick=()=>{
+    write("search",JSON.stringify({filters:Object.fromEntries([...controls,$("q")].map(el=>[el.id,el.value])),verified:$("verifiedOnly").checked}));
+    message.textContent=storage.hidden?local("Search saved","搜索已保存"):storage.textContent;
+  };
+  $("restore").onclick=()=>{
+    try{
+      const data=JSON.parse(read("search"));
+      for(const el of [...controls,$("q")])if(typeof data.filters[el.id]==="string")el.value=data.filters[el.id];
+      $("verifiedOnly").checked=data.verified===true;
+      only=false;apply();
+    }catch{message.textContent=local("No saved search","暂无已存搜索")}
+  };
+  profile.oninput=e=>{if(e.target.tagName==="SELECT"||e.target===interest){write("profile",serialize());apply()}};
+  $("exportProfile").onclick=()=>{
+    const link=document.createElement("a");
+    link.href=URL.createObjectURL(new Blob([serialize()],{type:"application/json"}));
+    link.download="opin-profile.json";link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+  };
+  $("importProfile").onchange=async e=>{
+    try{
+      const f=e.target.files[0];if(f.size>30000)throw Error();
+      loadProfile(JSON.parse(await f.text()));write("profile",serialize());apply();
+      message.textContent=tr("Imported");
+    }catch{message.textContent=tr("Invalid file")}
+    e.target.value="";
+  };
+  $("forget").onclick=()=>{
+    loadProfile({version:1,answers:{}});
+    try{
+      localStorage.removeItem("opin.profile");localStorage.removeItem("opin.search");
+      message.textContent=local("Deleted","已删除");
+    }catch{storage.hidden=false;message.textContent=storage.textContent}
+    apply();
+  };
   const removed=document.createElement("div");
   form.after(removed);
   const known=new Set(cards.map(c=>c.querySelector(".save").dataset.id));
@@ -152,12 +298,21 @@
     const value=c=>key==="title"?c.querySelector("h3").textContent:c.dataset[key]||"9999";
     const now=new Date(), midnight=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
     let count=0;
-    for(const c of [...cards].sort((a,b)=>value(a).localeCompare(value(b)))) {
+    const enabled=Object.keys(selected()).length>0;
+    const scores=new Map(cards.map(c=>[c,classify(c,now.getTime(),enabled)]));
+    function compare(a,b){
+      if(key==="newest")return (Date.parse(b.dataset.newest)||0)-(Date.parse(a.dataset.newest)||0);
+      if(key==="match")return scores.get(b)-scores.get(a)||(a.dataset.deadline||"9999").localeCompare(b.dataset.deadline||"9999");
+      return value(a).localeCompare(value(b));
+    }
+    for(const c of [...cards].sort(compare)) {
       const d=c.dataset, dated=["deadline_only","scheduled","declared_open","upcoming"].includes(d.basis);
       const days=dated?(Date.parse(d.deadline)-midnight)/86400000:NaN;
       c.querySelector(".remaining").textContent=days>=0?days+tr(" days left"):"";
-      c.hidden=(only&&!saved.has(c.querySelector(".save").dataset.id)) ||
-        !d.text.includes($("q").value.trim().toLowerCase()) || !controls.every(el=>{
+      const confirmed=d.confirmed==="1" && now<Date.parse(d.due) && (!d.cutoff||now<Date.parse(d.cutoff)) &&
+        (!d.deadline||d.cutoff||d.deadline>now.toISOString().slice(0,10));
+      c.hidden=($("verifiedOnly").checked&&!confirmed)||(only&&!saved.has(c.querySelector(".save").dataset.id)) ||
+        !d.text.includes(interest.value.trim().toLowerCase()) || !d.text.includes($("q").value.trim().toLowerCase()) || !controls.every(el=>{
           const k=el.id,v=el.value;
           if(!v||k==="sort") return true;
           if(k==="status"&&v==="active") return ["open","rolling","upcoming"].includes(d.status);
@@ -167,11 +322,14 @@
       if(!c.hidden) count++;
       $("results").append(c);
     }
+    profile.querySelector("summary").textContent=local("My eligibility & saved search","我的申请条件与已存搜索")+(interest.value.trim()?local(" · interest filter on"," · 已筛选兴趣"):"");
     $("visible").textContent=count; $("empty").hidden=!!count;
   }
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)apply()});
+  setInterval(apply,60000);
   form.onsubmit=e=>e.preventDefault();
   form.oninput=apply;
-  form.onreset=()=>{only=false;setTimeout(apply)};
+  form.onreset=()=>{only=false;interest.value="";write("profile",serialize());setTimeout(apply)};
   $("saved").onclick=()=>{only=!only;if(only)$("status").value="";apply()};
   $("grid").onclick=()=>$("grid").setAttribute("aria-pressed",String($("results").classList.toggle("grid")));
   $("download").onclick=()=>{
