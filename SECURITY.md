@@ -88,6 +88,10 @@ scraping of paid or gated content. No runtime LLM or model dependency.
 
 ## 5. CI posture
 
-Third-party Actions are pinned to full commit SHAs, `pull_request_target` is not used, workflow
-permissions are read-only. The scheduled refresh builds a disposable candidate and cannot deploy. CI ignores local tunnel grants. Collection checks each target host's robots policy inside the request budget, including redirected destinations. Blocked policy lookups stop that request. Run dependency audits separately from CI. Security checks are never disabled to make a pipeline green; a blocked check is
+Third-party Actions are pinned to full commit SHAs. The workflows avoid `pull_request_target`.
+Collection, tests and Pages assembly run with read-only permissions. Assembly uses artifacts
+from the same repository, workflow and branch, checks their SHA-256 digests and imports
+only named data files. A separate deployment job grants Pages and OIDC write permissions
+only for the current protected main revision in the github-pages environment. It deploys
+the checked static artifact without a checkout or repository write permission. CI ignores local tunnel grants. Collection checks each target host's robots policy inside the request budget, including redirected destinations. Blocked policy lookups stop that request. Run dependency audits separately from CI. Security checks are never disabled to make a pipeline green; a blocked check is
 reported as blocked.

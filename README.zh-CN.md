@@ -12,7 +12,7 @@
 
 首页区分时效内明确开放的机会、待核实线索与历史届次。中英文检索、收藏、保存搜索和自愿填写的资格资料均在浏览器本地处理。缺证条件保留未知。收藏页提供申请时间轴。按筛选结果导出的 RSS、ICS、JSON 和变更集是本地快照。另保留[经典视图](docs/classic.html)和 [Horizon 数据集](docs/data/opportunities.json)。
 
-从仓库根目录运行 `uv sync --locked --extra dev`，再试用 `uv run opindex search --q 实习 --limit 5`。只读 MCP 使用 `uv run opindex mcp`。Pages 提供静态文件，查询和匹配由客户端执行。
+从仓库根目录运行 `uv sync --locked --extra dev`，再试用 `uv run opindex search --q 实习 --limit 5`。只读 MCP 使用 `uv run opindex mcp`。Pages 提供静态文件，查询和匹配由客户端执行。开发分支提供 [Pages 定时刷新与快照恢复](DISCOVERY.md#生产刷新与恢复)。
 
 ## 公开摘录范围
 

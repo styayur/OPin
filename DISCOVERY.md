@@ -63,7 +63,13 @@ MCP 客户端使用 stdio 启动已安装的 `opindex`，参数为 `["mcp","--in
 
 要合并多个周期，先在 Actions 记录中核对仓库、提交、运行编号和任务结论。下载的每个 ZIP 都必须与该运行的 artifact digest 一致。对于旧来源，从同一运行的 cadence 和 review 制品中取 collection.json、opportunities.json 放入同一目录。对于新来源，仅使用 aperture-review 内 dist/intake 下以运行编号命名的目录。按时间顺序传入多个 `--legacy` 或 `--feeds` 参数。例如先用 `python -m tools.stage dist/staged` 重建当前快照，再为实际增量另选一个全新目录。该命令离线组装，验证原记录身份、字段、时效和站点，不部署。没有新证据时不得改写复核时间。单个旧来源事务失败必须有回滚证明，不能从未通过核验的批次替换线上数据。
 
-每次刷新由主分支定时任务生成候选制品。生产文件由 main 的 docs 目录提供。刷新任务不会直接发布，需将核验过的完整目录通过受保护分支合入。静态订阅反映快照生成时的状态。使用网页或客户端可在本地重算时效。
+#### 生产刷新与恢复
+
+本分支的 [刷新工作流](.github/workflows/refresh.yml) 使用 [GitHub Pages 的自定义工作流](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)。上线时在 Pages 设置中选择 GitHub Actions。受保护的 main 分支提供程序和已冻结的初始 docs。定时任务每六小时检查一次到期来源，调度可能延迟。生产快照可以比仓库里的发行快照新。以 index.json 的 generated 和每条记录的 observed、expires 为准。
+
+采集与组装任务只有读取权限。组装任务从同仓库、同分支的刷新记录中恢复与当前初始索引摘要对应的七个 JSON 文件。校验制品摘要后，仅使用本次通过核验的采集任务。单条来源回滚不会续期，两个任务均失败时保留线上版本。工作流按当前程序重新生成页面，校验字段基准、索引、证据、订阅和站点。预览分支只能打包。只有受保护 main 的当前提交可以进入 github-pages 环境发布，不向仓库写回数据或改动分支保护。
+
+需要恢复已验收快照时，先在受保护分支核实 docs 和校验值。运行 `gh workflow run refresh.yml --ref main -f snapshot=true` 可跳过采集并恢复该目录。此操作会把后续增量的起点重置为该快照，保留原始发布时间与证据时间。核对 Actions 的发布结果并匿名复验。正常刷新可用 `gh workflow run refresh.yml --ref main`，提交前检查是否已有任务。下载制品时区分 pages-state 开头的数据、github-pages 站点和各采集任务的回执。
 
 用 `python -m tools.bundle dist/nexus.zip` 打包当前 docs。回退前校验保留包摘要，`python -m tools.bundle dist/nexus.zip --stage dist/restored --sha256 <SHA256>` 解包到新目录。使用对应版本的代码检查旧包。通过新提交恢复已验收 docs，在 Pages 重新部署后匿名比对首页、两套数据和订阅。不得回写数据库观测时间或覆盖失败归档。
 

@@ -5,6 +5,9 @@ semantic versioning.
 
 ## Unreleased
 
+- Carry forward checked data between scheduled Pages updates. Validate each artifact digest, isolate failed collectors and support restoring the repository snapshot without fetching.
+- Use reviewed summaries and short evidence locators for two CIE eligibility passages from #15.
+
 - Apply the source rights, public-summary and web history updates in #12–#14 to both public views. Preserve evidence timestamps and distinguish data rights from the software licence.
 
 - Nexus v0.9.0 adds static versioned JSON, source observations, deltas, entity links, an OpenAPI description, local CLI queries and a read-only MCP server.
