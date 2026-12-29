@@ -1,0 +1,16 @@
+[
+  {"id":"pool","requirements":{"prize_pool":"USD 10000"},"fields":{"prize_pool":"USD 10000"},"absent":["award","fee"],"no_flags":["free","full"]},
+  {"id":"mixed-money","requirements":{"award":"CAD 200","tuition":"EUR 500","stipend":"JPY 50000/month"},"fields":{"award":"CAD 200","tuition":"EUR 500","stipend":"JPY 50000/month"},"no_flags":["free","full"],"flags":["stipend"]},
+  {"id":"partial","requirements":{"funding":"partial scholarship","reimbursement":"up to CHF 300"},"fields":{"funding":"partial scholarship","reimbursement":"up to CHF 300"},"no_flags":["free","full"]},
+  {"id":"full","requirements":{"funding":"fully funded","application_fee":"EUR 35"},"fields":{"funding":"fully funded","application_fee":"EUR 35"},"flags":["full"],"no_flags":["free"]},
+  {"id":"debt","requirements":{"loan":"USD 600","budget":"CNY 1000000"},"fields":{"loan":"USD 600","budget":"CNY 1000000"},"absent":["grant","award","stipend"],"no_flags":["full","free"]},
+  {"id":"documents","requirements":{"cv":"CV","transcript":"成绩单","references":"Two references","proposal":"Research plan"},"fields":{"cv":"CV","transcript":"成绩单","references":"Two references","proposal":"Research plan"}},
+  {"id":"deadlines","deadline":"2027-02-22","requirements":{"nomination_deadline":"2027-02-01","materials_deadline":"2027-02-25"},"dates":{"deadline":"2027-02-22","nomination_deadline":"2027-02-01","materials_deadline":"2027-02-25"}},
+  {"id":"remote-marine","title":"Marine Engineering Research Internship","location":"Remote","types":["internship","research_internship"],"disciplines":["marine"],"flags":["engineering","marine","remote"],"absent":["eligibility"]},
+  {"id":"chinese","title":"暑期轮机工程科研实习","location":"线下","types":["research_internship"],"disciplines":["marine"],"flags":["summer","engineering","marine"],"no_flags":["remote","free"]},
+  {"id":"ocean","title":"Sustainable Shipping and Naval Architecture","disciplines":["ocean"],"flags":["marine"],"absent":["eligibility"]},
+  {"id":"metallurgy","title":"Metallurgy and Materials Science Competition","types":["competition"],"disciplines":["materials"],"absent":["eligibility"]},
+  {"id":"open-source","title":"Open Source Program","types":["open_source"],"absent":["grant","award","fee"],"no_flags":["free"]},
+  {"id":"unobserved","title":"Free software lecture","absent":["fee","award","eligibility"],"no_flags":["free","full","stipend"]},
+  {"id":"nominal-fee","requirements":{"registration_fee":"JPY 0"},"fields":{"registration_fee":"JPY 0"},"absent":["application_fee"]}
+]
