@@ -14,9 +14,12 @@ from zoneinfo import ZoneInfo
 from crawler import __version__
 from crawler import health as source_health
 from crawler.availability import cutoff_field
+from crawler.cognition import SemanticIndex, project
 from crawler.config import SOURCES_DIR
 from crawler.contract import DatasetV1
+from crawler.distribution import population
 from crawler.nexus import TERMS, Index, Record, classify, fold, moment
+from crawler.programmes import GUIDES, attach, mozilla, verified_facts
 from crawler.publish import _fold, _wrap, write_atomic
 from crawler.security.urls import normalize_url, parse_url
 from crawler.site import match_rule
@@ -25,6 +28,9 @@ from tools.intake import FACTS, PAGE_SIZE, PROJECT, registry, requests_for
 
 ATTRIBUTION = [
     "OPin • https://github.com/styayur/OPin • software AGPL-3.0-only. Source rights preserved.",
+    "Mozilla Foundation • 2027 Call for Applications • CC BY 4.0 unless indicated. "
+    "First-round dates and independent track figures normalised. "
+    "https://www.mozillafoundation.org/en/meet-mozilla/website-licensing/",
     "CCFDDL © 2021 CCFDDL • MIT • https://github.com/ccfddl/ccf-deadlines/blob/main/LICENSE",
     "UKRI • Funding finder • https://www.ukri.org/opportunity/ • "
     "UKRI content CC BY-NC-SA 4.0 except where otherwise stated. Dates normalised by OPin.",
@@ -185,6 +191,8 @@ def from_row(key, raw, page, now):
         expires=(observed + timedelta(hours=36)).isoformat(),
         official=key == "ukri",
     )
+    if key == "mozilla-2027":
+        return mozilla(raw, page, common)
     if key == "ccfddl":
         dates = sorted(
             {
@@ -566,6 +574,7 @@ def derive(site, receipts, now, previous=None):
     for key, (url, policy, _) in feeds.items():
         if key not in receipts:
             sources[key] = {"url": url, "policy": policy}
+    supplements = {}
     guide = None
     for key, receipt in sorted(receipts.items()):
         url, policy, _ = feeds[key]
@@ -577,6 +586,13 @@ def derive(site, receipts, now, previous=None):
             "requests": receipt.get("requests", 0),
         }
         try:
+            if key in GUIDES and key != "mozilla-2027":
+                (page,) = checked_pages(key, receipt, now)
+                (raw,) = page["rows"]
+                verified_facts(key, raw)
+                supplements[key] = page
+                info.update(scope="programme_guidance", rejected=0, complete=receipt["complete"])
+                continue
             if key == "erasmus-guide":
                 guide = erasmus_terms(receipt, now)
                 info["scope"] = "programme_guidance"
@@ -602,7 +618,7 @@ def derive(site, receipts, now, previous=None):
         if key == "erasmus-mundus" and guide:
             for row in extra:
                 row.evidence.update(eligibility=guide["degree"], guidance=guide)
-                # Undergraduate year and equivalence are not profile fields.
+                # Legacy v1 exposes the text. The separate rule tree models the alternatives.
                 row.rules["degree"] = {
                     "evidence": guide["degree"],
                     "expires": min(
@@ -610,6 +626,8 @@ def derive(site, receipts, now, previous=None):
                     ).isoformat(),
                 }
         rows.extend(extra)
+    for key, page in supplements.items():
+        attach(key, rows, page)
     old = {x.id: x for x in previous.items} if previous else {}
     # A missing listing cannot establish withdrawal or cancellation.
     current = {r.id for r in rows}
@@ -654,11 +672,12 @@ def graph(index):
     return dict(sorted(entities.items()))
 
 
-def measurements(index):
+def measurements(index, semantics=None):
     active = [i for i in index.items if i.layer != "archive"]
     at = moment(index.generated)
     return dict(
         total=len(index.items),
+        **population(index, semantics or project(index)),
         active=len(active),
         layers=Counter(i.layer for i in index.items),
         sources=Counter(i.source for i in index.items),
@@ -743,6 +762,9 @@ def openapi():
         "schema": "JSON Schema for the snapshot",
         "graph": "Entity keys to opportunity IDs",
         "terms": "Cross-language search terms",
+        "semantics": "Semantic facets, evidence locators and local eligibility rules by record ID",
+        "semantics-schema": "JSON Schema for the version 1 semantic extension",
+        "health": "Source health and diagnostic counters at generation time",
         "metrics": "Quality and coverage as of the snapshot",
         "changes": "Latest delta from base to version. Refetch the snapshot on base mismatch.",
         "observations": "Redacted direct feed observations and page hashes",
@@ -751,7 +773,7 @@ def openapi():
         "openapi": "3.1.0",
         "info": {
             "title": "OPin static data",
-            "version": "1.0.0",
+            "version": "1.1.0",
             "description": "Static files. Query locally with opindex or MCP.",
         },
         "servers": [{"url": "./"}],
@@ -767,6 +789,8 @@ def openapi():
                                 "application/json": {
                                     "schema": {"$ref": "./schema.json"}
                                     if k == "index"
+                                    else {"$ref": "./semantics-schema.json"}
+                                    if k == "semantics"
                                     else {"type": "object"}
                                 }
                             },
@@ -788,9 +812,22 @@ def portal(site):
     if not classic.exists():
         raise ValueError("Missing Horizon snapshot")
     home.write_bytes((source / "nexus.html").read_bytes())
-    for name in ("nexus.css", "nexus.js"):
+    for name in ("nexus.css", "cognition.js", "nexus.js"):
         (site / "assets" / name).write_bytes((source / name).read_bytes())
     save(site / "api/v1/openapi.json", openapi())
+
+
+def extensions(index):
+    semantics = project(index)
+    return {
+        "semantics": semantics,
+        "semantics-schema": SemanticIndex.model_json_schema(),
+        "metrics": measurements(index, semantics),
+        "health": {
+            "generated": index.generated,
+            "sources": {key: info["health"] for key, info in index.sources.items()},
+        },
+    }
 
 
 def verify(site):
@@ -825,7 +862,7 @@ def verify(site):
         raise ValueError("Change coverage mismatch")
     for name, value in [
         ("schema", Index.model_json_schema()),
-        ("metrics", measurements(index)),
+        *extensions(index).items(),
         ("terms", TERMS),
         ("graph", graph(index)),
         ("openapi", openapi()),
@@ -835,12 +872,20 @@ def verify(site):
     for name, content in subscriptions(index).items():
         if (dest / name).read_bytes() != content.encode():
             raise ValueError("Stale subscription " + name)
-    for file in ("nexus.html", "nexus.js", "nexus.css", "app.js", "style.css", "locale.js"):
+    for file in (
+        "nexus.html",
+        "cognition.js",
+        "nexus.js",
+        "nexus.css",
+        "app.js",
+        "style.css",
+        "locale.js",
+    ):
         target = site / "index.html" if file == "nexus.html" else site / "assets" / file
         if target.read_bytes() != (source / file).read_bytes():
             raise ValueError("Stale asset " + file)
     for page, assets in [
-        ("index.html", ["nexus.css", "nexus.js"]),
+        ("index.html", ["nexus.css", "cognition.js", "nexus.js"]),
         ("classic.html", ["style.css", "locale.js", "app.js"]),
     ]:
         html = (site / page).read_text(encoding="utf8")
@@ -905,12 +950,13 @@ def build(site, folders, now):
         write_atomic(dest / name, content)
     save(history, receipts)
     save(dest / "graph.json", graph(index))
-    save(dest / "metrics.json", measurements(index))
+    for name, data in extensions(index).items():
+        save(dest / (name + ".json"), data)
     save(dest / "terms.json", TERMS)
     save(dest / "schema.json", Index.model_json_schema())
     save(path, index.model_dump())
     portal(site)
-    print(measurements(index))
+    print(index.generated, Counter(i.layer for i in index.items))
 
 
 if __name__ == "__main__":

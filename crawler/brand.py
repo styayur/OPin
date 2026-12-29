@@ -25,7 +25,7 @@ class Brand:
     short_name: str = "OpenOpportunityIndex"
     tagline: str = "Public calls, competitions and funding — with the evidence attached."
     version: str = __version__
-    release_name: str = "Legibility"
+    release_name: str = "Cognition"
     repo_url: str = REPO_URL
     contact: str = CONTACT
     license_id: str = "AGPL-3.0-only"

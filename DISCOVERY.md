@@ -2,9 +2,46 @@
 
 [原始设计](ACCEPTANCE.md) · [变更记录](CHANGELOG.md) · [来源研究](docs/source-research.md) · [安全策略](SECURITY.md)
 
+## Cognition v0.10.0
+
+[发行记录](https://github.com/styayur/OPin/releases/tag/v0.10.0) · [API v1 文件清单](#数据与时效) · [OCB 方法及复验](benchmarks/ocb/METHOD.md) · [定时刷新与恢复](#生产刷新与恢复)
+
+### 如何判断是否值得申请
+
+1. 先看分区。确认开放表示有有效期内的明确开放证据。岗位目录、会议或项目介绍可能仅提供线索。选“待核实”查看这部分记录。期限、申请窗口、证据有效期与个人条件分开计算。
+2. 输入关键词，按学科、参与方式、资助或主体筛选。保留未说明的记录可扩大搜索范围。切换资格、资助或信息完整度排序后，查看排序依据。学科别名仅用于发现，费用空缺仍为未知，贷款、奖金、补贴和项目经费分别核对，不换汇。
+3. 可在个人资料中只填已知项。浏览器本地计算，沿用下文存储键。用“导出已保存资料”保存本地副本，用“删除本地资料”移除资料，导出文件须自行保管。公开数据、链接和机会导出不含资料。使用第三方 MCP 客户端前请检查该客户端如何处理输入。
+4. 在详情核对适用分支、缺少的资料、未解析的条件和官方入口。勾选两至三项比较项目周期、条件、费用、材料与来源。以官方公告为准，即使已列必要条件全部符合，仍可能需要提名、作品审核或满足未列出的项目要求。
+
+### 语义和判断约定
+
+[索引](docs/api/v1/index.json) 的记录形状与稳定 ID 延续 v1。另取 [semantics.json](docs/api/v1/semantics.json)，只在 version 为 1、generated 与索引完全相同、items 以对应 id 为键时合并。版本断档或文件缺失时重新读取两份文件，保留原始索引。结构参阅 [JSON Schema](docs/api/v1/semantics-schema.json) 和 [OpenAPI](docs/api/v1/openapi.json)。CLI 与 MCP 可直接读取旧 v1 快照，在本地重建语义。
+
+- types 与 disciplines 可多选。flags 和 excluded 是观察时的线索。facts 的 field、value、locator 给出字段、投影和索引内路径，原始依据按相同 id 回查。没有单列 URL 和时间时继承记录的 url、observed 和 expires。另列的项目指南还需独立核对其更窄的有效区间。补充资料过期不能依靠主记录续期。来源权利见同名来源回执。
+- required 是必要条件树，preferences 独立列出偏好。all、any、not、if 与 waiver 表示同时满足、任一路径、排除、条件依赖与替代豁免。in 表示集合，range 含两个端点，年龄可用 as_of 和 birth_date 比对。unrestricted 需要明确依据。未列、提取失败、未填、已过期、冲突、不适用分别处理。叶子保留 evidence，所属要求及输入字段名见 trace。程序不会回显私人输入值。
+- decision.overall 的 met 仅表示已编码的必要条件通过。partial 为部分通过仍有疑点，ineligible 为明确未满足，unknown 为信息不足，conflict 为有冲突。missing 与 review 列出需补的信息与待核实项。旧 match 和 dimensions 供旧客户端读取，偏好不改变必要条件的结论。使用资格结论时请同时核对分区和时间。
+- [来源健康](docs/api/v1/health.json) 记录请求、可用记录、完整性、连续失败、诊断、异常变动、后续动作与最早复核时间。没有回执的检查点仅限制重试，unpublished_batch 不提供事实。HEALTHY、EMPTY_VALID、DEGRADED、PARTIAL、STALE、BLOCKED_POLICY、QUARANTINED、RETIRED 区分正常、有效空表、故障、部分、过期、政策限制、隔离和退出。下次检查时间不保证调度一定执行。
+- [覆盖率](docs/api/v1/metrics.json) 的 active_coverage 以非归档为分母。any_semantic_field 包括类型和日期，any_rule 为旧规则口径，any_condition_or_preference 包含未解析的资格说明和位置偏好。actionable_required 仅计有当前可核实必要条件的记录，仍不保证全树可判断。by_source、by_kind 和 required_by_field 可分层查看。学科、地区可多选，仅统计地点中的明确地区名称或代码，保留无法归类的原始地名。concentration 按实际发布方归并，platform_concentration 再合并共享招聘平台。HHI 为各占比平方和，取值 0 到 1。
+
+### 本地查询与复验
+
+在仓库根目录完成下文安装。以下示例使用固定发行 ID。可在仓库外新建 UTF-8 的 profile.json，例如 `{"degree":"bachelor","enrollment":"final_year","applicant":"individual"}`，用实际路径替换示例中的路径。
+
+```powershell
+uv run opindex search --opportunity-type internship --discipline engineering --flag summer --limit 5
+uv run opindex search --flag individual --keep-unknown --decision review --sort eligibility --after 2027-01-01 --limit 5
+uv run opindex eligibility oist-00ee570879acc8e3 --profile ../profile.json
+uv run opindex compare oist-00ee570879acc8e3 nlnet-e4c3eba90cd9b30f
+uv run opindex health --source simpler-grants
+```
+
+多个 `--flag` 依次叠加。可用 individual、bachelor、master、international、marine、engineering、free、funded、full、stipend、summer、remote、waiver 等。没有明确证据的筛选项可返回空集。`--keep-unknown` 保留缺证项。`--decision review` 仅排除明确不符合，其他可选值同 overall。新增排序为 eligibility、funding 和 completeness。命令行 compare 接受 2 至 6 个不同 ID。只读 MCP 增加 `compare`（ids 数组和可选 profile）、`health`（可选 source）。search 的多项条件放在 flags 数组，其他参数用下划线，如 opportunity_type、keep_unknown。已有工具与握手见[CLI 和 Agent](#cli-和-agent)。
+
+使用 Node.js 运行浏览器规则与 Python 的差分测试。按下文安装浏览器测试依赖后，使用新目录运行 `python -m tools.cognition_browser dist/ui-check --site docs --legacy --zoom`，安装桌面 Chrome 时可加 `--chrome`。性能测试使用 `python -m tools.cognition_perf dist/perf.json`，放大数据仅在回环服务的内存中生成。生产刷新沿用[原有流程](#生产刷新与恢复)。跨分支的采集间隔从摘要已核实的制品恢复，回放失败后的诊断回执只供调查，不自动并入数据。
+
 ## Legibility v0.9.1
 
-[本次发行](https://github.com/styayur/OPin/releases/tag/v0.9.1)沿用 Nexus 的 v1 接口。前一版的临时审核安排仅适用于当次发行。下文“以往版本复核记录”保留各阶段当时的状态。
+[上一版](https://github.com/styayur/OPin/releases/tag/v0.9.1)沿用 Nexus 的 v1 接口。前一版的临时审核安排仅适用于当次发行。下文“以往版本复核记录”保留各阶段当时的状态。
 
 ### 阅读和操作
 

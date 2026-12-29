@@ -44,7 +44,7 @@ h1 { font-size:clamp(1.75rem,3vw,2.25rem); line-height:1.3; font-weight:600; let
 :lang(en) h1 { font-family:var(--book); font-weight:500; letter-spacing:-.025em }
 .tools { gap:12px }
 .tools button,#manage,#remember,#reset { color:var(--link); padding-inline:6px }
-#timeline { border:1px solid var(--control); padding-inline:12px }
+#timeline,#compare { border:1px solid var(--control); padding-inline:12px }
 .search { background:var(--surface); border:1px solid var(--control); padding:6px 8px 6px 18px; flex-wrap:nowrap; gap:10px; border-radius:6px }
 .search>span { display:flex; color:var(--accent) }
 .search:focus-within { border-color:var(--accent); box-shadow:0 0 0 2px var(--active) }
@@ -55,10 +55,17 @@ h1 { font-size:clamp(1.75rem,3vw,2.25rem); line-height:1.3; font-weight:600; let
 #toggle { color:var(--link); background:var(--hover); flex:none; padding-inline:16px }
 #toggle:hover { background:var(--active) }
 #filters,.profile { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-block:16px }
-#filters { grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto; align-items:end; column-gap:24px }
+#filters { grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(15rem,1fr); align-items:end; gap:12px 24px }
+#conditions,#retention { grid-column:1/-1 }
+#conditions { border-block:1px solid var(--line) }
+#conditions>summary { justify-content:start }
+#conditions>summary::after { margin-left:0 }
+#retention { min-height:36px; color:var(--muted) }
+.criteria { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px 24px; padding-bottom:12px }
+.options { grid-column:1/-1; gap:4px 18px }
 label,.hint,.caption,.meta,.byline,footer,#explain,#warning,#notice,.sort select { color:var(--muted); font-size:.875rem; line-height:1.6; font-weight:400 }
 label { display:grid; gap:4px; min-width:0 }
-label select,.profile input,textarea { border:1px solid var(--control); background:var(--surface); width:100%; font-size:1rem; line-height:1.5; color:var(--ink); padding:8px 12px; min-height:44px }
+label select,.profile input,.criteria input[type=date],textarea { border:1px solid var(--control); background:var(--surface); width:100%; font-size:1rem; line-height:1.5; color:var(--ink); padding:8px 12px; min-height:44px }
 .preset { display:flex; align-items:center; gap:6px; min-height:44px; color:var(--ink) }
 input[type=checkbox] { height:18px; width:18px; accent-color:var(--accent); flex:none }
 #selection { min-height:48px; gap:8px }
@@ -77,7 +84,8 @@ input[type=checkbox] { height:18px; width:18px; accent-color:var(--accent); flex
 #scope .tip { align-self:center; margin-left:-12px }
 .sort select { width:auto; max-width:100%; min-height:40px; padding:4px; background:none; color:var(--ink); border:1px solid transparent }
 .sort select:hover { border-color:var(--control) }
-#explain,#warning { margin-block:12px }
+#explain,#warning,#availability { margin-block:12px }
+#availability { color:var(--warn) }
 #warning { color:var(--error) }
 .caption { padding-block:12px 8px; border-bottom:1px solid var(--line); min-height:54px }
 #count { font:inherit }
@@ -85,7 +93,7 @@ input[type=checkbox] { height:18px; width:18px; accent-color:var(--accent); flex
 .tip { width:28px; height:28px; min-height:28px; vertical-align:middle; margin-left:4px }
 .tip .icon { width:16px; height:16px }
 .popover { position:fixed; width:max-content; max-width:min(19rem,100% - 24px); max-height:calc(100dvh - 16px); overflow:auto; z-index:10; padding:12px 16px; border:1px solid var(--control); background:var(--surface); color:var(--ink); font:400 .875rem/1.6 "Segoe UI",system-ui,sans-serif; border-radius:5px; box-shadow:0 3px 12px #17291912 }
-.entry { display:grid; grid-template-columns:10.5rem minmax(0,1fr) 8.5rem 44px; align-items:start; column-gap:20px; padding:20px 0; border-bottom:1px solid var(--line) }
+.entry { display:grid; grid-template-columns:10.5rem minmax(0,1fr) 8.5rem 44px 44px; align-items:start; column-gap:12px; padding:20px 0; border-bottom:1px solid var(--line) }
 .entry:hover { background:#f4f6f3 }
 .entry h3 { font-size:1.1rem; font-weight:550; line-height:1.5 }
 .entry h3 button { padding:0; font:inherit; line-height:inherit; text-align:start; justify-content:start; min-height:26px; display:block; text-wrap:pretty }
@@ -99,7 +107,9 @@ input[type=checkbox] { height:18px; width:18px; accent-color:var(--accent); flex
 .verified { color:var(--success) }
 .verified::before { content:""; display:inline-block; width:6px; height:6px; border-radius:50%; background:currentColor; margin:0 8px 2px 0 }
 .radar { color:var(--warn) }
-.mark { width:44px; min-height:44px; color:var(--muted); margin-top:-9px; padding:0 }
+.mark,.pick { width:44px; min-height:44px; color:var(--muted); margin-top:-9px; padding:0 }
+.pick[aria-pressed=true] { background:var(--active) }
+.why { margin-top:4px; color:var(--link) }
 .mark[aria-pressed=true] .icon,.save[aria-pressed=true] .icon { fill:currentColor }
 .empty { margin:48px auto; max-width:36rem; text-align:center }
 .empty>* { margin:8px }
@@ -110,6 +120,7 @@ footer a { text-decoration:none }
 dialog { padding:0; border:none; border-radius:10px; width:min(42rem,94vw); max-width:none; max-height:min(90dvh,62rem); color:inherit; background:var(--surface); overflow:visible }
 dialog[open] { display:flex; flex-direction:column }
 dialog.reading { width:min(46rem,94vw) }
+dialog.comparing { width:min(64rem,94vw) }
 dialog::backdrop { background:rgb(23 36 30 / 30%) }
 .panelHead { flex:none; justify-content:space-between; border-bottom:1px solid var(--line); padding:10px var(--group) 10px var(--edge); flex-wrap:nowrap }
 .panelHead h2 { font-size:1.25rem; line-height:1.35; font-weight:600; column-gap:16px; row-gap:0 }
@@ -135,6 +146,29 @@ dialog::backdrop { background:rgb(23 36 30 / 30%) }
 .primary .icon { margin-left:4px }
 #body a:not(.primary) { font-size:.92rem; margin-inline-end:16px }
 #body section>.text { padding-inline:0; min-height:36px }
+.checks small { display:block; font-size:.85rem }
+.paths { padding-inline-start:1.25rem; margin-block:0; font-size:.94rem }
+.paths li+li { margin-top:4px }
+.eligibility .steps+.steps,.eligibility .steps+.pending { margin-top:4px!important }
+.steps[open] { padding-bottom:8px }
+.verdict { font-weight:600 }
+.verdict.alert { margin-inline:0 }
+.annotations dl+dl,.moreProfile { border-top:1px solid var(--line) }
+.annotations dl { padding-block:12px }
+.moreProfile[open]>.profile { margin-top:8px }
+#body .moreProfile+.moreProfile { margin-top:0 }
+.moreProfile:last-of-type { border-bottom:1px solid var(--line) }
+.matrix { display:grid; gap:12px }
+.matrix section { border-top:1px solid var(--line); padding-top:12px }
+.matrix .cells { display:grid; gap:16px; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start }
+.two .cells { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.one .cells { grid-template-columns:1fr }
+.cell { display:grid; grid-template-columns:24px minmax(0,1fr); gap:8px; font-size:.95rem }
+.ref { background:var(--hover); color:var(--link); border-radius:4px; height:24px; text-align:center; font-weight:600 }
+.cell .hint { margin-top:4px }
+.cell button { text-align:start; justify-content:start; padding:0; min-height:32px }
+.cell .subject { display:block; font-weight:600; font-size:1rem; color:var(--ink) }
+.cell button+button { margin-top:4px; font-size:.85rem }
 .pending { display:flex; gap:6px; align-items:flex-start }
 .pending details { flex:1 }
 .pending .tip { margin-top:8px }
@@ -169,7 +203,7 @@ details[open]>summary::after { transform:rotate(180deg) }
 @media(prefers-reduced-motion:no-preference) { summary::after { transition:transform .14s } }
 @media(max-width:60rem) {
   :root { --edge:24px }
-  .entry { grid-template-columns:8.5rem minmax(0,1fr) 7.5rem 40px; column-gap:12px }
+  .entry { grid-template-columns:8.5rem minmax(0,1fr) 7.5rem 44px 44px; column-gap:8px }
   .sections { gap:4px }
   #scope { gap:16px }
   #scope [data-layer] { font-size:.9rem; gap:4px }
@@ -183,19 +217,20 @@ details[open]>summary::after { transform:rotate(180deg) }
   #saved .icon,#pref .icon { display:none }
   .heading { margin:24px 0 16px }
   .tools { gap:4px }
-  #filters { grid-template-columns:1fr 1fr; gap:6px 12px }
-  .preset { grid-column:1/-1 }
-  .entry { grid-template-columns:minmax(0,1fr) auto 36px; align-items:center; gap:6px 8px; padding:12px 0 16px }
+  #filters,.criteria { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 12px }
+  #filters>.preset,#filters label:has(>#fit),.criteria label:has(>#support) { grid-column:1/-1 }
+  .entry { grid-template-columns:minmax(0,1fr) auto 36px 36px; align-items:center; gap:6px 8px; padding:12px 0 16px }
   .date { font-size:.875rem; column-gap:6px }
   .date small { width:auto }
-  .mark { margin:0; width:36px; min-height:40px }
-  .entry .description { grid-area:2/1/3/4 }
+  .mark,.pick { margin:0; width:36px; min-height:40px }
+  .entry .description { grid-area:2/1/3/5 }
   .entry h3 { font-size:1.0625rem }
   #scope { flex:1 1 100%; justify-content:space-between; border-bottom:1px solid var(--line) }
   .sections { border-bottom:0; margin-bottom:2px }
   .sort { margin-top:6px }
   .caption { padding:0 0 8px; min-height:36px }
-  dialog,.reading[open] { width:100%; max-height:100dvh; height:100dvh; border-radius:0 }
+  dialog,.reading[open],.comparing[open] { width:100%; max-height:100dvh; height:100dvh; border-radius:0 }
+  .matrix .cells { grid-template-columns:1fr; gap:12px }
   .panelHead { padding:6px 12px 6px var(--edge) }
   #body { padding-bottom:max(32px,env(safe-area-inset-bottom)) }
   .profile { gap:12px }
@@ -219,12 +254,13 @@ details[open]>summary::after { transform:rotate(180deg) }
   html:lang(en) .full { display:none }
   #selection #manage { order:initial; margin-left:0 }
   #selection button { font-size:.86rem; padding-inline:2px }
-  .heading .tools:has(#timeline[hidden]) { display:none }
+  .heading .tools:has(#timeline[hidden]):has(#compare[hidden]) { display:none }
   .heading { margin:20px 0 12px }
   #scope { flex-wrap:nowrap }
   .dates>p:first-child { gap:4px 8px }
   .dates .tip { margin-left:0 }
   .profile { grid-template-columns:1fr }
+  .options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 10px }
   #body .actions { gap:8px }
   .actions>button { padding-inline:8px }
   .panelHead h2 { font-size:1.05rem }
@@ -244,7 +280,10 @@ details[open]>summary::after { transform:rotate(180deg) }
   .wordmark svg { width:20px }
   #scope [data-layer] { font-size:.86rem }
   .tools button { font-size:.875rem }
-  #filters { grid-template-columns:1fr }
+  #filters select,.criteria input[type=date] { padding-inline:4px }
+  #filters,.criteria { column-gap:8px }
+  .options { gap:0 4px }
+  .options .preset { gap:2px; line-height:1.35 }
   .search { padding-left:6px }
   #toggle .icon,#manage .icon,#remember .icon { display:none }
 }

@@ -191,6 +191,7 @@ class Profile(Strict):
     final_two_years: Literal["", "yes", "no"] = ""
     graduate_before_start: Literal["", "yes", "no"] = ""
     english_medium: Literal["", "yes", "no"] = ""
+    maintenance_only: Literal["", "yes", "no"] = ""
     open_license: Literal["", "yes", "no"] = ""
     work_permit: str = Field(default="", max_length=64)
     visa: str = Field(default="", max_length=64)
@@ -313,7 +314,7 @@ class Index(Strict):
         return cls.model_validate_json(Path(path).read_bytes())
 
     def query(self, query, *, now=None, deadlines=False):
-        from crawler.cognition import decide, describe
+        from crawler.cognition import current_facets, decide, describe
 
         now = now or datetime.now(UTC)
         profile = query.profile
@@ -323,6 +324,7 @@ class Index(Strict):
             )
         hits = []
         insights = {}
+        funding_rank = {}
         expanded = bool(
             query.flags
             or query.discipline
@@ -372,21 +374,20 @@ class Index(Strict):
                     and (semantic["disciplines"] or not query.keep_unknown)
                 ):
                     continue
-                current = (
-                    not r.conflicts
-                    and r.status != "unavailable"
-                    and r.observed
-                    and r.expires
-                    and moment(r.observed) <= now < moment(r.expires)
-                )
-                if query.flags and not current and not query.keep_unknown:
-                    continue
-                if current and any(
-                    f in semantic["excluded"]
-                    or (f not in semantic["flags"] and not query.keep_unknown)
+                flags, excluded = current_facets(r, semantic, now)
+                if any(
+                    f in excluded or (f not in flags and not query.keep_unknown)
                     for f in query.flags
                 ):
                     continue
+                if query.sort == "funding":
+                    funding_rank[r.id] = (
+                        3
+                        if "full" in flags
+                        else 2
+                        if "stipend" in flags
+                        else int("funded" in flags)
+                    )
                 decision = decide(r, semantic, profile or Profile(), now)
                 overall = decision["overall"]
                 if query.decision == "review":
@@ -404,9 +405,10 @@ class Index(Strict):
         elif query.sort == "eligibility":
             priorities = ["met", "partial", "unknown", "conflict", "ineligible"]
             hits.sort(key=lambda h: priorities.index(insights[h[0].id]["decision"]["overall"]))
-        elif query.sort in {"funding", "completeness"}:
-            key = "funding" if query.sort == "funding" else "facts"
-            hits.sort(key=lambda h: -len(insights[h[0].id]["semantic"][key]))
+        elif query.sort == "funding":
+            hits.sort(key=lambda h: -funding_rank[h[0].id])
+        elif query.sort == "completeness":
+            hits.sort(key=lambda h: -len(insights[h[0].id]["semantic"]["facts"]))
         else:
             hits.sort(
                 key=lambda h: (

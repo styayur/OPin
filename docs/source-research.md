@@ -1,3 +1,37 @@
+# Cognition 来源评估 · 2026-12-29
+
+每个候选分别检查发布者、当届入口、采集权限及可发布字段。仅在[登记表](../sources/aperture.json)内的精确端点允许定期访问。登记不代表已有有效记录。实际请求仍先校验 robots，失败时保留上次证据及其原时间。以下判断由代理复核，无人工签署。参见[数据指南](../DISCOVERY.md)、[来源健康](api/v1/health.json)和[变更记录](../CHANGELOG.md)。
+
+## 纳入范围
+
+- [Greenhouse 公开岗位接口](https://docs.greenhouse.io/job-board.html)使用招聘方独立发布的目录。保留岗位编号、标题、原位置和官方入口。逐个雇主的样例链接登记在 board_review。仅有列表记录的岗位列入待核实。业务、设计类实习不会因发布者涉及海洋或航空而自动带上工程学科标签。[Lever](https://github.com/lever/postings-api) 的访问策略受阻时暂停同一主机，未访问的目录不计入贡献。
+- [Mozilla 2027 Fellowship](https://www.mozillafoundation.org/en/what-we-do/grantmaking/fellowship/2027-call-for-applications/) 使用[网站许可](https://www.mozillafoundation.org/en/meet-mozilla/website-licensing/)，仅提取申请轮次及独立方向的补贴和项目预算。首轮已结束，后续受邀提交不得算作新开放机会。
+- [OIST 项目说明](https://www.oist.jp/admissions/research-internship/program-description)只提供住宿、交通、津贴等补充证据。[NLnet 总则](https://nlnet.nl/foundation/request/application.html)允许个人申请，[FAQ](https://nlnet.nl/funding/faq/)区分纯维护和改进。[NSF 25-514](https://www.nsf.gov/funding/opportunities/s-stem-nsf-scholarships-science-technology-engineering-mathematics/nsf25-514/solicitation)限定高校提交，按机构、项目编号和标题联合绑定。遵循 [NSF 公开材料政策](https://www.nsf.gov/policies/digital)。这些说明页不单独计为项目，不更新主公告的观察时间。正式结果取决于独立直连回执。只保留条件事实、定位和链接。
+- [Grants.gov 日导出](https://www.grants.gov/xml-extract)允许导入，12 月 29 日的 ZIP 约 78.6 MB。下载主机的 robots 请求被拒，未下载。未放宽上限，未使用需要密钥的替代接口。
+
+## 中文、工程和海事候选
+
+| 核对入口 | 暂不纳入的原因 |
+|---|---|
+| [留学基金委](https://www.csc.edu.cn/)与[中国科协天津赛区](https://www.cast.org.cn/xw/dfkx/TJ/art/2026/art_da88353cacca4fdd8051ad95545b5b83.html) | 未核实新年度面向个人的统一入口。地方赛区启动报道无法证明全国报名状态。 |
+| [机械工程学会](https://www.cmes.org/notice/010c5f85554e440e99d702008b58a26f.html)和[中国金属学会](https://www.csm.org.cn/col/col6291/art/2026/art_a2c7fffaba614ded893020a092878872.html) | 机械赛按赛道、学校及配额区分，冶金赛覆盖材料、能源等专业。未获得下一届分赛道条件和稳定的元数据复用依据。 |
+| [中国航海学会](https://www.cinnet.cn/)与[中国造船工程学会](https://www.csname.org.cn/) | 本机首次政策请求分别返回 502 和连接失败。学会奖项及航行器分区赛不得外推为全球个人入口。 |
+| [CCF](https://www.ccf.org.cn/Media_list/cacc/2026-09-28/935857.shtml)与[中国电子学会](https://www.cie.org.cn/list_43/17107.html) | CCF 区域赛需核对届次及再用边界。CIE 沿用已登记入口，会士提名与个人自行提交分别处理。 |
+| [IMO](https://www.imo.org/en/ourwork/ero/pages/internship-default.aspx)、[SNAME](https://sname.org/scholarships)与[RINA 渡船设计](https://www.rina.org.uk/Fourteenth-Annual-International-Student-Design-Competition-for-Safe-Affordable-Ferries-2026-2027-2) | IMO 的 robots 跳转待核，SNAME 的[版权政策](https://sname.org/copyright-policies)及具体资助限制需逐项确认。船舶设计项目需核实承办方和组队条件。 |
+| [EURAXESS 海洋博士网络](https://euraxess.ec.europa.eu/jobs/486123) | 按雇主和研究方向核对，不能把博士岗位列成本科暑期项目。未确认允许批量再发布的完整字段范围。 |
+
+## 教育、科研与开源候选
+
+| 核对入口 | 需要继续核实的条件 |
+|---|---|
+| [DAAD 南亚](https://www.daad.in/en/find-funding/cooperation-programmes-and-funding-south-asia/)、[ESA](https://www.esa.int/careers/careers/launch-your-career/entry-level-programmes/student-internships) | 未找到足以证明 WISE 本轮开放的原始申请入口。ESA 保持旧登记，硕士年级要求不能外推给本科生。 |
+| [ETH Zürich](https://inf.ethz.ch/studies/summer-research-fellowship/how-to-apply.html)、[EPFL](https://www.epfl.ch/education/bachelor/enhanced-learning-programs/summer-in-the-lab-internship-program/eligibility-criteria-and-application/)、[Max Planck](https://www.pks.mpg.de/de/biophys-internship) | 逐项目核对毕业时间、校内资格和研究方向，暂无统一授权的数据接口。 |
+| [KAUST](https://admissions.kaust.edu.sa/study/internships)、[NUS RIPS 2027](https://ims.nus.edu.sg/events/rips2027/)、[NTU](https://www.ntu.edu.sg/about-us/global/global-connect-fellowship) | 常设项目与年度名额分开。须复核年级、申请人所在高校和具体授权，尤其是 [NTU 使用条款](https://www.ntu.edu.sg/legal/terms-of-use)。 |
+| [HKUST](https://summercampus.hkust.edu.hk/summer-school-ug-application)、[HKU](https://gradsch.hku.hk/news_and_events/news_and_future_events/summer-research-programme-2027)、[CUHK](https://www.summer.cuhk.edu.hk/surp/) | HKUST 的已修学年与例外条件需保留。HKU 与 CUHK 的本机政策请求未连通。 |
+| [东京大学 UTRIP](https://www.s.u-tokyo.ac.jp/en/utrip/apply-now/index.html)、[POSTECH](https://ir.postech.ac.kr/)、[UBC](https://www.stat.ubc.ca/summer-undergraduate-research)、[ANU](https://momentum.anu.edu.au/study/summerscholarships/) | UTRIP 要核实项目后返校条件。POSTECH 须区分校内和国际申请者，UBC 不同奖项需分开。东京大学和 ANU 的本机政策请求未连通。 |
+| [GSoC](https://summerofcode.withgoogle.com/how-it-works/)、[Outreachy](https://www.outreachy.org/docs/applicant/)、[OSPP](https://summer-ospp.ac.cn/) | GSoC 沿用原登记。Outreachy 涉及校历所在半球与时间投入，OSPP 的政策入口跳转。旧季资料不作为新季申请依据。 |
+| [Linux Foundation](https://mentorship.linuxfoundation.org/)、[CNCF](https://www.cncf.io/blog/2026/12/21/cncf-celebrates-successful-mentees-from-lfx-mentorship-2026-term-3/)、[GitHub 开源安全基金](https://github.blog/news-insights/company-news/announcing-github-secure-open-source-fund/) | LFX 导师计划、结项报道、维护者基金和企业招聘分别对待。未核实新一轮开放声明和可持续复用条件。 |
+
 # Aperture 来源评估 · 2026-12-27
 
 | 来源 | 实测和收录界限 |
