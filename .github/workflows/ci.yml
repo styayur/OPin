@@ -16,10 +16,6 @@ on:
         type: string
         description: Optional dispatch correlation ID
         default: ''
-      refresh:
-        type: boolean
-        description: Build a strictly scheduled review candidate on codex/discovery
-        default: false
 
 permissions:
   contents: read
@@ -102,10 +98,3 @@ jobs:
           path: dist/OPin-Nexus-candidate.*
           if-no-files-found: error
           retention-days: 14
-
-  preview-refresh:
-    if: github.event_name == 'workflow_dispatch' && inputs.refresh && github.ref == 'refs/heads/codex/discovery'
-    permissions:
-      contents: read
-      actions: read
-    uses: ./.github/workflows/refresh.yml

@@ -10,7 +10,6 @@ on:
         type: boolean
         description: Deploy the checked docs snapshot without collecting
         default: false
-  workflow_call:
 permissions:
   contents: read
   actions: read
@@ -71,8 +70,7 @@ jobs:
 
   candidate:
     if: >-
-      !inputs.snapshot && (github.ref == 'refs/heads/main' ||
-      (github.ref == 'refs/heads/codex/discovery' && github.event_name == 'workflow_dispatch'))
+      !inputs.snapshot && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -94,9 +92,6 @@ jobs:
           set -euo pipefail
           test "$GITHUB_RUN_ATTEMPT" = 1
           endpoint="refresh.yml/runs?branch=main"
-          if [ "$GITHUB_REF_NAME" = "codex/discovery" ]; then
-            endpoint="ci.yml/runs?branch=codex%2Fdiscovery&event=workflow_dispatch"
-          fi
           runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$endpoint&status=completed&per_page=50" --jq '.workflow_runs[] | select(.conclusion != "skipped" and .display_title != "Deploy checked snapshot") | [.id,.updated_at] | @tsv')
           # The first main run must inherit the last preview's failed attempts too.
           if [ "$GITHUB_REF_NAME" = main ] && [ -z "$runs" ]; then
