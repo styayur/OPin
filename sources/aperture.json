@@ -711,6 +711,36 @@
       "https://boards-api.greenhouse.io/v1/boards/xpengmotors/jobs",
       "https://docs.greenhouse.io/job-board.html",
       2
+    ],
+    "board-nyisointernships": [
+      "https://boards-api.greenhouse.io/v1/boards/nyisointernships/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-dlrgroup": [
+      "https://boards-api.greenhouse.io/v1/boards/dlrgroup/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-usconec": [
+      "https://boards-api.greenhouse.io/v1/boards/usconec/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-divergent": [
+      "https://boards-api.greenhouse.io/v1/boards/divergent/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-muonspace": [
+      "https://boards-api.greenhouse.io/v1/boards/muonspace/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-stratolaunch": [
+      "https://boards-api.greenhouse.io/v1/boards/stratolaunch/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
     ]
   },
   "paused": {
@@ -1079,6 +1109,30 @@
       "board-xpengmotors": [
         "XPENG",
         "https://job-boards.greenhouse.io/xpengmotors/jobs/8975276002"
+      ],
+      "board-nyisointernships": [
+        "New York Independent System Operator",
+        "https://job-boards.greenhouse.io/nyisointernships/jobs/5236018007"
+      ],
+      "board-dlrgroup": [
+        "DLR Group",
+        "https://job-boards.greenhouse.io/dlrgroup/jobs/5441213008"
+      ],
+      "board-usconec": [
+        "US Conec",
+        "https://job-boards.greenhouse.io/usconec/jobs/4561943009"
+      ],
+      "board-divergent": [
+        "Divergent",
+        "https://job-boards.greenhouse.io/divergent/jobs/5350151008"
+      ],
+      "board-muonspace": [
+        "Muon Space",
+        "https://job-boards.greenhouse.io/muonspace/jobs/5256284007"
+      ],
+      "board-stratolaunch": [
+        "Stratolaunch",
+        "https://job-boards.greenhouse.io/stratolaunch/jobs/5467832008"
       ]
     },
     "deferred": {

@@ -942,14 +942,23 @@
       const row = snapshot.items.find(item => item.id === r.id);
       if (!row || snapshot.dataset_version !== data.sources[r.source].snapshot) throw Error();
       const prize = row.prize;
+      const verified = key => {
+        const fact = r.evidence.fields?.[key];
+        return fact?.state === "observed" && !fact.conflict && !r.conflicts.includes(key)
+          && fact.method !== "carry_forward" && r.status !== "unavailable" && !stale(r);
+      };
       if (prize.description || prize.amount != null) {
         if (!placeholder.children.length) placeholder.append(heading(t("费用与资助","Fees & funding"),"prize"));
         const basis = {total_pool:t("奖金池","Total pool"), single_award:t("单项奖金","Individual award"),
           per_award_range:t("单项奖金范围","Award range")}[prize.amount_basis];
-        placeholder.append(node("p",[basis,prize.amount == null ? "" : number.format(prize.amount),
-          prize.currency,prize.description].filter(present).join(" · ")));
+        if (verified("prize") && basis) {
+          placeholder.append(node("p",[basis,prize.amount == null ? "" : number.format(prize.amount),
+            prize.currency,prize.description].filter(present).join(" · ")));
+        } else {
+          placeholder.append(node("p",t("奖金金额及分配方式请核对原公告。","Check prize amounts and distribution in the notice."),"hint"));
+        }
       }
-      if (row.entry_fee.amount != null) placeholder.append(node("p",number.format(row.entry_fee.amount)+" "+(row.entry_fee.currency || "")));
+      if (row.entry_fee.amount != null && verified("entry_fee")) placeholder.append(node("p",number.format(row.entry_fee.amount)+" "+(row.entry_fee.currency || "")));
       if (proof.isConnected && !proof.querySelector("[open]") && !proof.contains(document.activeElement))
         proof.replaceWith(reader(r,row));
     } catch {

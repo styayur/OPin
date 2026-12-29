@@ -740,6 +740,22 @@ def main():
                     exercises(browser, base, name, out, report)
                     if name == "chromium":
                         scenarios(browser, base, args.site, report)
+                        pending = [
+                            r["id"]
+                            for r in json.loads((args.site / "api/v1/index.json").read_bytes())[
+                                "items"
+                            ]
+                            if r["evidence"].get("fields", {}).get("prize", {}).get("state")
+                            == "needs_review"
+                        ]
+                        page = browser.new_page(locale="en")
+                        for uid in pending:
+                            page.goto(base + "#opportunity=" + uid)
+                            expect(page.locator(".money")).to_contain_text(
+                                "Check prize amounts and distribution"
+                            )
+                        page.close()
+                        report["unverified_prizes"] = len(pending)
                         if args.legacy:
                             old = out / "legibility"
                             old.mkdir()
