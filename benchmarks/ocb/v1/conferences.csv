@@ -1,0 +1,993 @@
+file,edition,year,subject,acronym,place,rounds,deadline
+conference/CG/3dv.yml,3dv2025,2025,CG,3DV,Singapore,2024-08-12 23:59:59,2024-08-12
+conference/CG/3dv.yml,3dv2026,2026,CG,3DV,"Vancouver, BC, Canada",2025-08-18 23:59:59,2025-08-18
+conference/CG/3dv.yml,3dv2027,2027,CG,3DV,"Thessaloniki, Greece",2026-08-28 23:59:59,2026-08-28
+conference/AI/aaai.yml,aaai25,2025,AI,AAAI,"PHILADELPHIA, PENNSYLVANIA, USA",2024-08-15 23:59:59,2024-08-15
+conference/AI/aaai.yml,aaai26,2026,AI,AAAI,Singapore EXPO,2025-08-01 23:59:59,2025-08-01
+conference/AI/aaai.yml,aaai27,2027,AI,AAAI,"Montréal, Québec, Canada",2026-07-28 23:59:59,2026-07-28
+conference/AI/aamas.yml,aamas25,2025,AI,AAMAS,"Detroit, Michigan, USA",2024-10-16 23:59:59|2025-01-08 23:59:59,2025-01-08
+conference/AI/aamas.yml,aamas26,2026,AI,AAMAS,"Paphos, Cyprus",2025-10-08 23:59:59|2025-11-17 23:59:59,2025-11-17
+conference/AI/aamas.yml,aamas27,2027,AI,AAMAS,"Hanoi, Vietnam",2026-10-08 23:59:59|2026-12-11 23:59:59,2026-12-11
+conference/AI/accv.yml,accv26,2026,AI,ACCV,"Osaka, Japan",2026-07-05 23:59:59,2026-07-05
+conference/SC/acisp.yml,acisp25,2025,SC,ACISP,"Wollongong, Australia",2024-11-06 23:59:59|TBD,2024-11-06
+conference/SC/acisp.yml,acisp26,2026,SC,ACISP,"Perth, Australia",2025-11-27 23:59:59|2026-02-26 23:59:59,2026-02-26
+conference/SC/acisp.yml,acisp27,2027,SC,ACISP,"Melbourne, Australia",2026-11-30 23:59:59|2027-03-01 23:59:59,2027-03-01
+conference/AI/acl.yml,acl25,2025,AI,ACL,"Vienna, Austria (Hybrid)",2025-02-15 23:59:59|2025-04-20 23:59:59,2025-04-20
+conference/AI/acl.yml,acl26,2026,AI,ACL,"San Diego, California, United States (Hybrid)",2025-10-06 23:59:59|2026-01-05 23:59:59|2026-03-14 23:59:59,2026-03-14
+conference/AI/acl.yml,acl27,2027,AI,ACL,"Kyoto, Japan",2027-01-04 23:59:59,2027-01-04
+conference/AI/acml.yml,acml25,2025,AI,ACML,"Taipei, Taiwan",2025-05-30 23:59:59|2025-06-26 23:59:59,2025-06-26
+conference/AI/acml.yml,acml26,2026,AI,ACML,"Melbourne, Australia",2026-06-20 23:59:59|2026-07-05 23:59:59,2026-07-05
+conference/MX/acmturc.yml,acmturc2026,2026,MX,ACM TURC,"Hangzhou, China",2026-06-10 23:59:59,2026-06-10
+conference/SC/acns.yml,acns25,2025,SC,ACNS,"Munich, Germany",2024-09-09 23:59:59|2025-01-13 23:59:59,2025-01-13
+conference/SC/acns.yml,acns26,2026,SC,ACNS,"New York, United States",2025-09-26 23:59:59|2026-01-23 23:59:59,2026-01-23
+conference/SC/acns.yml,acns27,2027,SC,ACNS,"Royal Holloway, Egham, UK",2026-09-24 23:59:59|2027-01-21 23:59:59,2027-01-21
+conference/SC/acsac.yml,acsac25,2025,SC,ACSAC,"Honolulu, Hawaii, USA",2025-05-30 23:59:59,2025-05-30
+conference/SC/acsac.yml,acsac26,2026,SC,ACSAC,"Los Angeles, California, USA",2026-05-26 23:59:59,2026-05-26
+conference/DB/adma.yml,adma25,2025,DB,ADMA,"Kyoto, Japan",2025-06-05 23:59:59,2025-06-05
+conference/DB/adma.yml,adma26,2026,DB,ADMA,"Hong Kong, China",2026-07-17 23:59:59,2026-07-17
+conference/MX/aft.yml,aft25,2025,MX,AFT,"Pittsburgh, PA, USA",2025-05-28 23:59:59,2025-05-28
+conference/MX/aft.yml,aft26,2026,MX,AFT,"London, UK",2026-05-27 23:59:59,2026-05-27
+conference/AI/aistats.yml,aistats25,2025,AI,AISTATS,"Mai Khao, Thailand",2024-10-10 23:59:59,2024-10-10
+conference/AI/aistats.yml,aistats26,2026,AI,AISTATS,"Tangier, Morocco",2025-10-02 23:59:59,2025-10-02
+conference/AI/aistats.yml,aistats27,2027,AI,AISTATS,"Montréal, Canada",2026-10-06 23:59:59,2026-10-06
+conference/AI/alt.yml,alt2025,2025,AI,ALT,"Milan, Italy",2024-10-01 22:00:00,2024-10-01
+conference/AI/alt.yml,alt2026,2026,AI,ALT,"Fields Institute, Toronto, Canada",2025-10-02 23:59:59,2025-10-02
+conference/AI/alt.yml,alt2027,2027,AI,ALT,"Leiden, Netherlands",2026-10-12 23:59:59,2026-10-12
+conference/MX/apbc.yml,apbc25,2025,MX,APBC,Nanjing， China,2025-07-15 23:59:59,2025-07-15
+conference/MX/apbc.yml,apbc26,2026,MX,APBC,"Hsinchu, Taiwan， China",2026-07-17 23:59:59,2026-07-17
+conference/SE/aplas.yml,aplas25,2025,SE,APLAS,"Bengaluru, India",2025-06-07 23:59:59,2025-06-07
+conference/SE/aplas.yml,aplas26,2026,SE,APLAS,"Hong Kong SAR, China",2026-06-22 23:59:59,2026-06-22
+conference/NW/apnet.yml,apnet25,2025,NW,APNet,"Shanghai, China",2025-03-13 23:59:59,2025-03-13
+conference/NW/apnet.yml,apnet26,2026,NW,APNet,Singapore,2026-03-11 23:59:59,2026-03-11
+conference/DS/appt.yml,appt2025,2025,DS,APPT,"Athens, Greece",2025-04-13 23:59:59,2025-04-13
+conference/DS/appt.yml,appt2026,2026,DS,APPT,"Brussels, Belgium",2026-04-10 23:59:59,2026-04-10
+conference/DS/appt.yml,appt2027,2027,DS,APPT,"Jeju, Republic of Korea",TBD,
+conference/SE/apsec.yml,apsec25,2025,SE,APSEC,"Macao SAR, China",2025-07-20 23:59:59,2025-07-20
+conference/SE/apsec.yml,apsec26,2026,SE,APSEC,"Bali, Indonesia",2026-07-20 23:59:59,2026-07-20
+conference/DS/apsys.yml,apsys2025,2025,DS,APSys,"Seoul, South Korea",2025-06-05 23:59:59,2025-06-05
+conference/DS/apsys.yml,apsys2026,2026,DS,APSys,"Bangkok, Thailand",2026-05-20 23:59:59,2026-05-20
+conference/DB/apweb.yml,apweb25,2025,DB,APWeb-WAIM,"Shenyang, China",2025-03-09 23:59:59|2025-05-18 23:59:59,2025-05-18
+conference/DB/apweb.yml,apweb26,2026,DB,APWeb-WAIM,"Danang, Vietnam / Online",2026-03-31 23:59:59|2026-05-24 23:59:59,2026-05-24
+conference/DB/apweb.yml,apweb27,2027,DB,APWeb-WAIM,"Guiyang, China / Online",2027-03-09 23:59:59|2027-05-14 23:59:59,2027-03-09
+conference/DS/asap.yml,asap2025,2025,DS,ASAP,"Vancouver, Canada",2025-03-10 23:59:59,2025-03-10
+conference/DS/asap.yml,asap2026,2026,DS,ASAP,"London, UK",2026-04-10 23:59:59,2026-04-10
+conference/SE/ase.yml,ase25,2025,SE,ASE,"Seoul, South Korea",2025-05-30 23:59:59,2025-05-30
+conference/SE/ase.yml,ase26,2026,SE,ASE,"Munich, Germany",2026-03-26 23:59:59,2026-03-26
+conference/SE/ase.yml,ase27,2027,SE,ASE,"El Paso, Texas, USA",2027-03-10 23:59:59,2027-03-10
+conference/SC/asiaccs.yml,asiaccs25,2025,SC,AsiaCCS,"Hanoi, Vietnam",2024-09-20 23:59:59|2025-01-20 23:59:59,2025-01-20
+conference/SC/asiaccs.yml,asiaccs26,2026,SC,AsiaCCS,"Bangalore, India",2025-08-25 23:59:59|2025-12-12 23:59:59,2025-12-12
+conference/SC/asiaccs.yml,asiaccs27,2027,SC,AsiaCCS,"Macau, China",2026-08-21 23:59:59|2026-12-11 23:59:59,2026-12-11
+conference/SC/asiacrypt.yml,asiacrypt25,2025,SC,ASIACRYPT,"Melbourne, Australia",2025-05-16 12:00:00,2025-05-16
+conference/SC/asiacrypt.yml,asiacrypt26,2026,SC,ASIACRYPT,"Hong Kong, China",2026-05-22 11:59:59,2026-05-22
+conference/DS/aspdac.yml,aspdac25,2025,DS,ASP-DAC,"Tokyo Odaiba Miraikan, Japan",2024-07-12 17:00:00,2024-07-12
+conference/DS/aspdac.yml,aspdac26,2026,DS,ASP-DAC,Hong Kong Disneyland,2025-07-11 17:00:00,2025-07-11
+conference/DS/aspdac.yml,aspdac27,2027,DS,ASP-DAC,"Hitotsubashi Hall, Tokyo, Japan",2026-07-18 17:00:00,2026-07-18
+conference/DS/asplos.yml,asplos25,2025,DS,ASPLOS,"Rotterdam, The Netherlands",2024-03-01 23:59:59|2024-06-24 23:59:59|2024-10-18 23:59:59,2024-10-18
+conference/DS/asplos.yml,asplos26,2026,DS,ASPLOS,"Pittsburgh, PA, USA",2025-03-12 23:59:59|2025-08-20 23:59:59,2025-08-20
+conference/DS/asplos.yml,asplos27,2027,DS,ASPLOS,"Heraklion, Crete, Greece",2026-04-15 23:59:59|2026-09-09 23:59:59,2026-09-09
+conference/HI/assets.yml,assets25,2025,HI,ASSETS,"Denver, Colorado",2025-04-16 23:59:59,2025-04-16
+conference/HI/assets.yml,assets26,2026,HI,ASSETS,"Porto, Portugal",2026-04-22 23:59:59,2026-04-22
+conference/DS/atc.yml,atc2025,2025,DS,SIGOPS ATC,"Boston, MA, USA",2025-01-14 23:59:59,2025-01-14
+conference/DS/atc.yml,atc2026,2026,DS,SIGOPS ATC,"Hyatt Hotel, Shatin, Hong Kong, China",2026-06-11 11:59:59,2026-06-11
+conference/DS/atc.yml,atc2027,2027,DS,SIGOPS ATC,"Rennes, France",2027-01-19 23:59:59,2027-01-19
+conference/DS/ats.yml,ats2025,2025,DS,ATS,"Tokyo, Japan",2025-08-12 23:59:59,2025-08-12
+conference/DS/ats.yml,ats2026,2026,DS,ATS,"Kaohsiung, Taiwan",2026-07-07 23:59:59,2026-07-07
+conference/SE/atva.yml,atva25,2025,SE,ATVA,"Bengaluru, India",2025-04-25 23:59:59,2025-04-25
+conference/SE/atva.yml,atva26,2026,SE,ATVA,"Hong Kong SAR, China",2026-05-21 23:59:59,2026-05-21
+conference/MX/bibm.yml,bibm25,2025,MX,BIBM,"Wuhan, China",2025-08-03 17:00:00,2025-08-03
+conference/MX/bibm.yml,bibm26,2026,MX,BIBM,"Dallas, USA",2026-07-05 23:59:59,2026-07-05
+conference/MX/bigdata.yml,bigdata25,2025,MX,BigData,"Macau SAR, China",2025-08-29 23:59:59,2025-08-29
+conference/MX/bigdata.yml,bigdata26,2026,MX,BigData,"Phoenix, Arizona, United State",2026-08-21 23:59:59,2026-08-21
+conference/MX/bis.yml,bis2025,2025,MX,BIS,"Poznań, Poland",2025-01-31 23:59:59,2025-01-31
+conference/MX/bis.yml,bis2026,2026,MX,BIS,"Prague, Czech Republic",2026-01-25 23:59:59,2026-01-25
+conference/MX/bis.yml,bis2027,2027,MX,BIS,"Poznań, Poland",2027-01-10 23:59:59,2027-01-10
+conference/SC/blocksys.yml,blocksys2026,2026,SC,BlockSys,"Chengdu, China",2026-04-20 23:59:59,2026-04-20
+conference/SC/blocksys.yml,blocksys2027,2027,SC,BlockSys,"Foshan, China",2026-11-30 23:59:59|2027-01-31 23:59:59,2027-01-31
+conference/SC/blocksys.yml,blocksys25,2025,SC,BlockSys,"Zhuhai, China",2024-12-01 23:59:59|2025-03-01 23:59:59,2025-03-01
+conference/AI/bmvc.yml,bmvc25,2025,AI,BMVC,"Sheffield, UK",2025-05-16 23:59:59,2025-05-16
+conference/AI/bmvc.yml,bmvc26,2026,AI,BMVC,"Lancaster, UK",2026-05-29 23:59:59,2026-05-29
+conference/AI/bmvc.yml,bmvc27,2027,AI,BMVC,"Bath, UK",TBD,
+conference/CT/cade.yml,cade25,2025,CT,CADE,"DHBW Stuttgart, Stuttgart, Germany",2025-02-24 23:59:59,2025-02-24
+conference/CT/cade.yml,cade27,2027,CT,CADE,"Nijmegen, Netherlands",2027-02-22 23:59:59,2027-02-22
+conference/SE/caise.yml,caise25,2025,SE,CAiSE,"Vienna, Austria",2024-12-06 23:59:59,2024-12-06
+conference/SE/caise.yml,caise26,2026,SE,CAiSE,"Verona, Italy",2025-11-28 23:59:59,2025-11-28
+conference/SE/caise.yml,caise27,2027,SE,CAiSE,"Seville, Spain",2026-11-15 23:59:59,2026-11-15
+conference/CG/casa.yml,casa2025,2025,CG,CASA,"Strasbourg, France (Hybrid)",2025-03-08 23:59:59,2025-03-08
+conference/CG/casa.yml,casa2026,2026,CG,CASA,"Geneva, Switzerland (Hybrid)",2026-02-10 23:59:59,2026-02-10
+conference/CG/casa.yml,casa2027,2027,CG,CASA,"Xi'an, China",2027-02-04 23:59:59,2027-02-04
+conference/CT/cav.yml,cav25,2025,CT,CAV,"Zagreb, Croatia",TBD,
+conference/CT/cav.yml,cav26,2026,CT,CAV,"Lisbon, Portugal",2026-01-28 23:59:59,2026-01-28
+conference/CT/cav.yml,cav27,2027,CT,CAV,"KIT, Amsterdam, The Netherlands",2027-01-20 23:59:59,2027-01-20
+conference/SE/cc.yml,cc27,2027,SE,CC,"Salt Lake City, Utah, USA",2026-12-03 23:59:59,2026-12-03
+conference/CT/ccc.yml,ccc25,2025,CT,CCC,"Toronto, Canada",2025-02-07 23:59:59,2025-02-07
+conference/CT/ccc.yml,ccc26,2026,CT,CCC,"Lisbon, Portugal",2026-02-06 23:59:59,2026-02-06
+conference/CT/ccc.yml,ccc27,2027,CT,CCC,"Seattle, Washington, USA",2027-02-05 23:59:59,2027-02-05
+conference/CG/cccg.yml,cccg2025,2025,CG,CCCG,"Toronto, Canada",2025-05-07 23:59:59,2025-05-07
+conference/CG/cccg.yml,cccg2026,2026,CG,CCCG,"Orillia, Ontario, Canada",2026-05-12 23:59:59,2026-05-12
+conference/DS/ccgrid.yml,ccgrid25,2025,DS,CCGRID,"Tromsø, Norway",2024-12-23 23:59:59,2024-12-23
+conference/DS/ccgrid.yml,ccgrid26,2026,DS,CCGRID,"Sydney, Australia",2025-12-21 23:59:59,2025-12-21
+conference/DS/ccgrid.yml,ccgrid27,2027,DS,CCGRID,"Dallas-Fort Worth, Texas, USA",2026-12-08 23:59:59,2026-12-08
+conference/SC/ccs.yml,ccs25,2025,SC,CCS,"TICC, Taipei, Taiwan",2025-01-09 23:59:59|2025-04-14 23:59:59,2025-04-14
+conference/SC/ccs.yml,ccs26,2026,SC,CCS,"World Forum, Hague, Netherlands",2026-01-14 23:59:59|2026-04-29 23:59:59,2026-04-29
+conference/SC/ccs.yml,ccs27,2027,SC,CCS,"Atlanta, USA",2027-01-15 23:59:59|2027-04-19 23:59:59,2027-01-15
+conference/AI/cec.yml,cec2025,2025,AI,IEEE CEC,"Hangzhou, China",TBD,
+conference/AI/cec.yml,cec2026,2026,AI,IEEE CEC,"Maastricht Exhibition & Congress Centre (MECC), The Netherlands",2026-01-31 23:59:59,2026-01-31
+conference/AI/cec.yml,cec2027,2027,AI,IEEE CEC,"Edinburgh, Scotland, UK",2027-02-28 23:59:59,2027-02-28
+conference/DS/cf.yml,cf2025,2025,DS,CF,"Cagliari, Sardinia, Italy",TBD,
+conference/DS/cf.yml,cf2026,2026,DS,CF,"Catania, Sicily, Italy",2026-02-01 23:59:59,2026-02-01
+conference/DS/cf.yml,cf2027,2027,DS,CF,"Trento, Italy",2027-01-25 23:59:59,2027-01-25
+conference/CG/cgi.yml,cgi25,2025,CG,CGI,"Hong Kong, China",2025-02-20 23:59:59|2025-05-04 23:59:59,2025-05-04
+conference/CG/cgi.yml,cgi26,2026,CG,CGI,"London, UK (Hybrid)",2026-03-12 23:59:59|2026-04-30 23:59:59,2026-04-30
+conference/CG/cgi.yml,cgi27,2027,CG,CGI,"Cairns, Australia",2027-04-21 11:59:59,2027-04-21
+conference/DS/cgo.yml,cgo2025,2025,DS,IEEE/ACM CGO,"Las Vegas, Nevada, United States",2024-05-30 23:59:59|2024-09-12 23:59:59,2024-09-12
+conference/DS/cgo.yml,cgo2026,2026,DS,IEEE/ACM CGO,"Sydney, Australia",2025-05-29 23:59:59|2025-09-11 23:59:59,2025-09-11
+conference/DS/cgo.yml,cgo2027,2027,DS,IEEE/ACM CGO,"Salt Lake City, Utah, USA",2026-06-11 23:59:59|2026-09-10 23:59:59,2026-09-10
+conference/MX/chase.yml,chase25,2025,MX,CHASE,"Manhattan, New York City, USA",2025-01-07 16:59:59,2025-01-07
+conference/MX/chase.yml,chase26,2026,MX,CHASE,"Pittsburgh, PA, USA",2026-02-16 23:59:59,2026-02-16
+conference/MX/chase.yml,chase27,2027,MX,CHASE,"Chapel Hill, NC, USA",2027-01-31 23:59:59,2027-01-31
+conference/SC/ches.yml,ches25,2025,SC,CHES,"Kuala Lumpur, Malaysia",2024-07-15 23:59:59|2024-10-15 23:59:59|2025-01-15 23:59:59|2025-04-15 23:59:59,2025-04-15
+conference/SC/ches.yml,ches26,2026,SC,CHES,"Antalya, Türkiye",2025-07-15 23:59:59|2025-10-15 23:59:59|2026-01-15 23:59:59|2026-04-15 23:59:59,2026-04-15
+conference/SC/ches.yml,ches27,2027,SC,CHES,"Cancún, Mexico",2026-07-15 23:59:59|2026-10-15 23:59:59|2027-01-15 23:59:59|2027-04-15 23:59:59,2027-01-15
+conference/HI/chi.yml,chi25,2025,HI,CHI,"Yokohama, Japan",2024-09-12 23:59:59,2024-09-12
+conference/HI/chi.yml,chi26,2026,HI,CHI,"Centre de Convencions Internacional de Barcelona, Barcelona, Spain",2025-09-11 23:59:59,2025-09-11
+conference/HI/chi.yml,chi27,2027,HI,CHI,"David L. Lawrence Convention Center, Pittsburgh, USA",2026-09-10 23:59:59,2026-09-10
+conference/DB/chiir.yml,chiir25,2025,DB,CHIIR,"Melbourne, Australia",2024-10-24 23:59:59,2024-10-24
+conference/DB/chiir.yml,chiir26,2026,DB,CHIIR,"Seattle, Washington, USA",2025-10-15 23:59:59,2025-10-15
+conference/DB/chiir.yml,chiir27,2027,DB,CHIIR,"Berlin, Germany",2026-10-15 23:59:59,2026-10-15
+conference/AI/cicai.yml,cicai26,2026,AI,CICAI,"Haining, Zhejiang, China",2026-06-08 23:59:59,2026-06-08
+conference/DB/cidr.yml,cidr25,2025,DB,CIDR,"Amsterdam, The Netherlands",2024-08-02 23:59:59,2024-08-02
+conference/DB/cidr.yml,cidr26,2026,DB,CIDR,"Chaminade Resort & Spa, Santa Cruz, California, USA",2025-08-05 23:59:59,2025-08-05
+conference/DB/cidr.yml,cidr27,2027,DB,CIDR,"Amsterdam, The Netherlands",2026-08-04 23:59:59,2026-08-04
+conference/DB/cikm.yml,cikm25,2025,DB,CIKM,"Coex, Seoul, Korea",2025-05-23 23:59:59,2025-05-23
+conference/DB/cikm.yml,cikm26,2026,DB,CIKM,"Rome, Italy",2026-05-23 23:59:59,2026-05-23
+conference/DB/cikm.yml,cikm27,2027,DB,CIKM,"International Convention Centre Sydney, Sydney, Australia",TBD,
+conference/DB/clef.yml,clef25,2025,DB,CLEF,"Madrid, Spain",2025-05-20 23:59:59,2025-05-20
+conference/DB/clef.yml,clef26,2026,DB,CLEF,"Jena, Germany",2026-05-25 23:59:59,2026-05-25
+conference/DB/clef.yml,clef27,2027,DB,CLEF,"Bucharest, Romania",2027-05-18 23:59:59,2027-05-18
+conference/MX/cloud.yml,cloud25,2025,MX,Cloud,"Helsinki, Finland",2025-03-10 23:00:00,2025-03-10
+conference/MX/cloud.yml,cloud26,2026,MX,Cloud,"Sydney, Australia",2026-03-22 23:00:00,2026-03-22
+conference/DS/cluster.yml,cluster25,2025,DS,CLUSTER,"Edinburgh, United Kingdom",2025-05-06 23:59:59,2025-05-06
+conference/DS/cluster.yml,cluster26,2026,DS,CLUSTER,"Alexandria, Virginia, USA",2026-05-07 23:59:59,2026-05-07
+conference/DS/cluster.yml,cluster27,2027,DS,CLUSTER,"Rennes, France",TBD,
+conference/SC/cns.yml,cns25,2025,SC,CNS,"Avignon, France",2025-05-30 23:59:59,2025-05-30
+conference/SC/cns.yml,cns26,2026,SC,CNS,"Newark, Delaware, USA",2026-05-18 23:59:59,2026-05-18
+conference/CT/cocoon.yml,cocoon25,2025,CT,COCOON,"Chengdu, China",2025-03-05 23:59:59,2025-03-05
+conference/CT/cocoon.yml,cocoon26,2026,CT,COCOON,Singapore,2026-03-04 23:59:59,2026-03-04
+conference/SC/codaspy.yml,codaspy2026,2026,SC,CODASPY,"Frankfurt am Main, Germany",2026-01-02 23:59:59,2026-01-02
+conference/SC/codaspy.yml,codaspy2027,2027,SC,CODASPY,"Fort Collins, Colorado, USA",2026-12-07 23:59:59,2026-12-07
+conference/SC/codaspy.yml,codaspy25,2025,SC,CODASPY,"Pittsburgh, PA, USA",2024-12-16 23:59:59,2024-12-16
+conference/DS/codesisss.yml,codesisss2025,2025,DS,CODES+ISSS,"Taipei, Taiwan",TBD,
+conference/DS/codesisss.yml,codesisss26,2026,DS,CODES+ISSS,"Barcelona, Spain",2026-03-30 23:59:59,2026-03-30
+conference/DS/codesisss.yml,codesisss27,2027,DS,CODES+ISSS,"Long Beach, California, USA",2027-03-29 23:59:59,2027-03-29
+conference/CG/cog.yml,cog25,2025,CG,IEEE CoG,"Lisbon, Portugal",2025-03-15 23:59:59,2025-03-15
+conference/CG/cog.yml,cog26,2026,CG,IEEE CoG,"Madrid, Spain",2026-03-17 23:59:59,2026-03-17
+conference/CG/cog.yml,cog27,2027,CG,IEEE CoG,"Aizuwakamatsu, Japan",2027-03-01 23:59:59|2027-05-15 23:59:59,2027-03-01
+conference/MX/cogsci.yml,cogsci25,2025,MX,CogSci,"San Francisco, USA (Hybrid)",2025-02-01 23:59:59,2025-02-01
+conference/MX/cogsci.yml,cogsci26,2026,MX,CogSci,"Rio de Janeiro, Brazil (Hybrid)",2026-02-02 23:59:59,2026-02-02
+conference/MX/cogsci.yml,cogsci27,2027,MX,CogSci,"Euskalduna Bilbao Convention Centre, Bilbao, Spain",TBD,
+conference/AI/coling.yml,coling25,2025,AI,COLING,"Abu Dhabi, UAE / Online",2024-06-15 23:59:59|2024-08-15 23:59:59|2024-09-16 23:59:59|2024-10-20 23:59:59,2024-10-20
+conference/AI/coling.yml,coling27,2027,AI,COLING,"Macau SAR, China / Online",2026-10-12 23:59:59|2026-12-23 23:59:59,2026-12-23
+conference/HI/collaboratecom.yml,collaboratecom25,2025,HI,CollaborateCom,"Shanghai, China",2025-05-01 23:59:59|2025-07-31 03:59:00,2025-07-31
+conference/HI/collaboratecom.yml,collaboratecom26,2026,HI,CollaborateCom,"Hong Kong SAR, China",2026-05-01 23:59:59,2026-05-01
+conference/AI/colm.yml,colm25,2025,AI,COLM,"Palais des Congrès Montreal, Canada",2025-03-28 23:59:59,2025-03-28
+conference/AI/colm.yml,colm26,2026,AI,COLM,"Hilton Union Square, San Francisco, USA",2026-03-31 23:59:59,2026-03-31
+conference/AI/colt.yml,colt25,2025,AI,COLT,"Lyon, France",2025-02-06 17:00:00,2025-02-06
+conference/AI/colt.yml,colt26,2026,AI,COLT,"San Diego, California",2026-02-04 23:59:59,2026-02-04
+conference/AI/colt.yml,colt27,2027,AI,COLT,"Tokyo, Japan",2027-01-29 23:59:59,2027-01-29
+conference/SE/compsac.yml,compsac25,2025,SE,COMPSAC,"Toronto, Canada",2025-03-05 23:59:59,2025-03-05
+conference/SE/compsac.yml,compsac26,2026,SE,COMPSAC,"Madrid, Spain",2026-02-20 23:59:59,2026-02-20
+conference/SE/compsac.yml,compsac27,2027,SE,COMPSAC,"Tokyo, Japan",2027-01-31 23:59:59,2027-01-31
+conference/MX/sai-computing.yml,computing25,2025,MX,SAI,"London, United Kingdom (Hybrid)",2024-12-15 23:59:59,2024-12-15
+conference/MX/sai-computing.yml,computing26,2026,MX,SAI,"London, United Kingdom (Hybrid)",2025-08-01 23:59:59|2025-09-01 23:59:59,2025-09-01
+conference/MX/sai-computing.yml,computing27,2027,MX,SAI,"London, United Kingdom",2026-11-01 23:59:59|2027-01-15 23:59:59,2027-01-15
+conference/CT/concur.yml,concur25,2025,CT,CONCUR,"Aarhus, Denmark",2025-04-09 23:59:59,2025-04-09
+conference/CT/concur.yml,concur26,2026,CT,CONCUR,"Liverpool, UK",2026-04-27 23:59:59,2026-04-27
+conference/CT/concur.yml,concur27,2027,CT,CONCUR,"Lucca, Italy",TBD,
+conference/NW/conext.yml,conext25,2025,NW,CoNEXT,"HKUST, Hong Kong",2024-12-05 23:59:59|2025-06-05 23:59:59,2025-06-05
+conference/NW/conext.yml,conext26,2026,NW,CoNEXT,"Utrecht, The Netherlands",2025-12-12 23:59:59|2026-06-05 23:59:59,2026-06-05
+conference/NW/conext.yml,conext27,2027,NW,CoNEXT,"Rio de Janeiro, Brazil",2026-12-04 23:59:00|2027-06-04 23:59:59,2027-06-04
+conference/AI/conll.yml,conll25,2025,AI,CoNLL,"Vienna, Austria",2025-03-14 23:59:59,2025-03-14
+conference/AI/conll.yml,conll26,2026,AI,CoNLL,"San Diego, California, United States",2026-02-19 23:59:59,2026-02-19
+conference/AI/conll.yml,conll27,2027,AI,CoNLL,"Kyoto, Japan",2027-03-18 23:59:59,2027-03-18
+conference/AI/corl.yml,corl25,2025,AI,CoRL,"Seoul, Korea",2025-04-30 23:59:59,2025-04-30
+conference/AI/corl.yml,corl26,2026,AI,CoRL,"Austin, Texas, USA",2026-05-28 23:59:59,2026-05-28
+conference/SE/cp.yml,cp25,2025,SE,CP,"Glasgow, Scotland",2025-04-03 23:00:00,2025-04-03
+conference/SE/cp.yml,cp26,2026,SE,CP,"Lisbon, Portugal",2026-03-14 23:00:00,2026-03-14
+conference/AI/cpal.yml,cpal25,2025,AI,CPAL,"Stanford, California, USA",2024-12-02 23:59:59,2024-12-02
+conference/AI/cpal.yml,cpal26,2026,AI,CPAL,"Tübingen, Germany",2025-12-12 23:59:59,2025-12-12
+conference/AI/cpal.yml,cpal27,2027,AI,CPAL,"Tokyo, Japan",2026-12-12 23:59:59,2026-12-12
+conference/SC/crypto.yml,crypto25,2025,SC,CRYPTO,"Santa Barbara, USA",2025-02-13 23:59:59,2025-02-13
+conference/SC/crypto.yml,crypto26,2026,SC,CRYPTO,"Santa Barbara, USA",2026-02-12 23:59:59,2026-02-12
+conference/SC/cscloud.yml,cscloud2025,2025,SC,CSCloud,"New York City, USA (Hybrid)",2025-09-08 23:59:59,2025-09-08
+conference/SC/cscloud.yml,cscloud2026,2026,SC,CSCloud,"Shanghai, China",2026-09-15 23:59:59,2026-09-15
+conference/HI/cscw.yml,cscw25,2025,HI,CSCW,"Bergen, Norway",2024-07-02 23:59:59|2024-10-29 23:59:59,2024-10-29
+conference/HI/cscw.yml,cscw26,2026,HI,CSCW,"Salt Lake City, Utah, USA",2025-05-14 12:00:00,2025-05-14
+conference/HI/cscw.yml,cscw27,2027,HI,CSCW,"Philadelphia, USA",TBD,
+conference/HI/cscwd.yml,cscwd25,2025,HI,CSCWD,"Compiègne, France",2024-11-15 23:59:59,2024-11-15
+conference/HI/cscwd.yml,cscwd26,2026,HI,CSCWD,"Fuzhou, China",2025-11-30 23:59:59,2025-11-30
+conference/HI/cscwd.yml,cscwd27,2027,HI,CSCWD,"Brisbane, Australia",2026-11-30 23:59:59,2026-11-30
+conference/SC/csfw.yml,csfw25,2025,SC,CSFW,"Santa Cruz, CA, USA",2024-05-28 23:59:59|2024-10-01 23:59:59|2025-02-04 23:59:59,2025-02-04
+conference/SC/csfw.yml,csfw26,2026,SC,CSFW,"Lisbon, Portugal",2025-07-24 23:59:59|2025-10-09 23:59:59|2026-01-29 23:59:59,2026-01-29
+conference/SC/csfw.yml,csfw27,2027,SC,CSFW,"Tokyo, Japan",2026-08-03 23:59:59|2026-10-15 23:59:59|2027-01-28 23:59:59,2027-01-28
+conference/SC/ct-rsa.yml,ct-rsa25,2025,SC,CT-RSA,"San Francisco, California, USA",2024-10-30 23:59:59,2024-10-30
+conference/SC/ct-rsa.yml,ct-rsa26,2026,SC,CT-RSA,"San Francisco, California, USA",2025-10-24 23:59:59,2025-10-24
+conference/SC/ct-rsa.yml,ct-rsa27,2027,SC,CT-RSA,"San Francisco, California, USA",2026-10-22 23:59:59,2026-10-22
+conference/AI/cvc.yml,cvc26,2026,AI,CVC,"Amsterdam, Netherlands",2025-10-01 23:59:59|2026-02-01 23:59:59|2026-03-01 23:59:59,2026-03-01
+conference/AI/cvc.yml,cvc27,2027,AI,CVC,"Amsterdam, Netherlands",2026-09-01 23:59:59|2026-12-01 23:59:59|2027-01-15 23:59:59,2027-01-15
+conference/CG/cvm.yml,cvm25,2025,CG,CVM,"Hong Kong, China",2024-10-12 23:59:59,2024-10-12
+conference/CG/cvm.yml,cvm26,2026,CG,CVM,"Seoul, Korea",2025-10-13 23:59:59,2025-10-13
+conference/CG/cvm.yml,cvm27,2027,CG,CVM,"Nanyang Technological University, Singapore",2026-10-26 23:59:59,2026-10-26
+conference/AI/cvpr.yml,cvpr25,2025,AI,CVPR,"Nashville, Tennessee, USA (Hybrid)",2024-11-14 23:59:59,2024-11-14
+conference/AI/cvpr.yml,cvpr26,2026,AI,CVPR,"Denver, Colorado, United States (Hybrid)",2025-11-13 23:59:59,2025-11-13
+conference/AI/cvpr.yml,cvpr27,2027,AI,CVPR,"Seattle, WA, United States",2026-11-16 23:59:59,2026-11-16
+conference/DS/dac.yml,dac25,2025,DS,DAC,"San Francisco, CA",2024-11-20 17:00:00,2024-11-20
+conference/DS/dac.yml,dac26,2026,DS,DAC,"Long Beach, CA",2025-11-19 17:00:00,2025-11-19
+conference/DS/dac.yml,dac27,2027,DS,DAC,"San Jose, CA",2026-11-18 17:00:00,2026-11-18
+conference/AI/dai.yml,dai2025,2025,AI,DAI,"London, United Kingdom",2025-08-21 23:59:59,2025-08-21
+conference/AI/dai.yml,dai2026,2026,AI,DAI,"Hong Kong, China",2026-08-03 23:59:59,2026-08-03
+conference/DB/dasfaa.yml,dasfaa25,2025,DB,DASFAA,Singapore,2024-11-25 23:59:59,2024-11-25
+conference/DB/dasfaa.yml,dasfaa26,2026,DB,DASFAA,"Jeju Island, South Korea",2025-10-27 23:59:59,2025-10-27
+conference/DB/dasfaa.yml,dasfaa27,2027,DB,DASFAA,"Shenyang, China",2026-11-25 23:59:59,2026-11-25
+conference/DS/date.yml,date2025,2025,DS,DATE,"Palais des congrès de Lyon, Lyon, France",2024-09-22 23:59:59,2024-09-22
+conference/DS/date.yml,date2026,2026,DS,DATE,"Verona, Italy",2025-09-14 23:59:59,2025-09-14
+conference/DS/date.yml,date2027,2027,DS,DATE,"Dresden, Germany",2026-09-20 23:59:00,2026-09-20
+conference/CG/dcc.yml,dcc2025,2025,CG,DCC,"Snowbird, Utah, United States",2024-10-11 23:59:59,2024-10-11
+conference/CG/dcc.yml,dcc2026,2026,CG,DCC,"Snowbird, Utah, United States",2025-10-03 23:59:59,2025-10-03
+conference/CG/dcc.yml,dcc2027,2027,CG,DCC,"Snowbird, Utah, United States",2026-10-09 23:59:59,2026-10-09
+conference/DB/dexa.yml,dexa26,2026,DB,DEXA,"Graz, Austria",2026-04-10 23:59:59,2026-04-10
+conference/SC/dfrws-apac.yml,dfrws-apac25,2025,SC,DFRWS APAC,"Seoul, South Korea",2025-05-23 23:59:59,2025-05-23
+conference/SC/dfrws-apac.yml,dfrws-apac26,2026,SC,DFRWS APAC,Singapore,2026-06-05 23:59:59,2026-06-05
+conference/SC/dfrws.yml,dfrws25,2025,SC,DFRWS,"Brno, Czech Republic",2024-10-11 23:59:59,2024-10-11
+conference/SC/dfrws.yml,dfrws26,2026,SC,DFRWS,"Linköping, Sweden",2025-10-10 23:59:59,2025-10-10
+conference/SC/dfrws.yml,dfrws27,2027,SC,DFRWS,"Edinburgh, Scotland",2026-10-09 23:59:59,2026-10-09
+conference/SC/dimva.yml,dimva25,2025,SC,DIMVA,"Graz University of Technology, Graz, Austria",2024-12-10 23:59:59|2025-02-19 23:59:59,2025-02-19
+conference/SC/dimva.yml,dimva26,2026,SC,DIMVA,"Chania, Greece",2025-12-10 23:59:59|2026-02-18 23:59:59,2026-02-18
+conference/HI/dis.yml,dis25,2025,HI,DIS,"Funchal, Madeira, Portugal",2025-01-20 23:59:59,2025-01-20
+conference/HI/dis.yml,dis26,2026,HI,DIS,Singapore,2026-01-19 23:59:59,2026-01-19
+conference/HI/dis.yml,dis27,2027,HI,DIS,"Stockholm, Sweden",2027-01-18 23:59:59,2027-01-18
+conference/DB/dsc.yml,dsc25,2025,DB,DSC,"Xiong’an, China",2025-06-20 23:59:59,2025-06-20
+conference/DB/dsc.yml,dsc26,2026,DB,DSC,"Qingdao, China",2026-09-05 23:59:59,2026-09-05
+conference/SC/dsn.yml,dsn25,2025,SC,DSN,"Naples, Italy",2024-12-04 23:59:59,2024-12-04
+conference/SC/dsn.yml,dsn26,2026,SC,DSN,"Charlotte, USA",2025-12-04 23:59:59,2025-12-04
+conference/SC/dsn.yml,dsn27,2027,SC,DSN,"Berlin, Germany",2026-12-02 23:59:59,2026-12-02
+conference/AI/eacl.yml,eacl26,2026,AI,EACL,"Rabat, Morocco (Hybrid)",2025-10-06 23:59:59|2025-12-14 23:59:59,2025-12-14
+conference/AI/eacl.yml,eacl27,2027,AI,EACL,"Athens, Greece",2026-08-03 23:59:59|2026-10-11 23:59:59,2026-10-11
+conference/SE/ease.yml,ease25,2025,SE,EASE,"Istanbul, Turkey",2025-01-31 23:59:59,2025-01-31
+conference/SE/ease.yml,ease26,2026,SE,EASE,"Glasgow, United Kingdom",2026-01-23 23:59:59,2026-01-23
+conference/SE/ease.yml,ease27,2027,SE,EASE,"Hanoi, Vietnam",2027-01-22 23:59:59,2027-01-22
+conference/AI/ecaf.yml,ecaf27,2027,AI,ECAF,"Vilnius, Lithuania",2027-03-25 23:59:59,2027-03-25
+conference/AI/ecai.yml,ecai25,2025,AI,ECAI,"Bologna, ITALY",2025-05-06 23:59:59,2025-05-06
+conference/AI/ecai.yml,ecai26,2026,AI,ECAI,"Bremen, Germany",2026-01-19 23:59:59,2026-01-19
+conference/AI/ecai.yml,ecai27,2027,AI,ECAI,"Athens, Greece",2027-04-30 23:59:59,2027-04-30
+conference/AI/eccv.yml,eccv26,2026,AI,ECCV,"Malmö, Sweden",2026-03-05 14:00:00,2026-03-05
+conference/DB/ecir.yml,ecir25,2025,DB,ECIR,"Lucca, Italy",2024-10-16 23:59:59,2024-10-16
+conference/DB/ecir.yml,ecir26,2026,DB,ECIR,"Delft, The Netherlands",2025-10-02 23:59:59,2025-10-02
+conference/DB/ecir.yml,ecir27,2027,DB,ECIR,"Southampton, UK",2026-10-06 11:59:59,2026-10-06
+conference/DB/pkdd.yml,ecmlpkdd2025,2025,DB,ECML-PKDD,"Porto, Portugal",TBD|2024-12-13 23:59:59|2025-02-14 23:59:59|2025-03-14 23:59:59,2025-03-14
+conference/DB/pkdd.yml,ecmlpkdd2026,2026,DB,ECML-PKDD,"Naples, Italy",2025-10-30 23:59:59|2026-01-15 23:59:59|2026-03-12 23:59:59,2026-03-12
+conference/DB/pkdd.yml,ecmlpkdd2027,2027,DB,ECML-PKDD,"Eindhoven, The Netherlands",2027-03-12 23:59:59,2027-03-12
+conference/SE/ecoop.yml,ecoop25,2025,SE,ECOOP,"Bergen, Norway",2025-01-06 23:59:59|2025-03-05 23:59:59,2025-03-05
+conference/SE/ecoop.yml,ecoop26,2026,SE,ECOOP,"Brussels, Belgium",2025-11-27 23:59:59|2026-02-12 23:59:59,2026-02-12
+conference/SE/ecoop.yml,ecoop27,2027,SE,ECOOP,"Turin, Italy",2026-11-19 23:59:59|2027-02-11 23:59:59,2027-02-11
+conference/HI/ecscw.yml,ecscw25,2025,HI,ECSCW,"Newcastle upon Tyne, UK",2025-02-25 23:59:59,2025-02-25
+conference/HI/ecscw.yml,ecscw26,2026,HI,ECSCW,"Munich, Germany",2026-03-06 23:59:59,2026-03-06
+conference/HI/ecscw.yml,ecscw27,2027,HI,ECSCW,"Limassol, Cyprus",2027-02-24 23:59:59,2027-02-24
+conference/DB/edbt.yml,edbt25,2025,DB,EDBT,"Barcelona, Spain",2024-02-07 23:59:59|2024-06-05 23:59:59|2024-10-09 23:59:59,2024-10-09
+conference/DB/edbt.yml,edbt26,2026,DB,EDBT,"Tampere, Finland",2025-02-05 23:59:59|2025-06-04 23:59:59|2025-10-08 23:59:59,2025-10-08
+conference/DB/edbt.yml,edbt27,2027,DB,EDBT,"Lille, France",2026-02-04 13:00:00|2026-06-10 12:00:00|2026-10-07 12:00:00,2026-10-07
+conference/CG/eg.yml,eg25,2025,CG,Eurographics,"London, UK",2024-10-04 23:59:59,2024-10-04
+conference/CG/eg.yml,eg26,2026,CG,Eurographics,"Aachen, Germany",2025-09-26 23:59:59,2025-09-26
+conference/CG/eg.yml,eg27,2027,CG,Eurographics,"Lucca, Italy",2026-10-02 12:59:00,2026-10-02
+conference/CG/egsr.yml,egsr2025,2025,CG,EGSR,"Copenhagen, Denmark",2025-04-07 23:59:59,2025-04-07
+conference/CG/egsr.yml,egsr2026,2026,CG,EGSR,"Bordeaux, France",2026-04-15 23:59:59,2026-04-15
+conference/CG/egsr.yml,egsr2027,2027,CG,EGSR,"Università della Svizzera italiana, Lugano, Switzerland",TBD,
+conference/AI/emnlp.yml,emnlp25,2025,AI,EMNLP,"Suzhou, China (Hybrid)",2025-05-19 23:59:59|2025-08-01 23:59:59,2025-08-01
+conference/AI/emnlp.yml,emnlp26,2026,AI,EMNLP,"Budapest, Hungary (Hybrid)",2026-05-25 23:59:59|2026-08-02 23:59:59,2026-08-02
+conference/AI/emnlp.yml,emnlp27,2027,AI,EMNLP,"Barceló Maya Riviera, Mexico",2027-04-05 23:59:59,2027-04-05
+conference/MX/emsoft.yml,emsoft25,2025,MX,EMSOFT,"TAIPEI, TAIWAN",2025-03-30 23:59:59,2025-03-30
+conference/MX/emsoft.yml,emsoft26,2026,MX,EMSOFT,"Barcelona, Spain",2026-03-30 23:59:59,2026-03-30
+conference/MX/emsoft.yml,emsoft27,2027,MX,EMSOFT,"Long Beach, California, USA",2027-03-29 23:59:59,2027-03-29
+conference/DB/er.yml,er26,2026,DB,ER,"St. John's, NL, Canada",2026-05-19 23:59:59,2026-05-19
+conference/DB/er.yml,er27,2027,DB,ER,"Guimarães, Portugal",TBD,
+conference/CT/esa.yml,esa2025,2025,CT,ESA,"Warsaw, Poland",2025-04-23 23:59:59,2025-04-23
+conference/CT/esa.yml,esa2026,2026,CT,ESA,"L'Aquila, Italy",2026-04-23 23:59:59,2026-04-23
+conference/AI/esann.yml,esann25,2025,AI,ESANN,"Bruges, Belgium and Online",2024-11-27 23:59:59,2024-11-27
+conference/AI/esann.yml,esann26,2026,AI,ESANN,"Bruges, Belgium and Online",2025-11-26 23:59:59,2025-11-26
+conference/AI/esann.yml,esann27,2027,AI,ESANN,"Bruges, Belgium and Online",2026-11-26 03:59:59,2026-11-26
+conference/SE/esem.yml,esem25,2025,SE,ESEM,"Honolulu, Hawai, USA",2025-04-25 23:59:59,2025-04-25
+conference/SE/esem.yml,esem26,2026,SE,ESEM,"München, Germany",2026-05-18 23:59:59,2026-05-18
+conference/SC/esorics.yml,esorics25,2025,SC,ESORICS,"Toulouse, France",2025-01-10 23:59:59|2025-04-29 23:59:59,2025-04-29
+conference/SC/esorics.yml,esorics26,2026,SC,ESORICS,"Rome, Italy",2026-01-09 23:59:59|2026-04-21 23:59:59,2026-04-21
+conference/SC/esorics.yml,esorics27,2027,SC,ESORICS,"Vienna, Austria",2027-01-08 23:59:59|2027-04-20 23:59:59,2027-01-08
+conference/DB/eswc.yml,eswc26,2026,DB,ESWC,"Dubrovnik, Croatia",2025-12-04 23:59:00,2025-12-04
+conference/DB/eswc.yml,eswc27,2027,DB,ESWC,"Limassol, Cyprus",2026-12-17 23:59:59,2026-12-17
+conference/SE/etaps.yml,etaps25,2025,SE,ETAPS,"Hamilton, Canada",2024-05-30 23:59:59|2024-10-10 23:59:59,2024-10-10
+conference/SE/etaps.yml,etaps26,2026,SE,ETAPS,"Torino, Italy",2025-06-03 23:59:59|2025-10-16 23:59:59,2025-10-16
+conference/SE/etaps.yml,etaps27,2027,SE,ETAPS,"Copenhagen, Denmark",2026-05-28 23:59:59|2026-10-15 23:59:59,2026-10-15
+conference/DS/ets.yml,ets2025,2025,DS,ETS,"Tallinn, Estonia",2024-12-15 23:59:59,2024-12-15
+conference/DS/ets.yml,ets2026,2026,DS,ETS,"Chania, Greece",2026-01-14 23:59:59,2026-01-14
+conference/DS/ets.yml,ets2027,2027,DS,ETS,"London, UK",2026-12-22 23:59:59,2026-12-22
+conference/DS/europar.yml,euro-par25,2025,DS,Euro-Par,"Dresden, Germany",2025-03-17 23:59:59,2025-03-17
+conference/DS/europar.yml,euro-par26,2026,DS,Euro-Par,"Pisa, Italy",2026-03-13 23:59:59,2026-03-13
+conference/SC/eurocrypt.yml,eurocrypt25,2025,SC,EUROCRYPT,"Madrid, Spain",2024-10-02 23:59:59,2024-10-02
+conference/SC/eurocrypt.yml,eurocrypt26,2026,SC,EUROCRYPT,"Rome, Italy",2025-10-02 23:59:59,2025-10-02
+conference/SC/eurocrypt.yml,eurocrypt27,2027,SC,EUROCRYPT,"Eindhoven, Netherlands",2026-09-17 23:59:59,2026-09-17
+conference/AI/eurogp.yml,eurogp25,2025,AI,EuroGP,"Trieste, Italy (Hybrid)",2024-11-15 23:59:59,2024-11-15
+conference/AI/eurogp.yml,eurogp26,2026,AI,EuroGP,"Toulouse, France (Hybrid)",2025-11-15 23:59:59,2025-11-15
+conference/AI/eurogp.yml,eurogp27,2027,AI,EuroGP,"Mainz, Germany (hybrid)",2026-11-16 23:59:59,2026-11-16
+conference/SC/eurosp.yml,eurosp25,2025,SC,EuroS&P,"Venice, Italy",2024-10-24 23:59:59,2024-10-24
+conference/SC/eurosp.yml,eurosp26,2026,SC,EuroS&P,"Lisbon, Portugal",2025-11-20 23:59:59,2025-11-20
+conference/SC/eurosp.yml,eurosp27,2027,SC,EuroS&P,"Madrid, Spain",2026-12-02 23:59:59,2026-12-02
+conference/DS/eurosys.yml,eurosys2025,2025,DS,EuroSys,"Rotterdam, The Netherlands.",2024-05-21 23:59:59|2024-10-22 23:59:59,2024-10-22
+conference/DS/eurosys.yml,eurosys2026,2026,DS,EuroSys,"Edinburgh, UK",2025-05-15 23:59:59|2025-09-25 23:59:59,2025-09-25
+conference/DS/eurosys.yml,eurosys2027,2027,DS,EuroSys,"Rabat, Morocco",2026-05-14 23:59:59|2026-09-24 23:59:59,2026-09-24
+conference/CG/eurovis.yml,eurovis2025,2025,CG,EuroVis,"Luxembourg City, Luxembourg",2024-12-04 23:59:59,2024-12-04
+conference/CG/eurovis.yml,eurovis2026,2026,CG,EuroVis,"Nottingham, United Kingdom",2025-12-03 23:59:59,2025-12-03
+conference/CG/eurovis.yml,eurovis2027,2027,CG,EuroVis,"Stuttgart, Germany",2026-12-02 23:59:59,2026-12-02
+conference/CG/eusipco.yml,eusipco2025,2025,CG,EUSIPCO,"Isola delle Femmine, Palermo, Italy",2025-03-13 23:59:59,2025-03-13
+conference/CG/eusipco.yml,eusipco26,2026,CG,EUSIPCO,"Bruges, Belgium",2026-02-13 23:59:59,2026-02-13
+conference/CG/eusipco.yml,eusipco27,2027,CG,EUSIPCO,"Darmstadt, Germany",2027-02-06 23:59:59,2027-02-06
+conference/AI/euvip.yml,euvip25,2025,AI,EUVIP,"Valletta, Malta",2025-06-15 23:59:59,2025-06-15
+conference/AI/euvip.yml,euvip26,2026,AI,EUVIP,"Luxembourg, Luxembourg",2026-06-15 23:59:59,2026-06-15
+conference/AI/evoapps.yml,evoapps25,2025,AI,EvoApplications,"Trieste, Italy (Hybrid)",2024-11-15 23:59:59,2024-11-15
+conference/AI/evoapps.yml,evoapps26,2026,AI,EvoApplications,"Toulouse, France (Hybrid)",2025-11-15 23:59:59,2025-11-15
+conference/AI/evoapps.yml,evoapps27,2027,AI,EvoApplications,"Mainz, Germany (hybrid)",2026-11-16 23:59:59,2026-11-16
+conference/AI/evocop.yml,evocop25,2025,AI,EvoCOP,"Trieste, Italy (Hybrid)",2024-11-15 23:59:59,2024-11-15
+conference/AI/evocop.yml,evocop26,2026,AI,EvoCOP,"Toulouse, France (Hybrid)",2025-11-15 23:59:59,2025-11-15
+conference/AI/evocop.yml,evocop27,2027,AI,EvoCOP,"Mainz, Germany (hybrid)",2026-11-16 23:59:59,2026-11-16
+conference/AI/evomusart.yml,evomusart25,2025,AI,EvoMUSART,"Trieste, Italy (Hybrid)",2024-11-15 23:59:59,2024-11-15
+conference/AI/evomusart.yml,evomusart26,2026,AI,EvoMUSART,"Toulouse, France (Hybrid)",2025-11-15 23:59:59,2025-11-15
+conference/AI/evomusart.yml,evomusart27,2027,AI,EvoMUSART,"Mainz, Germany (hybrid)",2026-11-16 23:59:59,2026-11-16
+conference/DS/fast.yml,fast25,2025,DS,FAST,"SANTA CLARA, CA, USA",2024-09-17 23:59:59,2024-09-17
+conference/DS/fast.yml,fast26,2026,DS,FAST,"SANTA CLARA, CA, USA",2025-03-18 23:59:59|2025-09-16 23:59:59,2025-09-16
+conference/DS/fast.yml,fast27,2027,DS,FAST,"Renton, WA, USA",2026-03-17 23:59:59|2026-09-15 23:59:59,2026-09-15
+conference/DS/fast.yml,fast28,2028,DS,FAST,"Seattle, WA, USA",2027-03-16 23:59:59|2027-09-07 23:59:59,2027-03-16
+conference/SC/fc.yml,fc25,2025,SC,FC,"Miyakojima, Japan",2024-10-11 23:59:59,2024-10-11
+conference/SC/fc.yml,fc26,2026,SC,FC,St. Kitts,2025-09-20 23:59:59,2025-09-20
+conference/SC/fc.yml,fc27,2027,SC,FC,Barbados,2026-09-24 23:59:59,2026-09-24
+conference/DS/fccm.yml,fccm25,2025,DS,FCCM,"Fayetteville, Arkansas, USA",2025-01-19 19:59:00,2025-01-19
+conference/DS/fccm.yml,fccm26,2026,DS,FCCM,"Atlanta, Georgia, USA",2026-01-17 23:59:59,2026-01-17
+conference/DS/fccm.yml,fccm27,2027,DS,FCCM,"Provo, Utah, USA",2027-01-17 23:59:59,2027-01-17
+conference/AI/fg.yml,fg25,2025,AI,FG,"Clearwater, USA",2024-09-30 23:59:59|2025-01-31 23:59:59,2025-01-31
+conference/AI/fg.yml,fg26,2026,AI,FG,"Kyoto, Japan",2025-10-06 23:59:59|2026-01-25 23:59:59,2026-01-25
+conference/AI/fg.yml,fg27,2027,AI,FG,"Marrakesh, Morocco",2026-10-30 23:59:59,2026-10-30
+conference/SE/fm.yml,fm26,2026,SE,FM,"Tokyo, Japan",2025-12-02 23:59:59,2025-12-02
+conference/SE/fm.yml,fm27,2027,SE,FM,"Athens, Greece",TBD,
+conference/CT/fmcad.yml,fmcad25,2025,CT,FMCAD,"Menlo Park, USA",2025-05-05 23:59:59,2025-05-05
+conference/CT/fmcad.yml,fmcad26,2026,CT,FMCAD,"Graz, Austria",2026-05-11 23:59:59,2026-05-11
+conference/CT/focs.yml,focs25,2025,CT,FOCS,"Sydney, Australia",2025-04-03 20:00:00,2025-04-03
+conference/CT/focs.yml,focs26,2026,CT,FOCS,"New York City, NY, USA",2026-04-01 21:00:00,2026-04-01
+conference/NW/forte.yml,forte25,2025,NW,FORTE,"Lille, France",2025-02-21 23:59:59,2025-02-21
+conference/NW/forte.yml,forte26,2026,NW,FORTE,"Urbino, Italy",2026-02-20 23:59:59,2026-02-20
+conference/DS/fpga.yml,fpga2025,2025,DS,FPGA,"Monterey, California, USA",2024-10-08 23:59:59,2024-10-08
+conference/DS/fpga.yml,fpga2026,2026,DS,FPGA,"Seaside, California, USA",2025-10-01 23:59:59,2025-10-01
+conference/DS/fpga.yml,fpga2027,2027,DS,FPGA,"Monterey, California, USA",2026-10-08 23:59:59,2026-10-08
+conference/DS/fpt.yml,fpt2025,2025,DS,FPT,"Shanghai, China",2025-06-25 23:59:59|2025-08-01 23:59:59,2025-08-01
+conference/DS/fpt.yml,fpt2026,2026,DS,FPT,"Honolulu, Hawaii, USA",2026-05-01 23:59:59|2026-06-19 23:59:59,2026-06-19
+conference/CT/fscd.yml,fscd25,2025,CT,FSCD,"Birmingham, United Kingdom",2025-02-22 23:59:59,2025-02-22
+conference/CT/fscd.yml,fscd26,2026,CT,FSCD,"Lisbon, Portugal",2026-01-30 23:59:59,2026-01-30
+conference/CT/fscd.yml,fscd27,2027,CT,FSCD,"Nijmegen, Netherlands",2027-04-26 23:59:59,2027-04-26
+conference/SE/fse.yml,fse25,2025,SE,FSE,"Trondheim, Norway",2024-09-12 23:59:59,2024-09-12
+conference/SE/fse.yml,fse26,2026,SE,FSE,"Montréal, Canada",2025-09-11 23:59:59,2025-09-11
+conference/SE/fse.yml,fse27,2027,SE,FSE,"Shenzhen, China",2026-10-03 23:59:59,2026-10-03
+conference/MX/ftc.yml,ftc27,2027,MX,FTC,"Nice, France",2027-01-15 23:59:59|2027-02-01 23:59:59,2027-01-15
+conference/AI/gecco.yml,gecco25,2025,AI,GECCO,"Málaga, Spain (hybrid)",2025-01-29 23:59:59,2025-01-29
+conference/AI/gecco.yml,gecco26,2026,AI,GECCO,"San José, Costa Rica (hybrid)",2026-01-26 23:59:59,2026-01-26
+conference/AI/gecco.yml,gecco27,2027,AI,GECCO,"Kraków, Poland",2027-01-25 23:59:59,2027-01-25
+conference/HI/gi.yml,gi25,2025,HI,GI,"Kelowna, Canada (hybrid)",2024-12-16 23:59:59|2025-03-07 23:59:59,2025-03-07
+conference/HI/gi.yml,gi26,2026,HI,GI,"Kitchener-Waterloo, Canada",2026-01-30 23:59:59|2026-04-03 23:59:59,2026-04-03
+conference/HI/gi.yml,gi27,2027,HI,GI,"Winnipeg, Canada",2027-02-05 23:59:59,2027-02-05
+conference/NW/globecom.yml,globecom25,2025,NW,GLOBECOM,"Taipei, Taiwan",2025-05-02 23:59:59,2025-05-02
+conference/NW/globecom.yml,globecom26,2026,NW,GLOBECOM,"Macao, China",2026-05-03 23:59:59,2026-05-03
+conference/DS/glsvlsi.yml,glsvlsi2025,2025,DS,GLSVLSI,"New Orleans, LA, USA",2025-03-17 23:59:59,2025-03-17
+conference/DS/glsvlsi.yml,glsvlsi2026,2026,DS,GLSVLSI,"Canandaigua, NY, USA",2026-03-23 23:59:59,2026-03-23
+conference/CG/gmp.yml,gmp2025,2025,CG,GMP,"Washington University in St. Louis, USA",2024-12-16 23:59:59,2024-12-16
+conference/CG/gmp.yml,gmp26,2026,CG,GMP,"Pilsen, Czech Republic",2025-12-18 23:59:59,2025-12-18
+conference/CG/gmp.yml,gmp27,2027,CG,GMP,Singapore,2026-12-21 23:59:59,2026-12-21
+conference/HI/group.yml,group25,2025,HI,GROUP,"Omni Hilton Head Oceanfront Resort, Hilton Head Island, South Carolina, USA",2023-06-07 23:59:59|2024-05-08 23:59:59,2024-05-08
+conference/HI/group.yml,group27,2027,HI,GROUP,"St Simons Island, Georgia, USA",2025-07-15 23:59:59|2026-03-31 23:59:59,2026-03-31
+conference/DS/hotchips.yml,hcs2025,2025,DS,Hot Chips,"Memorial Auditorium, Stanford, Palo Alto, CA",2025-04-16 23:59:59,2025-04-16
+conference/DS/hotchips.yml,hcs2026,2026,DS,Hot Chips,"Memorial Auditorium, Stanford, Palo Alto, CA",2026-04-08 23:59:59,2026-04-08
+conference/HI/hicss.yml,hicss25,2025,HI,HICSS,"Waikoloa, Hawaii, USA",2024-06-15 23:59:59,2024-06-15
+conference/HI/hicss.yml,hicss26,2026,HI,HICSS,"Maui, Hawaii, USA",2025-06-15 23:59:59,2025-06-15
+conference/HI/hicss.yml,hicss27,2027,HI,HICSS,"Big Island, Hawaii, USA",2026-06-15 23:59:59,2026-06-15
+conference/DS/hipeac.yml,hipeac27,2027,DS,HiPEAC,"Glasgow, Scotland, UK",2026-06-01 23:59:59,2026-06-01
+conference/NW/hotnets.yml,hotnets25,2025,NW,HotNets,"College Park, Maryland, USA",2025-07-09 23:59:59,2025-07-09
+conference/NW/hotnets.yml,hotnets26,2026,NW,HotNets,"Salt Lake City, Utah, USA",2026-07-16 23:59:59,2026-07-16
+conference/SE/hotos.yml,hotos25,2025,SE,HotOS,"Banff, Alberta, Canada",2025-01-15 23:59:59,2025-01-15
+conference/SE/hotos.yml,hotos27,2027,SE,HotOS,"Burghausen, Bavaria, Germany",2027-02-01 23:59:59,2027-02-01
+conference/DS/hotstorage.yml,hotstorage2025,2025,DS,HotStorage,"Boston, MA, USA",2025-04-04 23:59:59,2025-04-04
+conference/DS/hotstorage.yml,hotstorage2026,2026,DS,HotStorage,"Prague, Czechia",2026-06-12 23:59:59,2026-06-12
+conference/DS/hpca.yml,hpca25,2025,DS,HPCA,"Las Vegas, USA.",2024-08-03 06:59:59,2024-08-03
+conference/DS/hpca.yml,hpca26,2026,DS,HPCA,"Sydney, NSW, Australia",2025-08-01 23:59:59,2025-08-01
+conference/DS/hpca.yml,hpca27,2027,DS,HPCA,"Salt Lake City, Utah",2026-07-31 23:59:59,2026-07-31
+conference/DS/hpcc.yml,hpcc2025,2025,DS,HPCC,"Exeter, UK",2025-05-18 23:59:59,2025-05-18
+conference/DS/hpcc.yml,hpcc2026,2026,DS,HPCC,"Luoyang, Henan, China",2026-08-05 23:59:59,2026-08-05
+conference/DS/hpdc.yml,hpdc2025,2025,DS,HPDC,"Notre Dame, IN, USA",2025-02-07 11:59:59,2025-02-07
+conference/DS/hpdc.yml,hpdc2026,2026,DS,HPDC,"Cleveland, OH, USA",2026-02-05 23:59:59,2026-02-05
+conference/DS/hpdc.yml,hpdc2027,2027,DS,HPDC,"Atlanta, GA, USA",2027-01-18 23:59:59,2027-01-18
+conference/CT/hscc.yml,hscc25,2025,CT,HSCC,"Irvine, California, USA",2024-11-14 23:59:59,2024-11-14
+conference/CT/hscc.yml,hscc26,2026,CT,HSCC,"Saint Malo, France",2025-11-13 23:59:59,2025-11-13
+conference/CT/hscc.yml,hscc27,2027,CT,HSCC,"Boulder, Colorado, USA",2026-11-05 23:59:59,2026-11-05
+conference/SC/fse.yml,iacr-fse25,2025,SC,FSE,"Rome, Italy",2024-03-01 23:59:59|2024-06-01 23:59:59|2024-09-01 23:59:59|2024-11-22 23:59:59,2024-11-22
+conference/SC/fse.yml,iacr-fse26,2026,SC,FSE,"Singapore, Singapore",2025-03-01 23:59:59|2025-06-01 23:59:59|2025-09-01 23:59:59|2025-11-23 23:59:59,2025-11-23
+conference/SC/fse.yml,iacr-fse27,2027,SC,FSE,"Maastricht, Netherlands",2026-09-01 23:59:59|2026-12-01 23:59:59,2026-12-01
+conference/DS/ica3pp.yml,ica3pp25,2025,DS,ICA3PP,"Zhengzhou, Henan, China",2025-08-10 23:59:59,2025-08-10
+conference/DS/ica3pp.yml,ica3pp26,2026,DS,ICA3PP,"Exeter, UK",2026-07-25 23:59:59,2026-07-25
+conference/MX/icaif.yml,icaif2025,2025,MX,ICAIF,Singapore (Hybrid),2025-08-03 23:59:59,2025-08-03
+conference/MX/icaif.yml,icaif2026,2026,MX,ICAIF,"Milan, Italy",2026-08-09 23:59:59,2026-08-09
+conference/CT/icalp.yml,icalp25,2025,CT,ICALP,"Aarhus, Denmark",2025-02-08 23:59:59,2025-02-08
+conference/CT/icalp.yml,icalp26,2026,CT,ICALP,"London, UK",2026-02-06 23:59:59,2026-02-06
+conference/CT/icalp.yml,icalp27,2027,CT,ICALP,"Kraków, Poland",2026-09-15 23:59:59,2026-09-15
+conference/AI/icann.yml,icann2025,2025,AI,ICANN,"Kaunas, Lithuania",2025-03-29 23:59:59,2025-03-29
+conference/AI/icann.yml,icann2026,2026,AI,ICANN,"Conference center of the School of Psychology, University of Padua, Italy",2026-03-30 23:59:59,2026-03-30
+conference/AI/icann.yml,icann2027,2027,AI,ICANN,"Linköping, Sweden",2027-03-16 23:59:59,2027-03-16
+conference/AI/icaps.yml,icaps25,2025,AI,ICAPS,"Melbourne, Victoria, Australia",2024-11-01 23:59:59,2024-11-01
+conference/AI/icaps.yml,icaps26,2026,AI,ICAPS,"Dublin, Ireland",2025-12-08 23:59:59,2025-12-08
+conference/AI/icaps.yml,icaps27,2027,AI,ICAPS,"Columbia, SC, USA",2026-12-14 23:59:59,2026-12-14
+conference/CG/icassp.yml,icassp25,2025,CG,ICASSP,"Hyderabad, India",2024-09-09 23:59:59,2024-09-09
+conference/CG/icassp.yml,icassp26,2026,CG,ICASSP,"Barcelona, Spain",2025-09-17 23:59:59,2025-09-17
+conference/CG/icassp.yml,icassp27,2027,CG,ICASSP,"Toronto, Canada",2026-09-23 23:59:59,2026-09-23
+conference/CG/icassp.yml,icassp28,2028,CG,ICASSP,"Tokyo, Japan",TBD,
+conference/NW/icc.yml,icc25,2025,NW,ICC,"Palais des congrès de Montréal in Montreal, Quebec, Canada",2024-11-08 23:59:59,2024-11-08
+conference/NW/icc.yml,icc26,2026,NW,ICC,"Glasgow, Scotland, UK",2025-11-10 23:59:59,2025-11-10
+conference/NW/icc.yml,icc27,2027,NW,ICC,"Washington, DC, USA",2026-10-30 23:59:59,2026-10-30
+conference/DS/iccad.yml,iccad25,2025,DS,ICCAD,"MUNICH, GERMANY",2025-04-21 23:59:59,2025-04-21
+conference/DS/iccad.yml,iccad26,2026,DS,ICCAD,"San Jose, California, USA",2026-04-14 23:59:59,2026-04-14
+conference/AI/iccbr.yml,iccbr2025,2025,AI,ICCBR,"Biarritz, France",2025-02-26 23:59:59|2025-03-16 23:59:59,2025-03-16
+conference/AI/iccbr.yml,iccbr2026,2026,AI,ICCBR,"Bremen, Germany",2026-03-27 23:59:59,2026-03-27
+conference/NW/icccn.yml,icccn25,2025,NW,ICCCN,"Tokyo, Japan",2025-03-23 23:59:59,2025-03-23
+conference/NW/icccn.yml,icccn26,2026,NW,ICCCN,"Honolulu, Hawaii, USA",2026-03-13 23:59:59,2026-03-13
+conference/NW/icccn.yml,icccn27,2027,NW,ICCCN,"Rome, Italy",2027-02-19 23:59:59,2027-02-19
+conference/DS/iccd.yml,iccd25,2025,DS,ICCD,"Richardson, Texas, USA",2025-05-25 23:59:59,2025-05-25
+conference/DS/iccd.yml,iccd26,2026,DS,ICCD,"Hong Kong SAR, China",2026-06-10 23:59:59,2026-06-10
+conference/AI/iccv.yml,iccv25,2025,AI,ICCV,"Honolulu, Hawaii (Hybrid)",2025-03-08 09:59:59,2025-03-08
+conference/AI/iccv.yml,iccv27,2027,AI,ICCV,"Hong Kong, China",2027-03-11 23:59:59,2027-03-11
+conference/AI/icdar.yml,icdar2025,2025,AI,ICDAR,"Wuhan, China",2024-11-16 03:59:00|2025-03-14 23:59:59,2025-03-14
+conference/AI/icdar.yml,icdar2026,2026,AI,ICDAR,"Vienna, Austria",2025-11-14 23:59:59|2026-02-27 23:59:59,2026-02-27
+conference/AI/icdar.yml,icdar2027,2027,AI,ICDAR,"Kuala Lumpur, Malaysia",2026-11-15 23:59:59|2027-03-05 23:59:59,2027-03-05
+conference/DS/icdcs.yml,icdcs25,2025,DS,ICDCS,"Glasgow, Scotland, UK",2024-12-18 23:59:59,2024-12-18
+conference/DS/icdcs.yml,icdcs26,2026,DS,ICDCS,"Seoul, South Korea",2026-01-21 23:59:59,2026-01-21
+conference/DS/icdcs.yml,icdcs27,2027,DS,ICDCS,"Melbourne, Australia",2027-01-13 23:59:59,2027-01-13
+conference/DB/icde.yml,icde25,2025,DB,ICDE,"Hong Kong, China",2024-08-02 23:59:59|2024-11-25 23:59:59,2024-11-25
+conference/DB/icde.yml,icde26,2026,DB,ICDE,"Montréal, Canada",2025-06-18 17:00:00|2025-10-27 17:00:00,2025-10-27
+conference/DB/icde.yml,icde27,2027,DB,ICDE,"Copenhagen, Denmark",2026-06-11 17:00:00|2026-11-11 17:00:00,2026-11-11
+conference/SC/icdf2c.yml,icdf2c25,2025,SC,ICDF2C,"Miami, Florida, USA",2025-05-31 23:59:59,2025-05-31
+conference/SC/icdf2c.yml,icdf2c26,2026,SC,ICDF2C,"Reykjavik, Iceland",2026-01-20 23:59:59,2026-01-20
+conference/SC/icdf2c.yml,icdf2c27,2027,SC,ICDF2C,"New York, USA",2026-12-15 23:59:59,2026-12-15
+conference/DB/icdm.yml,icdm2025,2025,DB,ICDM,"Washington DC, USA",2025-06-06 23:59:59,2025-06-06
+conference/DB/icdm.yml,icdm2026,2026,DB,ICDM,"Shenyang, China",2026-06-06 23:59:59,2026-06-06
+conference/DB/icdm.yml,icdm2027,2027,DB,ICDM,"Brisbane, Australia",2027-06-06 23:59:59,2027-06-06
+conference/DB/icdt.yml,icdt25,2025,DB,ICDT,"Barcelona, Spain",2024-03-18 23:59:59|2024-09-19 23:59:59,2024-09-19
+conference/DB/icdt.yml,icdt26,2026,DB,ICDT,"Tampere, Finland",2025-03-20 23:59:59|2025-09-10 23:59:59,2025-09-10
+conference/DB/icdt.yml,icdt27,2027,DB,ICDT,"Lille, France",2026-03-10 23:59:59|2026-09-10 23:59:59,2026-09-10
+conference/SE/iceccs.yml,iceccs25,2025,SE,ICECCS,"Hangzhou, China",2025-02-11 23:59:59,2025-02-11
+conference/SE/iceccs.yml,iceccs26,2026,SE,ICECCS,"Brisbane, Australia",2026-07-20 23:59:59,2026-07-20
+conference/SE/icfem.yml,icfem25,2025,SE,ICFEM,"Hangzhou, China",2025-06-15 23:59:59,2025-06-15
+conference/SE/icfem.yml,icfem26,2026,SE,ICFEM,"Southampton, UK",2026-06-22 23:59:59,2026-06-22
+conference/SE/icfp.yml,icfp25,2025,SE,ICFP,Singapore,2025-02-27 23:59:59,2025-02-27
+conference/SE/icfp.yml,icfp26,2026,SE,ICFP,"Indiana University Indianapolis, United States",2026-02-19 23:59:59,2026-02-19
+conference/SE/icfp.yml,icfp27,2027,SE,ICFP,"Nijmegen, Netherlands",2027-02-25 23:59:59,2027-02-25
+conference/MX/icic.yml,icic25,2025,MX,ICIC,"Ningbo, China",2025-04-10 12:00:00,2025-04-10
+conference/MX/icic.yml,icic26,2026,MX,ICIC,"Toronto, Canada (Hybrid)",2026-04-04 12:00:00,2026-04-04
+conference/MX/icic.yml,icic27,2027,MX,ICIC,"Jinan, China",2027-03-15 23:59:59,2027-03-15
+conference/SC/icics.yml,icics25,2025,SC,ICICS,"Nanjing, China",2025-03-09 23:59:59|2025-05-23 23:59:59,2025-05-23
+conference/SC/icics.yml,icics26,2026,SC,ICICS,"Fukui, Japan",2026-03-12 23:59:59|2026-06-01 23:59:59,2026-06-01
+conference/CG/icip.yml,icip25,2025,CG,ICIP,"Anchorage Alaska, USA",2025-02-05 23:59:59,2025-02-05
+conference/CG/icip.yml,icip26,2026,CG,ICIP,"Tampere, Finland",2026-02-04 23:59:59,2026-02-04
+conference/CG/icip.yml,icip27,2027,CG,ICIP,Singapore,2027-03-31 23:59:59,2027-03-31
+conference/AI/iclr.yml,iclr25,2025,AI,ICLR,Singapore,2024-10-01 23:59:59,2024-10-01
+conference/AI/iclr.yml,iclr26,2026,AI,ICLR,"Rio de Janeiro, Brazil",2025-09-24 23:59:59,2025-09-24
+conference/AI/iclr.yml,iclr27,2027,AI,ICLR,"San Francisco, CA, USA",2026-09-25 23:59:59,2026-09-25
+conference/CG/icme.yml,icme25,2025,CG,ICME,"Nantes, France",2024-12-23 23:59:59,2024-12-23
+conference/CG/icme.yml,icme26,2026,CG,ICME,"Bangkok, Thailand",2025-12-31 23:59:59,2025-12-31
+conference/CG/icme.yml,icme27,2027,CG,ICME,"Xiamen, China",2027-01-10 23:59:59,2027-01-10
+conference/HI/icmi.yml,icmi25,2025,HI,ICMI,"Canberra, Australia",2025-05-02 23:59:59,2025-05-02
+conference/HI/icmi.yml,icmi26,2026,HI,ICMI,"Napoli, Italy",2026-04-24 04:59:59,2026-04-24
+conference/AI/icml.yml,icml25,2025,AI,ICML,"Vancouver Convention Center, Vancouver, Canada",2025-01-30 23:59:59,2025-01-30
+conference/AI/icml.yml,icml26,2026,AI,ICML,"Seoul, Korea",2026-01-29 11:59:59,2026-01-29
+conference/AI/icml.yml,icml27,2027,AI,ICML,"Riocentro, Rio de Janeiro, Brazil",2027-01-22 23:59:59,2027-01-22
+conference/AI/icmla.yml,icmla25,2025,AI,ICMLA,"Boca Raton Marriot at Boca Center, Florida, USA",2025-07-28 23:59:59,2025-07-28
+conference/AI/icmla.yml,icmla26,2026,AI,ICMLA,"Oakland Center, Rochester, Michigan, USA",2026-05-31 23:59:59,2026-05-31
+conference/AI/icmla.yml,icmla27,2027,AI,ICMLA,"University of Miami, Coral Gables Campus, Miami, Florida, USA",2027-05-15 23:59:59,2027-05-15
+conference/CG/icmr.yml,icmr25,2025,CG,ICMR,"Chicago, USA",2025-02-23 23:59:59,2025-02-23
+conference/CG/icmr.yml,icmr26,2026,CG,ICMR,"Amsterdam, Netherlands",2026-02-13 23:59:59,2026-02-13
+conference/CG/icmr.yml,icmr27,2027,CG,ICMR,Singapore,2027-01-31 23:59:59,2027-01-31
+conference/NW/icnp.yml,icnp25,2025,NW,ICNP,"Seoul, South Korea",2025-05-16 23:59:59,2025-05-16
+conference/NW/icnp.yml,icnp26,2026,NW,ICNP,"Tempe, Arizona, USA",2026-05-22 23:59:59,2026-05-22
+conference/AI/iconip.yml,iconip2025,2025,AI,ICONIP,"Okinawa, Japan",TBD,
+conference/AI/iconip.yml,iconip2026,2026,AI,ICONIP,"Melbourne, Australia",2026-05-31 23:59:59,2026-05-31
+conference/DS/icpads.yml,icpads25,2025,DS,ICPADS,"Hefei, China",2025-08-31 18:00:00,2025-08-31
+conference/DS/icpads.yml,icpads26,2026,DS,ICPADS,"Tokyo, Japan",2026-08-15 23:59:59,2026-08-15
+conference/SE/icpc.yml,icpc25,2025,SE,ICPC,"Ottawa, Canada",2024-11-09 23:59:59,2024-11-09
+conference/SE/icpc.yml,icpc26,2026,SE,ICPC,"Rio de Janeiro, Brazil",2025-10-23 23:59:59,2025-10-23
+conference/SE/icpc.yml,icpc27,2027,SE,ICPC,"Dublin, Ireland",2026-11-05 23:59:59,2026-11-05
+conference/DS/icpp.yml,icpp25,2025,DS,ICPP,"San Diego, CA, USA",2025-05-01 23:59:59,2025-05-01
+conference/DS/icpp.yml,icpp26,2026,DS,ICPP,Singapore,2026-05-01 23:59:59,2026-05-01
+conference/AI/icpr.yml,icpr26,2026,AI,ICPR,"Lyon, France",2026-01-10 23:59:59,2026-01-10
+conference/AI/icpr.yml,icpr27,2027,AI,ICPR,Online,2027-03-08 23:59:59,2027-03-08
+conference/AI/icpr.yml,icpr28,2028,AI,ICPR,"Sydney, Australia",TBD,
+conference/AI/icra.yml,icra25,2025,AI,ICRA,"Atlanta (GA), USA",2024-09-16 23:59:59,2024-09-16
+conference/AI/icra.yml,icra26,2026,AI,ICRA,"Vienna, Austria",2025-09-15 23:59:59,2025-09-15
+conference/AI/icra.yml,icra27,2027,AI,ICRA,"Seoul, Republic of Korea",2026-09-16 23:59:59,2026-09-16
+conference/DS/ics.yml,ics25,2025,DS,ICS,"Salt Lake City, U.S.A.",2025-01-16 23:59:59|2025-02-27 23:59:59,2025-02-27
+conference/DS/ics.yml,ics26,2026,DS,ICS,"Belfast, Northern Ireland, United Kingdom",2025-12-16 23:59:59|2026-02-09 23:59:59,2026-02-09
+conference/DS/ics.yml,ics27,2027,DS,ICS,"Atlanta, Georgia, USA",2026-12-07 23:59:59,2026-12-07
+conference/SE/icse-chase.yml,icse-chase25,2025,SE,ICSE-CHASE,"Ottawa, Ontario, Canada",2024-11-09 23:59:59,2024-11-09
+conference/SE/icse-chase.yml,icse-chase26,2026,SE,ICSE-CHASE,"Rio De Janeiro, Brazil",2025-10-23 23:59:59,2025-10-23
+conference/SE/icse-chase.yml,icse-chase27,2027,SE,ICSE-CHASE,"Dublin, Ireland",2026-10-30 23:59:59,2026-10-30
+conference/SE/icse.yml,icse25,2025,SE,ICSE,"Ottawa, Ontario, Canada",2024-03-22 23:59:59|2024-08-02 23:59:59,2024-08-02
+conference/SE/icse.yml,icse26,2026,SE,ICSE,"Rio De Janeiro, Brazil",2025-03-14 23:59:59|2025-07-18 23:59:59,2025-07-18
+conference/SE/icse.yml,icse27,2027,SE,ICSE,"Dublin, Ireland",2026-06-30 23:59:59,2026-06-30
+conference/SE/icsme.yml,icsme25,2025,SE,ICSME,"Auckland, New Zealand",2025-03-13 23:59:59,2025-03-13
+conference/SE/icsme.yml,icsme26,2026,SE,ICSME,"Benevento, Italy",2026-03-06 23:59:59,2026-03-06
+conference/SE/icsme.yml,icsme27,2027,SE,ICSME,"Toronto, Canada",2027-02-26 23:59:59,2027-02-26
+conference/SE/icsoc.yml,icsoc25,2025,SE,ICSOC,"Shenzhen, China",2025-05-09 23:59:59|2025-07-21 23:59:59,2025-07-21
+conference/SE/icsoc.yml,icsoc26,2026,SE,ICSOC,"Lodz, Poland",2026-05-10 23:59:59|2026-07-19 23:59:59,2026-07-19
+conference/SE/icst.yml,icst2025,2025,SE,ICST,"Naples, Italy",2024-10-02 23:59:59,2024-10-02
+conference/SE/icst.yml,icst2026,2026,SE,ICST,"Daejeon, South Korea",2025-12-22 23:59:59,2025-12-22
+conference/SE/icst.yml,icst2027,2027,SE,ICST,"San Sebastian, Spain",2026-11-02 23:59:59,2026-11-02
+conference/AI/ictai.yml,ictai25,2025,AI,ICTAI,"Athens, Greece",2025-07-15 23:59:59,2025-07-15
+conference/AI/ictai.yml,ictai26,2026,AI,ICTAI,"Boca Raton FL, USA",2026-07-21 23:59:59,2026-07-21
+conference/DB/ictir.yml,ictir25,2025,DB,ICTIR,"Padua, Italy",2025-04-24 23:59:59,2025-04-24
+conference/DB/ictir.yml,ictir26,2026,DB,ICTIR,"Melbourne, Australia",2026-04-16 23:59:59,2026-04-16
+conference/CG/icvrv.yml,icvrv25,2025,CG,ICVRV,"Bogota, Colombia and Tianjin, China (Hybrid)",2025-08-22 23:59:59,2025-08-22
+conference/CG/icvrv.yml,icvrv26,2026,CG,ICVRV,"Valparaíso, Chile",2026-08-22 23:59:59,2026-08-22
+conference/SE/icws.yml,icws25,2025,SE,ICWS,"Helsinki, Finland",2025-03-10 23:00:00,2025-03-10
+conference/SE/icws.yml,icws26,2026,SE,ICWS,"Sydney, Australia",2026-03-22 23:59:59,2026-03-22
+conference/HI/icwsm.yml,icwsm2025,2025,HI,ICWSM,"Copenhagen, Denmark",2024-05-15 23:59:59|2024-09-15 23:59:59|2025-01-15 23:59:59,2025-01-15
+conference/HI/icwsm.yml,icwsm2026,2026,HI,ICWSM,"Los Angeles, CA, USA",2025-05-15 23:59:59|2025-09-15 23:59:59|2026-01-15 23:59:59,2026-01-15
+conference/HI/icwsm.yml,icwsm2027,2027,HI,ICWSM,"Edinburgh, Scotland",2026-05-15 23:59:59|2026-09-15 23:59:59|2027-01-15 23:59:59,2027-01-15
+conference/HI/idc.yml,idc25,2025,HI,IDC,"Reykjavik, Iceland",2025-01-29 00:00:00,2025-01-29
+conference/HI/idc.yml,idc26,2026,HI,IDC,"Brighton, UK",2026-01-28 00:00:00,2026-01-28
+conference/HI/idc.yml,idc27,2027,HI,IDC,"Seattle, Washington, USA",2027-01-25 23:59:59,2027-01-25
+conference/SC/ifip119.yml,ifip119'25,2025,SC,IFIP WG 11.9,"New Delhi, India",2024-09-30 23:59:59,2024-09-30
+conference/SC/ifip119.yml,ifip119'26,2026,SC,IFIP WG 11.9,"New Delhi, India",2025-10-31 23:59:59,2025-10-31
+conference/SC/ifip119.yml,ifip119'27,2027,SC,IFIP WG 11.9,"New Delhi, India",2026-10-25 23:59:59,2026-10-25
+conference/SC/ih&mmsec.yml,ih&mmsec25,2025,SC,IH&MMSec,"San Jose, CA, USA",2025-02-28 23:59:59,2025-02-28
+conference/SC/ih&mmsec.yml,ih&mmsec26,2026,SC,IH&MMSec,"Florence, Italy",2026-03-02 23:59:59,2026-03-02
+conference/DS/iiswc.yml,iiswc2025,2025,DS,IISWC,"Irvine, USA",2025-06-30 23:59:59,2025-06-30
+conference/DS/iiswc.yml,iiswc2026,2026,DS,IISWC,"Boulder, USA",2026-05-21 23:59:59,2026-05-21
+conference/AI/ijcai.yml,ijcai25,2025,AI,IJCAI,"Montreal, Canada.",2025-01-23 23:59:59,2025-01-23
+conference/AI/ijcai.yml,ijcai26,2026,AI,IJCAI,"Bremen, Germany",2026-01-19 23:59:59,2026-01-19
+conference/AI/ijcai.yml,ijcai27,2027,AI,IJCAI,"Kyoto, Japan",2027-01-11 23:59:59,2027-01-11
+conference/CT/ijcar.yml,ijcar26,2026,CT,IJCAR,"Lisbon, Portugal",2026-02-15 23:59:59,2026-02-15
+conference/AI/ijcb.yml,ijcb2025,2025,AI,IJCB,"Osaka, Japan",2025-05-05 23:59:59,2025-05-05
+conference/AI/ijcb.yml,ijcb2026,2026,AI,IJCB,"Rome, Italy",2026-04-30 23:59:59,2026-04-30
+conference/AI/ijcb.yml,ijcb2027,2027,AI,IJCB,"Foz do Iguaçu, Brazil",2027-04-09 23:59:59,2027-04-09
+conference/AI/ijcnlp.yml,ijcnlp2025,2025,AI,IJCNLP,"Mumbai, India (Hybrid)",2025-07-28 23:59:59|2025-10-10 23:59:59,2025-10-10
+conference/AI/ijcnlp.yml,ijcnlp2026,2026,AI,IJCNLP,"Hengqin, Zhuhai, China (Hybrid)",2026-05-25 23:59:59|2026-08-07 23:59:59|2026-08-25 23:59:59,2026-08-25
+conference/AI/ijcnn.yml,ijcnn2025,2025,AI,IJCNN,"Rome, Italy",2025-02-05 23:59:59,2025-02-05
+conference/AI/ijcnn.yml,ijcnn2026,2026,AI,IJCNN,"Maastricht Exhibition & Congress Center, Maastricht, The Netherlands (Hybrid)",2026-01-31 23:59:59,2026-01-31
+conference/AI/ijcnn.yml,ijcnn2027,2027,AI,IJCNN,"Cape Town, South Africa",2027-01-31 23:59:59,2027-01-31
+conference/NW/imc.yml,imc25,2025,NW,IMC,"Madison, Wisconsin, USA",2024-11-21 23:59:59|2025-05-15 23:59:59,2025-05-15
+conference/NW/imc.yml,imc26,2026,NW,IMC,"Karlsruhe, Germany",2025-11-20 23:59:59|2026-04-29 23:59:59,2026-04-29
+conference/NW/imc.yml,imc27,2027,NW,IMC,"Atlanta, GA, USA",2026-11-17 23:59:59|2027-04-07 23:59:59,2027-04-07
+conference/SC/indocrypt.yml,indocrypt25,2025,SC,INDOCRYPT,"IIIT Bhubaneswar, Odisha, India",2025-09-10 23:59:59,2025-09-10
+conference/SC/indocrypt.yml,indocrypt26,2026,SC,INDOCRYPT,"Bengaluru, India",2026-08-27 23:59:59,2026-08-27
+conference/NW/infocom.yml,infocom25,2025,NW,INFOCOM,"London, United Kingdom",2024-07-31 23:59:59,2024-07-31
+conference/NW/infocom.yml,infocom26,2026,NW,INFOCOM,"Tokyo, Japan",2025-07-31 23:59:59,2025-07-31
+conference/NW/infocom.yml,infocom27,2027,NW,INFOCOM,"Honolulu, HI, USA",2026-07-31 23:59:59,2026-07-31
+conference/SC/inscrypt.yml,inscrypt25,2025,SC,INSCRYPT,"Xi'an, China",2025-04-15 23:59:59|2025-06-30 23:59:59,2025-06-30
+conference/SC/inscrypt.yml,inscrypt26,2026,SC,INSCRYPT,"Hong Kong SAR, China",2026-05-08 23:59:59,2026-05-08
+conference/AI/intellisys.yml,intellisys27,2027,AI,IntelliSys,"Amsterdam, Netherlands",2026-11-01 23:59:59|2027-01-15 23:59:59,2027-01-15
+conference/HI/interact.yml,interact25,2025,HI,INTERACT,"Belo Horizonte, Brazil",2025-02-24 23:59:59,2025-02-24
+conference/HI/interact.yml,interact27,2027,HI,INTERACT,"Tallinn, Estonia",2027-02-01 23:59:59,2027-02-01
+conference/SE/internetware.yml,internetware25,2025,SE,Internetware,"Trondheim, Norway",2025-03-01 23:59:59|2025-03-31 23:59:59,2025-03-31
+conference/SE/internetware.yml,internetware26,2026,SE,Internetware,"Gold Coast, Australia",2026-04-04 23:59:59|2026-05-04 23:59:59,2026-05-04
+conference/CG/interspeech.yml,interspeech25,2025,CG,InterSpeech,"Rotterdam, Netherlands",2025-02-12 23:59:59,2025-02-12
+conference/CG/interspeech.yml,interspeech26,2026,CG,InterSpeech,"Sydney, Australia",2026-02-25 23:59:59,2026-02-25
+conference/CG/interspeech.yml,interspeech27,2027,CG,InterSpeech,"São Paulo, Brazil",2027-02-10 11:59:59,2027-02-10
+conference/DS/ipdps.yml,ipdps25,2025,DS,IPDPS,"Politecnico di Milano, Milan, Italy",2024-10-10 23:59:59,2024-10-10
+conference/DS/ipdps.yml,ipdps26,2026,DS,IPDPS,"New Orleans, USA",2025-10-09 23:59:59,2025-10-09
+conference/DS/ipdps.yml,ipdps27,2027,DS,IPDPS,"Seattle, USA",2026-10-08 23:59:59,2026-10-08
+conference/AI/iros.yml,iros25,2025,AI,IROS,"Hangzhou, China",2025-03-01 23:59:59,2025-03-01
+conference/AI/iros.yml,iros26,2026,AI,IROS,"Pittsburgh, PA, USA",2026-03-02 23:59:59,2026-03-02
+conference/AI/iros.yml,iros27,2027,AI,IROS,"Florence, Italy",2027-03-01 23:59:59,2027-03-01
+conference/CT/isaac.yml,isaac25,2025,CT,ISAAC,"Tainan, Taiwan",2025-06-30 23:59:59,2025-06-30
+conference/CT/isaac.yml,isaac26,2026,CT,ISAAC,"Hangzhou, China",2026-06-29 23:59:59,2026-06-29
+conference/MX/isbra.yml,isbra25,2025,MX,ISBRA,"Helsinki, Finland (Hybrid)",2025-04-01 23:59:59,2025-04-01
+conference/MX/isbra.yml,isbra26,2026,MX,ISBRA,"Macau, China",2026-03-22 23:59:59,2026-03-22
+conference/SC/isc.yml,isc25,2025,SC,ISC,"Seoul, South Korea",2025-06-11 23:59:59,2025-06-11
+conference/SC/isc.yml,isc26,2026,SC,ISC,"Rennes, France",2026-07-02 23:59:59,2026-07-02
+conference/DS/isca.yml,isca25,2025,DS,ISCA,"Tokyo, Japan",2024-11-22 23:59:59,2024-11-22
+conference/DS/isca.yml,isca26,2026,DS,ISCA,"Raleigh, USA",2025-11-17 23:59:59,2025-11-17
+conference/DS/isca.yml,isca27,2027,DS,ISCA,"Atlanta, Georgia, USA",2026-11-16 23:59:59|2026-12-13 23:59:59,2026-12-13
+conference/DS/iscas.yml,iscas25,2025,DS,ISCAS,"London, UK",2024-10-28 23:59:59,2024-10-28
+conference/DS/iscas.yml,iscas26,2026,DS,ISCAS,"Shanghai, China",2025-10-26 23:59:59,2025-10-26
+conference/DS/iscas.yml,iscas27,2027,DS,ISCAS,"Bordeaux, France",2026-10-26 23:59:59,2026-10-26
+conference/NW/iscc.yml,iscc25,2025,NW,ISCC,"Bologna, Italy",2025-02-17 23:59:59,2025-02-17
+conference/NW/iscc.yml,iscc26,2026,NW,ISCC,"Vilamoura, Algarve, Portugal",2026-02-27 23:59:59,2026-02-27
+conference/CT/isit.yml,isit25,2025,CT,ISIT,"Ann Arbor, Michigan, USA",2025-01-22 23:59:59,2025-01-22
+conference/CT/isit.yml,isit26,2026,CT,ISIT,"Guangzhou, China",2026-01-16 23:59:59,2026-01-16
+conference/CT/isit.yml,isit27,2027,CT,ISIT,"Sorrento, Italy",2027-01-15 23:59:59,2027-01-15
+conference/CG/ismar.yml,ismar2025,2025,CG,ISMAR,"Daejeon, South Korea",2025-04-11 23:59:59,2025-04-11
+conference/CG/ismar.yml,ismar2026,2026,CG,ISMAR,"Bari, Italy",2026-03-16 23:59:59,2026-03-16
+conference/CG/ismar.yml,ismar2027,2027,CG,ISMAR,"Kobe, Japan",2027-03-15 23:59:59,2027-03-15
+conference/MX/ismb.yml,ismb25,2025,MX,ISMB,"Liverpool, UK (Hybrid)",2025-01-23 23:59:59,2025-01-23
+conference/MX/ismb.yml,ismb26,2026,MX,ISMB,"Washington, DC, USA (Hybrid)",2026-01-20 23:59:59,2026-01-20
+conference/MX/ismb.yml,ismb27,2027,MX,ISMB,"Copenhagen, Denmark",2027-01-14 23:59:00,2027-01-14
+conference/DS/ispa.yml,ispa25,2025,DS,ISPA,"Shenyang, China",2025-07-31 23:59:59,2025-07-31
+conference/DS/ispa.yml,ispa26,2026,DS,ISPA,"Kuala Lumpur, Malaysia",2026-09-30 23:59:59,2026-09-30
+conference/SE/ispass.yml,ispass25,2025,SE,ISPASS,"Ghent, Belgium",2024-12-16 23:59:59,2024-12-16
+conference/SE/ispass.yml,ispass26,2026,SE,ISPASS,"Seoul, South Korea",2025-12-15 17:00:00,2025-12-15
+conference/SE/ispass.yml,ispass27,2027,SE,ISPASS,"New York City, USA",2026-12-18 23:59:59,2026-12-18
+conference/DS/ispd.yml,ispd25,2025,DS,ISPD,"Austin, TX, USA",2024-09-29 23:59:59,2024-09-29
+conference/DS/ispd.yml,ispd26,2026,DS,ISPD,"Bonn, Germany",2025-09-28 23:59:59,2025-09-28
+conference/DS/ispd.yml,ispd27,2027,DS,ISPD,"Taipei, Taiwan",2026-09-28 23:59:59,2026-09-28
+conference/HI/iss.yml,iss26,2026,HI,ISS,"Turin, Italy",2025-03-14 23:59:59|2025-07-25 23:59:59|2026-02-12 23:59:59|2026-07-22 23:59:59,2026-07-22
+conference/SE/issre.yml,issre25,2025,SE,ISSRE,"São Paulo, Brazil",2025-05-12 23:59:59,2025-05-12
+conference/SE/issre.yml,issre26,2026,SE,ISSRE,"Limassol, Cyprus",2026-04-24 23:59:59,2026-04-24
+conference/SE/issre.yml,issre27,2027,SE,ISSRE,"Taipa, Macao SAR, China",TBD,
+conference/SE/issta.yml,issta25,2025,SE,ISSTA,"Trondheim, Norway",2024-10-31 23:59:59,2024-10-31
+conference/SE/issta.yml,issta26,2026,SE,ISSTA,"Oakland, California, United States",2026-01-29 23:59:59,2026-01-29
+conference/SE/issta.yml,issta27,2027,SE,ISSTA,Singapore,2027-01-11 23:59:59,2027-01-11
+conference/DB/iswc.yml,iswc25,2025,DB,ISWC,"Nara, Japan",2025-05-14 23:59:59,2025-05-14
+conference/DB/iswc.yml,iswc26,2026,DB,ISWC,"Bari, Italy",2026-05-07 23:59:59,2026-05-07
+conference/DB/iswc.yml,iswc27,2027,DB,ISWC,"Montevideo, Uruguay",TBD,
+conference/DS/itc-asia.yml,itc-asia2025,2025,DS,ITC-Asia,"Conference Tower of Tokyo Big Sight, Tokyo, Japan",2025-08-12 23:59:59,2025-08-12
+conference/DS/itc-asia.yml,itc-asia2026,2026,DS,ITC-Asia,"Ningbo Qianhu Hotel, Ningbo, China",2026-05-02 23:59:59,2026-05-02
+conference/DS/itc.yml,itc2025,2025,DS,ITC,"Hilton San Diego Bayfront, San Diego, CA, USA",2025-04-05 18:59:00,2025-04-05
+conference/DS/itc.yml,itc2026,2026,DS,ITC,"Grand Hyatt San Antonio Riverwalk, TX, USA",2026-04-24 23:59:59,2026-04-24
+conference/HI/iui.yml,iui25,2025,HI,IUI,"Cagliari, Italy",2024-10-10 23:59:59,2024-10-10
+conference/HI/iui.yml,iui26,2026,HI,IUI,"Limassol, Cyprus",2025-10-10 23:59:59,2025-10-10
+conference/HI/iui.yml,iui27,2027,HI,IUI,"Helsinki, Finland",2026-08-20 23:59:59,2026-08-20
+conference/NW/iwqos.yml,iwqos25,2025,NW,IWQoS,"Gold Coast, Australia",2025-02-23 23:59:59,2025-02-23
+conference/NW/iwqos.yml,iwqos26,2026,NW,IWQoS,"Istanbul, Türkiye",2026-02-23 23:59:59,2026-02-23
+conference/NW/iwqos.yml,iwqos27,2027,NW,IWQoS,"Atlanta, Georgia, United States",2027-02-01 00:00:00,2027-02-01
+conference/DS/jcc.yml,jcc2025,2025,DS,JCC,"Tucson, Arizona, USA (Hybrid)",TBD,
+conference/DS/jcc.yml,jcc2026,2026,DS,JCC,TBD,2026-04-15 23:59:59,2026-04-15
+conference/AI/kr.yml,krd25,2025,AI,KR,"Melbourne, Australia",2025-05-12 23:59:59,2025-05-12
+conference/AI/kr.yml,krd26,2026,AI,KR,"Lisbon, Portugal",2026-02-13 23:59:59,2026-02-13
+conference/AI/kr.yml,krd27,2027,AI,KR,"Buenos Aires, Argentina",2027-04-28 23:59:59,2027-04-28
+conference/AI/ksem.yml,ksem25,2025,AI,KSEM,"Macao SAR, China",2025-03-20 23:59:59,2025-03-20
+conference/AI/ksem.yml,ksem26,2026,AI,KSEM,"Beijing, China",2026-02-28 23:59:59,2026-02-28
+conference/NW/lcn.yml,lcn25,2025,NW,LCN,"Sydney, Australia",2025-05-11 23:59:59,2025-05-11
+conference/NW/lcn.yml,lcn26,2026,NW,LCN,"Coimbra, Portugal",2026-05-04 23:59:59,2026-05-04
+conference/SE/lctes.yml,lctes25,2025,SE,LCTES,"Seoul, South Korea",2025-03-21 23:59:59,2025-03-21
+conference/SE/lctes.yml,lctes26,2026,SE,LCTES,"Boulder, Colorado, USA",2026-03-20 23:59:59,2026-03-20
+conference/CT/lics.yml,lics25,2025,CT,LICS,Singapore,2025-01-23 23:59:59,2025-01-23
+conference/CT/lics.yml,lics26,2026,CT,LICS,"Lisbon, Portugal",2026-01-22 23:59:59,2026-01-22
+conference/CT/lics.yml,lics27,2027,CT,LICS,"Montréal, Canada",2027-01-21 23:59:59,2027-01-21
+conference/AI/log.yml,log2025,2025,AI,LOG,"Arizona State University, Phoenix, USA",2025-08-29 23:59:59,2025-08-29
+conference/AI/log.yml,log2026,2026,AI,LOG,"Northeastern University, Boston, USA",2026-08-07 23:59:59,2026-08-07
+conference/DB/mdm.yml,mdm26,2026,DB,MDM,"Athens, Greece",2026-03-06 23:59:59,2026-03-06
+conference/DB/mdm.yml,mdm27,2027,DB,MDM,"Hamilton, New Zealand",2027-01-25 23:59:59,2027-01-25
+conference/MX/miccai.yml,miccai25,2025,MX,MICCAI,"Daejeon, Republic of Korea",2025-02-27 23:59:59,2025-02-27
+conference/MX/miccai.yml,miccai26,2026,MX,MICCAI,"Strasbourg, France",2026-02-26 23:59:59,2026-02-26
+conference/MX/miccai.yml,miccai27,2027,MX,MICCAI,"Auckland, New Zealand",2027-02-25 23:59:59,2027-02-25
+conference/MX/miccai.yml,miccai28,2028,MX,MICCAI,"São Paulo, Brazil",TBD,
+conference/DS/micro.yml,micro25,2025,DS,MICRO,"Seoul, Korea",2025-04-11 23:59:59,2025-04-11
+conference/DS/micro.yml,micro26,2026,DS,MICRO,"Athens, Greece",2026-04-07 23:59:59,2026-04-07
+conference/SE/middleware.yml,middleware25,2025,SE,Middleware,"Vanderbilt University, Nashville, TN, USA",2024-12-13 23:59:59|2025-06-06 23:59:59,2025-06-06
+conference/SE/middleware.yml,middleware26,2026,SE,Middleware,"Universitat Rovira i Virgili, Tarragona, Spain",2025-12-12 23:59:59|2026-06-05 23:59:59,2026-06-05
+conference/SE/middleware.yml,middleware27,2027,SE,Middleware,"Kyoto, Japan",2026-12-04 23:59:00|2027-06-04 23:59:59,2027-06-04
+conference/MX/mlsys.yml,mlsys25,2025,MX,MLSys,"Santa Clara, USA",2024-10-31 20:00:00,2024-10-31
+conference/MX/mlsys.yml,mlsys26,2026,MX,MLSys,"Bellevue, Washington, USA",2025-10-30 20:00:00,2025-10-30
+conference/MX/mlsys.yml,mlsys27,2027,MX,MLSys,"Bellevue, Washington, USA",2026-10-30 21:00:00,2026-10-30
+conference/CG/mm.yml,mm25,2025,CG,ACM MM,"Dublin, Ireland",2025-04-11 23:59:59,2025-04-11
+conference/CG/mm.yml,mm26,2026,CG,ACM MM,"Rio de Janeiro, Brazil",2026-04-01 23:59:59,2026-04-01
+conference/CG/mm.yml,mm27,2027,CG,ACM MM,"Hong Kong SAR, China",TBD,
+conference/CG/mmasia.yml,mmasia25,2025,CG,MMAsia,"Grand Millenium Hotel, Kuala Lumpur, Malaysia",2025-08-13 23:59:59,2025-08-13
+conference/CG/mmasia.yml,mmasia26,2026,CG,MMAsia,"VinUniversity, Hanoi, Vietnam",2026-08-14 23:59:59,2026-08-14
+conference/CG/mmm.yml,mmm25,2025,CG,MMM,"Nara, Japan",2024-08-19 23:59:59,2024-08-19
+conference/CG/mmm.yml,mmm26,2026,CG,MMM,"Prague, Czech Republic",2025-09-02 23:59:59,2025-09-02
+conference/CG/mmm.yml,mmm27,2027,CG,MMM,"Siem Reap, Cambodia",2026-08-30 23:59:59,2026-08-30
+conference/NW/mmsys.yml,mmsys25,2025,NW,MMSys,"Stellenbosch, South Africa",2024-09-27 23:59:59|2024-11-22 23:59:59,2024-11-22
+conference/NW/mmsys.yml,mmsys26,2026,NW,MMSys,Hong Kong SAR,2025-09-26 23:59:59|2025-11-21 23:59:59,2025-11-21
+conference/NW/mmsys.yml,mmsys27,2027,NW,MMSys,"Ghent, Belgium",2026-09-17 23:59:59|2026-11-19 23:59:59,2026-11-19
+conference/NW/mobicom.yml,mobicom25,2025,NW,MobiCom,"Hong Kong, China",2024-09-05 23:59:59|2025-03-18 23:59:59,2025-03-18
+conference/NW/mobicom.yml,mobicom26,2026,NW,MobiCom,"Austin, Texas, USA",2025-09-03 23:59:59|2026-03-13 23:59:59,2026-03-13
+conference/NW/mobicom.yml,mobicom27,2027,NW,MobiCom,TBD,2026-09-02 23:59:59,2026-09-02
+conference/NW/mobihoc.yml,mobihoc25,2025,NW,MobiHoc,"Houston, Texas, USA",2025-04-06 23:59:59,2025-04-06
+conference/NW/mobihoc.yml,mobihoc26,2026,NW,MobiHoc,"Tokyo, Japan",TBD,
+conference/HI/mobilehci.yml,mobilehci25,2025,HI,MobileHCI,"Sharm El-Sheikh, Egypt",2025-02-06 23:59:59,2025-02-06
+conference/HI/mobilehci.yml,mobilehci26,2026,HI,MobileHCI,"Swansea, Wales, UK",2026-01-29 23:59:59,2026-01-29
+conference/HI/mobilehci.yml,mobilehci27,2027,HI,MobileHCI,"Limassol, Cyprus",2027-02-17 23:59:59,2027-02-17
+conference/NW/mobisys.yml,mobisys25,2025,NW,MobiSys,"Anaheim, California, USA",2024-12-09 23:59:59,2024-12-09
+conference/NW/mobisys.yml,mobisys26,2026,NW,MobiSys,"Cambridge, UK",2025-12-05 23:59:59,2025-12-05
+conference/NW/mobisys.yml,mobisys27,2027,NW,MobiSys,"Ho Chi Minh City, Vietnam",2026-12-04 23:59:59,2026-12-04
+conference/SE/models.yml,models25,2025,SE,MoDELS,"Grand Rapids, Michigan, USA",2025-04-03 23:59:59,2025-04-03
+conference/SE/models.yml,models26,2026,SE,MoDELS,"Málaga, Spain",2026-03-27 23:59:59,2026-03-27
+conference/SE/models.yml,models27,2027,SE,MoDELS,"Budapest, Hungary",2027-03-19 23:59:59,2027-03-19
+conference/NW/msn.yml,msn25,2025,NW,MSN,"Bandung, Indonesia",2025-09-29 23:59:59,2025-09-29
+conference/NW/msn.yml,msn26,2026,NW,MSN,"Ningbo, China",2026-08-30 23:59:59,2026-08-30
+conference/SE/msr.yml,msr25,2025,SE,MSR,"Ottawa, Canada",2024-11-09 23:59:59,2024-11-09
+conference/SE/msr.yml,msr26,2026,SE,MSR,"Rio de Janeiro, Brazil",2025-10-23 23:59:59,2025-10-23
+conference/SE/msr.yml,msr27,2027,SE,MSR,"Dublin, Ireland",2026-10-23 23:59:59,2026-10-23
+conference/DS/msst.yml,msst2026,2026,DS,MSST,"Santa Clara University, Santa Clara, CA, USA",2026-04-14 23:59:59,2026-04-14
+conference/DS/msst.yml,msst2027,2027,DS,MSST,TBD,TBD,
+conference/NW/mswim.yml,mswim25,2025,NW,MSWiM,"Barcelona, Spain",2025-07-12 23:59:59,2025-07-12
+conference/NW/mswim.yml,mswim26,2026,NW,MSWiM,"Paris, France",2026-06-15 23:59:59,2026-06-15
+conference/AI/naacl.yml,naacl25,2025,AI,NAACL,"Albuquerque, New Mexico, USA (Hybrid)",2024-10-15 23:59:59|2024-12-16 23:59:59,2024-12-16
+conference/AI/naacl.yml,naacl27,2027,AI,NAACL,"San Francisco, California, USA",2026-10-12 23:59:59|2026-12-23 23:59:59,2026-12-23
+conference/CG/ncmmsc.yml,ncmmsc25,2025,CG,NCMMSC,"Zhenjiang, China",2025-07-15 23:59:59,2025-07-15
+conference/CG/ncmmsc.yml,ncmmsc26,2026,CG,NCMMSC,"Hengqin, China",2026-07-12 23:59:59,2026-07-12
+conference/SC/ndss.yml,ndss25,2025,SC,NDSS,"San Diego, California",2024-04-17 23:59:59|2024-07-10 23:59:59,2024-07-10
+conference/SC/ndss.yml,ndss26,2026,SC,NDSS,"San Diego, California",2025-04-23 23:59:59|2025-08-06 23:59:59,2025-08-06
+conference/SC/ndss.yml,ndss27,2027,SC,NDSS,"Seoul, Republic of Korea",2026-05-06 23:59:59|2026-08-19 23:59:59,2026-08-19
+conference/NW/networking.yml,networking25,2025,NW,Networking,"Limassol, Cyprus",2025-03-14 23:59:59,2025-03-14
+conference/NW/networking.yml,networking26,2026,NW,Networking,"Lugano, Switzerland",2026-02-28 23:59:59,2026-02-28
+conference/NW/networking.yml,networking27,2027,NW,Networking,"Dublin, Ireland",2027-01-22 23:59:59,2027-01-22
+conference/DS/netys.yml,netys2025,2025,DS,NETYS,"Rabat, Morocco",2025-03-15 23:59:59,2025-03-15
+conference/DS/netys.yml,netys2026,2026,DS,NETYS,"Agadir, Morocco",2026-03-18 23:59:59,2026-03-18
+conference/AI/nips.yml,nips25,2025,AI,NeurIPS,"San Diego Convention Center, USA; Mexico City, Mexico",2025-05-15 23:59:59,2025-05-15
+conference/AI/nips.yml,nips26,2026,AI,NeurIPS,"Sydney, Australia; Atlanta, USA; Paris, France",2026-05-07 11:59:59,2026-05-07
+conference/AI/nlpcc.yml,nlpcc2025,2025,AI,NLPCC,"Urumqi, China",2025-04-20 23:59:59,2025-04-20
+conference/AI/nlpcc.yml,nlpcc2026,2026,AI,NLPCC,"Macau, China",2026-06-20 23:59:59,2026-06-20
+conference/SC/noms.yml,noms25,2025,SC,NOMS,"Honolulu, HI, USA",2024-10-25 23:59:59,2024-10-25
+conference/SC/noms.yml,noms26,2026,SC,NOMS,"Rome, Italy",2025-11-10 23:59:59,2025-11-10
+conference/SC/noms.yml,noms27,2027,SC,NOMS,"Montreal, Canada",2026-11-09 23:59:59,2026-11-09
+conference/NW/nossdav.yml,nossdav25,2025,NW,NOSSDAV,"Stellenbosch, South Africa",2025-01-26 23:59:59,2025-01-26
+conference/NW/nossdav.yml,nossdav26,2026,NW,NOSSDAV,"Hong Kong, China",2026-01-16 23:59:59,2026-01-16
+conference/NW/nossdav.yml,nossdav27,2027,NW,NOSSDAV,"Ghent, Belgium",2027-01-11 23:59:59,2027-01-11
+conference/NW/nsdi.yml,nsdi25,2025,NW,NSDI,"Philadelphia, PA, USA",2024-05-07 23:59:59|2024-09-19 23:59:59,2024-09-19
+conference/NW/nsdi.yml,nsdi26,2026,NW,NSDI,"Renton, WA, USA",2025-04-25 23:59:59|2025-09-18 23:59:59,2025-09-18
+conference/NW/nsdi.yml,nsdi27,2027,NW,NSDI,"Providence, RI, USA",2026-04-23 23:59:59|2026-09-17 23:59:59,2026-09-17
+conference/NW/nsdi.yml,nsdi28,2028,NW,NSDI,"Santa Clara, CA, USA",TBD,
+conference/SC/nspw.yml,nspw25,2025,SC,NSPW,"Aerzen, Germany",2025-04-25 23:59:59,2025-04-25
+conference/SC/nspw.yml,nspw26,2026,SC,NSPW,"Sooke, BC, Canada",2026-05-14 23:59:59,2026-05-14
+conference/SE/oopsla.yml,oopsla25,2025,SE,OOPSLA,Singapore,2024-10-15 23:59:59|2025-03-25 23:59:59,2025-03-25
+conference/SE/oopsla.yml,oopsla26,2026,SE,OOPSLA,"Oakland, California, United States",2025-10-10 23:59:59|2026-03-17 23:59:59,2026-03-17
+conference/SE/oopsla.yml,oopsla27,2027,SE,OOPSLA,"Prague, Czechia",2026-10-14 23:59:59|2027-04-07 23:59:59,2027-04-07
+conference/SE/osdi.yml,osdi2025,2025,SE,OSDI,"Boston, MA, USA",2024-12-10 22:59:59,2024-12-10
+conference/SE/osdi.yml,osdi2026,2026,SE,OSDI,"Seattle, WA, USA",2025-12-11 22:59:59,2025-12-11
+conference/SE/osdi.yml,osdi2027,2027,SE,OSDI,"Baltimore, MD, USA",2026-12-08 22:59:59,2026-12-08
+conference/CG/pacificvis.yml,pacificvis25,2025,CG,PacificVis,"Chang Yung-fa Foundation International Convention Center, Taipei, Taiwan",2024-09-22 23:59:59|2024-11-20 23:59:59,2024-11-20
+conference/CG/pacificvis.yml,pacificvis26,2026,CG,PacificVis,"Sydney, Australia",2025-09-07 23:59:59|2025-11-08 23:59:59,2025-11-08
+conference/CG/pacificvis.yml,pacificvis27,2027,CG,PacificVis,"Busan, South Korea",2026-09-08 23:59:59|2026-11-09 23:59:59,2026-11-09
+conference/DS/pact.yml,pact25,2025,DS,PACT,"Irvine, California, USA",2025-04-25 23:59:59,2025-04-25
+conference/DS/pact.yml,pact26,2026,DS,PACT,"Chicago, Illinois, USA",2026-04-30 23:59:59,2026-04-30
+conference/DB/pakdd.yml,pakdd25,2025,DB,PAKDD,"Sydney, Australia",2024-12-14 23:59:59,2024-12-14
+conference/DB/pakdd.yml,pakdd26,2026,DB,PAKDD,"Hong Kong, China",2025-11-25 23:59:59,2025-11-25
+conference/DB/pakdd.yml,pakdd27,2027,DB,PAKDD,"Wellington, New Zealand",2026-12-04 23:59:59,2026-12-04
+conference/SC/pam.yml,pam25,2025,SC,PAM,Virtual,2024-10-08 23:59:59,2024-10-08
+conference/SC/pam.yml,pam26,2026,SC,PAM,Virtual,2025-10-15 23:59:59,2025-10-15
+conference/DS/pdcat.yml,pdcat2025,2025,DS,PDCAT,"Gold Coast, Australia (Hybrid)",2025-08-15 23:59:59,2025-08-15
+conference/DS/pdcat.yml,pdcat2026,2026,DS,PDCAT,"Changsha, China",2026-09-21 23:59:59|2026-10-20 23:59:59,2026-10-20
+conference/SE/pepm.yml,pepm25,2025,SE,PEPM,"Denver, Colorado, USA",TBD,
+conference/SE/pepm.yml,pepm26,2026,SE,PEPM,"Rennes, France",2025-10-24 23:59:59,2025-10-24
+conference/SE/pepm.yml,pepm27,2027,SE,PEPM,"Mexico City, Mexico",2026-10-23 23:59:59,2026-10-23
+conference/HI/percom.yml,percom25,2025,HI,PerCom,"Walter E. Washington Convention Center, Washington DC, USA",2024-10-04 23:59:59,2024-10-04
+conference/HI/percom.yml,percom26,2026,HI,PerCom,"Pisa, Italy",2025-10-03 23:59:59,2025-10-03
+conference/HI/percom.yml,percom27,2027,HI,PerCom,"Goa, India",2026-09-18 23:59:59,2026-09-18
+conference/DS/performance.yml,performance25,2025,DS,Performance,"Amsterdam, Netherlands",2025-06-15 23:59:59,2025-06-15
+conference/DS/performance.yml,performance26,2026,DS,Performance,"Ghent, Belgium",2026-05-22 23:59:59,2026-05-22
+conference/SC/pets.yml,pets25,2025,SC,PETS,"Washington, DC and Online",2024-05-31 23:59:59|2024-08-31 23:59:59|2024-11-30 23:59:59|2025-02-28 23:59:59,2025-02-28
+conference/SC/pets.yml,pets26,2026,SC,PETS,"Calgary, Canada",2025-05-31 23:59:59|2025-08-31 23:59:59|2025-11-30 23:59:59|2026-02-28 23:59:59,2026-02-28
+conference/SC/pets.yml,pets27,2027,SC,PETS,"Delft, The Netherlands",2026-05-31 23:59:59|2026-08-31 23:59:59|2026-11-30 23:59:59|2027-02-28 23:59:59,2027-02-28
+conference/CG/pg.yml,pg25,2025,CG,PG,"National Chengchi University, Taipei, Taiwan",2025-06-06 23:59:59,2025-06-06
+conference/CG/pg.yml,pg26,2026,CG,PG,"Singapore Management University, Singapore",2026-06-08 23:59:59,2026-06-08
+conference/CG/pg.yml,pg27,2027,CG,PG,"Hong Kong, China",TBD,
+conference/SC/pkc.yml,pkc25,2025,SC,PKC,"Røros, Norway",2024-10-16 23:59:59,2024-10-16
+conference/SC/pkc.yml,pkc26,2026,SC,PKC,"West Palm Beach, USA",2025-10-24 23:59:59,2025-10-24
+conference/SC/pkc.yml,pkc27,2027,SC,PKC,"Taipei, Taiwan",2026-08-16 23:59:59,2026-08-16
+conference/SE/pldi.yml,pldi25,2025,SE,PLDI,"Seoul, South Korea",2024-11-14 23:59:59,2024-11-14
+conference/SE/pldi.yml,pldi26,2026,SE,PLDI,"Boulder, Colorado, United States",2025-11-13 23:59:59,2025-11-13
+conference/SE/pldi.yml,pldi27,2027,SE,PLDI,"Atlanta, Georgia, USA",2026-11-12 23:59:59,2026-11-12
+conference/DS/podc.yml,podc25,2025,DS,PODC,"Santa María Huatulco, Mexico",2025-02-08 23:59:59,2025-02-08
+conference/DS/podc.yml,podc26,2026,DS,PODC,"Egham, England",2026-02-16 23:59:59,2026-02-16
+conference/DB/pods.yml,pods25,2025,DB,PODS,"Berlin, Germany",2024-06-07 17:00:00|2024-12-09 17:00:00,2024-12-09
+conference/DB/pods.yml,pods26,2026,DB,PODS,"Bengaluru, India",2025-06-10 23:59:59|2025-12-10 23:59:59,2025-12-10
+conference/DB/pods.yml,pods27,2027,DB,PODS,"Huntington Beach, California, USA",2026-05-30 23:59:59|2026-12-10 23:59:59,2026-12-10
+conference/DB/pods.yml,pods28,2028,DB,PODS,"Seoul, South Korea",2027-06-02 23:59:59|2027-12-08 23:59:59,2027-06-02
+conference/SE/popl.yml,popl25,2025,SE,POPL,"Denver, Colorado, United States",2024-07-11 23:59:59,2024-07-11
+conference/SE/popl.yml,popl26,2026,SE,POPL,"Rennes, France",2025-07-10 23:59:59,2025-07-10
+conference/SE/popl.yml,popl27,2027,SE,POPL,Mexico City,2026-07-09 23:59:59,2026-07-09
+conference/DS/ppopp.yml,ppopp25,2025,DS,PPoPP,"Las Vegas, Nevada, USA",2024-08-16 23:59:59,2024-08-16
+conference/DS/ppopp.yml,ppopp26,2026,DS,PPoPP,"Sydney, Australia",2025-09-01 23:59:59,2025-09-01
+conference/DS/ppopp.yml,ppopp27,2027,DS,PPoPP,"Salt Lake City, Utah, USA",2026-08-03 23:59:59,2026-08-03
+conference/AI/ppsn.yml,ppsn26,2026,AI,PPSN,"University of Trento, Trento, Italy",2026-03-28 23:59:59,2026-03-28
+conference/CG/prcv.yml,prcv25,2025,CG,PRCV,"Shanghai, China",2025-06-30 23:59:59,2025-06-30
+conference/CG/prcv.yml,prcv26,2026,CG,PRCV,"Harbin, China",2026-05-30 23:59:59,2026-05-30
+conference/CG/prcv.yml,prcv27,2027,CG,PRCV,"Dunhuang, China",2027-06-10 23:59:59,2027-06-10
+conference/AI/pricai.yml,pricai2025,2025,AI,PRICAI,"Wellington, New Zealand",2025-06-27 23:59:59,2025-06-27
+conference/AI/pricai.yml,pricai2026,2026,AI,PRICAI,"Guangzhou, China",2026-06-27 23:59:59,2026-06-27
+conference/AI/probml.yml,probml2025,2025,AI,ProbML,Singapore,2025-02-14 23:59:59,2025-02-14
+conference/AI/probml.yml,probml2026,2026,AI,ProbML,"Seoul, South Korea",2026-03-20 23:59:59,2026-03-20
+conference/SE/qrs.yml,qrs25,2025,SE,QRS,"Hangzhou, China",2025-04-15 23:59:59,2025-04-15
+conference/SE/qrs.yml,qrs26,2026,SE,QRS,"University of Florence, Florence, Italy",2026-04-22 23:59:59,2026-04-22
+conference/SC/raid.yml,raid25,2025,SC,RAID,"Gold Coast, Australia",2025-04-24 23:59:59,2025-04-24
+conference/SC/raid.yml,raid26,2026,SC,RAID,"Lancaster, UK",2026-04-16 23:59:59,2026-04-16
+conference/SE/re.yml,re25,2025,SE,RE,"Valencia, Spain",2025-03-10 23:59:59,2025-03-10
+conference/SE/re.yml,re26,2026,SE,RE,"Montreal, Canada",2026-02-23 23:59:59,2026-02-23
+conference/SE/re.yml,re27,2027,SE,RE,"Milan, Italy",2027-03-01 23:59:59,2027-03-01
+conference/MX/recomb.yml,recomb25,2025,MX,RECOMB,"Seoul, Korea",2024-10-25 23:59:59,2024-10-25
+conference/MX/recomb.yml,recomb26,2026,MX,RECOMB,"Thessaloniki, Greece",2025-11-20 23:59:59,2025-11-20
+conference/MX/recomb.yml,recomb27,2027,MX,RECOMB,"Toronto, Canada",2026-11-04 23:59:59,2026-11-04
+conference/DB/recsys.yml,recsys25,2025,DB,RecSys,"Prague, Czech Republic",2025-04-08 23:59:59,2025-04-08
+conference/DB/recsys.yml,recsys26,2026,DB,RecSys,"Minneapolis, Minnesota, USA",2026-04-21 23:59:59,2026-04-21
+conference/DB/recsys.yml,recsys27,2027,DB,RecSys,"Honolulu, O‘ahu, Hawaii, USA",2027-04-08 23:59:59,2027-04-08
+conference/SE/refsq.yml,refsq25,2025,SE,REFSQ,"Barcelona, Spain",2024-11-08 23:59:59,2024-11-08
+conference/SE/refsq.yml,refsq26,2026,SE,REFSQ,"Poznań, Poland",2025-10-17 23:59:59,2025-10-17
+conference/SE/refsq.yml,refsq27,2027,SE,REFSQ,"Basel, Switzerland",2026-11-12 23:59:59,2026-11-12
+conference/AI/rss.yml,rss25,2025,AI,RSS,"Los Angeles, California, USA",2025-01-24 23:59:59,2025-01-24
+conference/AI/rss.yml,rss26,2026,AI,RSS,"Sydney, Australia",2026-01-30 23:59:59,2026-01-30
+conference/AI/rss.yml,rss27,2027,AI,RSS,"Athens, Greece",2026-12-04 23:59:59,2026-12-04
+conference/DS/rtas.yml,rtas2025,2025,DS,RTAS,"Irvine, CA, USA",2024-11-14 23:59:59,2024-11-14
+conference/DS/rtas.yml,rtas2026,2026,DS,RTAS,"Saint Malo, France",2025-11-13 23:59:59,2025-11-13
+conference/DS/rtas.yml,rtas2027,2027,DS,RTAS,"Boulder, Colorado",2026-11-05 23:59:59,2026-11-05
+conference/MX/rtss.yml,rtss25,2025,MX,RTSS,"Boston, MA, USA",2025-05-22 23:59:59,2025-05-22
+conference/MX/rtss.yml,rtss26,2026,MX,RTSS,"Yokohama, Japan",2026-05-26 23:59:59,2026-05-26
+conference/AI/rulemlrr.yml,rulemlrr2025,2025,AI,RuleML+RR,"Istanbul, Turkey",2025-06-20 23:59:59,2025-06-20
+conference/AI/rulemlrr.yml,rulemlrr2026,2026,AI,RuleML+RR,"Vilnius, Lithuania",2026-05-22 23:59:59,2026-05-22
+conference/SE/rv.yml,rv25,2025,SE,RV,"Graz, Austria",2025-06-06 23:59:59,2025-06-06
+conference/SE/rv.yml,rv26,2026,SE,RV,"Kingston, Canada",2026-06-16 23:59:59,2026-06-16
+conference/SC/sac.yml,sac25,2025,SC,SAC,"Toronto, Ontario, Canada",2025-01-27 23:59:59|2025-05-07 23:59:59,2025-05-07
+conference/SC/sac.yml,sac26,2026,SC,SAC,"Ottawa, Ontario, Canada",2026-02-02 23:59:59|2026-05-11 23:59:59,2026-05-11
+conference/SC/sacmat.yml,sacmat25,2025,SC,SACMAT,"Stony Brook, NY, USA",2025-03-31 23:59:59,2025-03-31
+conference/SC/sacmat.yml,sacmat26,2026,SC,SACMAT,"Waterloo, Canada",2025-10-31 23:59:59|2026-03-06 23:59:59,2026-03-06
+conference/SC/sacmat.yml,sacmat27,2027,SC,SACMAT,"Durham, England, United Kingdom",2026-11-04 23:59:59|2027-02-12 23:59:59,2027-02-12
+conference/SC/sais.yml,sais27,2027,SC,SAIS,"Santa Clara, CA, USA",2027-02-04 23:59:59,2027-02-04
+conference/SE/saner.yml,saner2025,2025,SE,SANER,"Montréal, Québec, Canada",2024-10-13 23:59:59,2024-10-13
+conference/SE/saner.yml,saner2026,2026,SE,SANER,"Limassol, Cyprus",2025-10-16 23:59:59,2025-10-16
+conference/SE/saner.yml,saner2027,2027,SE,SANER,"Richmond, Virginia, United States",2026-09-25 23:59:59,2026-09-25
+conference/SE/sas.yml,sas25,2025,SE,SAS,Singapore,2025-05-11 23:59:59,2025-05-11
+conference/SE/sas.yml,sas26,2026,SE,SAS,"Oakland, California, USA",2026-05-07 23:59:59,2026-05-07
+conference/CT/sat.yml,sat25,2025,CT,SAT,"Glasgow, Scotland",2025-04-03 23:59:59,2025-04-03
+conference/CT/sat.yml,sat26,2026,CT,SAT,"Lisbon, Portugal",2026-03-10 23:59:59,2026-03-10
+conference/CT/sat.yml,sat27,2027,CT,SAT,"Barcelona, Spain",2027-02-22 23:59:59,2027-02-22
+conference/SC/satml.yml,satml25,2025,SC,SATML,"Copenhagen, Denmark",2024-09-27 23:59:59,2024-09-27
+conference/SC/satml.yml,satml26,2026,SC,SATML,"Munich, Germany",2025-09-24 23:59:59,2025-09-24
+conference/SC/satml.yml,satml27,2027,SC,SATML,"Reykjavik, Iceland",2026-09-29 23:59:59,2026-09-29
+conference/DS/sc.yml,sc25,2025,DS,SC,"St. louis, Missouri, USA",2025-04-14 23:59:59,2025-04-14
+conference/DS/sc.yml,sc26,2026,DS,SC,"McCormick Place, Chicago, Illinois, USA",2026-04-08 23:59:59,2026-04-08
+conference/DS/sc.yml,sc27,2027,DS,SC,"Denver, Colorado, USA",2027-04-01 23:59:59,2027-04-01
+conference/CG/sca.yml,sca25,2025,CG,SCA,"Vancouver, Canada",2025-04-07 23:59:59,2025-04-07
+conference/CG/sca.yml,sca26,2026,CG,SCA,"Barcelona, Spain",2026-04-17 23:59:59,2026-04-17
+conference/SE/scam.yml,scam25,2025,SE,SCAM,"Auckland, New Zealand",2025-06-09 23:59:59,2025-06-09
+conference/SE/scam.yml,scam26,2026,SE,SCAM,"Benevento, Italy",2026-06-11 23:59:59,2026-06-11
+conference/DB/sdm.yml,sdm2025,2025,DB,SDM,"Alexandria, Virginia, USA",2024-10-04 23:59:59,2024-10-04
+conference/DB/sdm.yml,sdm2026,2026,DB,SDM,"Salt Lake City, Utah, USA",2026-04-17 23:59:59,2026-04-17
+conference/DS/sec.yml,sec2025,2025,DS,SEC,"Washington, D.C., USA",2025-06-20 23:59:59,2025-06-20
+conference/DS/sec.yml,sec2026,2026,DS,SEC,"Santa Clara University, CA, USA",2026-05-08 23:59:59,2026-05-08
+conference/SC/sec.yml,sec25,2025,SC,SEC,"Hotel City, Maribor, Slovenia",2025-01-20 23:59:59,2025-01-20
+conference/SC/sec.yml,sec26,2026,SC,SEC,"Perth, Australia",2025-12-19 23:59:59,2025-12-19
+conference/SC/sec.yml,sec27,2027,SC,SEC,"Linköping University, Linköping, Sweden",2026-12-15 23:59:59,2026-12-15
+conference/NW/secon.yml,secon26,2026,NW,SECON,"Pisa, Italy",2025-12-30 23:59:59,2025-12-30
+conference/NW/secon.yml,secon27,2027,NW,SECON,"Lisbon, Portugal",2026-12-22 23:59:59,2026-12-22
+conference/SC/securecomm.yml,securecomm25,2025,SC,SecureComm,"Xiangtan, China",2025-03-01 23:59:59,2025-03-01
+conference/SC/securecomm.yml,securecomm26,2026,SC,SecureComm,"Lancaster, UK and hybrid",2026-01-15 23:59:59|2026-02-15 23:59:59,2026-02-15
+conference/SC/securecomm.yml,securecomm27,2027,SC,SecureComm,"Hefei, China",2027-02-01 23:59:59|2027-04-15 23:59:59,2027-02-01
+conference/SE/seke.yml,seke25,2025,SE,SEKE,"Pompeii, Italy & Virtual",2025-05-15 23:59:59,2025-05-15
+conference/SE/seke.yml,seke26,2026,SE,SEKE,"Toronto, Canada & Virtual",2026-05-10 23:59:59,2026-05-10
+conference/NW/sensys.yml,sensys25,2025,NW,SenSys,"Irvine, CA, USA",2024-11-14 23:59:59,2024-11-14
+conference/NW/sensys.yml,sensys26,2026,NW,SenSys,"Saint-Malo, France",2025-07-01 23:59:59|2025-11-13 23:59:59,2025-11-13
+conference/NW/sensys.yml,sensys27,2027,NW,SenSys,"Boulder, CO, USA",2026-06-05 23:59:59|2026-11-05 23:59:59,2026-11-05
+conference/CT/setta.yml,setta25,2025,CT,SETTA,"Oxford, UK",2025-04-30 23:59:59|2025-08-30 23:59:59,2025-08-30
+conference/CT/setta.yml,setta26,2026,CT,SETTA,Singapore,2026-05-24 23:59:59|2026-08-24 23:59:59,2026-08-24
+conference/CG/sgp.yml,sgp25,2025,CG,SGP,"BILBAO, SPAIN",2025-02-07 23:59:59|2025-04-11 23:59:59,2025-04-11
+conference/CG/sgp.yml,sgp26,2026,CG,SGP,"Bern, Switzerland",2026-02-04 23:59:59|2026-04-15 23:59:59,2026-04-15
+conference/CG/sgp.yml,sgp27,2027,CG,SGP,Singapore,TBD,
+conference/NW/sigcomm.yml,sigcomm25,2025,NW,SIGCOMM,"Coimbra, Portugal",2025-01-31 23:59:59,2025-01-31
+conference/NW/sigcomm.yml,sigcomm26,2026,NW,SIGCOMM,"Denver, Colorado, USA",2026-02-06 23:59:59,2026-02-06
+conference/NW/sigcomm.yml,sigcomm27,2027,NW,SIGCOMM,"Bangkok, Thailand",2027-02-02 23:59:59,2027-02-02
+conference/MX/sigcse.yml,sigcse25,2025,MX,SIGCSE,"Pittsburgh, Pennsylvania, USA (Hybrid)",2024-07-21 23:59:59,2024-07-21
+conference/MX/sigcse.yml,sigcse26,2026,MX,SIGCSE,"St. Louis, Missouri, USA (Hybrid)",2025-07-03 23:59:59,2025-07-03
+conference/MX/sigcse.yml,sigcse27,2027,MX,SIGCSE,"Sacramento, California, USA",2026-07-03 23:59:59,2026-07-03
+conference/CG/sig.yml,siggraph25,2025,CG,ACM SIGGRAPH,"Vancouver, BC, Canada",2025-01-23 22:00:00,2025-01-23
+conference/CG/sig.yml,siggraph26,2026,CG,ACM SIGGRAPH,"Los Angeles, California",2026-01-22 22:00:00,2026-01-22
+conference/CG/sig.yml,siggraph27,2027,CG,ACM SIGGRAPH,"Anaheim, California",2027-01-28 22:00:00,2027-01-28
+conference/CG/siga.yml,siggrapha25,2025,CG,ACM SIGGRAPH ASIA,"Hong Kong, China",2025-05-23 23:59:59,2025-05-23
+conference/CG/siga.yml,siggrapha26,2026,CG,ACM SIGGRAPH ASIA,"KLCC, Kuala Lumpur, Malaysia",2026-05-12 23:59:59,2026-05-12
+conference/CG/siga.yml,siggrapha27,2027,CG,ACM SIGGRAPH ASIA,"Tokyo International Forum, Tokyo, Japan",TBD,
+conference/DB/sigir-ap.yml,sigir-ap25,2025,DB,SIGIR-AP,"Xi'an, China",2025-07-22 23:59:59,2025-07-22
+conference/DB/sigir-ap.yml,sigir-ap26,2026,DB,SIGIR-AP,Singapore,2026-07-29 23:59:59,2026-07-29
+conference/DB/sigir.yml,sigir25,2025,DB,SIGIR,"Padova, Italy",2025-01-23 23:59:59,2025-01-23
+conference/DB/sigir.yml,sigir26,2026,DB,SIGIR,"Melbourne, Australia",2026-01-22 23:59:59,2026-01-22
+conference/DB/sigir.yml,sigir27,2027,DB,SIGIR,"San Jose, California, USA",2027-01-21 23:59:59,2027-01-21
+conference/DB/sigkdd.yml,sigkdd25,2025,DB,SIGKDD,"Toronto, ON, Canada",2024-08-08 23:59:59|2025-02-10 23:59:59,2025-02-10
+conference/DB/sigkdd.yml,sigkdd26,2026,DB,SIGKDD,"Jeju, Korea",2025-07-31 23:59:59|2026-02-08 23:59:59,2026-02-08
+conference/DB/sigkdd.yml,sigkdd27,2027,DB,SIGKDD,"San Jose, California, USA",2026-07-26 23:59:59|2027-01-25 23:59:59,2027-01-25
+conference/DS/sigmetrics.yml,sigmetrics25,2025,DS,SIGMETRICS,"Stony Brook, New York, USA",2024-08-07 23:59:59|2024-10-09 23:59:59|2025-01-22 23:59:59,2025-01-22
+conference/DS/sigmetrics.yml,sigmetrics26,2026,DS,SIGMETRICS,"Ann Arbor, Michigan, USA",2025-07-29 23:59:59|2025-10-14 23:59:59|2026-01-13 23:59:59,2026-01-13
+conference/DS/sigmetrics.yml,sigmetrics27,2027,DS,SIGMETRICS,"Atlanta, Georgia, USA",2026-07-10 23:59:59|2026-10-09 23:59:59|2027-01-11 23:59:59,2027-01-11
+conference/DB/sigmod.yml,sigmod25,2025,DB,SIGMOD,"Berlin, Germany",2024-01-17 23:59:59|2024-04-17 23:59:59|2024-07-17 23:59:59|2024-10-17 23:59:59,2024-10-17
+conference/DB/sigmod.yml,sigmod26,2026,DB,SIGMOD,"Bangalore, India",2025-01-17 23:59:59|2025-04-17 23:59:59|2025-07-17 23:59:59|2025-10-17 23:59:59,2025-10-17
+conference/DB/sigmod.yml,sigmod27,2027,DB,SIGMOD,"Huntington Beach, CA, USA",2026-01-17 23:59:59|2026-04-17 23:59:59|2026-07-17 23:59:59|2026-10-17 23:59:59,2026-10-17
+conference/DB/sigmod.yml,sigmod28,2028,DB,SIGMOD,"Seoul, South Korea",2027-01-17 23:59:59|2027-04-17 23:59:59|2027-07-17 23:59:59|2027-10-17 23:59:59,2027-01-17
+conference/MX/sigspatial.yml,sigspatial25,2025,MX,SIGSPATIAL,"Minneapolis, MN, USA",2025-06-06 23:59:59,2025-06-06
+conference/MX/sigspatial.yml,sigspatial26,2026,MX,SIGSPATIAL,"Riverside, CA, USA",2026-06-05 23:59:59,2026-06-05
+conference/CG/slt.yml,slt26,2026,CG,SLT,"Palermo, Sicily, Italy",2026-07-01 23:59:59,2026-07-01
+conference/MX/smc.yml,smc25,2025,MX,SMC,"Vienna, Austria (Hybrid)",2025-05-04 23:59:59,2025-05-04
+conference/MX/smc.yml,smc26,2026,MX,SMC,"Bellevue, WA, USA",2026-05-03 23:59:59,2026-05-03
+conference/CG/smi.yml,smi25,2025,CG,SMI,"Hangzhou, Zhejiang, P.R. China",2025-04-22 23:59:59,2025-04-22
+conference/CG/smi.yml,smi26,2026,CG,SMI,"Istanbul, Turkey",2026-03-30 23:59:59,2026-03-30
+conference/CG/smi.yml,smi27,2027,CG,SMI,Singapore,2027-03-08 23:59:59,2027-03-08
+conference/DS/socc.yml,socc25,2025,DS,SoCC,Virtual,2025-07-14 17:00:00,2025-07-14
+conference/DS/socc.yml,socc26,2026,DS,SoCC,Singapore,2026-02-13 23:59:59|2026-07-14 23:59:59,2026-07-14
+conference/CT/socg.yml,socg25,2025,CT,SOCG,"Kanazawa, Japan",2024-12-03 23:59:59,2024-12-03
+conference/CT/socg.yml,socg26,2026,CT,SOCG,"New Brunswick, New Jersey, USA",2025-12-02 23:59:59,2025-12-02
+conference/CT/socg.yml,socg27,2027,CT,SOCG,"Bengaluru, India",2026-12-02 23:59:59,2026-12-02
+conference/CT/soda.yml,soda25,2025,CT,SODA,"New Orleans, Louisiana, USA",2024-07-05 23:59:59,2024-07-05
+conference/CT/soda.yml,soda26,2026,CT,SODA,"Hyatt Regency Vancouver, Vancouver, Canada",2025-07-14 23:59:59,2025-07-14
+conference/CT/soda.yml,soda27,2027,CT,SODA,"Philadelphia, Pennsylvania, USA",2026-07-09 23:59:59,2026-07-09
+conference/SE/sosp.yml,sosp25,2025,SE,SOSP,"Lotte Hotel World, Seoul, Republic of Korea",2025-04-17 23:59:59,2025-04-17
+conference/SE/sosp.yml,sosp26,2026,SE,SOSP,"Clarion Congress Hotel Prague, Prague, Czechia",2026-04-01 23:59:59,2026-04-01
+conference/SC/soups.yml,soups25,2025,SC,SOUPS,"Seattle, WA, USA",2025-02-13 23:59:59,2025-02-13
+conference/SC/soups.yml,soups26,2026,SC,SOUPS,"Hannover, Germany",2026-02-19 23:59:59,2026-02-19
+conference/SC/soups.yml,soups27,2027,SC,SOUPS,"Denver, Colorado, USA",2027-02-25 23:59:59,2027-02-25
+conference/SC/sp.yml,sp25,2025,SC,S&P,"SAN FRANCISCO, CA",2024-06-06 23:59:59|2024-11-14 23:59:59,2024-11-14
+conference/SC/sp.yml,sp26,2026,SC,S&P,"SAN FRANCISCO, CA",2025-06-05 23:59:59|2025-11-13 23:59:59,2025-11-13
+conference/SC/sp.yml,sp27,2027,SC,S&P,"MONTREAL, CANADA",2026-06-11 23:59:59|2026-11-17 23:59:59,2026-11-17
+conference/DS/spaa.yml,spaa25,2025,DS,SPAA,"Portland, Oregon",2025-02-28 23:59:59,2025-02-28
+conference/DS/spaa.yml,spaa26,2026,DS,SPAA,"Egham, England",2026-02-27 23:59:59,2026-02-27
+conference/DS/spaa.yml,spaa27,2027,DS,SPAA,"Atlanta, GA, USA",2026-09-25 23:59:59|2027-01-29 23:59:59,2027-01-29
+conference/CG/spm.yml,spm25,2025,CG,SPM,"Hangzhou, Zhejiang, P.R. China",2025-03-15 23:59:59,2025-03-15
+conference/CG/spm.yml,spm26,2026,CG,SPM,"Istanbul, Türkiye",2026-02-15 23:59:59,2026-02-15
+conference/CG/spm.yml,spm27,2027,CG,SPM,Singapore,2027-02-07 23:59:59,2027-02-07
+conference/SC/srds.yml,srds25,2025,SC,SRDS,"Porto, Portugal",2025-05-09 23:59:59,2025-05-09
+conference/SC/srds.yml,srds26,2026,SC,SRDS,"Rome, Italy",TBD,
+conference/SE/sse.yml,sse25,2025,SE,SSE,"Helsinki, Finland",2025-03-10 23:00:00,2025-03-10
+conference/SE/sse.yml,sse26,2026,SE,SSE,"Sydney, Australia",2026-03-22 23:59:59,2026-03-22
+conference/DB/sstd.yml,sstd25,2025,DB,SSTD,"Osaka, Japan",2025-05-18 23:59:59,2025-05-18
+conference/DB/sstd.yml,sstd27,2027,DB,SSTD,"Raleigh, North Carolina, USA",2026-12-19 23:59:59|2027-04-11 23:59:59,2027-04-11
+conference/CT/stoc.yml,stoc25,2025,CT,STOC,"Prague, Czech Republic",2024-11-04 19:59:59,2024-11-04
+conference/CT/stoc.yml,stoc26,2026,CT,STOC,"Salt Lake City, Utah, USA",2025-11-04 16:59:59,2025-11-04
+conference/CT/stoc.yml,stoc27,2027,CT,STOC,"Atlanta, Georgia, USA",2026-11-02 23:59:59,2026-11-02
+conference/DS/systor.yml,systor25,2025,DS,SYSTOR,Virtual,2025-05-26 23:59:59,2025-05-26
+conference/DS/systor.yml,systor26,2026,DS,SYSTOR,Virtual,2026-05-25 23:59:59,2026-05-25
+conference/SE/tase.yml,tase25,2025,SE,TASE,"Limassol, Cyprus",2025-03-08 23:59:59,2025-03-08
+conference/SE/tase.yml,tase26,2026,SE,TASE,"Shanghai, China",2026-03-07 23:59:59,2026-03-07
+conference/SC/tcc.yml,tcc25,2025,SC,TCC,"Aarhus, Denmark",2025-05-27 23:59:59,2025-05-27
+conference/SC/tcc.yml,tcc26,2026,SC,TCC,"New York City, USA",2026-05-19 23:59:59,2026-05-19
+conference/SC/trustcom.yml,trustcom25,2025,SC,TrustCom,"Guiyang, China",2025-08-25 23:59:59,2025-08-25
+conference/AI/uai.yml,uai25,2025,AI,UAI,"Rio de Janeiro, Brazil (Hybrid)",2025-02-10 23:59:59,2025-02-10
+conference/AI/uai.yml,uai26,2026,AI,UAI,"Amsterdam, Netherlands (Hybrid)",2026-02-25 23:59:59,2026-02-25
+conference/AI/uai.yml,uai27,2027,AI,UAI,"Toronto, Canada",2027-02-26 23:59:59,2027-02-26
+conference/HI/ubicomp.yml,ubicomp25,2025,HI,UbiComp/ISWC,"Espoo, Finland",2025-02-01 23:59:59|2025-05-01 23:59:59,2025-05-01
+conference/HI/ubicomp.yml,ubicomp26,2026,HI,UbiComp/ISWC,"Shanghai, China",2026-02-01 23:59:59|2026-05-01 23:59:59,2026-05-01
+conference/HI/ubicomp.yml,ubicomp27,2027,HI,UbiComp/ISWC,"Seoul, Republic of Korea",TBD,
+conference/HI/uic.yml,uic25,2025,HI,UIC,"Calgary, Alberta, Canada",2025-05-01 23:59:59,2025-05-01
+conference/HI/uic.yml,uic26,2026,HI,UIC,"Rende, Italy",2026-05-31 23:59:59,2026-05-31
+conference/HI/uist.yml,uist2025,2025,HI,UIST,"Busan, Korea",2025-04-09 23:59:59,2025-04-09
+conference/HI/uist.yml,uist2026,2026,HI,UIST,"GM Renaissance Center, Detroit, MI, USA",2026-03-31 23:59:59,2026-03-31
+conference/HI/uist.yml,uist2027,2027,HI,UIST,"VIECON - Vienna Congress & Convention Center, Vienna, Austria",2027-04-07 23:59:59,2027-04-07
+conference/SC/uss.yml,uss25,2025,SC,USENIX Security,"SEATTLE, WA, USA",2024-09-04 23:59:59|2025-01-22 23:59:59,2025-01-22
+conference/SC/uss.yml,uss26,2026,SC,USENIX Security,"Baltimore, MD, USA",2025-08-26 23:59:59|2026-02-05 23:59:59,2026-02-05
+conference/SC/uss.yml,uss27,2027,SC,USENIX Security,"Denver, CO, USA",2026-08-25 23:59:59|2027-01-26 23:59:59,2027-01-26
+conference/CG/vinci.yml,vinci2025,2025,CG,VINCI,"Linz, Austria",2025-06-27 23:59:59,2025-06-27
+conference/CG/vinci.yml,vinci2026,2026,CG,VINCI,"Hangzhou, China",2026-07-29 23:59:59,2026-07-29
+conference/CG/vis.yml,vis25,2025,CG,IEEE VIS,"Vienna, Austria",2025-03-31 23:59:59,2025-03-31
+conference/CG/vis.yml,vis26,2026,CG,IEEE VIS,"Boston, Massachusetts, USA",2026-03-31 23:59:59,2026-03-31
+conference/CG/vis.yml,vis27,2027,CG,IEEE VIS,"Chicago, Illinois, USA",2027-03-31 23:59:59,2027-03-31
+conference/DB/vldb.yml,vldb25,2025,DB,VLDB,"London, United Kingdom",2024-04-01 17:00:00|2024-05-01 17:00:00|2024-06-01 17:00:00|2024-07-01 17:00:00|2024-08-01 17:00:00|2024-09-01 17:00:00|2024-10-01 17:00:00|2024-11-01 17:00:00|2024-12-01 17:00:00|2025-01-01 17:00:00|2025-02-01 17:00:00|2025-03-01 17:00:00,2025-03-01
+conference/DB/vldb.yml,vldb26,2026,DB,VLDB,"Boston, MA, USA",2025-04-01 17:00:00|2025-05-01 17:00:00|2025-06-01 17:00:00|2025-07-01 17:00:00|2025-08-01 17:00:00|2025-09-01 17:00:00|2025-10-01 17:00:00|2025-11-01 17:00:00|2025-12-01 17:00:00|2026-01-01 17:00:00|2026-02-01 17:00:00|2026-03-01 17:00:00,2026-03-01
+conference/DB/vldb.yml,vldb27,2027,DB,VLDB,"Athens, Greece",2026-04-01 17:00:00|2026-05-01 17:00:00|2026-06-01 17:00:00|2026-07-01 17:00:00|2026-08-01 17:00:00|2026-09-01 17:00:00|2026-10-01 17:00:00|2026-11-01 17:00:00|2026-12-01 17:00:00|2027-01-01 17:00:00|2027-02-01 17:00:00|2027-03-01 17:00:00,2027-01-01
+conference/DB/vldb.yml,vldb28,2028,DB,VLDB,"Marrakech, Morocco",TBD,
+conference/SE/vmcai.yml,vmcai25,2025,SE,VMCAI,"Denver, Colorado, USA",2024-10-01 23:59:59,2024-10-01
+conference/SE/vmcai.yml,vmcai26,2026,SE,VMCAI,"Rennes, France",2025-09-15 23:59:59,2025-09-15
+conference/SE/vmcai.yml,vmcai27,2027,SE,VMCAI,"Mexico City, Mexico",2026-09-23 23:59:59|2026-09-30 23:59:59,2026-09-30
+conference/CG/vr.yml,vr25,2025,CG,IEEE VR,"Saint-Malo, France",2024-09-18 23:59:59,2024-09-18
+conference/CG/vr.yml,vr26,2026,CG,IEEE VR,"Daegu, Korea",2025-09-12 23:59:59,2025-09-12
+conference/CG/vr.yml,vr27,2027,CG,IEEE VR,"Melbourne, Australia",2026-08-31 23:59:59,2026-08-31
+conference/AI/wacv.yml,wacv25,2025,AI,WACV,"Tucson, Arizona, USA (Hybrid)",2024-07-15 23:59:59|2024-09-09 23:59:59,2024-09-09
+conference/AI/wacv.yml,wacv26,2026,AI,WACV,"Tucson, Arizona, USA (Hybrid)",2025-07-18 23:59:59|2025-09-19 23:59:59,2025-09-19
+conference/AI/wacv.yml,wacv27,2027,AI,WACV,"Disney Springs, Buena Vista, FL, USA",2026-06-26 23:59:59|2026-08-28 23:59:59,2026-08-28
+conference/NW/wasa.yml,wasa25,2025,NW,WASA,"Tokyo, Japan",2025-02-15 23:59:59,2025-02-15
+conference/NW/wasa.yml,wasa26,2026,NW,WASA,"Xi'an, China",2026-04-10 23:59:59,2026-04-10
+conference/NW/wcnc.yml,wcnc25,2025,NW,WCNC,"Milan, Italy",2024-10-14 23:59:59,2024-10-14
+conference/NW/wcnc.yml,wcnc26,2026,NW,WCNC,"Kuala Lumpur, Malaysia",2025-10-26 23:59:59,2025-10-26
+conference/NW/wcnc.yml,wcnc27,2027,NW,WCNC,"Panama City, Panama",2026-09-15 23:59:59,2026-09-15
+conference/HI/whc.yml,whc25,2025,HI,WHC,"Suwon, South Korea",2025-01-31 23:59:59,2025-01-31
+conference/HI/whc.yml,whc27,2027,HI,WHC,"Boston, Massachusetts, USA",2027-02-05 23:59:59,2027-02-05
+conference/NW/wicon.yml,wicon2025,2025,NW,WiCON,"Istanbul, Turkey (Online)",2025-10-20 23:59:59,2025-10-20
+conference/NW/wicon.yml,wicon2026,2026,NW,WiCON,"Bratislava, Slovakia (Hybrid)",2026-09-30 23:59:59,2026-09-30
+conference/MX/wine.yml,wine2025,2025,MX,WINE,"New Brunswick, USA",2025-07-03 23:59:59,2025-07-03
+conference/MX/wine.yml,wine2026,2026,MX,WINE,"Hong Kong, China",2026-07-02 23:59:59,2026-07-02
+conference/DB/wisa.yml,wisa2026,2026,DB,WISA,"Kunming, China",2026-05-18 23:59:59,2026-05-18
+conference/DB/wisa.yml,wisa25,2025,DB,WISA,"Xi'an, China",2025-06-15 23:59:59,2025-06-15
+conference/DB/wise.yml,wise25,2025,DB,WISE,"Marrakech, Morocco / Online",2025-07-17 23:59:59,2025-07-17
+conference/DB/wise.yml,wise26,2026,DB,WISE,"Venice, Italy",2026-06-30 23:59:59,2026-06-30
+conference/DB/wise.yml,wise27,2027,DB,WISE,"Hangzhou, China",TBD,
+conference/SC/wisec.yml,wisec25,2025,SC,WiSec,"Arlington, Virginia, USA",2024-11-21 23:59:59|2025-03-16 23:59:59,2025-03-16
+conference/SC/wisec.yml,wisec26,2026,SC,WiSec,"Saarbrücken, Germany",2025-11-18 23:59:59|2026-03-03 23:59:59,2026-03-03
+conference/NW/wowmom.yml,wowmom25,2025,NW,WoWMoM,"Fort Worth, Texas, USA",2024-12-09 23:59:59,2024-12-09
+conference/NW/wowmom.yml,wowmom26,2026,NW,WoWMoM,"Bologna, Italy",2025-12-15 23:59:59,2025-12-15
+conference/NW/wowmom.yml,wowmom27,2027,NW,WoWMoM,"Irvine, California, USA",2026-12-01 23:59:59,2026-12-01
+conference/DB/wsdm.yml,wsdm25,2025,DB,WSDM,"Hannover, Germany",2024-08-14 23:59:59,2024-08-14
+conference/DB/wsdm.yml,wsdm26,2026,DB,WSDM,"Boise, Idaho, USA",2025-08-14 23:59:59,2025-08-14
+conference/DB/wsdm.yml,wsdm27,2027,DB,WSDM,"Cordis, Hong Kong SAR, China",2026-08-24 23:59:59|2026-11-17 23:59:59,2026-11-17
+conference/MX/www.yml,www25,2025,MX,WWW,"Sydney, Australia",2024-10-14 23:59:59,2024-10-14
+conference/MX/www.yml,www26,2026,MX,WWW,"Dubaï, UAE",2025-10-07 23:59:59,2025-10-07
+conference/MX/www.yml,www27,2027,MX,WWW,"Dublin, Ireland",2026-10-25 23:59:59,2026-10-25

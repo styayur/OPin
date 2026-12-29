@@ -1,0 +1,21 @@
+[
+  {"targets":["cern-732b3ebcde600732","cern-cd015f8a1f4c2dd3","cern-5c663e4313a36f9d","cern-16dd63d83502f19f","cern-30daccdf20b26f2e"],"at":"2026-12-22T00:00:00Z","locator":"Eligibility, PhD exclusion","expected":"ineligible","profiles":[{"degree":"phd","enrollment":"enrolled","language":"en"}]},
+  {"targets":["cern-732b3ebcde600732","cern-cd015f8a1f4c2dd3","cern-5c663e4313a36f9d","cern-fdef4d81d06c57e4","cern-f84184bc14e5e57a"],"at":"2026-12-22T00:00:00Z","locator":"Eligibility, temporary national exclusions","expected":"ineligible","profiles":[{"nationality":"PK"},{"nationality":"TR","degree":"master","language":"fr"}]},
+  {"targets":["cern-732b3ebcde600732","cern-cd015f8a1f4c2dd3","cern-5c663e4313a36f9d","cern-16dd63d83502f19f","cern-30daccdf20b26f2e","cern-fdef4d81d06c57e4","cern-f84184bc14e5e57a"],"at":"2026-12-22T00:00:00Z","locator":"Eligibility, profile absent","expected":"unknown","profiles":[{}]},
+  {"targets":["cern-732b3ebcde600732","cern-cd015f8a1f4c2dd3","cern-5c663e4313a36f9d","cern-16dd63d83502f19f","cern-30daccdf20b26f2e"],"at":"2027-01-05T01:00:00Z","locator":"Expired CERN evidence","expected":"unknown","profiles":[{"degree":"phd"}]},
+  {"targets":["cie-b54ffff576d5d866"],"at":"2026-12-20T12:00:00Z","locator":"承办单位资质","expected":"ineligible","profiles":[{"applicant":"individual","institution_country":"CN"},{"applicant":"university","institution_country":"US"}]},
+  {"targets":["cie-b54ffff576d5d866"],"at":"2026-12-20T12:00:00Z","locator":"承办单位资质，须另核办会经验与影响力","expected":"partial","profiles":[{"applicant":"university","institution_country":"CN"}]},
+  {"targets":["cie-f35833a718634b53"],"at":"2026-12-20T12:00:00Z","locator":"提名渠道和名额、提名要求","expected":"ineligible","profiles":[{"nomination":"no"}]},
+  {"targets":["chinawriter-16b9d53142c153cf"],"at":"2026-12-20T12:00:00Z","locator":"征稿对象","expected":"ineligible","profiles":[{"full_time":"no","enrollment":"enrolled","study_country":"CN"},{"full_time":"yes","enrollment":"graduate","study_country":"CN"}]},
+  {"targets":["chinawriter-16b9d53142c153cf"],"at":"2026-12-20T12:00:00Z","locator":"征稿对象","expected":"met","profiles":[{"full_time":"yes","enrollment":"enrolled","study_country":"CN"}]},
+  {"targets":["chinawriter-16b9d53142c153cf"],"at":"2026-12-20T12:00:00Z","locator":"征稿对象，缺全日制信息","expected":"partial","profiles":[{"enrollment":"enrolled","study_country":"CN"}]},
+  {"targets":["oist-fall-2027"],"at":"2026-12-29T13:00:00Z","locator":"Eligibility, education and institution approval","expected":"met","profiles":[{"degree":"master","enrollment":"enrolled","approval":"yes"},{"degree":"bachelor","enrollment":"graduate"},{"degree":"bachelor","enrollment":"final_year","approval":"yes","final_two_years":"yes"}]},
+  {"targets":["oist-fall-2027"],"at":"2026-12-29T13:00:00Z","locator":"Eligibility, PhD exclusion","expected":"ineligible","profiles":[{"degree":"phd","enrollment":"enrolled"}]},
+  {"targets":["oist-fall-2027"],"at":"2026-12-29T13:00:00Z","locator":"Eligibility, information missing","expected":"unknown","profiles":[{}]},
+  {"targets":["oist-fall-2027"],"at":"2027-01-05T01:00:00Z","locator":"Expired OIST evidence","expected":"unknown","profiles":[{"degree":"bachelor","enrollment":"graduate"}]},
+  {"targets":["eu-101325330"],"at":"2026-12-29T13:00:00Z","locator":"What you need, degree or equivalent","expected":"met","profiles":[{"equivalent":"yes"},{"degree":"bachelor","enrollment":"graduate"},{"degree":"bachelor","enrollment":"final_year","graduate_before_start":"yes"}]},
+  {"targets":["eu-101325330"],"at":"2026-12-29T13:00:00Z","locator":"What you need, equivalence and graduation timing","expected":"ineligible","profiles":[{"degree":"bachelor","enrollment":"final_year","graduate_before_start":"no","equivalent":"no"}]},
+  {"targets":["eu-101325330"],"at":"2026-12-29T13:00:00Z","locator":"What you need, graduation timing missing","expected":"partial","profiles":[{"degree":"bachelor","enrollment":"final_year"}]},
+  {"targets":["eu-101325330"],"at":"2026-12-29T13:00:00Z","locator":"What you need, assumptions prohibited","expected":"unknown","profiles":[{}]},
+  {"targets":["eu-101325330"],"at":"2027-01-05T01:00:00Z","locator":"Expired Erasmus evidence","expected":"unknown","profiles":[{"equivalent":"yes"}]}
+]
