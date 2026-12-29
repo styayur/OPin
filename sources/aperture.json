@@ -1,7 +1,7 @@
 {
   "review": {
     "reviewed_by": "OPin automated policy review",
-    "reviewed_at": "2026-12-27",
+    "reviewed_at": "2026-12-29",
     "decision": "approved",
     "robots": "require live allow or HTTP 404/410 before any listing",
     "scope": "Exact endpoints only. No authentication or applications. Only short public metadata and field evidence. Official status required for verified opening."
@@ -461,6 +461,196 @@
       "https://api.lever.co/v0/postings/kepler?mode=json",
       "https://github.com/lever/postings-api",
       9
+    ],
+    "board-orbitaloperations": [
+      "https://boards-api.greenhouse.io/v1/boards/orbitaloperations/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-parametrix": [
+      "https://boards-api.greenhouse.io/v1/boards/parametrix/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-generalmatter": [
+      "https://boards-api.greenhouse.io/v1/boards/generalmatter/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-pathrobotics": [
+      "https://boards-api.greenhouse.io/v1/boards/pathrobotics/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-ruggedrobotics": [
+      "https://boards-api.greenhouse.io/v1/boards/ruggedrobotics/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-senrasystems": [
+      "https://boards-api.greenhouse.io/v1/boards/senrasystems/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-skhynixmemorysolutionsamericainc": [
+      "https://boards-api.greenhouse.io/v1/boards/skhynixmemorysolutionsamericainc/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-sesai": [
+      "https://boards-api.greenhouse.io/v1/boards/sesai/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-biohub": [
+      "https://boards-api.greenhouse.io/v1/boards/biohub/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-tanium": [
+      "https://boards-api.greenhouse.io/v1/boards/tanium/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-datasocietyresearchinstitute": [
+      "https://boards-api.greenhouse.io/v1/boards/datasocietyresearchinstitute/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-acluinternships": [
+      "https://boards-api.greenhouse.io/v1/boards/acluinternships/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-humanrightswatch": [
+      "https://boards-api.greenhouse.io/v1/boards/humanrightswatch/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-afcvolunteers": [
+      "https://boards-api.greenhouse.io/v1/boards/afcvolunteers/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-americanpublichealthassociation": [
+      "https://boards-api.greenhouse.io/v1/boards/americanpublichealthassociation/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-usafacts": [
+      "https://boards-api.greenhouse.io/v1/boards/usafacts/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-zambold": [
+      "https://boards-api.greenhouse.io/v1/boards/zambold/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-agoda": [
+      "https://boards-api.greenhouse.io/v1/boards/agoda/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-atwellinternships": [
+      "https://boards-api.greenhouse.io/v1/boards/atwellinternships/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-10alabs": [
+      "https://boards-api.greenhouse.io/v1/boards/10alabs/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-davidzwirnergallery": [
+      "https://boards-api.greenhouse.io/v1/boards/davidzwirnergallery/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-eastharlemtutorialprogram": [
+      "https://boards-api.greenhouse.io/v1/boards/eastharlemtutorialprogram/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-enco": [
+      "https://boards-api.greenhouse.io/v1/boards/enco/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-pdtpartners": [
+      "https://boards-api.greenhouse.io/v1/boards/pdtpartners/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-snorkelai": [
+      "https://boards-api.greenhouse.io/v1/boards/snorkelai/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-shifttechnology": [
+      "https://boards-api.greenhouse.io/v1/boards/shifttechnology/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-rocketfactoryaugsburgag": [
+      "https://boards-api.greenhouse.io/v1/boards/rocketfactoryaugsburgag/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-arcesiumllc": [
+      "https://boards-api.greenhouse.io/v1/boards/arcesiumllc/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-orennia": [
+      "https://boards-api.greenhouse.io/v1/boards/orennia/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-alaika": [
+      "https://boards-api.greenhouse.io/v1/boards/alaika/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-ginkgobioworks": [
+      "https://boards-api.greenhouse.io/v1/boards/ginkgobioworks/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-fanaticscollectibles": [
+      "https://boards-api.greenhouse.io/v1/boards/fanaticscollectibles/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-braze": [
+      "https://boards-api.greenhouse.io/v1/boards/braze/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "mozilla-2027": [
+      "https://www.mozillafoundation.org/en/what-we-do/grantmaking/fellowship/2027-call-for-applications/",
+      "https://www.mozillafoundation.org/en/meet-mozilla/website-licensing/",
+      2
+    ],
+    "oist-support": [
+      "https://www.oist.jp/admissions/research-internship/program-description",
+      "https://www.oist.jp/admissions/research-internship",
+      2
+    ],
+    "nlnet-guide": [
+      "https://nlnet.nl/foundation/request/application.html",
+      "https://nlnet.nl/foundation/",
+      2
+    ],
+    "nlnet-faq": [
+      "https://nlnet.nl/funding/faq/",
+      "https://nlnet.nl/foundation/",
+      2
+    ],
+    "nsf-sstem": [
+      "https://www.nsf.gov/funding/opportunities/s-stem-nsf-scholarships-science-technology-engineering-mathematics/nsf25-514/solicitation",
+      "https://www.nsf.gov/policies/digital",
+      2
     ]
   },
   "paused": {
@@ -649,6 +839,138 @@
       "lever-kepler": [
         "Kepler Communications",
         "https://jobs.lever.co/kepler/ec6697a7-745e-4ed0-90cc-4a812ef50f31"
+      ],
+      "board-orbitaloperations": [
+        "Orbital Operations",
+        "https://job-boards.greenhouse.io/orbitaloperations/jobs/4375099009"
+      ],
+      "board-parametrix": [
+        "Parametrix",
+        "https://job-boards.greenhouse.io/parametrix/jobs/4459794009"
+      ],
+      "board-generalmatter": [
+        "General Matter",
+        "https://job-boards.greenhouse.io/generalmatter/jobs/5377122008"
+      ],
+      "board-pathrobotics": [
+        "Path Robotics",
+        "https://job-boards.greenhouse.io/pathrobotics/jobs/8911569002"
+      ],
+      "board-ruggedrobotics": [
+        "Rugged Robotics",
+        "https://job-boards.greenhouse.io/ruggedrobotics/jobs/4730900005"
+      ],
+      "board-senrasystems": [
+        "Senra Systems",
+        "https://job-boards.greenhouse.io/senrasystems/jobs/5482256008"
+      ],
+      "board-skhynixmemorysolutionsamericainc": [
+        "SK hynix memory solutions America",
+        "https://job-boards.greenhouse.io/skhynixmemorysolutionsamericainc/jobs/4452580009"
+      ],
+      "board-sesai": [
+        "SES",
+        "https://job-boards.greenhouse.io/sesai/jobs/4675167005"
+      ],
+      "board-biohub": [
+        "Biohub",
+        "https://job-boards.greenhouse.io/biohub/jobs/8400682"
+      ],
+      "board-tanium": [
+        "Tanium",
+        "https://job-boards.greenhouse.io/tanium/jobs/8176472"
+      ],
+      "board-datasocietyresearchinstitute": [
+        "Data & Society Research Institute",
+        "https://job-boards.greenhouse.io/datasocietyresearchinstitute/jobs/8949005002"
+      ],
+      "board-acluinternships": [
+        "ACLU",
+        "https://job-boards.greenhouse.io/acluinternships/jobs/8843314002"
+      ],
+      "board-humanrightswatch": [
+        "Human Rights Watch",
+        "https://job-boards.greenhouse.io/humanrightswatch/jobs/8985324002"
+      ],
+      "board-afcvolunteers": [
+        "Advocates for Children",
+        "https://job-boards.greenhouse.io/afcvolunteers/jobs/5213859007"
+      ],
+      "board-americanpublichealthassociation": [
+        "American Public Health Association",
+        "https://job-boards.greenhouse.io/americanpublichealthassociation/jobs/4434254009"
+      ],
+      "board-usafacts": [
+        "USAFacts",
+        "https://job-boards.greenhouse.io/usafacts/jobs/4532708009"
+      ],
+      "board-zambold": [
+        "KoBold Metals Zambia",
+        "https://job-boards.greenhouse.io/zambold/jobs/4766528005"
+      ],
+      "board-agoda": [
+        "Agoda",
+        "https://job-boards.greenhouse.io/agoda/jobs/8335941"
+      ],
+      "board-atwellinternships": [
+        "Atwell",
+        "https://job-boards.greenhouse.io/atwellinternships/jobs/5233788007"
+      ],
+      "board-10alabs": [
+        "10a Labs",
+        "https://job-boards.greenhouse.io/10alabs/jobs/4203095009"
+      ],
+      "board-davidzwirnergallery": [
+        "David Zwirner",
+        "https://job-boards.greenhouse.io/davidzwirnergallery/jobs/5334786007"
+      ],
+      "board-eastharlemtutorialprogram": [
+        "East Harlem Tutorial Program",
+        "https://job-boards.greenhouse.io/eastharlemtutorialprogram/jobs/8221502"
+      ],
+      "board-enco": [
+        "Energize Colleges",
+        "https://job-boards.greenhouse.io/enco/jobs/5487091008"
+      ],
+      "board-pdtpartners": [
+        "PDT Partners",
+        "https://job-boards.greenhouse.io/pdtpartners/jobs/8263031"
+      ],
+      "board-snorkelai": [
+        "Snorkel AI",
+        "https://job-boards.greenhouse.io/snorkelai/jobs/6275128004"
+      ],
+      "board-shifttechnology": [
+        "Shift Technology",
+        "https://job-boards.greenhouse.io/shifttechnology/jobs/8014553003"
+      ],
+      "board-rocketfactoryaugsburgag": [
+        "Rocket Factory Augsburg AG",
+        "https://job-boards.greenhouse.io/rocketfactoryaugsburgag/jobs/4826547101"
+      ],
+      "board-arcesiumllc": [
+        "Arcesium",
+        "https://job-boards.greenhouse.io/arcesiumllc/jobs/5257251007"
+      ],
+      "board-orennia": [
+        "Orennia",
+        "https://job-boards.greenhouse.io/orennia/jobs/5510007008"
+      ],
+      "board-alaika": [
+        "ALAIKA Advisory",
+        "https://job-boards.greenhouse.io/alaika/jobs/4770175101"
+      ],
+      "board-ginkgobioworks": [
+        "Ginkgo Bioworks",
+        "https://job-boards.greenhouse.io/ginkgobioworks/jobs/5033171007"
+      ],
+      "board-fanaticscollectibles": [
+        "Fanatics Collectibles",
+        "https://job-boards.greenhouse.io/fanaticscollectibles/jobs/4507816009"
+      ],
+      "board-braze": [
+        "Braze",
+        "https://job-boards.greenhouse.io/braze/jobs/8301086"
       ]
     },
     "deferred": {

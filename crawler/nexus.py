@@ -191,6 +191,7 @@ class Profile(Strict):
     final_two_years: Literal["", "yes", "no"] = ""
     graduate_before_start: Literal["", "yes", "no"] = ""
     english_medium: Literal["", "yes", "no"] = ""
+    maintenance_only: Literal["", "yes", "no"] = ""
     open_license: Literal["", "yes", "no"] = ""
     work_permit: str = Field(default="", max_length=64)
     visa: str = Field(default="", max_length=64)

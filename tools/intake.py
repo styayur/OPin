@@ -11,6 +11,7 @@ from bs4 import BeautifulSoup
 
 from crawler.config import SOURCES_DIR
 from crawler.health import feed_delay, host_holds
+from crawler.programmes import GUIDES, extract
 from crawler.publish import write_atomic
 from crawler.security.client import RestrictedClient
 from crawler.security.network import GuardPolicy
@@ -18,7 +19,7 @@ from crawler.security.urls import parse_url
 
 OUT = Path("dist/intake")
 PAGE_SIZE = 40
-HTML = {"oist", "nlnet", "ukri", "simpler-grants", "erasmus-mundus", "erasmus-guide"}
+HTML = {*GUIDES, "oist", "nlnet", "ukri", "simpler-grants", "erasmus-mundus", "erasmus-guide"}
 # Minimal facts only. Never persist form fields or the publisher's full paragraphs.
 FACTS = {
     "oist": {
@@ -232,6 +233,8 @@ def erasmus_catalogue(body):
 
 
 def project(key, body, *, stats=None):
+    if key in GUIDES:
+        return extract(key, body)
     if key == "erasmus-mundus":
         return erasmus_catalogue(body)
     if key == "erasmus-guide":
@@ -552,7 +555,7 @@ def refresh(checkpoint, folder):
         host = parse_url(spec[0]).host
         if host in stopped:
             continue
-        if key.startswith(("board-", "lever-")):
+        if key.startswith(("board-", "lever-")) or key in GUIDES:
             time.sleep(1.2)
         last = prior.get(key, {})
         failures = last.get("failures", int(bool(last.get("error"))))

@@ -179,7 +179,8 @@ def conditions(row, flags, excluded):
         )
     ):
         return None
-    if not note and not extra:
+    guides = proof.get("guides", {})
+    if not note and not extra and not guides:
         return None
     clock = {}
     if observation:
@@ -249,8 +250,51 @@ def conditions(row, flags, excluded):
         if "discipline" in extra:
             rules.append(review("discipline", extra["discipline"]))
         return group("all", *rules)
-    if source == "nlnet" and "open_license" in extra:
-        rules = [has("open_license", "yes", evidence=extra["open_license"])]
+    if source == "simpler-grants" and "nsf-sstem" in guides:
+        terms = guides["nsf-sstem"]
+        evidence = terms["facts"]
+        if "institution" in evidence:
+            clock.update(observed=terms["observed"], expires=terms["expires"])
+            excluded.add("individual")
+            clauses = [has("applicant", "university", evidence=evidence["institution"])]
+            if "country" in evidence:
+                clauses += [
+                    has("institution_country", "us", "美国", evidence=evidence["country"]),
+                    review("institution_type", evidence["country"]),
+                ]
+            else:
+                clauses.append(review("institution_type", evidence["institution"]))
+            return group("all", *clauses)
+    if source == "nlnet" and ("open_license" in extra or guides):
+        rules = []
+        if "open_license" in extra:
+            rules.append(has("open_license", "yes", evidence=extra["open_license"]))
+        for terms in guides.values():
+            evidence = terms["facts"]
+            clock.update(observed=terms["observed"], expires=terms["expires"])
+            if "applicants" in evidence:
+                flags.add("individual")
+                rules.append(
+                    has(
+                        "applicant",
+                        "individual",
+                        "university",
+                        "company",
+                        "nonprofit",
+                        "government",
+                        "research_institution",
+                        evidence=evidence["applicants"],
+                    )
+                )
+                rules.append(
+                    review("open_license", evidence.get("license_scope", evidence["applicants"]))
+                )
+            if "maintenance" in evidence:
+                rules.append(has("maintenance_only", "no", evidence=evidence["maintenance"]))
+                rules.append(review("open_license", evidence["maintenance"]))
+        clock.clear()
+        if not rules:
+            return None
         if "eu_scope" in extra:
             rules.append(review("location", extra["eu_scope"]))
         return group("all", *rules)
@@ -378,7 +422,7 @@ def describe(row: Record):
         for label, pattern in PATTERNS.items():
             group = disciplines if label in DISCIPLINES else types
             if label not in group and pattern.search(text):
-                if label == "competition" and row.kind == "grant":
+                if label in {"competition", "scholarship"} and row.kind == "grant":
                     continue
                 group.add(label)
                 fact("discipline" if label in DISCIPLINES else "type", label, key)
@@ -424,6 +468,7 @@ def describe(row: Record):
                     "evidence.fields.line",
                 )
     for key in (
+        "invited_deadline",
         "nomination_deadline",
         "materials_deadline",
         "interview",
@@ -457,6 +502,18 @@ def describe(row: Record):
         fact("funding", funding[-1], "rules.funding.evidence")
         if "funded" in row.rules["funding"].get("allow", []):
             flags.add("funded")
+    for key, guide in sorted(row.evidence.get("guides", {}).items()):
+        for field, value in sorted(guide["facts"].items()):
+            fact(field, value, f"evidence.guides.{key}.facts.{field}")
+            facts[-1].update(url=guide["url"], observed=guide["observed"], expires=guide["expires"])
+            if field in {"stipend", "travel", "housing_support"}:
+                funding.append(MONEY.get(field, "Housing") + ": " + value)
+                flags.add("funded")
+                if field == "stipend":
+                    flags.add("stipend")
+            if field == "applicants":
+                funding.append(value)
+                flags.add("funded")
     for key, value in sorted(extra.items()):
         if not isinstance(value, str) or not value:
             continue
@@ -485,7 +542,11 @@ def describe(row: Record):
         fact(
             "eligibility",
             "conditions",
-            "evidence.eligibility" if row.evidence.get("eligibility") else "evidence.requirements",
+            "evidence.eligibility"
+            if row.evidence.get("eligibility")
+            else "evidence.guides"
+            if row.evidence.get("guides")
+            else "evidence.requirements",
         )
     preferences = []
     for field in ("fee", "funding", "location"):

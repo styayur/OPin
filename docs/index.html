@@ -6,9 +6,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self';style-src 'self';img-src 'self' data:;connect-src 'self';form-action 'none';base-uri 'none';object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>OPin · 开放机会索引</title>
-<link rel="stylesheet" href="assets/nexus.css?v=0.9.1">
+<link rel="stylesheet" href="assets/nexus.css?v=0.10.0">
 <link rel="alternate" type="application/rss+xml" title="OPin" href="api/v1/feed.xml">
-<script defer src="assets/nexus.js?v=0.9.1"></script>
+<script defer src="assets/cognition.js?v=0.10.0"></script>
+<script defer src="assets/nexus.js?v=0.10.0"></script>
 </head>
 <body>
 <a class="skip" href="#q" data-en="Skip to search">跳到搜索</a>
@@ -26,6 +27,7 @@
 <h1 id="heading" data-en="Opportunity index">开放机会索引</h1>
 <span class="space"></span>
 <div class="tools bar">
+<button id="compare" hidden></button>
 <button id="timeline" hidden data-icon="calendar" data-en="Application timeline">申请时间轴</button>
 </div>
 </div>
@@ -40,6 +42,26 @@
 <label><span data-en="Topic">类别</span><select id="kind"></select></label>
 <label><span data-en="Source">来源</span><select id="source"></select></label>
 <label class="preset"><input type="checkbox" id="cn"><span data-en="Mainland China undergraduates">中国大陆本科生</span></label>
+<label><span data-en="Opportunity type">机会类型</span><select id="type"></select></label>
+<label><span data-en="Discipline">学科</span><select id="discipline"></select></label>
+<label><span data-en="Personal eligibility">个人资格</span><select id="fit">
+<option value="" data-en="All outcomes">不限</option>
+<option value="met" data-en="Known requirements met">仅已知必要条件符合</option>
+<option value="review" data-en="Include uncertain outcomes">符合或待核实</option>
+<option value="pending" data-en="Needs checking">仅待核实</option>
+</select></label>
+<details id="conditions">
+<summary data-en="Applicants, funding &amp; dates">申请人、资助与时间</summary>
+<div class="criteria">
+<label><span data-en="Degree level">学历层次</span><select id="audience"></select></label>
+<label><span data-en="Student eligibility">学生范围</span><select id="students"></select></label>
+<label><span data-en="Funding">资助</span><select id="support"></select></label>
+<label><span data-en="Deadline from">截止日期自</span><input type="date" id="after"></label>
+<label><span data-en="Through">截止日期至</span><input type="date" id="before"></label>
+<div class="bar options" id="flags"></div>
+</div>
+</details>
+<label class="preset" id="retention"><input type="checkbox" id="keep" checked><span data-en="Keep opportunities with unconfirmed information">保留筛选条件尚未核实的机会</span></label>
 </div>
 <div class="bar" id="selection">
 <div class="bar" id="applied"></div>
@@ -51,9 +73,18 @@
 <div class="bar sections">
 <div id="scope" class="bar"></div>
 <span class="space"></span>
-<label class="sort"><span data-en="Sort by">排序</span><select id="sort"><option value="deadline" data-en="Deadline">截止日期</option><option value="updated" data-en="Last updated">最近更新</option><option value="title" data-en="Title">标题</option></select></label>
+<label class="sort"><span data-en="Sort by">排序</span><select id="sort">
+<option value="deadline" data-en="Deadline">截止日期</option>
+<option value="relevance" data-en="Relevance">相关性</option>
+<option value="updated" data-en="Last updated">最近更新</option>
+<option value="eligibility" data-en="Eligibility">资格匹配</option>
+<option value="funding" data-en="Funding">资助情况</option>
+<option value="completeness" data-en="Completeness">信息完整度</option>
+<option value="title" data-en="Title">标题</option>
+</select></label>
 </div>
 <p id="explain" hidden></p>
+<p id="availability" class="hint" hidden></p>
 <div class="bar caption"><h2 class="sr" data-en="Results">检索结果</h2><span role="status" id="count">加载中… / Loading…</span><span class="space"></span><span id="asof"></span></div>
 <p id="warning" role="alert" hidden></p><p id="feedback" class="sr" role="status"></p>
 <noscript>浏览静态页面请访问 <a href="classic.html">经典索引 · Classic index</a>。</noscript>
@@ -63,7 +94,7 @@
 <a href="classic.html" data-en="Classic index">经典索引</a>
 <a href="method.html" data-en="Methods">收录方法</a>
 <a href="api/v1/feed.xml">RSS</a><a href="api/v1/calendar.ics">ICS</a><a href="api/v1/index.json">JSON</a><a href="api/v1/openapi.json">OpenAPI</a>
-<span class="space"></span><a href="https://github.com/styayur/OPin/releases/tag/v0.9.1">OPin 0.9.1 · Legibility</a>
+<span class="space"></span><a href="https://github.com/styayur/OPin/releases/tag/v0.10.0">OPin 0.10.0 · Cognition</a>
 </footer>
 </main>
 <dialog id="panel" aria-labelledby="panelTitle">
