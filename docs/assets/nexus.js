@@ -112,7 +112,7 @@
   const reasons = {
     no_profile:t("未填写此项资料","No profile answer"), missing_evidence:t("缺少依据","Missing evidence"),
     expired:t("证据过期","Expired evidence"), unavailable:t("上次未能核实","Last check failed"),
-    conflict:t("来源冲突","Conflicting sources"), extraction_failed:t("未能提取","Could not extract"),
+    conflict:t("来源冲突","Conflicting sources"), extraction_failed:t("未能从公告中确认","Could not confirm from the notice"),
     not_stated:t("来源未说明","Source silent"), unrestricted:t("明确无限制","Explicitly unrestricted"),
     match:states.match, mismatch:states.mismatch, not_applicable:t("不适用","Not applicable")
   };
@@ -143,7 +143,10 @@
     queracomputinginc:"QuEra Computing", samsungresearchamericainternship:"Samsung Research America",
     tri:"Toyota Research Institute", "tahoebio-ai":"Tahoe Bio", rendezvousrobotics:"Rendezvous Robotics",
     scaleai:"Scale AI", figureai:"Figure AI", huggingface:"Hugging Face", deepmind:"DeepMind", spacex:"SpaceX",
-    SimbeRobotics:"Simbe Robotics", shieldai:"Shield AI", weride:"WeRide", allenai:"Allen AI"
+    SimbeRobotics:"Simbe Robotics", shieldai:"Shield AI", weride:"WeRide", allenai:"Allen AI",
+    "nlnet-guide":t("NLnet 资助说明","NLnet funding guide"), "nlnet-faq":t("NLnet 常见问题","NLnet FAQ"),
+    "oist-support":t("OIST 项目与资助","OIST programme & support"), "nsf-sstem":"NSF S-STEM",
+    "mozilla-2027":"Mozilla Fellowship 2027"
   };
   function sourceName(key) {
     const id = key.replace(/^(board|lever)-/, "");
@@ -365,11 +368,36 @@
     return semantics(r).dates.filter(d=>d.value && d.value !== r.opens && d.value !== r.deadline)
       .map(d=>(dateNames[d.event] || fieldLabel(d.event))+" · "+displayDate(d.value));
   }
-  function funds(r) {
+  // Programme guidance can be observed later or expire earlier than its notice.
+  function validFact(fact,now) {
+    return (!fact.observed || Date.parse(fact.observed)<=now) && (!fact.expires || now<Date.parse(fact.expires));
+  }
+  const backingFields = {
+    individual:["applicants","institution"], bachelor:["eligibility"], master:["eligibility"],
+    international:["eligibility"], mainland:["eligibility"], free:["fee"], waiver:["language_waiver"],
+    funded:["stipend","travel","housing_support","applicants","grant","scholarship","funding"],
+    full:["funding"], stipend:["stipend"]
+  };
+  function supported(s,tag,now) {
+    const fields = backingFields[tag];
+    if (!fields) return true;
+    let proof = s.facts.filter(f=>fields.includes(f.field));
+    if (tag==="individual" && !proof.length) proof = s.facts.filter(f=>f.field==="eligibility");
+    if (tag==="funded") proof = proof.filter(f=>!["travel","housing_support"].includes(f.field)
+      || f.locator.startsWith("evidence.guides."));
+    if (tag==="full") proof = proof.filter(f=>fold(f.value)==="fully funded");
+    return proof.some(f=>validFact(f,now));
+  }
+  function funds(r,now=Date.now()) {
     const s = semantics(r);
     const costs = s.costs.length ? s.costs : [feeText(r)].filter(Boolean);
     const award = r.evidence.fields?.fields?.["Funding type"] || r.rules.funding?.evidence;
-    const funding = s.funding.length ? s.funding : award ? [award] : [];
+    let funding = s.funding.length ? s.funding : award ? [award] : [];
+    funding = funding.filter(v=>{
+      const facts = s.facts.filter(f=>v===f.value || v.endsWith(": "+f.value));
+      return !facts.length || facts.some(f=>validFact(f,now));
+    });
+    if (funding.length>1) funding = funding.filter(v=>!s.facts.some(f=>f.field==="applicants" && f.value===v));
     return {costs:joined(costs.map(v=>v.startsWith("Entry fee: ") && feeText(r) || v)),funding:joined(funding)};
   }
   function countryNames(value) {
@@ -431,7 +459,32 @@
       input.select();
     }
   }
-  let opener, y = 0, detail, needsRender = false;
+  let opener, y = 0, detail, needsRender = false, refreshPanel;
+  function watchDates(records,draw) {
+    const at = Date.now(), edges = [];
+    for (const r of records) {
+      const {observed,expires,early,late} = timing(r);
+      edges.push(observed,expires,early,late);
+      for (const item of [...Object.values(r.evidence.guides || {}),...semantics(r).facts]) {
+        if (item.observed) edges.push(Date.parse(item.observed));
+        if (item.expires) edges.push(Date.parse(item.expires));
+      }
+    }
+    // Never rebuild a reader while someone is using it unless a clock boundary was crossed.
+    refreshPanel = () => {
+      const now = Date.now();
+      if (!edges.some(stamp=>(at<stamp)!==(now<stamp))) return;
+      const scroll = body.scrollTop;
+      const expanded = [...body.querySelectorAll("details")].map(d=>d.open);
+      const slots = "summary,button,a[href]";
+      const slot = [...body.querySelectorAll(slots)].indexOf(document.activeElement);
+      draw();
+      body.querySelectorAll("details").forEach((d,i)=>{ d.open = !!expanded[i]; });
+      if (slot>=0) body.querySelectorAll(slots)[slot]?.focus({preventScroll:true});
+      body.scrollTop = scroll;
+      notify(t("已按当前时间更新核验状态。","Verification updated for the current time."));
+    };
+  }
   // Some browsers leave pointer-activated buttons unfocused.
   document.addEventListener("click", e => {
     const trigger = e.target.closest("button");
@@ -444,6 +497,7 @@
       y = scrollY;
     }
     detail = record;
+    refreshPanel = null;
     $("panelTitle").textContent = title;
     body.onscroll = null;
     $("notice").hidden = true;
@@ -464,6 +518,7 @@
     hideTip();
     dialog.close();
     detail = null;
+    refreshPanel = null;
     body.onscroll = null;
     document.documentElement.classList.remove("locked");
     const target = opener?.isConnected && opener !== document.body ? opener : $("q");
@@ -533,6 +588,8 @@
     if (r.current !== "archive" && stale(r)) messages.push(t("核验已过期","Evidence expired"));
     else if (r.current !== "archive" && Object.values(r.evidence.guides || {}).some(stale))
       messages.push(t("补充条件已过期","Supplementary terms expired"));
+    else if (r.current !== "archive" && semantics(r).facts.some(f=>!validFact(f,Date.now())))
+      messages.push(t("部分依据尚待核验","Some evidence needs review"));
     if (Object.values(r.evidence.fields).some(f => f?.state === "needs_review"))
       messages.push(t("部分内容待复核","Review needed"));
     return messages;
@@ -561,11 +618,16 @@
     const known = new Set(result.trace.filter(x=>x.evidence).map(x=>x.field));
     const money = funds(r);
     if (money.costs) known.add("fee");
-    if (money.funding && semantics(r).flags.includes("funded")) known.add("funding");
+    const s = semantics(r);
+    if (money.funding && s.flags.includes("funded") && supported(s,"funded",Date.now())) known.add("funding");
     if (r.location) known.add("location");
     const fields = Object.keys(dims).filter(k=>!known.has(k));
     return [...new Set([...result.missing, ...fields])].map(fieldLabel);
   }
+  const reviewLabel = field => ({
+    open_license:t("许可范围","Licence scope"), maintenance_only:t("维护范围","Maintenance scope"),
+    location:t("地区要求","Geographic restrictions")
+  })[field] || fieldLabel(field);
   function expression(rule,depth=0) {
     if (!rule || depth>16) return states.review;
     if (rule.args?.length) {
@@ -577,13 +639,18 @@
       return depth ? t("（","(")+terms.join(operator)+t("）",")") : terms.join(operator);
     }
     const label = fieldLabel(rule.field);
-    if (rule.op==="unknown") return label+" · "+states.review;
+    if (rule.op==="unknown") return reviewLabel(rule.field)+" · "+states.review;
     if (rule.op==="unrestricted") return label+" · "+reasons.unrestricted;
     if (rule.op==="range") return [label,rule.min!=null && "≥ "+rule.min,rule.max!=null && "≤ "+rule.max,
       rule.as_of && t("以此日期为准 ","as of ")+rule.as_of].filter(Boolean).join(" ");
     const aliases = {"本科":"bachelor","硕士":"master","博士":"phd"};
     const values = [...new Set((rule.values || []).map(v=>{
       const value = rule.field==="degree" && Object.hasOwn(aliases,v) ? aliases[v] : v;
+      if (["nationality","institution_country","study_country"].includes(rule.field)) {
+        if (["us","美国"].includes(value)) return t("美国","US");
+        if (["cn","中国"].includes(value)) return t("中国","CN");
+        if (/^[a-z]{2}$/.test(value)) return value.toUpperCase();
+      }
       return Object.hasOwn(answers,value) ? answers[value] : value;
     }))];
     return label+" · "+values.join(" / ");
@@ -597,15 +664,38 @@
     group.append(heading(t("申请资格与偏好","Eligibility & preferences"),"match"));
     const warn = result.overall === "ineligible" || result.overall === "conflict";
     group.append(node("p",overall[result.overall],"verdict"+(warn ? " alert" : "")));
+    const shown = new Set([note, r.evidence.applicant_restriction]);
+    if (result.overall==="ineligible") {
+      const blockers = result.trace.filter(x=>x.role==="required" && x.state==="FALSE" ||
+        x.role==="exclusion" && x.state==="TRUE");
+      if (blockers.length) {
+        const failed = [...new Set(blockers.map(x=>fieldLabel(x.field)))];
+        const issue = node("p",t("受限条件 · ","Blocking requirements · ")+joined(failed),"risk");
+        for (const x of blockers) {
+          if (x.evidence && x.evidence.length<=160 && !shown.has(x.evidence)) {
+            issue.append(node("span"," · "+x.evidence));
+            shown.add(x.evidence);
+          }
+        }
+        group.append(issue);
+      }
+    }
     if (result.overall === "met") group.append(node("p",
       t("仅核对了有证据的必要条件，请确认公告中是否还有其他要求。",
         "Only requirements with evidence were checked. Review the full notice for other conditions."),"hint"));
     if ($("cn").checked) group.append(node("p",
       t("预筛使用中国国籍与本科学历，未修改个人资料。","The CN and bachelor’s preset leaves your saved profile unchanged."),"hint"));
-    if (required?.op==="any") {
+    if (required?.op==="any" || required?.op==="all" && required.args?.length>2) {
       const paths = node("ul",null,"paths");
-      for (const branch of required.args) paths.append(node("li",expression(branch)));
-      group.append(node("p",t("其中一条路径即可满足这组条件。","One of these routes satisfies this requirement."),"hint"),paths);
+      const review = new Set();
+      for (const branch of required.args) {
+        if (required.op==="all" && branch.op==="unknown") review.add(reviewLabel(branch.field));
+        else paths.append(node("li",expression(branch)));
+      }
+      if (review.size) paths.append(node("li",states.review+" · "+joined([...review])));
+      group.append(node("p",required.op==="any"
+        ? t("其中一条路径即可满足这组条件。","One of these routes satisfies this requirement.")
+        : t("请逐项核对以下必要条件。","Check each of the following requirements."),"hint"),paths);
     } else if (required?.args?.length) group.append(node("p",expression(required),"hint"));
     if (note && note !== r.evidence.applicant_restriction) {
       const text = node("p",note);
@@ -613,16 +703,16 @@
         disclosure(t("查看来源中的资格说明","Read eligibility wording"),"steps",text) : text);
     }
     if (r.evidence.guidance) group.append(link(t("项目通用条件","Programme guidance"),r.evidence.guidance.url));
-    const links = new Set(Object.values(r.evidence.guides || {}).map(g=>g.url).filter(Boolean));
-    if (links.size) {
+    const links = Object.entries(r.evidence.guides || {});
+    if (links.length) {
       const sources = node("div",null,"bar");
       sources.append(node("span",t("补充条件","Additional terms"),"hint"));
-      for (const url of links) sources.append(link(siteName(url),url));
+      for (const [id,guide] of links) sources.append(link(names[id] || siteName(guide.url),guide.url));
       group.append(sources);
     }
     if (!result.trace.length && (note || r.evidence.applicant_restriction)) group.append(node("p",
       t("请按公告所列条件自行核对，暂无法自动比对。","Check the stated terms yourself. No automated comparison is available."),"hint"));
-    const shown = new Set([note, r.evidence.applicant_restriction]);
+    const money = funds(r);
     for (const preference of [false,true]) {
       const rows = result.trace.filter(item=>(item.role==="preference")===preference);
       if (!rows.length) continue;
@@ -633,7 +723,7 @@
       const list = node("dl",null,"checks");
       for (const item of rows) {
         const {field,state,reason,role} = item;
-        const dim = node("dt",fieldLabel(field));
+        const dim = node("dt",reason==="extraction_failed" ? reviewLabel(field) : fieldLabel(field));
         if (!preference && role !== "required") dim.append(node("small",roles[role]));
         const exclusion = role==="exclusion", neutral = ["alternative","waiver","condition"].includes(role);
         const cls = state === "TRUE" ? exclusion ? "mismatch" : "match"
@@ -648,7 +738,8 @@
           value.append(node("p",t("你的资料 · ","Your answer · ")+answer,"hint"));
         }
         const text = field === "fee" && feeText(r) || item.evidence;
-        if (typeof text === "string" && text && !shown.has(text) && !note?.includes(text)) {
+        if (typeof text === "string" && text && !shown.has(text) && !note?.includes(text) &&
+            !money.funding.includes(text) && !money.costs.includes(text)) {
           const quote = node("p",text,"hint");
           value.append(text.length>160 ? disclosure(t("查看依据","Read evidence"),"steps",quote) : quote);
           shown.add(text);
@@ -716,7 +807,14 @@
     travel:t("交通补助","Travel allowance"), stipend:facets.stipend, grant:types.grant, scholarship:types.scholarship,
     prize_pool:t("奖金池","Total prize pool"), award:t("单项奖金","Individual prize"), funding_cap:t("资助上限","Funding cap"),
     reimbursement:t("报销","Reimbursement"), loan:t("贷款","Loan"), budget:t("项目预算","Project budget"),
-    home_approval:profileLabels.approval, phd_excluded:t("博士生限制","Doctoral restrictions"), eu_scope:t("地区要求","Regional scope")
+    home_approval:profileLabels.approval, phd_excluded:t("博士生限制","Doctoral restrictions"), eu_scope:t("地区要求","Regional scope"),
+    institution:t("申请机构","Submitting institution"), country:t("国家要求","Country requirement"),
+    maintenance:t("维护项目要求","Maintenance scope"), applicants:profileLabels.applicant,
+    license_scope:t("许可要求","Licence requirements"), purpose:t("用途","Purpose"),
+    housing_support:t("住宿支持","Housing support"), visa:t("签证支持","Visa support"),
+    marine_science:t("海洋科学","Marine sciences"), english_score:t("英语成绩","English proficiency"),
+    human_authorship:t("撰写要求","Authorship"), invitation:t("邀请条件","Invitation"),
+    invited_deadline:t("受邀提交截止","Invited submission deadline"), nomination_optional:t("提名要求","Nomination")
   };
   const fieldLabel = key => fieldNames[key] || profileLabels[key] || factNames[key] || dateNames[key] || String(key).replaceAll("_"," ");
   const present = v => v != null && v !== "";
@@ -790,7 +888,7 @@
     if (facts.length) {
       const extra = disclosure(t("分类与申请信息的依据","How these details were identified"),"annotations");
       for (const fact of facts) {
-        const dl = node("dl"), label = dateNames[fact.field] || fieldLabel(fact.field);
+        const dl = node("dl"), label = fact.field==="id" ? t("身份证明","Identification") : dateNames[fact.field] || fieldLabel(fact.field);
         const dictionary = {type:types,discipline:subjects,mode:modes,season:facets,fee:answers}[fact.field];
         const values = [fact.value].flat().filter(v=>typeof v === "string" || typeof v === "number");
         if (fact.field==="eligibility" && fact.value==="conditions") values[0] = expression(semantics(r).required);
@@ -953,6 +1051,7 @@
         button(x.title,()=>openDetail(x),"text"))));
     }
     add(advanced(r));
+    watchDates([r],()=>details(r));
     body.scrollTop = 0;
   }
   // A comparison belongs to the current tab. Never attach answers to exported records.
@@ -1063,6 +1162,7 @@
     }));
     row(t("公告来源","Sources"),selected.map(r=>link(sourceName(r.source),r.url)));
     add(grid);
+    watchDates(selected,compare);
   }
   const texts = new WeakMap();
   function expand(word) {
@@ -1172,8 +1272,8 @@
       }
     }
     for (const tag of wanted) {
-      if (current && s.excluded.includes(tag)) return;
-      if (current && s.flags.includes(tag)) hits.push(facets[tag]);
+      if (current && s.excluded.includes(tag) && supported(s,tag,now)) return;
+      if (current && s.flags.includes(tag) && supported(s,tag,now)) hits.push(facets[tag]);
       else pending.push(facets[tag]);
     }
     if (!state.keep && pending.length) return;
@@ -1198,10 +1298,11 @@
       if (preferences) why = t("有偏好符合","Matches a preference");
       why = joined([why,...notes.match,...notes.caution].filter(Boolean));
     } else if (state.sort==="funding") {
-      priority = !current ? 0 : s.flags.includes("full") ? 3 : s.flags.includes("stipend") ? 2 : s.flags.includes("funded") ? 1 : 0;
+      const funded = tag=>current && s.flags.includes(tag) && supported(s,tag,now);
+      priority = funded("full") ? 3 : funded("stipend") ? 2 : funded("funded") ? 1 : 0;
       why = [t("资助待确认","Funding to check"),facets.funded,facets.stipend,facets.full][priority];
     } else if (state.sort==="completeness") {
-      const money = funds(r);
+      const money = funds(r,now);
       const dimensions = [r.deadline,r.location,r.evidence.eligibility || s.required,s.disciplines.length,
         money.costs,money.funding,s.materials.length,s.modes.length];
       priority = dimensions.filter(Boolean).length;
@@ -1688,7 +1789,7 @@
       if (routeId()) route();
       const refresh = () => {
         if (document.hidden || composing) return;
-        if (dialog.open) { needsRender=true; return; }
+        if (dialog.open) { needsRender=true; refreshPanel?.(); return; }
         render(false);
       };
       setInterval(refresh,60000);

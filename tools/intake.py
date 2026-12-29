@@ -10,7 +10,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 from crawler.config import SOURCES_DIR
-from crawler.health import feed_delay, host_holds
+from crawler.health import feed_delay, host_holds, prior_attempts
 from crawler.programmes import GUIDES, extract
 from crawler.publish import write_atomic
 from crawler.security.client import RestrictedClient
@@ -522,6 +522,7 @@ def due(config, prior, now):
 def refresh(checkpoint, folder):
     config = json.loads((SOURCES_DIR / "aperture.json").read_bytes())
     prior = json.loads(Path("docs/api/v1/observations.json").read_bytes())
+    prior = prior_attempts(datetime.now(UTC)) | prior
     if checkpoint.exists():
         for key, value in json.loads(checkpoint.read_bytes()).items():
             if key not in prior or datetime.fromisoformat(

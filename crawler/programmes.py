@@ -9,7 +9,7 @@ from datetime import timedelta
 
 from bs4 import BeautifulSoup
 
-from crawler.nexus import Record, moment
+from crawler.nexus import Record, bounds, moment
 
 GUIDES = {
     "nsf-sstem": {
@@ -104,13 +104,14 @@ def attach(key, rows, page):
     for row in rows:
         if row.source != source or row.status in {"unavailable", "closed"}:
             continue
-        if not row.deadline or moment(row.deadline) <= moment(page["observed"]):
-            continue
         if key == "nsf-sstem" and (
             row.program != "25-514"
             or "(S-STEM)" not in row.title
             or row.organizer != "U.S. National Science Foundation"
         ):
+            continue
+        # A date without a clock can already have elapsed in some civil time zones.
+        if not row.deadline or bounds(row.deadline)[0] <= moment(page["observed"]):
             continue
         row.evidence.setdefault("guides", {})[key] = {
             "url": page["url"],

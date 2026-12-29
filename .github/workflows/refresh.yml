@@ -53,6 +53,14 @@ jobs:
         run: |
           uv run --no-sync python -m tools.nexus "dist/intake/$GITHUB_RUN_ID"
           uv run --no-sync python tools/check_site.py
+      - name: Quarantine redacted receipts after a failed replay
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: quarantined-feed-receipts
+          path: dist/intake/
+          if-no-files-found: warn
+          retention-days: 7
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: aperture-review

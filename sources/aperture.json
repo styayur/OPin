@@ -651,6 +651,66 @@
       "https://www.nsf.gov/funding/opportunities/s-stem-nsf-scholarships-science-technology-engineering-mathematics/nsf25-514/solicitation",
       "https://www.nsf.gov/policies/digital",
       2
+    ],
+    "board-graphcore": [
+      "https://boards-api.greenhouse.io/v1/boards/graphcore/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-tenstorrentuniversity": [
+      "https://boards-api.greenhouse.io/v1/boards/tenstorrentuniversity/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-ambiqmicroinc": [
+      "https://boards-api.greenhouse.io/v1/boards/ambiqmicroinc/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-formlabsinternships": [
+      "https://boards-api.greenhouse.io/v1/boards/formlabsinternships/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-amperesand": [
+      "https://boards-api.greenhouse.io/v1/boards/amperesand/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-energysolutionsinternships": [
+      "https://boards-api.greenhouse.io/v1/boards/energysolutionsinternships/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-bgeinc": [
+      "https://boards-api.greenhouse.io/v1/boards/bgeinc/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-hyannisportresearch": [
+      "https://boards-api.greenhouse.io/v1/boards/hyannisportresearch/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-vulcanelements": [
+      "https://boards-api.greenhouse.io/v1/boards/vulcanelements/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-redwoodmaterials": [
+      "https://boards-api.greenhouse.io/v1/boards/redwoodmaterials/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-woolpert": [
+      "https://boards-api.greenhouse.io/v1/boards/woolpert/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-xpengmotors": [
+      "https://boards-api.greenhouse.io/v1/boards/xpengmotors/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
     ]
   },
   "paused": {
@@ -971,6 +1031,54 @@
       "board-braze": [
         "Braze",
         "https://job-boards.greenhouse.io/braze/jobs/8301086"
+      ],
+      "board-graphcore": [
+        "Graphcore",
+        "https://job-boards.greenhouse.io/graphcore/jobs/8894738002"
+      ],
+      "board-tenstorrentuniversity": [
+        "Tenstorrent",
+        "https://job-boards.greenhouse.io/tenstorrentuniversity/jobs/5256568007"
+      ],
+      "board-ambiqmicroinc": [
+        "Ambiq Micro",
+        "https://job-boards.greenhouse.io/ambiqmicroinc/jobs/4469944009"
+      ],
+      "board-formlabsinternships": [
+        "Formlabs",
+        "https://job-boards.greenhouse.io/formlabsinternships/jobs/8381504"
+      ],
+      "board-amperesand": [
+        "Amperesand",
+        "https://job-boards.greenhouse.io/amperesand/jobs/4249378009"
+      ],
+      "board-energysolutionsinternships": [
+        "Energy Solutions",
+        "https://job-boards.greenhouse.io/energysolutionsinternships/jobs/5229243007"
+      ],
+      "board-bgeinc": [
+        "BGE",
+        "https://job-boards.greenhouse.io/bgeinc/jobs/5517453008"
+      ],
+      "board-hyannisportresearch": [
+        "HPR",
+        "https://job-boards.greenhouse.io/hyannisportresearch/jobs/7822801003"
+      ],
+      "board-vulcanelements": [
+        "Vulcan Elements",
+        "https://job-boards.greenhouse.io/vulcanelements/jobs/5510782008"
+      ],
+      "board-redwoodmaterials": [
+        "Redwood Materials",
+        "https://job-boards.greenhouse.io/redwoodmaterials/jobs/6285969004"
+      ],
+      "board-woolpert": [
+        "Woolpert",
+        "https://job-boards.greenhouse.io/woolpert/jobs/4430700009"
+      ],
+      "board-xpengmotors": [
+        "XPENG",
+        "https://job-boards.greenhouse.io/xpengmotors/jobs/8975276002"
       ]
     },
     "deferred": {

@@ -7,12 +7,23 @@ import re
 from collections import defaultdict
 from datetime import timedelta
 
+from crawler.config import SOURCES_DIR
 from crawler.continuity import Cadence
 from crawler.nexus import moment
 from crawler.security.urls import parse_url
 from crawler.sources import load_registry
 
 LEGACY_RECEIPTS = "api/v1/legacy-observations.json"
+
+
+def prior_attempts(now):
+    """A checkpoint may delay the next request. It can never attest to page contents."""
+    checkpoint = json.loads((SOURCES_DIR / "unpublished.json").read_bytes())
+    return {
+        key: {"attempted": stamp, "run": checkpoint["run"], "digest": checkpoint["digest"]}
+        for key, stamp in checkpoint["attempts"].items()
+        if moment(stamp) <= now
+    }
 
 
 def feed_delay(config, receipt):
@@ -205,6 +216,7 @@ def annotate(site, sources, rows, previous, receipts, config, now, legacy):
     attempts = json.loads(attempts_path.read_bytes()) if attempts_path.exists() else {}
     specs = {s.id: s for s in load_registry().enabled_sources()}
     holds = host_holds(config, receipts, now)
+    unpublished = prior_attempts(now)
     old = defaultdict(list)
     public = defaultdict(list)
     original = defaultdict(list)
@@ -246,6 +258,14 @@ def annotate(site, sources, rows, previous, receipts, config, now, legacy):
                     moment(last_success) + timedelta(hours=spec.crawl_interval_hours)
                 ).isoformat()
         else:
+            if not receipt and key in unpublished:
+                receipt = unpublished[key]
+                info.update(
+                    attempted=receipt["attempted"],
+                    run=receipt["run"],
+                    checkpoint=receipt["digest"],
+                    error="unpublished_batch",
+                )
             attempted = receipt.get("attempted")
             error = info.get("error") or (None if receipt else "not_observed")
             complete = bool(receipt.get("complete") and not error)
