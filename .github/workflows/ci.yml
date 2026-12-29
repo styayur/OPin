@@ -91,6 +91,25 @@ jobs:
         run: uv run --no-sync python tools/check_site.py
 
       - run: uv run --no-sync python tools/score.py --gate
+      - name: Check out the frozen OCB inputs
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          ref: 583e680074a6bcb81015f479228062a3ff383bb6
+          path: dist/ocb-baseline
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/api/v1/observations.json
+            /docs/data/opportunities.json
+            /docs/data/status.json
+      - name: Check independent labels and adverse eligibility cases
+        run: uv run --no-sync python -m tools.ocb --baseline dist/ocb-baseline/docs --out dist/ocb-v1.json --gate
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ocb-v1
+          path: dist/ocb-v1.json
+          if-no-files-found: error
+          retention-days: 14
       - run: uv run --no-sync python -m tools.bundle dist/OPin-Legibility-candidate.zip
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
