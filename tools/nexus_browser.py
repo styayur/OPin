@@ -21,6 +21,7 @@ def check(page, base, output, name):
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("request", lambda r: requests.append(r.url))
     page.set_default_timeout(10000)
+    page.clock.set_fixed_time("2026-12-29T14:00:00Z")
     page.goto(base)
     page.wait_for_selector(".entry")
     assert page.evaluate("document.body.scrollWidth <= innerWidth")
@@ -39,6 +40,7 @@ def check(page, base, output, name):
     assert all(
         "International Conference" not in s for s in page.locator(".entry h3").all_text_contents()
     )
+    page.click("#toggle")
     page.select_option("#kind", "conference")
     expect(page.locator(".entry")).to_have_count(0)
     page.select_option("#kind", "")
@@ -62,8 +64,11 @@ def check(page, base, output, name):
     assert b"PrivateExample" not in diff and json.loads(diff)["scope"] == "filtered"
     page.click("#close")
     page.locator(".entry h3 button").first.click()
-    expect(page.locator("#body details")).to_be_visible()
-    page.click("#body summary")
+    expect(page.locator("#body .field").first).to_be_visible()
+    expect(page.locator("#body .advanced")).not_to_have_attribute("open", "")
+    expect(page.locator("#body pre")).to_have_count(0)
+    page.locator("#body .field summary").first.click()
+    expect(page.locator("#body .field dl").first).to_be_visible()
     assert page.evaluate("panel.scrollWidth<=panel.clientWidth+1")
     page.click("#close")
     page.click("#reset")
@@ -93,7 +98,7 @@ def check(page, base, output, name):
 
 
 def main():
-    output = Path("dist/nexus/browser")
+    output = Path("dist/legibility/evidence/browser")
     output.mkdir(parents=True, exist_ok=True)
     with (
         ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory="docs")) as server,

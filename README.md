@@ -9,13 +9,15 @@
 
 Find competitions, grants, hackathons and calls for submissions. Follow the source link beside each extracted field to check its wording. An unstated fee is unknown. A prize pool may cover several awards. Verify deadlines with the organizer.
 
-## Nexus Stable · v0.9.0
+## Legibility Stable · v0.9.1
 
-[Design and data guide](DISCOVERY.md) · [Change history](CHANGELOG.md) · [Nexus snapshot](docs/api/v1/index.json) · [OpenAPI](docs/api/v1/openapi.json) · [Coverage](docs/api/v1/metrics.json)
+[Design and data guide](DISCOVERY.md) · [Change history](CHANGELOG.md) · [Release snapshot](docs/api/v1/index.json) · [OpenAPI](docs/api/v1/openapi.json) · [Coverage](docs/api/v1/metrics.json)
 
-[Nexus v0.9.0](https://github.com/styayur/OPin/releases/tag/v0.9.0) is the stable release. The [live index](https://styayur.github.io/OPin/api/v1/index.json), [RSS](https://styayur.github.io/OPin/api/v1/feed.xml) and [calendar](https://styayur.github.io/OPin/api/v1/calendar.ics) can be newer than the release files. Check the observation and expiry times before using a record.
+[Legibility v0.9.1](https://github.com/styayur/OPin/releases/tag/v0.9.1) is the stable release. The [live index](https://styayur.github.io/OPin/api/v1/index.json), [RSS](https://styayur.github.io/OPin/api/v1/feed.xml) and [calendar](https://styayur.github.io/OPin/api/v1/calendar.ics) can be newer than the release files. Check the observation and expiry times before using a record.
 
-Nexus separates fresh explicit openings, unconfirmed leads and past editions. The browser applies bilingual search, saved searches, bookmarks and optional profile matching locally. Unknown conditions remain unknown. The saved view includes an application timeline. Filtered RSS, ICS, JSON and change downloads are snapshots. The original [Horizon dataset](docs/data/opportunities.json) and [classic view](docs/classic.html) remain available separately.
+The index separates fresh explicit openings, unconfirmed leads and past editions. The browser applies bilingual search, saved searches, bookmarks and optional profile matching locally. Unknown conditions remain unknown. The saved view includes an application timeline. Filtered RSS, ICS, JSON and change downloads are snapshots. The original [Horizon dataset](docs/data/opportunities.json) and [classic view](docs/classic.html) remain available separately.
+
+Open a title to check deadlines, restrictions and the evidence behind each field. Unverified conditions are grouped separately. **Copy link** shares the record identifier only. Open **Searches & export** for saved queries and downloads. The [reading guide](DISCOVERY.md#legibility-v091) covers date precision, source checks and local profiles.
 
 Run `uv sync --locked --extra dev` and `uv run opindex search --q internship --limit 5` at the repository root. Use `uv run opindex mcp` for read-only stdio access. Pages serves files. Filtering and matching run in the client. See [scheduled Pages refresh and snapshot recovery](DISCOVERY.md#生产刷新与恢复).
 
@@ -29,15 +31,11 @@ Run `uv sync --locked --extra dev` and `uv run opindex search --q internship --l
 3. **Grade and gate** every record. Conflicting or missing proof quarantines the record instead of
    guessing at it, and the previous good snapshot stays published.
 4. **Publish** a static portal plus JSON, RSS and ICS feeds, written atomically and committed to
-   `docs/` so GitHub Pages serves exactly what was verified.
+   `docs/` as the checked starting point for the rolling GitHub Pages deployment.
 
 ## Reading the output
 
-Each record page shows three things a reader normally has to reconstruct: the **field table**, the
-**source links** and retained evidence for reviewed fields with a link back to the notice, and **what a reader
-should doubt** — the risk flags raised during extraction, in plain words. The footer of the index
-links to the dataset, the feeds and the [method page](docs/method.html), which lists every source,
-its grade and the commands that rebuilt this snapshot.
+Classic record pages show extracted fields, retained evidence, source links and risk flags. The [method page](docs/method.html) reports the status of classic sources. The **About OPin** panel covers the current index and issues with additional sources.
 
 ## Quick start
 

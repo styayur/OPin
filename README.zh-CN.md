@@ -4,13 +4,15 @@
 
 [浏览公告](https://styayur.github.io/OPin/) · [数据集](docs/data/opportunities.json) · [RSS](https://styayur.github.io/OPin/feed.xml) · [日历](https://styayur.github.io/OPin/calendar.ics) · [English](README.md)
 
-## Nexus Stable · v0.9.0
+## Legibility Stable · v0.9.1
 
-[设计与数据指南](DISCOVERY.md) · [变更记录](CHANGELOG.md) · [Nexus 快照](docs/api/v1/index.json) · [OpenAPI](docs/api/v1/openapi.json) · [覆盖率](docs/api/v1/metrics.json)
+[设计与数据指南](DISCOVERY.md) · [变更记录](CHANGELOG.md) · [发行快照](docs/api/v1/index.json) · [OpenAPI](docs/api/v1/openapi.json) · [覆盖率](docs/api/v1/metrics.json)
 
-[Nexus v0.9.0](https://github.com/styayur/OPin/releases/tag/v0.9.0) 已正式发行。[线上索引](https://styayur.github.io/OPin/api/v1/index.json)、[RSS](https://styayur.github.io/OPin/api/v1/feed.xml) 和[日历](https://styayur.github.io/OPin/api/v1/calendar.ics) 会随核验滚动更新，可能比发行包新。使用前请核对观测时间与到期时间。
+[Legibility v0.9.1](https://github.com/styayur/OPin/releases/tag/v0.9.1) 已正式发行。[线上索引](https://styayur.github.io/OPin/api/v1/index.json)、[RSS](https://styayur.github.io/OPin/api/v1/feed.xml) 和[日历](https://styayur.github.io/OPin/api/v1/calendar.ics) 会随核验滚动更新，可能比发行包新。使用前请核对观测时间与到期时间。
 
 首页区分时效内明确开放的机会、待核实线索与历史届次。中英文检索、收藏、保存搜索和自愿填写的资格资料均在浏览器本地处理。缺证条件保留未知。收藏页提供申请时间轴。按筛选结果导出的 RSS、ICS、JSON 和变更集是本地快照。另保留[经典视图](docs/classic.html)和 [Horizon 数据集](docs/data/opportunities.json)。
+
+点击标题可核对截止时间、申请限制和逐项来源依据。待核实条件合并显示。“复制链接”只分享记录编号。“搜索与导出”集中管理已保存的查询与下载。参阅[阅读指南](DISCOVERY.md#legibility-v091)了解时间精度、来源核验和本地资料。
 
 从仓库根目录运行 `uv sync --locked --extra dev`，再试用 `uv run opindex search --q 实习 --limit 5`。只读 MCP 使用 `uv run opindex mcp`。Pages 提供静态文件，查询和匹配由客户端执行。参阅 [Pages 定时刷新与快照恢复](DISCOVERY.md#生产刷新与恢复)。
 

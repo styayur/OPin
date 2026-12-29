@@ -11,6 +11,7 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from crawler import __version__
 from crawler.availability import cutoff_field
 from crawler.contract import DatasetV1
 from crawler.nexus import TERMS, Index, Record, classify, fold, moment
@@ -737,10 +738,17 @@ def verify(site):
     for name, content in subscriptions(index).items():
         if (dest / name).read_bytes() != content.encode():
             raise ValueError("Stale subscription " + name)
-    for file in ("nexus.html", "nexus.js", "nexus.css"):
+    for file in ("nexus.html", "nexus.js", "nexus.css", "app.js", "style.css", "locale.js"):
         target = site / "index.html" if file == "nexus.html" else site / "assets" / file
         if target.read_bytes() != (source / file).read_bytes():
             raise ValueError("Stale asset " + file)
+    for page, assets in [
+        ("index.html", ["nexus.css", "nexus.js"]),
+        ("classic.html", ["style.css", "locale.js", "app.js"]),
+    ]:
+        html = (site / page).read_text(encoding="utf8")
+        if any(f'"assets/{asset}?v={__version__}"' not in html for asset in assets):
+            raise ValueError("Stale asset reference in " + page)
 
 
 def build(site, folders, now):

@@ -69,6 +69,19 @@
       p.textContent=filterName(key)+" · "+(val??"—"); $("metrics").append(p);
     }
   }).catch(()=>{$("metrics").textContent=tr("Open Status JSON")});
+  const sourceNames = {mlh:"Major League Hacking", amgen:"Amgen Scholars", "bjp-astro":zh?"北京天文馆":"Beijing Planetarium",
+    cie:zh?"中国电子学会":"Chinese Institute of Electronics", chinawriter:zh?"中国作家网":"China Writers",
+    "pku-iie":zh?"北京大学":"Peking University", gsoc:"Google Summer of Code", drivendata:"DrivenData",
+    datafountain:"DataFountain", cern:"CERN", esa:"ESA", doe:"U.S. Department of Energy"};
+  const readable=s=>sourceNames[s]||tr(s).replaceAll("_"," ");
+  for(const el of document.querySelectorAll(".sub a[href*='source/'],.chip,.detail details th,#content .list a,section tbody td:first-child")) {
+    if(!el.children.length)el.textContent=readable(el.textContent);
+  }
+  for(const el of document.querySelectorAll(".crumbs,main>section>h1")) {
+    const tail=el.lastChild;
+    if(tail?.nodeType!==Node.TEXT_NODE)continue;
+    tail.data=tail.data.replace(/([a-z_-]+)$/i,word=>readable(word));
+  }
   const form=document.querySelector(".filters");
   const params=new URLSearchParams(location.search);
   const cards=Array.from(document.querySelectorAll(".card"));
@@ -83,7 +96,7 @@
   function update() {
     for(const button of document.querySelectorAll(".save")) {
       const {id,state}=button.dataset, on=saved.has(id);
-      button.textContent=tr(on?(saved.get(id)===state?"★ Saved":"★ Updated"):"☆ Save");
+      button.textContent=zh && on && saved.get(id)===state?"已收藏":tr(on?(saved.get(id)===state?"Saved":"Updated"):"Save");
       button.setAttribute("aria-pressed",String(on));
       button.onclick=()=>{
         if(on) saved.delete(id); else saved.set(id,state);
@@ -108,7 +121,7 @@
     el.id=key;
     for(const v of values) {
       const badge=key==="basis"&&v?cards.find(c=>c.dataset.basis===v)?.querySelector(".badge"):null;
-      const caption=badge?.textContent || (key==="status"?filterName(v||"any"):tr(v||"any"));
+      const caption=badge?.textContent || (key==="status"?filterName(v||"any"):readable(v||"any"));
       el.add(new Option(caption,v,v===initial,v===initial));
     }
     if(values.includes(params.get(key))) el.value=params.get(key);
@@ -328,7 +341,10 @@
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)apply()});
   setInterval(apply,60000);
   form.onsubmit=e=>e.preventDefault();
-  form.oninput=apply;
+  let composing=false;
+  form.addEventListener("compositionstart",()=>{composing=true});
+  form.addEventListener("compositionend",()=>{composing=false;apply()});
+  form.oninput=e=>{if(!composing && !e.isComposing)apply()};
   form.onreset=()=>{only=false;interest.value="";write("profile",serialize());setTimeout(apply)};
   $("saved").onclick=()=>{only=!only;if(only)$("status").value="";apply()};
   $("grid").onclick=()=>$("grid").setAttribute("aria-pressed",String($("results").classList.toggle("grid")));

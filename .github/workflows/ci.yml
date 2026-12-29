@@ -91,10 +91,10 @@ jobs:
         run: uv run --no-sync python tools/check_site.py
 
       - run: uv run --no-sync python tools/score.py --gate
-      - run: uv run --no-sync python -m tools.bundle dist/OPin-Nexus-candidate.zip
+      - run: uv run --no-sync python -m tools.bundle dist/OPin-Legibility-candidate.zip
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: checked-portal
-          path: dist/OPin-Nexus-candidate.*
+          path: dist/OPin-Legibility-candidate.*
           if-no-files-found: error
           retention-days: 14
