@@ -3,7 +3,7 @@
 All dates are the date the work landed. Format follows Keep a Changelog; the project follows
 semantic versioning.
 
-## Unreleased
+## [v0.9.0 · Nexus Stable](https://github.com/styayur/OPin/releases/tag/v0.9.0) · 2026-12-29
 
 - Carry forward checked data between scheduled Pages updates. Validate each artifact digest, isolate failed collectors and support restoring the repository snapshot without fetching.
 - Use reviewed summaries and short evidence locators for two CIE eligibility passages from #15.
@@ -13,7 +13,17 @@ semantic versioning.
 - Nexus v0.9.0 adds static versioned JSON, source observations, deltas, entity links, an OpenAPI description, local CLI queries and a read-only MCP server.
 - Resonance v0.8.0 adds bilingual discovery, browser-only profile matching, a saved application timeline and filtered RSS, ICS, JSON and change exports.
 - Aperture v0.7.0 separates verified openings, discovery leads and archived editions. It adds UKRI, Simpler.Grants.gov, Erasmus Mundus, OIST, NLnet, CCFDDL and public internship boards.
-- Discovery, Veritas, Continuity, Compass and Horizon were merged in [#5](https://github.com/styayur/OPin/pull/5) through [#9](https://github.com/styayur/OPin/pull/9). The releases remain pending. See the [design and operating guide](DISCOVERY.md).
+- Discovery, Veritas, Continuity, Compass and Horizon were merged in [#5](https://github.com/styayur/OPin/pull/5) through [#9](https://github.com/styayur/OPin/pull/9). All seven preceding milestones were released in order on 2026-12-29. See the [design and operating guide](DISCOVERY.md).
+
+## Prior releases · 2026-12-29
+
+- [v0.2.0 · Discovery](https://github.com/styayur/OPin/releases/tag/v0.2.0)
+- [v0.3.0 · Veritas](https://github.com/styayur/OPin/releases/tag/v0.3.0)
+- [v0.4.0 · Continuity](https://github.com/styayur/OPin/releases/tag/v0.4.0)
+- [v0.5.0 · Compass](https://github.com/styayur/OPin/releases/tag/v0.5.0)
+- [v0.6.0 · Horizon](https://github.com/styayur/OPin/releases/tag/v0.6.0)
+- [v0.7.0 · Aperture](https://github.com/styayur/OPin/releases/tag/v0.7.0)
+- [v0.8.0 · Resonance](https://github.com/styayur/OPin/releases/tag/v0.8.0)
 
 - Bind renewed detail checks to the current live run. Preserve independent field decisions and cycle history.
 - Isolate failed source writes and retain successful observations for review.
