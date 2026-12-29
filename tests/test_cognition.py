@@ -185,3 +185,15 @@ def test_stale_restriction_and_no_fee_are_separate(snapshot):
     match = invoke(subset, "eligibility", {"id": row.id, "profile": {"fee": "free"}})
     assert match["decision"]["overall"] == "unknown"
     assert match["dimensions"]["fee"]["state"] == "unknown"
+
+
+def test_local_trace_does_not_echo_profile():
+    answer = "private-location-example"
+    row = FIXTURE.model_copy(
+        update={
+            "rules": {"location": {"evidence": "Paris", "allow": ["paris"]}},
+        }
+    )
+    result = decide(row, describe(row), {"location": answer}, moment(row.observed))
+    assert answer not in json.dumps(result)
+    assert result["trace"][0]["provided"] and result["trace"][0]["input_field"] == "location"
