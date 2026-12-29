@@ -59,6 +59,7 @@ def valid_posting(source, job, url):
         f"https://boards.greenhouse.io/{org}/jobs/{job}?gh_jid={job}",
         f"https://job-boards.greenhouse.io/{org}/jobs/{job}",
         f"https://job-boards.greenhouse.io/{org}/jobs/{job}?gh_jid={job}",
+        f"https://job-boards.eu.greenhouse.io/{org}/jobs/{job}",
     } or (org in direct and url == direct[org])
 
 
@@ -315,7 +316,9 @@ def from_row(key, raw, page, now):
             id=uid(key, raw["id"]),
             title=raw["title"],
             url=raw["url"],
-            kind="internship",
+            kind="fellowship"
+            if re.search(r"\bfellowships?\b", raw["title"], re.I)
+            else "internship",
             rules={"location": {"evidence": raw["place"], "allow": [fold(raw["place"])]}}
             if raw.get("place")
             else {},

@@ -9,6 +9,7 @@ from datetime import timedelta
 
 from crawler.continuity import Cadence
 from crawler.nexus import moment
+from crawler.security.urls import parse_url
 from crawler.sources import load_registry
 
 LEGACY_RECEIPTS = "api/v1/legacy-observations.json"
@@ -22,6 +23,23 @@ def feed_delay(config, receipt):
     base = 2 if receipt["error"] == "empty" else 4
     exponent = min(3, max(0, receipt.get("failures", 1) - 1))
     return minimum * min(16, base * 2**exponent)
+
+
+def host_holds(config, prior, now):
+    """An access stop applies to the whole API host, including on following runs."""
+    holds = {}
+    for key, receipt in prior.items():
+        if key not in config["feeds"] or receipt.get("error") not in {
+            "blocked_policy",
+            "access_denied",
+            "rate_limited",
+        }:
+            continue
+        until = moment(receipt["attempted"]) + feed_delay(config, receipt)
+        host = parse_url(config["feeds"][key][0]).host
+        if until > now and (host not in holds or until > holds[host][0]):
+            holds[host] = (until, key)
+    return holds
 
 
 def legacy_attempts(prior, folder, run_id, digest, accepted):
@@ -122,7 +140,7 @@ def _sample(rows):
     }
 
 
-def _changes(old, new, history, repeated, complete):
+def _changes(old, new, history, repeated, complete, known):
     """Keep deltas on a replay. Do not invent changes for previously unseen snapshots."""
     sample = _sample(new)
     if repeated:
@@ -131,7 +149,6 @@ def _changes(old, new, history, repeated, complete):
         }
     before = {r.id: r for r in old if r.status != "unavailable"}
     after = {r.id: r for r in new}
-    known = bool(history or before)
     alerts = []
     if not complete:
         alerts.append("incomplete")
@@ -187,6 +204,7 @@ def annotate(site, sources, rows, previous, receipts, config, now, legacy):
     attempts_path = site / LEGACY_RECEIPTS
     attempts = json.loads(attempts_path.read_bytes()) if attempts_path.exists() else {}
     specs = {s.id: s for s in load_registry().enabled_sources()}
+    holds = host_holds(config, receipts, now)
     old = defaultdict(list)
     public = defaultdict(list)
     original = defaultdict(list)
@@ -287,5 +305,12 @@ def annotate(site, sources, rows, previous, receipts, config, now, legacy):
             else None,
             "rights": rights,
             "action": _action(current, error, code),
-            **_changes(old[key], new, history, repeated, complete and not rejected),
+            **_changes(old[key], new, history, repeated, complete and not rejected, bool(previous)),
         }
+        host = parse_url(info["url"]).host
+        if key not in specs and host in holds:
+            until, cause = holds[host]
+            health = info["health"]
+            health.update(hold_until=until.isoformat(), hold_source=cause)
+            if not paused and (not health["next_check"] or moment(health["next_check"]) < until):
+                health.update(next_check=until.isoformat(), action="hold_until_policy_allows")

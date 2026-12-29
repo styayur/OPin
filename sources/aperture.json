@@ -461,51 +461,6 @@
       "https://api.lever.co/v0/postings/kepler?mode=json",
       "https://github.com/lever/postings-api",
       9
-    ],
-    "lever-waabi": [
-      "https://api.lever.co/v0/postings/waabi?mode=json",
-      "https://github.com/lever/postings-api",
-      9
-    ],
-    "lever-until": [
-      "https://api.lever.co/v0/postings/until?mode=json",
-      "https://github.com/lever/postings-api",
-      9
-    ],
-    "lever-field-ai": [
-      "https://api.lever.co/v0/postings/field-ai?mode=json",
-      "https://github.com/lever/postings-api",
-      9
-    ],
-    "lever-woven-by-toyota": [
-      "https://api.lever.co/v0/postings/woven-by-toyota?mode=json",
-      "https://github.com/lever/postings-api",
-      9
-    ],
-    "lever-ammobia": [
-      "https://api.lever.co/v0/postings/ammobia?mode=json",
-      "https://github.com/lever/postings-api",
-      9
-    ],
-    "lever-diamondfoundry": [
-      "https://api.lever.co/v0/postings/diamondfoundry?mode=json",
-      "https://github.com/lever/postings-api",
-      9
-    ],
-    "lever-cfsenergy": [
-      "https://api.lever.co/v0/postings/cfsenergy?mode=json",
-      "https://github.com/lever/postings-api",
-      9
-    ],
-    "lever-xcimer": [
-      "https://api.lever.co/v0/postings/xcimer?mode=json",
-      "https://github.com/lever/postings-api",
-      9
-    ],
-    "lever-hermeus": [
-      "https://api.lever.co/v0/postings/hermeus?mode=json",
-      "https://github.com/lever/postings-api",
-      9
     ]
   },
   "paused": {
@@ -518,7 +473,8 @@
     "lever-huggingface": "http_error",
     "lever-mistral": "http_error",
     "lever-nuro": "http_error",
-    "lever-stackadapt": "http_error"
+    "lever-stackadapt": "http_error",
+    "lever-kepler": "blocked_policy"
   },
   "interval_hours": 24,
   "valid_hours": 36,
@@ -538,7 +494,15 @@
       "robots": "https://api.lever.co/robots.txt",
       "robots_sha256": "6aa3556bd611889c4480a143bb6186f9d0c5e919c6b4c9901f3a6a8141549a1b",
       "checked": "2026-12-29T15:27:27+00:00",
-      "policy": "Published posts available for third-party scraping. Use skip/limit. Discovery check allows / with one second crawl delay."
+      "policy": "Published posts available for third-party scraping. Use skip/limit. Discovery check allows / with one second crawl delay.",
+      "restriction": {
+        "run": "52554138700",
+        "job": "162603944716",
+        "source": "lever-kepler",
+        "attempted": "2026-12-29T15:38:26.428433+00:00",
+        "evidence": "One direct request, status 0, blocked_policy, no listing requested. Host stopped for that run. No direct permission determination for the nine other new candidates. Revalidate live robots before further requests.",
+        "review": "https://github.com/styayur/OPin/actions/runs/52554138700/job/162603944716"
+      }
     },
     "review_scope": "Policy pages and specific employer listings checked during discovery. Robots fingerprints from local tunnel for review only. A fresh direct policy check and validated live API response are required to publish any records.",
     "providers": {
@@ -685,7 +649,9 @@
       "lever-kepler": [
         "Kepler Communications",
         "https://jobs.lever.co/kepler/ec6697a7-745e-4ed0-90cc-4a812ef50f31"
-      ],
+      ]
+    },
+    "deferred": {
       "lever-waabi": [
         "Waabi",
         "https://jobs.lever.co/waabi/62700386-b9db-4c78-aec3-5ef59cbe841e"

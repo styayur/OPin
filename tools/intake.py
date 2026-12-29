@@ -10,7 +10,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 from crawler.config import SOURCES_DIR
-from crawler.health import feed_delay
+from crawler.health import feed_delay, host_holds
 from crawler.publish import write_atomic
 from crawler.security.client import RestrictedClient
 from crawler.security.network import GuardPolicy
@@ -504,8 +504,9 @@ def collect(key, spec):
 
 
 def due(config, prior, now):
-    for key in registry():
-        if key in config["paused"]:
+    holds = host_holds(config, prior, now)
+    for key, (url, _, _) in registry().items():
+        if key in config["paused"] or parse_url(url).host in holds:
             continue
         previous = prior.get(key)
         if previous:
@@ -573,6 +574,7 @@ def refresh(checkpoint, folder):
             "connect",
         }:
             stopped.add(host)
+            print(f"::warning::Stopped {host} after {key}: {result['error']}")
         write_atomic(folder / (key + ".json"), json.dumps(result, ensure_ascii=False))
         print(
             {k: v for k, v in result.items() if k != "pages"},
