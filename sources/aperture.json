@@ -115,12 +115,12 @@
     "lever-zoox": [
       "https://api.lever.co/v0/postings/zoox?mode=json",
       "https://github.com/lever/postings-api",
-      2
+      15
     ],
     "lever-palantir": [
       "https://api.lever.co/v0/postings/palantir?mode=json",
       "https://github.com/lever/postings-api",
-      2
+      15
     ],
     "lever-shieldai": [
       "https://api.lever.co/v0/postings/shieldai?mode=json",
@@ -281,12 +281,236 @@
       "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
       "https://commission.europa.eu/legal-notice_en",
       2
+    ],
+    "board-oceanx": [
+      "https://boards-api.greenhouse.io/v1/boards/oceanx/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-themaritimeaquarium": [
+      "https://boards-api.greenhouse.io/v1/boards/themaritimeaquarium/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-arcboatcompany": [
+      "https://boards-api.greenhouse.io/v1/boards/arcboatcompany/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-aevexaerospace": [
+      "https://boards-api.greenhouse.io/v1/boards/aevexaerospace/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-glencoreuk": [
+      "https://boards-api.greenhouse.io/v1/boards/glencoreuk/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-peakenergy": [
+      "https://boards-api.greenhouse.io/v1/boards/peakenergy/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-metoxinternationalinc": [
+      "https://boards-api.greenhouse.io/v1/boards/metoxinternationalinc/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-kairospower": [
+      "https://boards-api.greenhouse.io/v1/boards/kairospower/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-pacificfusion": [
+      "https://boards-api.greenhouse.io/v1/boards/pacificfusion/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-oklo": [
+      "https://boards-api.greenhouse.io/v1/boards/oklo/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-summer2027": [
+      "https://boards-api.greenhouse.io/v1/boards/summer2027/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-astranis": [
+      "https://boards-api.greenhouse.io/v1/boards/astranis/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-vardaspace": [
+      "https://boards-api.greenhouse.io/v1/boards/vardaspace/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-graviticsinc": [
+      "https://boards-api.greenhouse.io/v1/boards/graviticsinc/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-didi": [
+      "https://boards-api.greenhouse.io/v1/boards/didi/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-botauto": [
+      "https://boards-api.greenhouse.io/v1/boards/botauto/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-agilerobotsse": [
+      "https://boards-api.greenhouse.io/v1/boards/agilerobotsse/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-pronto": [
+      "https://boards-api.greenhouse.io/v1/boards/pronto/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-asteraearlycareer2027": [
+      "https://boards-api.greenhouse.io/v1/boards/asteraearlycareer2027/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-lightmatter": [
+      "https://boards-api.greenhouse.io/v1/boards/lightmatter/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-freeformfuturecorp": [
+      "https://boards-api.greenhouse.io/v1/boards/freeformfuturecorp/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-olsson": [
+      "https://boards-api.greenhouse.io/v1/boards/olsson/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-aks-internships": [
+      "https://boards-api.greenhouse.io/v1/boards/aks-internships/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-cellsignalingtechnology79": [
+      "https://boards-api.greenhouse.io/v1/boards/cellsignalingtechnology79/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-talentprograms": [
+      "https://boards-api.greenhouse.io/v1/boards/talentprograms/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-langanengineeringandenvironmentalservicesllc": [
+      "https://boards-api.greenhouse.io/v1/boards/langanengineeringandenvironmentalservicesllc/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-centerforstrategicandinternationalstudiesinc": [
+      "https://boards-api.greenhouse.io/v1/boards/centerforstrategicandinternationalstudiesinc/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-point72": [
+      "https://boards-api.greenhouse.io/v1/boards/point72/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-veritiongroupllcinternships": [
+      "https://boards-api.greenhouse.io/v1/boards/veritiongroupllcinternships/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-gofundme": [
+      "https://boards-api.greenhouse.io/v1/boards/gofundme/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-mwinternshipprogram": [
+      "https://boards-api.greenhouse.io/v1/boards/mwinternshipprogram/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-isam": [
+      "https://boards-api.greenhouse.io/v1/boards/isam/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-imc": [
+      "https://boards-api.greenhouse.io/v1/boards/imc/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-worldquant": [
+      "https://boards-api.greenhouse.io/v1/boards/worldquant/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "board-mangroup": [
+      "https://boards-api.greenhouse.io/v1/boards/mangroup/jobs",
+      "https://docs.greenhouse.io/job-board.html",
+      2
+    ],
+    "lever-kepler": [
+      "https://api.lever.co/v0/postings/kepler?mode=json",
+      "https://github.com/lever/postings-api",
+      9
+    ],
+    "lever-waabi": [
+      "https://api.lever.co/v0/postings/waabi?mode=json",
+      "https://github.com/lever/postings-api",
+      9
+    ],
+    "lever-until": [
+      "https://api.lever.co/v0/postings/until?mode=json",
+      "https://github.com/lever/postings-api",
+      9
+    ],
+    "lever-field-ai": [
+      "https://api.lever.co/v0/postings/field-ai?mode=json",
+      "https://github.com/lever/postings-api",
+      9
+    ],
+    "lever-woven-by-toyota": [
+      "https://api.lever.co/v0/postings/woven-by-toyota?mode=json",
+      "https://github.com/lever/postings-api",
+      9
+    ],
+    "lever-ammobia": [
+      "https://api.lever.co/v0/postings/ammobia?mode=json",
+      "https://github.com/lever/postings-api",
+      9
+    ],
+    "lever-diamondfoundry": [
+      "https://api.lever.co/v0/postings/diamondfoundry?mode=json",
+      "https://github.com/lever/postings-api",
+      9
+    ],
+    "lever-cfsenergy": [
+      "https://api.lever.co/v0/postings/cfsenergy?mode=json",
+      "https://github.com/lever/postings-api",
+      9
+    ],
+    "lever-xcimer": [
+      "https://api.lever.co/v0/postings/xcimer?mode=json",
+      "https://github.com/lever/postings-api",
+      9
+    ],
+    "lever-hermeus": [
+      "https://api.lever.co/v0/postings/hermeus?mode=json",
+      "https://github.com/lever/postings-api",
+      9
     ]
   },
   "paused": {
     "board-allenai": "http_error",
     "board-deepmind": "http_error",
-    "board-spacex": "oversize",
     "eu-funding": "blocked_policy",
     "grants-gov": "blocked_policy",
     "grants-rss": "XMLSyntaxError",
@@ -294,10 +518,210 @@
     "lever-huggingface": "http_error",
     "lever-mistral": "http_error",
     "lever-nuro": "http_error",
-    "lever-palantir": "oversize",
-    "lever-stackadapt": "http_error",
-    "lever-zoox": "oversize"
+    "lever-stackadapt": "http_error"
   },
   "interval_hours": 24,
-  "valid_hours": 36
+  "valid_hours": 36,
+  "board_review": {
+    "reviewed_at": "2026-12-29",
+    "reviewed_by": "OPin automated policy review",
+    "scope": "Published employer listings. Server-side public GET with live robots enforcement, no application requests. Index title, location, identifier and public URL only. No third-party licence granted. Presence alone cannot confirm an opening.",
+    "board": {
+      "api": "https://docs.greenhouse.io/job-board.html",
+      "robots": "https://boards-api.greenhouse.io/robots.txt",
+      "robots_sha256": "0bc35a3bc59e53b4932c848ba1f33890320d2de73fa0c1357555dd79c5629be9",
+      "checked": "2026-12-29T15:27:25+00:00",
+      "policy": "List jobs GET returns published job post metadata. Skip prospects. Only /embed/ disallowed in discovery check."
+    },
+    "lever": {
+      "api": "https://github.com/lever/postings-api",
+      "robots": "https://api.lever.co/robots.txt",
+      "robots_sha256": "6aa3556bd611889c4480a143bb6186f9d0c5e919c6b4c9901f3a6a8141549a1b",
+      "checked": "2026-12-29T15:27:27+00:00",
+      "policy": "Published posts available for third-party scraping. Use skip/limit. Discovery check allows / with one second crawl delay."
+    },
+    "review_scope": "Policy pages and specific employer listings checked during discovery. Robots fingerprints from local tunnel for review only. A fresh direct policy check and validated live API response are required to publish any records.",
+    "providers": {
+      "board-oceanx": [
+        "OceanX",
+        "https://job-boards.greenhouse.io/oceanx/jobs/6301902004"
+      ],
+      "board-themaritimeaquarium": [
+        "Maritime Aquarium",
+        "https://job-boards.greenhouse.io/themaritimeaquarium/jobs/5509249008"
+      ],
+      "board-arcboatcompany": [
+        "Arc Boat Company",
+        "https://job-boards.greenhouse.io/arcboatcompany/jobs/5466630008"
+      ],
+      "board-aevexaerospace": [
+        "AEVEX",
+        "https://job-boards.greenhouse.io/aevexaerospace/jobs/5486040008"
+      ],
+      "board-glencoreuk": [
+        "Glencore UK",
+        "https://job-boards.greenhouse.io/glencoreuk/jobs/5025215101"
+      ],
+      "board-peakenergy": [
+        "Peak Energy",
+        "https://job-boards.greenhouse.io/peakenergy/jobs/5317339007"
+      ],
+      "board-metoxinternationalinc": [
+        "MetOx International",
+        "https://job-boards.greenhouse.io/metoxinternationalinc/jobs/5508849008"
+      ],
+      "board-kairospower": [
+        "Kairos Power",
+        "https://job-boards.greenhouse.io/kairospower/jobs/6122803004"
+      ],
+      "board-pacificfusion": [
+        "Pacific Fusion",
+        "https://job-boards.greenhouse.io/pacificfusion/jobs/4515017009"
+      ],
+      "board-oklo": [
+        "Oklo",
+        "https://job-boards.greenhouse.io/oklo/jobs/6204291004"
+      ],
+      "board-summer2027": [
+        "BETA Technologies",
+        "https://job-boards.greenhouse.io/summer2027/jobs/4399919009"
+      ],
+      "board-astranis": [
+        "Astranis",
+        "https://job-boards.greenhouse.io/astranis/jobs/4704818006"
+      ],
+      "board-vardaspace": [
+        "Varda Space Industries",
+        "https://job-boards.greenhouse.io/vardaspace/jobs/7824765003"
+      ],
+      "board-graviticsinc": [
+        "Gravitics",
+        "https://job-boards.greenhouse.io/graviticsinc/jobs/4396521009"
+      ],
+      "board-didi": [
+        "DiDi Labs",
+        "https://job-boards.greenhouse.io/didi/jobs/8299748"
+      ],
+      "board-botauto": [
+        "Bot Auto",
+        "https://job-boards.greenhouse.io/botauto/jobs/5289440008"
+      ],
+      "board-agilerobotsse": [
+        "Agile Robots SE",
+        "https://job-boards.greenhouse.io/agilerobotsse/jobs/5078336101"
+      ],
+      "board-pronto": [
+        "Pronto",
+        "https://job-boards.greenhouse.io/pronto/jobs/8982039002"
+      ],
+      "board-asteraearlycareer2027": [
+        "Astera Labs",
+        "https://job-boards.greenhouse.io/asteraearlycareer2027/jobs/4731668005"
+      ],
+      "board-lightmatter": [
+        "Lightmatter",
+        "https://job-boards.greenhouse.io/lightmatter/jobs/5473749008"
+      ],
+      "board-freeformfuturecorp": [
+        "Freeform",
+        "https://job-boards.greenhouse.io/freeformfuturecorp/jobs/7907965003"
+      ],
+      "board-olsson": [
+        "Olsson",
+        "https://job-boards.greenhouse.io/olsson/jobs/5499141008"
+      ],
+      "board-aks-internships": [
+        "AKS",
+        "https://job-boards.greenhouse.io/aks-internships/jobs/4395452009"
+      ],
+      "board-cellsignalingtechnology79": [
+        "Cell Signaling Technology",
+        "https://job-boards.greenhouse.io/cellsignalingtechnology79/jobs/4731463006"
+      ],
+      "board-talentprograms": [
+        "Hunter Douglas",
+        "https://job-boards.greenhouse.io/talentprograms/jobs/8198801003"
+      ],
+      "board-langanengineeringandenvironmentalservicesllc": [
+        "Langan Engineering & Environmental Services",
+        "https://job-boards.greenhouse.io/langanengineeringandenvironmentalservicesllc/jobs/4386122009"
+      ],
+      "board-centerforstrategicandinternationalstudiesinc": [
+        "Center for Strategic and International Studies",
+        "https://job-boards.greenhouse.io/centerforstrategicandinternationalstudiesinc/jobs/4437922009"
+      ],
+      "board-point72": [
+        "Point72",
+        "https://job-boards.greenhouse.io/point72/jobs/8899750002"
+      ],
+      "board-veritiongroupllcinternships": [
+        "Verition Group",
+        "https://job-boards.greenhouse.io/veritiongroupllcinternships/jobs/5264435007"
+      ],
+      "board-gofundme": [
+        "GoFundMe",
+        "https://job-boards.greenhouse.io/gofundme/jobs/8380488"
+      ],
+      "board-mwinternshipprogram": [
+        "Marshall Wace",
+        "https://job-boards.greenhouse.io/mwinternshipprogram/jobs/8772688002"
+      ],
+      "board-isam": [
+        "iSAM",
+        "https://job-boards.greenhouse.io/isam/jobs/4949792101"
+      ],
+      "board-imc": [
+        "IMC",
+        "https://job-boards.greenhouse.io/imc/jobs/4956547101"
+      ],
+      "board-worldquant": [
+        "WorldQuant",
+        "https://job-boards.greenhouse.io/worldquant/jobs/4084570006"
+      ],
+      "board-mangroup": [
+        "Man Group",
+        "https://job-boards.greenhouse.io/mangroup/jobs/5082551101"
+      ],
+      "lever-kepler": [
+        "Kepler Communications",
+        "https://jobs.lever.co/kepler/ec6697a7-745e-4ed0-90cc-4a812ef50f31"
+      ],
+      "lever-waabi": [
+        "Waabi",
+        "https://jobs.lever.co/waabi/62700386-b9db-4c78-aec3-5ef59cbe841e"
+      ],
+      "lever-until": [
+        "Until",
+        "https://jobs.lever.co/until/b4d67737-7062-458d-8fa9-96faef5f320c"
+      ],
+      "lever-field-ai": [
+        "FieldAI",
+        "https://jobs.lever.co/field-ai/b37569c3-d07f-4968-82dc-44020f34e54e"
+      ],
+      "lever-woven-by-toyota": [
+        "Woven by Toyota",
+        "https://jobs.lever.co/woven-by-toyota/e91bbef9-676b-4f4b-ab1a-0b08066eab51"
+      ],
+      "lever-ammobia": [
+        "Ammobia",
+        "https://jobs.lever.co/ammobia/3d0342d1-6e6f-49c7-bd15-c5479460d0a0"
+      ],
+      "lever-diamondfoundry": [
+        "Diamond Foundry",
+        "https://jobs.lever.co/diamondfoundry/dbc873fa-215c-4eaf-b571-49eb34f47a85"
+      ],
+      "lever-cfsenergy": [
+        "Commonwealth Fusion Systems",
+        "https://jobs.lever.co/cfsenergy/41725c72-2242-4ae4-815a-21064d7d7d05"
+      ],
+      "lever-xcimer": [
+        "Xcimer Energy",
+        "https://jobs.lever.co/xcimer/27e40b7a-0008-42e6-b43f-200d727f9b49"
+      ],
+      "lever-hermeus": [
+        "Hermeus",
+        "https://jobs.lever.co/hermeus/1bc5c858-1b04-4093-80a0-2ba3491afc60"
+      ]
+    }
+  }
 }

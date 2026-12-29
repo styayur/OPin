@@ -10,12 +10,74 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 from crawler.config import SOURCES_DIR
+from crawler.health import feed_delay
 from crawler.publish import write_atomic
 from crawler.security.client import RestrictedClient
 from crawler.security.network import GuardPolicy
 from crawler.security.urls import parse_url
 
 OUT = Path("dist/intake")
+PAGE_SIZE = 40
+HTML = {"oist", "nlnet", "ukri", "simpler-grants", "erasmus-mundus", "erasmus-guide"}
+# Minimal facts only. Never persist form fields or the publisher's full paragraphs.
+FACTS = {
+    "oist": {
+        "home_approval": (
+            "Currently enrolled students must have approval from their home institution.",
+            "Home institution approval required if enrolled",
+        ),
+        "discipline": (
+            "academic background of applicants should be appropriate to their desired host unit",
+            "Academic background should fit the host unit",
+        ),
+        "phd_excluded": (
+            "Current or graduated PhD students are not eligible",
+            "Current and former PhD students ineligible",
+        ),
+        "application_fee": (
+            "The application fee for the Research Internship Program is 5,000 JPY.",
+            "5000 JPY",
+        ),
+        "english_score": (
+            "English Proficiency Score (iELTS/TOEFL) is not required for the Research Internship",
+            "IELTS or TOEFL optional",
+        ),
+        "duration": (
+            "a minimum of 4 months (120 days) to a maximum of 6 months",
+            "4 to 6 months",
+        ),
+        "transcript": ("Transcript and Diploma", "Transcript and diploma"),
+        "statement": ("Statement of Purpose", "Statement of purpose"),
+        "cv": ("Curriculum Vitae (CV)", "CV"),
+        "references": (
+            "Applicants must submit 1 to 3 letters of recommendation in English from professorial",
+            "1 to 3 academic references in English",
+        ),
+        "id": (
+            "you can upload other government-issued identification documents instead",
+            "Passport or government ID",
+        ),
+        "photo": ("ID Photo", "ID photo"),
+    },
+    "nlnet": {
+        "open_license": (
+            "Software, hardware and content must be released under open licences",
+            "Open licence required",
+        ),
+        "eu_scope": (
+            "Our EU-supported funds require a strong European dimension",
+            "EU-supported funds require a strong European dimension",
+        ),
+        "human_authorship": (
+            "Proposals and projects should be made by humans, not AI",
+            "Human-authored proposals expected",
+        ),
+        "funding": (
+            "Through this form you can request financial support for your project.",
+            "Project funding available to apply for",
+        ),
+    },
+}
 
 
 def registry():
@@ -28,6 +90,34 @@ def registry():
         and datetime.fromisoformat(review["reviewed_at"]).date() <= datetime.now(UTC).date()
     ):
         raise ValueError("Feed review missing")
+    boards = config["board_review"]
+    if (
+        not boards["reviewed_by"]
+        or not boards["scope"]
+        or datetime.fromisoformat(boards["reviewed_at"]).date() > datetime.now(UTC).date()
+    ):
+        raise ValueError("Missing job board review")
+    for key, (employer, sample) in boards["providers"].items():
+        provider, slug = key.split("-", 1)
+        url, policy, limit = config["feeds"][key]
+        if provider == "board":
+            expected = f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs"
+            post = rf"https://job-boards\.greenhouse\.io/{re.escape(slug)}/jobs/\d+"
+        elif provider == "lever":
+            expected = f"https://api.lever.co/v0/postings/{slug}?mode=json"
+            post = rf"https://jobs\.lever\.co/{re.escape(slug)}/[a-f0-9-]{{36}}"
+        else:
+            raise ValueError("Unreviewed posting provider")
+        if (
+            not employer
+            or not re.fullmatch("[a-z0-9-]+", slug)
+            or not re.fullmatch(post, sample)
+            or url != expected
+            or not 2 <= limit <= 15
+            or policy != boards[provider]["api"]
+            or not boards[provider]["robots_sha256"]
+        ):
+            raise ValueError("Unreviewed job endpoint")
     return config["feeds"]
 
 
@@ -68,6 +158,8 @@ def requests_for(key, url, limit):
             yield (url if page == 1 else f"{url}?page={page}"), None
         elif key == "ukri":
             yield (url if page == 1 else url + f"page/{page}/"), None
+        elif key.startswith("lever-") and limit > 2:
+            yield f"{url}&skip={(page - 1) * PAGE_SIZE}&limit={PAGE_SIZE}", None
         else:
             yield url, None
             break
@@ -139,7 +231,7 @@ def erasmus_catalogue(body):
     return rows
 
 
-def project(key, body):
+def project(key, body, *, stats=None):
     if key == "erasmus-mundus":
         return erasmus_catalogue(body)
     if key == "erasmus-guide":
@@ -196,8 +288,13 @@ def project(key, body):
         from lxml import etree
 
         root = etree.fromstring(
-            body, parser=etree.XMLParser(resolve_entities=False, no_network=True)
+            body,
+            parser=etree.XMLParser(
+                resolve_entities=False, no_network=True, load_dtd=False, huge_tree=False
+            ),
         )
+        if root.tag != "rss" or root.getroottree().docinfo.doctype:
+            raise ValueError("Invalid RSS document")
         return [
             {k: item.findtext(k) for k in ("title", "link", "pubDate")}
             for item in root.iter("item")
@@ -205,40 +302,62 @@ def project(key, body):
     if key in {"oist", "nlnet"}:
         soup = BeautifulSoup(body, "lxml")
         lines = [" ".join(p.stripped_strings) for p in soup.select("tr,p,h1,h2,h3,li")]
+        facts = {
+            field: fact
+            for field, (anchor, fact) in FACTS[key].items()
+            if any(anchor in line for line in lines)
+        }
         if key == "nlnet":
-            return [
-                {"line": x} for x in lines if re.search("next deadline", x, re.I) and len(x) < 160
+            selected = [x for x in lines if re.search("next deadline", x, re.I) and len(x) < 160]
+        else:
+            selected = [
+                x
+                for x in lines
+                if re.match(r"(Spring|Fall) 20\d\d Internship|Those who are currently enrolled", x)
+                and len(x) < 650
             ]
-        return [
-            {"line": x}
-            for x in lines
-            if re.match(
-                r"(Spring|Fall) 20\d\d Internship|Those who are currently enrolled"
-                r"|Current or graduated PhD",
-                x,
-            )
-            and len(x) < 650
-        ]
+        return [{"line": line, "requirements": facts} for line in selected]
     data = json.loads(body)
     if key.startswith(("board-", "lever-")):
         rows = []
-        for post in data["jobs"] if key.startswith("board-") else data:
+        board = key.startswith("board-")
+        posts = data["jobs"] if board else data
+        if not isinstance(posts, list) or (board and data["meta"]["total"] != len(posts)):
+            raise ValueError("Unexpected job envelope")
+        invalid = 0
+        for post in posts:
+            if (
+                not isinstance(post, dict)
+                or not isinstance(post.get("title" if board else "text"), str)
+                or not post["title" if board else "text"].strip()
+                or not post.get("id")
+            ):
+                invalid += 1
+                continue
+            if board and "internal_job_id" in post and post["internal_job_id"] is None:
+                # A prospect post is not a vacancy.
+                continue
             title = post.get("title") or post.get("text") or ""
             if re.search(
                 r"\b(interns?|internships?|fellowships?|co-op|working student|research fellow|"
-                r"research resident|summer student|apprenticeship)\b",
+                r"research resident|summer student|apprenticeship|industrial placement)\b",
                 title,
                 re.I,
             ):
+                location = post.get("location" if board else "categories") or {}
+                if not isinstance(location, dict):
+                    invalid += 1
+                    continue
                 rows.append(
                     dict(
                         id=str(post["id"]),
                         title=title,
                         url=post.get("absolute_url") or post.get("hostedUrl"),
-                        place=(post.get("location") or {}).get("name")
-                        or post.get("categories", {}).get("location"),
+                        place=location.get("name" if board else "location"),
                     )
                 )
+        if stats is not None:
+            stats.update(scanned=len(posts), malformed=invalid)
         return rows
     if key == "grants-gov":
         if data["errorcode"] != 0:
@@ -297,6 +416,16 @@ def project(key, body):
     raise ValueError(key)
 
 
+def media_ok(key, media):
+    if key in HTML:
+        return media in {"text/html", "application/xhtml+xml"}
+    if key == "grants-rss":
+        return media in {"application/xml", "text/xml", "application/rss+xml"}
+    return media == "application/json" or (
+        media.startswith("application/") and media.endswith("+json")
+    )
+
+
 def collect(key, spec):
     url, _, limit = spec
     parts = parse_url(url)
@@ -308,7 +437,7 @@ def collect(key, spec):
         max_requests=limit,
         requests_per_second=0.5 if key in {"simpler-grants", "erasmus-mundus"} else 1.0,
         max_redirects=0,
-        max_bytes=8000000 if key == "ccfddl" else 2500000,
+        max_bytes=8_000_000 if key in {"ccfddl", "board-spacex"} else 2_500_000,
     ) as client:
         client.enforce_robots = True
         try:
@@ -325,19 +454,37 @@ def collect(key, spec):
                     receipt["error"] = response.error or "untrusted_response"
                     break
                 when = datetime.now(UTC).isoformat()
-                rows = project(key, response.body)
-                if not rows:
+                if not media_ok(key, response.media_type):
+                    receipt["error"] = "invalid_media_type"
+                    break
+                stats = {}
+                body = response.body
+                if key in HTML:
+                    body = body.decode(response.encoding, errors="strict")
+                rows = project(key, body, stats=stats)
+                if not rows and not stats:
                     if receipt["pages"] and payload:
                         receipt["complete"] = True
                     else:
-                        receipt["error"] = "empty"
+                        receipt["error"] = "invalid_layout" if key in HTML else "empty"
                     break
-                if any(p["rows"] == rows for p in receipt["pages"]):
+                if any(
+                    p["sha256"] == response.content_hash or (rows and p["rows"] == rows)
+                    for p in receipt["pages"]
+                ):
                     receipt["error"] = "repeated_page"
                     break
                 receipt["pages"].append(
-                    dict(url=address, observed=when, sha256=response.content_hash, rows=rows)
+                    dict(
+                        url=address, observed=when, sha256=response.content_hash, rows=rows, **stats
+                    )
                 )
+                if key.startswith("lever-") and limit > 2:
+                    if stats["scanned"] > PAGE_SIZE:
+                        receipt["error"] = "unexpected_page_size"
+                        break
+                    if stats["scanned"] == PAGE_SIZE:
+                        continue
                 if key in {"simpler-grants", "erasmus-mundus"}:
                     # A bounded window. A page with fewer extracted rows may be incomplete.
                     continue
@@ -346,6 +493,10 @@ def collect(key, spec):
                 if not payload or len(rows) < 100:
                     receipt["complete"] = True
                     break
+            if stats_total := sum(p.get("malformed", 0) for p in receipt["pages"]):
+                receipt["malformed"] = stats_total
+                if not any(p["rows"] for p in receipt["pages"]):
+                    receipt.update(error="invalid_layout", complete=False)
         except Exception as exc:
             receipt["error"] = type(exc).__name__
         receipt["attempted"] = datetime.now(UTC).isoformat()
@@ -359,10 +510,7 @@ def due(config, prior, now):
         previous = prior.get(key)
         if previous:
             elapsed = now - datetime.fromisoformat(previous["attempted"])
-            interval = config["interval_hours"]
-            if previous.get("error"):
-                interval *= 2 if previous["error"] == "empty" else 4
-            if elapsed < timedelta(hours=interval):
+            if elapsed < feed_delay(config, previous):
                 continue
         yield key
 
@@ -386,7 +534,11 @@ def refresh(checkpoint, folder):
             checkpoint,
             json.dumps(
                 {
-                    k: {"attempted": v["attempted"], "error": v.get("error")}
+                    k: {
+                        "attempted": v["attempted"],
+                        "error": v.get("error"),
+                        "failures": v.get("failures", int(bool(v.get("error")))),
+                    }
                     for k, v in prior.items()
                 }
             ),
@@ -395,18 +547,22 @@ def refresh(checkpoint, folder):
     save()
     print("Due:", candidates)
     for key in candidates:
-        spec = registry()[key]
+        spec = config["feeds"][key]
         host = parse_url(spec[0]).host
         if host in stopped:
             continue
         if key.startswith(("board-", "lever-")):
             time.sleep(1.2)
+        last = prior.get(key, {})
+        failures = last.get("failures", int(bool(last.get("error"))))
         prior[key] = {
             "attempted": (datetime.now(UTC) + timedelta(minutes=35)).isoformat(),
             "error": "interrupted",
+            "failures": failures + 1,
         }
         save()
         result = collect(key, spec)
+        result["failures"] = failures + 1 if result.get("error") else 0
         prior[key] = result
         save()
         if result.get("error") in {

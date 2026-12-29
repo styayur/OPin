@@ -20,7 +20,9 @@ jobs:
   aperture:
     if: >-
       !inputs.snapshot &&
-      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/codex/nexus')
+      github.repository == 'styayur/OPin' &&
+      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/codex/nexus' ||
+       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/cognition/integration'))
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -38,15 +40,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$GITHUB_RUN_ATTEMPT" = 1
-          prior=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/refresh.yml/runs?status=completed&per_page=50" --jq '.workflow_runs[] | select(.head_branch == "main" or .head_branch == "codex/nexus") | .id')
-          for id in $prior; do
-            job=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs" --jq '.jobs[] | select(.name == "aperture" and .conclusion != "skipped") | .id')
-            if [ -n "$job" ]; then
-              gh run download "$id" -n aperture-cadence -D dist/state
-              test -s dist/state/aperture.json
-              break
-            fi
-          done
+          uv run --no-sync python -m tools.pages --recover-feed-attempts
       - run: uv run --no-sync python -m tools.intake "$GITHUB_RUN_ID"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
@@ -138,7 +132,8 @@ jobs:
     needs: [aperture, candidate]
     if: >-
       !cancelled() && github.repository == 'styayur/OPin' &&
-      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/codex/nexus') &&
+      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/codex/nexus' ||
+       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/cognition/integration')) &&
       (inputs.snapshot || needs.aperture.result == 'success' || needs.candidate.result == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 15

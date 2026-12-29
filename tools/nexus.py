@@ -12,14 +12,16 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from crawler import __version__
+from crawler import health as source_health
 from crawler.availability import cutoff_field
+from crawler.config import SOURCES_DIR
 from crawler.contract import DatasetV1
 from crawler.nexus import TERMS, Index, Record, classify, fold, moment
 from crawler.publish import _fold, _wrap, write_atomic
 from crawler.security.urls import normalize_url, parse_url
 from crawler.site import match_rule
 from crawler.sources import load_registry
-from tools.intake import PROJECT, registry, requests_for
+from tools.intake import FACTS, PAGE_SIZE, PROJECT, registry, requests_for
 
 ATTRIBUTION = [
     "OPin • https://github.com/styayur/OPin • software AGPL-3.0-only. Source rights preserved.",
@@ -53,8 +55,10 @@ def valid_posting(source, job, url):
         "stripe": f"https://stripe.com/jobs/search?gh_jid={job}",
     }
     return url in {
+        f"https://boards.greenhouse.io/{org}/jobs/{job}",
         f"https://boards.greenhouse.io/{org}/jobs/{job}?gh_jid={job}",
         f"https://job-boards.greenhouse.io/{org}/jobs/{job}",
+        f"https://job-boards.greenhouse.io/{org}/jobs/{job}?gh_jid={job}",
     } or (org in direct and url == direct[org])
 
 
@@ -206,6 +210,11 @@ def from_row(key, raw, page, now):
     if key in ("oist", "nlnet"):
         line = raw["line"]
         rules = {}
+        requirements = raw.get("requirements", {})
+        if requirements:
+            if any(FACTS[key][field][1] != fact for field, fact in requirements.items()):
+                raise ValueError("Unrecognized fact")
+            proof["requirements"] = requirements
         if key == "oist":
             m = re.match(
                 r"((?:Spring|Fall) 20\d\d Internship) (\w+ \d+, 20\d\d, \d\d:\d\d) \(JST UTC\+9\)",
@@ -226,6 +235,18 @@ def from_row(key, raw, page, now):
             if "last two years" in evidence and "any year of a master's degree" in evidence:
                 proof["eligibility"] = evidence
                 rules["degree"] = {"allow": ["master", "硕士"], "evidence": evidence}
+            if "phd_excluded" in requirements:
+                rule = rules.setdefault("degree", {})
+                rule["deny"] = ["phd", "博士"]
+                rule["evidence"] = " · ".join(
+                    x for x in (evidence, requirements["phd_excluded"]) if x
+                )
+            if "application_fee" in requirements:
+                rules["fee"] = {
+                    "allow": ["paid"],
+                    "exclusive": True,
+                    "evidence": requirements["application_fee"],
+                }
         else:
             m = re.fullmatch(
                 r"Next deadline: (\w+ \d+) ?(?:st|nd|rd|th) (20\d\d \d\d:\d\d) CET(?: \(noon\))?",
@@ -239,7 +260,8 @@ def from_row(key, raw, page, now):
             if end.tzname() != "CET":
                 raise ValueError("Inconsistent CET")
             name = "NLnet Open Source Grant"
-            rules["funding"] = {"allow": ["funded"], "evidence": name}
+            if requirements.get("funding"):
+                rules["funding"] = {"evidence": requirements["funding"]}
         return Record(
             **common,
             id=uid(key, name if key == "oist" else end.isoformat()),
@@ -282,7 +304,11 @@ def from_row(key, raw, page, now):
         org = key.split("-", 1)[1]
         if not valid_posting(key, raw["id"], raw["url"]):
             raise ValueError("Unreviewed job link")
-        if re.search(r"intern program manager|internship coordinator", raw["title"], re.I):
+        if re.search(
+            r"intern program manager|internship coordinator|general interest|talent pool",
+            raw["title"],
+            re.I,
+        ):
             return None
         return Record(
             **common,
@@ -401,15 +427,39 @@ def checked_pages(key, receipt, now):
     requests = list(requests_for(key, url, limit))
     if len(pages) > len(requests):
         raise ValueError("Unexpected page")
-    for page, (address, _) in zip(pages, requests, strict=False):
+    seen = set()
+    for i, (page, (address, _)) in enumerate(zip(pages, requests, strict=False)):
+        if "scanned" in page:
+            size = page["scanned"]
+            invalid = page.get("malformed", 0)
+            if (
+                not key.startswith(("board-", "lever-"))
+                or type(size) is not int
+                or type(invalid) is not int
+                or invalid < 0
+                or size < len(page["rows"]) + invalid
+            ):
+                raise ValueError("Invalid listing counts")
+            if (
+                key.startswith("lever-")
+                and limit > 2
+                and (
+                    size > PAGE_SIZE
+                    or (size < PAGE_SIZE and i != len(pages) - 1)
+                    or (receipt["complete"] and i == len(pages) - 1 and size == PAGE_SIZE)
+                )
+            ):
+                raise ValueError("Invalid page boundary")
         if (
             page["url"] != address
             or not re.fullmatch("[0-9a-f]{64}", page["sha256"])
+            or page["sha256"] in seen
             or moment(page["observed"]) > moment(receipt["attempted"])
             or not isinstance(page["rows"], list)
-            or not page["rows"]
+            or (not page["rows"] and "scanned" not in page)
         ):
             raise ValueError("Invalid observation")
+        seen.add(page["sha256"])
     return pages
 
 
@@ -433,14 +483,20 @@ def import_feed(key, receipt, now):
     records = []
     rejected = 0
     for page in checked_pages(key, receipt, now):
+        rejected += page.get("malformed", 0)
         for raw in page["rows"]:
             try:
                 item = from_row(key, raw, page, now)
                 if item:
                     records.append(item)
-            except (TypeError, KeyError, ValueError, IndexError):
+            except (TypeError, KeyError, ValueError, IndexError, AttributeError, OverflowError):
                 rejected += 1
-    if not records:
+    if not records and not (
+        key.startswith(("board-", "lever-"))
+        and receipt["complete"]
+        and not rejected
+        and all("scanned" in p and not p["rows"] for p in receipt["pages"])
+    ):
         raise ValueError("No valid records")
     return records, rejected
 
@@ -448,16 +504,32 @@ def import_feed(key, receipt, now):
 def consolidate(rows):
     chosen = {}
     for item in sorted(rows, key=lambda x: (x.status == "unavailable", not x.official, x.id)):
-        key = (item.series, item.edition) if item.series else (normalize_url(item.url),)
+        # Job posting IDs distinguish openings even when title and location coincide.
+        # A shared calendar, programme URL or grant number can span several editions.
+        key = (
+            (item.series, item.edition)
+            if item.series and item.edition
+            else (normalize_url(item.url), item.edition)
+        )
         if item.source in {"simpler-grants", "grants-gov"} and item.program:
-            key = ("us-grant", fold(item.program))
+            key = (
+                "us-grant",
+                fold(item.program),
+                item.edition,
+                tuple(re.findall(r"\b20\d\d\b", item.title)),
+            )
         if item.source.startswith(("board-", "lever-")):
-            key = ("placement", fold(item.organizer), fold(item.title), fold(item.location))
+            key = ("placement", item.source, item.id)
         if key not in chosen:
             chosen[key] = item
             continue
         primary = chosen[key]
         if primary.model_dump() == item.model_dump() or item.status == "unavailable":
+            continue
+        if primary.id == item.id:
+            for k in ("opens", "deadline", "status", "title", "url"):
+                if getattr(primary, k) != getattr(item, k) and k not in primary.conflicts:
+                    primary.conflicts.append(k)
             continue
         primary.alternatives.append(
             {
@@ -480,14 +552,20 @@ def consolidate(rows):
 
 def derive(site, receipts, now, previous=None):
     payload = json.loads((site / "data/opportunities.json").read_bytes())
-    rows = list(legacy_records(payload))
+    dataset = DatasetV1.model_validate(payload)
+    rows = list(legacy_records(dataset))
+    config = json.loads((SOURCES_DIR / "aperture.json").read_bytes())
+    feeds = registry()
     sources = {
         s.id: {"url": s.homepage, "origin": "horizon", "snapshot": payload["dataset_version"]}
         for s in load_registry().enabled_sources()
     }
+    for key, (url, policy, _) in feeds.items():
+        if key not in receipts:
+            sources[key] = {"url": url, "policy": policy}
     guide = None
     for key, receipt in sorted(receipts.items()):
-        url, policy, _ = registry()[key]
+        url, policy, _ = feeds[key]
         info = sources[key] = {
             "url": url,
             "policy": policy,
@@ -499,9 +577,10 @@ def derive(site, receipts, now, previous=None):
             if key == "erasmus-guide":
                 guide = erasmus_terms(receipt, now)
                 info["scope"] = "programme_guidance"
+                info.update(rejected=0, complete=receipt["complete"])
                 continue
             extra, rejected = import_feed(key, receipt, now)
-        except (ValueError, TypeError, KeyError) as exc:
+        except (ValueError, TypeError, KeyError, AttributeError, IndexError) as exc:
             info["error"] = receipt.get("error", type(exc).__name__)
             if previous:
                 for row in previous.items:
@@ -515,6 +594,8 @@ def derive(site, receipts, now, previous=None):
                         )
             continue
         info.update(rejected=rejected, complete=receipt["complete"])
+        if not extra:
+            info["empty_valid"] = True
         if key == "erasmus-mundus" and guide:
             for row in extra:
                 row.evidence.update(eligibility=guide["degree"], guidance=guide)
@@ -530,13 +611,25 @@ def derive(site, receipts, now, previous=None):
     # A missing listing cannot establish withdrawal or cancellation.
     current = {r.id for r in rows}
     for item in old.values():
-        if item.id not in current and item.source in receipts:
+        if item.id not in current and item.source in feeds:
             rows.append(
                 item.model_copy(
                     update={"status": "closed" if item.status == "closed" else "unavailable"}
                 )
             )
     rows = consolidate(rows)
+    similar = defaultdict(list)
+    providers = config["board_review"]["providers"]
+    for key, (name, listing) in providers.items():
+        sources[key].update(publisher=name, sample=listing)
+    for row in rows:
+        if row.source in providers:
+            row.organizer = providers[row.source][0]
+        if row.source.startswith(("board-", "lever-")) and row.status != "unavailable":
+            similar[row.source, fold(row.title), fold(row.location)].append(row.id)
+    for (key, _, _), ids in sorted(similar.items()):
+        if len(ids) > 1:
+            sources[key].setdefault("review_groups", []).append(sorted(ids))
     for row in rows:
         row.layer = classify(row, now)
         prior = old.get(row.id)
@@ -544,6 +637,7 @@ def derive(site, receipts, now, previous=None):
             row.updated = prior.updated
         else:
             row.updated = now.isoformat()
+    source_health.annotate(site, sources, rows, previous, receipts, config, now, dataset)
     return Index(generated=now.isoformat(), sources=sources, items=rows, attribution=ATTRIBUTION)
 
 

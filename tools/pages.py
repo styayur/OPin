@@ -2,17 +2,23 @@
 
 import hashlib
 import io
+import json
 import os
 import shutil
+import sys
+from datetime import datetime
 from pathlib import Path
 from zipfile import ZipFile
 
+from crawler.health import LEGACY_RECEIPTS, legacy_attempts
+from crawler.publish import write_atomic
 from tools.bundle import digest, verify
 from tools.dispatch import REPO, gh
 from tools.intake import registry
 from tools.stage import assemble, check_fields, read
 
 WORKFLOW = ".github/workflows/refresh.yml"
+BRANCHES = ("main", "codex/nexus", "cognition/integration")
 # Carry forward only data. Scripts, HTML and workflow code always come from the checkout.
 STATE = (
     "api/v1/index.json",
@@ -27,10 +33,12 @@ STATE = (
 
 def accepted(run, branch):
     return (
-        run["head_repository"]["full_name"] == REPO
+        (run.get("head_repository") or {}).get("full_name") == REPO
         and run["head_branch"] == branch
         and run["path"] == WORKFLOW
-        and run["event"] in {"workflow_dispatch", "schedule"}
+        and (
+            run["event"] == "workflow_dispatch" or (branch == "main" and run["event"] == "schedule")
+        )
         and run["run_attempt"] == 1
     )
 
@@ -55,7 +63,9 @@ def unpack(item, paths, *, optional=False):
         if len(names) != len(z.infolist()) or sum(x.file_size for x in z.infolist()) > 64_000_000:
             raise ValueError("Ambiguous or oversized archive")
         for source, dest in paths.items():
-            if optional and source not in names:
+            if source not in names and (
+                optional is True or (isinstance(optional, set) and source in optional)
+            ):
                 continue
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(z.read(source))
@@ -63,6 +73,39 @@ def unpack(item, paths, *, optional=False):
 
 def seed_name(site):
     return "pages-state-" + digest(site / "api/v1/index.json")
+
+
+def recover_feed_attempts(folder):
+    """A preview may delay a request but cannot replace an older production observation."""
+    endpoint = f"repos/{REPO}/actions/workflows/refresh.yml/runs"
+    runs = gh("api", f"{endpoint}?status=completed&per_page=50")
+    combined = {}
+    recovered = set()
+    approved = registry()
+    for run in runs["workflow_runs"]:
+        branch = run["head_branch"]
+        if branch not in BRANCHES or branch in recovered or not accepted(run, branch):
+            continue
+        if run["display_title"] == "Deploy checked snapshot":
+            continue
+        run_id = int(run["id"])
+        jobs = gh("api", f"repos/{REPO}/actions/runs/{run_id}/jobs")
+        if not any(j["name"] == "aperture" and j["conclusion"] != "skipped" for j in jobs["jobs"]):
+            continue
+        target = folder / f"attempts-{run_id}.json"
+        unpack(artifacts(run_id)["aperture-cadence"], {"aperture.json": target})
+        for key, value in read(target).items():
+            if key not in approved:
+                continue
+            if key not in combined or datetime.fromisoformat(value["attempted"]) > (
+                datetime.fromisoformat(combined[key]["attempted"])
+            ):
+                combined[key] = value
+        recovered.add(branch)
+        print("Recovered feed attempt times from", branch, run_id)
+    if not recovered:
+        raise ValueError("No trusted feed checkpoints")
+    write_atomic(folder / "aperture.json", json.dumps(combined))
 
 
 def resume(branch, site, base):
@@ -75,12 +118,18 @@ def resume(branch, site, base):
     for prior in runs["workflow_runs"]:
         if not accepted(prior, branch):
             continue
+        if prior.get("conclusion", "success") != "success":
+            continue
         items = artifacts(prior["id"])
         if name not in items:
             if any(key.startswith("pages-state-") for key in items):
                 break
             continue
-        unpack(items[name], {key: base / key for key in STATE})
+        unpack(
+            items[name],
+            {key: base / key for key in (*STATE, LEGACY_RECEIPTS)},
+            optional={LEGACY_RECEIPTS},
+        )
         check_fields(read(base / "data/opportunities.json"))
         print("Recovered checked data from", prior["id"])
         return
@@ -105,18 +154,37 @@ def prepare(site, work, current, branch, *, snapshot, aperture, candidate):
                 optional=True,
             )
             feeds.append(folder)
-        if candidate:
-            folder = work / "legacy"
-            batch = folder / "collection.json"
-            unpack(inputs["cadence"], {"collection.json": batch}, optional=True)
-            if batch.exists() and any(not r["rolled_back"] for r in read(batch)["sources"]):
-                unpack(inputs["review"], {"opportunities.json": folder / "opportunities.json"})
-                legacy.append(folder)
+        if candidate or "cadence" in inputs:
+            # Failed batches provide diagnostic counters only. They cannot refresh a record.
+            checkpoint = work / "legacy"
+            unpack(
+                inputs["cadence"],
+                {k: checkpoint / k for k in ("collection.json", "cadence.json")},
+                optional=True,
+            )
+            prior_path = base / LEGACY_RECEIPTS
+            batch = checkpoint / "collection.json"
+            if batch.exists():
+                if candidate and any(not r["rolled_back"] for r in read(batch)["sources"]):
+                    unpack(
+                        inputs["review"], {"opportunities.json": checkpoint / "opportunities.json"}
+                    )
+                    legacy.append(checkpoint)
+                latest = legacy_attempts(
+                    read(prior_path) if prior_path.exists() else {},
+                    checkpoint,
+                    current,
+                    inputs["cadence"]["digest"],
+                    candidate,
+                )
+                write_atomic(prior_path, json.dumps(latest, sort_keys=True))
         if not aperture and not candidate:
             raise ValueError("Both collection jobs failed")
         assemble(base, output, legacy, feeds)
     check_fields(read(output / "data/opportunities.json"))
-    for key in STATE:
+    for key in (*STATE, LEGACY_RECEIPTS):
+        if key == LEGACY_RECEIPTS and not (output / key).exists():
+            continue
         dest = work / "state" / key
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(output / key, dest)
@@ -128,11 +196,14 @@ def main():
     current = int(os.environ["GITHUB_RUN_ID"])
     run = gh("api", f"repos/{REPO}/actions/runs/{current}")
     if (
-        branch not in {"main", "codex/nexus"}
+        branch not in BRANCHES
         or not accepted(run, branch)
         or run["head_sha"] != os.environ["GITHUB_SHA"]
     ):
         raise ValueError("Unexpected workflow context")
+    if sys.argv[1:] == ["--recover-feed-attempts"]:
+        recover_feed_attempts(Path("dist/state"))
+        return
     name = prepare(
         Path("docs"),
         Path("dist/pages"),
