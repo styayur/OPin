@@ -6,10 +6,10 @@ from pathlib import Path
 
 import pytest
 
-from crawler.cognition import decide, describe
-from crawler.distribution import concentration
+from crawler.cognition import current_facets, decide, describe
+from crawler.distribution import concentration, regions
 from crawler.health import prior_attempts
-from crawler.nexus import Index, Record, moment
+from crawler.nexus import Index, Query, Record, moment
 from crawler.programmes import GUIDES, attach, extract, verified_facts
 from tools.intake import due, registry
 from tools.nexus import derive, from_row
@@ -93,6 +93,24 @@ def test_supplementary_benefits_never_imply_full_funding():
     assert proof["url"] == registry()["oist-support"][0] and proof["observed"] == NOW.isoformat()
 
 
+@pytest.mark.parametrize("offset,expected", [(-1, False), (0, True), (35, True), (36, False)])
+def test_scoped_filters_do_not_borrow_a_notice_clock(offset, expected):
+    row = record("oist", deadline="2027-04-15T23:59:00+09:00")
+    attach("oist-support", [row], fixture("oist-support"))
+    when = NOW + timedelta(hours=offset)
+    index = Index(generated=NOW.isoformat(), items=[row], attribution=[], sources={})
+    query = Query(flags=["stipend"], sort="funding", layer="all")
+    assert bool(index.query(query, now=when)["total"]) is expected
+    query.keep_unknown = True
+    assert index.query(query, now=when)["total"] == 1
+    row.rules["funding"] = {"allow": ["funded"], "evidence": "Direct grant"}
+    flags, _ = current_facets(row, describe(row), when)
+    assert "funded" in flags and ("stipend" in flags) is expected
+    nsf = record("simpler-grants", deadline="2027-03-02")
+    attach("nsf-sstem", [nsf], fixture("nsf-sstem"))
+    assert ("individual" in current_facets(nsf, describe(nsf), when)[1]) is expected
+
+
 def test_isolated_replay_including_empty_and_mixed_dates():
     base = Path("docs")
     previous = Index.read()
@@ -133,3 +151,8 @@ def test_concentration_groups_related_sources():
     platforms = concentration(sample, platform=True)
     assert platforms["providers"] == 2 and platforms["top1"] == 0.5
     assert concentration([])["top1"] is None
+
+
+def test_count_only_explicit_regions_once():
+    assert regions("San Jose, CA") == {"unspecified"}
+    assert regions("Austin, USA; Boston, United States | Canada") == {"US", "CA"}

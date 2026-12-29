@@ -9,9 +9,9 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict
 
 from crawler.eligibility import Rule, decide
-from crawler.nexus import Record, fold
+from crawler.nexus import Record, fold, moment
 
-__all__ = ["SemanticIndex", "decide", "describe", "project"]
+__all__ = ["SemanticIndex", "current_facets", "decide", "describe", "project"]
 
 # Labels are discovery facets only. Do not use them in an admissions decision.
 DISCIPLINES = {
@@ -291,7 +291,8 @@ def conditions(row, flags, excluded):
                 )
             if "maintenance" in evidence:
                 rules.append(has("maintenance_only", "no", evidence=evidence["maintenance"]))
-                rules.append(review("open_license", evidence["maintenance"]))
+                if "applicants" not in guides.get("nlnet-guide", {}).get("facts", {}):
+                    rules.append(review("maintenance_only", evidence["maintenance"]))
         clock.clear()
         if not rules:
             return None
@@ -328,7 +329,6 @@ def conditions(row, flags, excluded):
         and "高级会员满三年" in note
         and "两院院士可免" in note
     ):
-        flags.add("individual")
         return group(
             "all",
             has("nomination", "yes", evidence=row.title),
@@ -569,6 +569,62 @@ def describe(row: Record):
         required=required,
         preferences=preferences,
     )
+
+
+BACKING_FIELDS = {
+    "individual": {"applicants", "institution"},
+    "bachelor": {"eligibility"},
+    "master": {"eligibility"},
+    "international": {"eligibility"},
+    "mainland": {"eligibility"},
+    "free": {"fee"},
+    "waiver": {"language_waiver"},
+    "funded": {
+        "stipend",
+        "travel",
+        "housing_support",
+        "applicants",
+        "grant",
+        "scholarship",
+        "funding",
+    },
+    "full": {"funding"},
+    "stipend": {"stipend"},
+}
+
+
+def current_facets(row, semantic, now):
+    """Match the browser. A newer notice cannot renew a different document."""
+    if (
+        row.conflicts
+        or row.status == "unavailable"
+        or not row.observed
+        or not row.expires
+        or not moment(row.observed) <= now < moment(row.expires)
+    ):
+        return set(), set()
+
+    def supported(tag):
+        if tag not in BACKING_FIELDS:
+            return True
+        facts = semantic["facts"]
+        proof = [f for f in facts if f["field"] in BACKING_FIELDS[tag]]
+        if tag == "individual" and not proof:
+            proof = [f for f in facts if f["field"] == "eligibility"]
+        return any(
+            (not f.get("observed") or moment(f["observed"]) <= now)
+            and (not f.get("expires") or now < moment(f["expires"]))
+            and (tag != "full" or fold(f["value"]) == "fully funded")
+            and (
+                f["field"] not in {"travel", "housing_support"}
+                or f["locator"].startswith("evidence.guides.")
+            )
+            for f in proof
+        )
+
+    return {t for t in semantic["flags"] if supported(t)}, {
+        t for t in semantic["excluded"] if supported(t)
+    }
 
 
 def project(index):

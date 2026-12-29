@@ -3,6 +3,13 @@
 All dates are the date the work landed. Format follows Keep a Changelog; the project follows
 semantic versioning.
 
+## [v0.10.0 · Cognition](https://github.com/styayur/OPin/releases/tag/v0.10.0) · 2026-12-29
+
+- Compare opportunities, keep unknowns in filtered results, check the evidence for each condition and manage an optional local profile in English or Chinese.
+- Add versioned semantics, source health and provider concentration beside the v1 index. The CLI and read-only MCP expose structured search, decisions, comparison and diagnostics.
+- Add 45 contributing employer directories to Radar. Distinguish employers from hosting platforms, respect host-level holds and retain prior observations on incomplete or failed collection.
+- Validate against [OCB v1](benchmarks/ocb/METHOD.md), compare the browser and Python engines, and exercise recovery, accessibility and scaled loads. See the [data and operating guide](DISCOVERY.md#cognition-v0100) for limits.
+
 ## [v0.9.1 · Legibility Stable](https://github.com/styayur/OPin/releases/tag/v0.9.1) · 2026-12-29
 
 - Read deadlines, restrictions and publishers in a bilingual directory with persistent filters, input composition support and a more compact mobile layout.

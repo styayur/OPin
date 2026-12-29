@@ -9,17 +9,17 @@
 
 Find competitions, grants, hackathons and calls for submissions. Follow the source link beside each extracted field to check its wording. An unstated fee is unknown. A prize pool may cover several awards. Verify deadlines with the organizer.
 
-## Legibility Stable · v0.9.1
+## Cognition · v0.10.0
 
-[Design and data guide](DISCOVERY.md) · [Change history](CHANGELOG.md) · [Release snapshot](docs/api/v1/index.json) · [OpenAPI](docs/api/v1/openapi.json) · [Coverage](docs/api/v1/metrics.json)
+[Design and data guide](DISCOVERY.md#cognition-v0100) · [Change history](CHANGELOG.md) · [Stable releases](https://github.com/styayur/OPin/releases/latest) · [OpenAPI](docs/api/v1/openapi.json) · [Source health](docs/api/v1/health.json) · [Coverage](docs/api/v1/metrics.json)
 
-[Legibility v0.9.1](https://github.com/styayur/OPin/releases/tag/v0.9.1) is the stable release. The [live index](https://styayur.github.io/OPin/api/v1/index.json), [RSS](https://styayur.github.io/OPin/api/v1/feed.xml) and [calendar](https://styayur.github.io/OPin/api/v1/calendar.ics) can be newer than the release files. Check the observation and expiry times before using a record.
+Find confirmed openings, leads awaiting verification and past editions. Filter by subject, applicant or support, keep unknown conditions in view and compare up to three records. Check dates, restrictions, costs, funding and the official evidence in the details. A match covers only the documented requirements tested. Individual programmes can have additional conditions.
 
-The index separates fresh explicit openings, unconfirmed leads and past editions. The browser applies bilingual search, saved searches, bookmarks and optional profile matching locally. Unknown conditions remain unknown. The saved view includes an application timeline. Filtered RSS, ICS, JSON and change downloads are snapshots. The original [Horizon dataset](docs/data/opportunities.json) and [classic view](docs/classic.html) remain available separately.
+Optional profile fields, bookmarks, saved searches and the application timeline stay in your browser. You can export or delete your profile. **Copy link** shares only the public record ID. **Searches & export** downloads filtered snapshots. The [classic view](docs/classic.html) and [Horizon data](docs/data/opportunities.json) remain available.
 
-Open a title to check deadlines, restrictions and the evidence behind each field. Unverified conditions are grouped separately. **Copy link** shares the record identifier only. Open **Searches & export** for saved queries and downloads. The [reading guide](DISCOVERY.md#legibility-v091) covers date precision, source checks and local profiles.
+The [v0.10.0 tag](https://github.com/styayur/OPin/releases/tag/v0.10.0) identifies the fixed snapshot when published. The [live index](https://styayur.github.io/OPin/api/v1/index.json), [RSS](https://styayur.github.io/OPin/api/v1/feed.xml) and [calendar](https://styayur.github.io/OPin/api/v1/calendar.ics) roll forward independently. Check observation and expiry times. Development branches can contain changes beyond the latest release.
 
-Run `uv sync --locked --extra dev` and `uv run opindex search --q internship --limit 5` at the repository root. Use `uv run opindex mcp` for read-only stdio access. Pages serves files. Filtering and matching run in the client. See [scheduled Pages refresh and snapshot recovery](DISCOVERY.md#生产刷新与恢复).
+Run `uv sync --locked --extra dev` and `uv run opindex search --q internship --limit 5` at the repository root. Use `uv run opindex mcp` for read-only stdio access. Pages serves static files. See [semantic data](docs/api/v1/semantics-schema.json), [OCB v1](benchmarks/ocb/METHOD.md) and [scheduled refresh and recovery](DISCOVERY.md#生产刷新与恢复). The Python test suite also needs Node.js for browser rule comparisons.
 
 ## Classic pipeline
 
