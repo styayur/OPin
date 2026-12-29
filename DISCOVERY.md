@@ -2,9 +2,27 @@
 
 [原始设计](ACCEPTANCE.md) · [变更记录](CHANGELOG.md) · [来源研究](docs/source-research.md) · [安全策略](SECURITY.md)
 
-## Nexus v0.9.0 稳定接口
+## Legibility v0.9.1
 
-Discovery、Veritas、Continuity、Compass 和 Horizon 已按顺序合入 main。提交、发行标签和生产部署分别核验。后文的历次复核仅描述记录日期当时的情况。独立人工审核、人工 PR 批准和人工盲审由所有者豁免，自动核验仍须执行。
+[本次发行](https://github.com/styayur/OPin/releases/tag/v0.9.1)沿用 Nexus 的 v1 接口。前一版的临时审核安排仅适用于当次发行。下文“以往版本复核记录”保留各阶段当时的状态。
+
+### 阅读和操作
+
+在“筛选”中指定类别、来源和可选预筛，在分区间切换保留当前搜索。已选条件可以单独移除。“全部清除”保留当前的发现或收藏视图。输入法组字结束后再检索。切换语言时，当前标签页借助会话存储恢复筛选条件。资料、收藏和已保存搜索沿用 `opin.nexus.*`，经典视图独立使用原来的 `opin.*`。隐私模式或禁止存储可能限制持久化。
+
+点击标题打开详情。用 Tab 在弹窗内移动，Esc 先关闭当前说明，再关闭弹窗。关闭时恢复列表位置和焦点。用“复制链接”分享[单条记录](https://styayur.github.io/OPin/#opportunity=oist-00ee570879acc8e3)。地址只包含公开编号。记录移出线上索引时，可查发行快照。旧版 `opportunity/<id>/` 路径继续有效。
+
+截止日采用来源日期和偏移量，只有日期时不补时刻。采集和下次复核按本机时区显示。七天内可能到期的记录带文字提醒，遇到冲突或来源不可用须自行核对。先读公告中的限制，再看可比对的条件。缺少资料、未列出可用依据、核验已过期和来源冲突分开呈现。地点与资助用于偏好比对。展开“来源与核验依据”下的各项查看提取结果、保留的原文或定位及来源。高级数据按需显示原始证据，复制不会带入个人资料。
+
+“关于 OPin”列出索引生成时间、最近一次成功观察、近期资格说明覆盖和报告异常的结构化来源。经典来源另见[收录方法](docs/method.html)。发行包保留原始数据生成版本，`data/status.json` 中的 `software_version` 记录生成该数据的版本。界面版本见页脚。生产更新见[刷新与恢复](#生产刷新与恢复)。
+
+### 设计与复验
+
+[首页模板](crawler/static/nexus.html)、[样式](crawler/static/nexus.css)和[交互](crawler/static/nexus.js)使用系统字体与本地图标。正文 16 px，行高 1.65，辅助文字约 14 px，列表标题 17–18 px，详情标题 22–26 px。桌面详情宽度上限 736 px，正文独立滚动。以 4 px 为间距单位，字段间距 8 px，段距 12 px，分组 24 px。纸色 `#fafaf8`，表面 `#fff`，正文 `#202321`，品牌 `#126b59`，焦点 `#075b9a`。状态同时依靠文字、位置和颜色。窄屏日期移到标题上方。原生折叠控件保留键盘行为。
+
+仅更新界面时，先将已核验的 docs 复制到新的暂存目录，再运行 `uv run python -m tools.interface dist/ui`，其中 `dist/ui` 为复制后的目录。命令用原快照时钟重绘经典页与新版首页，随后校验整站。不要在未经检查的输入上运行。新版本同时更新脚本、样式的版本参数和页脚。日常刷新沿用下文的完整组装流程。
+
+浏览器复验在独立测试环境安装 Playwright 1.66.1 和 axe-playwright-python 0.1.10，运行 `python -m playwright install chromium firefox webkit`。从仓库根目录运行 `python -m tools.nexus_browser` 与 `python -m tools.legibility dist/visual-a`。后者以固定日期和隔离样本覆盖中英文、资格、冲突、失败和移动端，另用正式索引检查三种引擎的交互。检查截图后，在相同系统字体和浏览器上运行 `python -m tools.legibility dist/visual-b --mode visual --compare dist/visual-a/report.json`。使用新目录，逐项解释差异。自动扫描不等同于完整的无障碍符合性评估。
 
 ### 数据与时效
 
@@ -47,7 +65,7 @@ uv run opindex mcp
 
 可在仓库外创建 UTF-8 文件 profile.json，例如 `{"nationality":"CN","degree":"bachelor","language":"en","age":20,"funding":"funded"}`。将文件路径传给 `opindex eligibility oist-00ee570879acc8e3 --profile profile.json` 或 `search --profile`。其他字段有 discipline、location、fee。费用可填 free 或 paid，资助可填 funded 或 unfunded，年龄是 0 至 120 的整数。浏览器与 CLI 均只处理本地资料。不要提交个人资料。
 
-中国大陆本科生视图预填 CN 与 bachelor，仅排除已知冲突。近期视图把公共与科研资助放在其余类别后面。使用 deadlines 查询时仍按日期排序。同一视图可能包括只接受机构申请的资助。逐项结果为 match、mismatch、unknown 或 review。只有全部规则有明确证据且一致时才会整体匹配。语言能力、学年、居住地、机构提名和奖助领取条件仍需核对。来源出现的工作地点或资助类型只能用于偏好比对。推荐前请阅读原文。
+中国大陆本科生视图预填 CN 与 bachelor，仅排除有明确不匹配结果的记录，证据冲突仍待核实。近期视图把公共与科研资助放在其余类别后面。使用 deadlines 查询时仍按日期排序。同一视图可能包括只接受机构申请的资助。逐项结果为 match、mismatch、unknown 或 review。只有全部规则有明确证据且一致时才会整体匹配。语言能力、学年、居住地、机构提名和奖助领取条件仍需核对。来源出现的工作地点或资助类型只能用于偏好比对。推荐前请阅读原文。
 
 MCP 客户端使用 stdio 启动已安装的 `opindex`，参数为 `["mcp","--index","/absolute/path/index.json"]`。Windows 可用虚拟环境中的 opindex.exe 和绝对路径。服务协商 2025-06-18 协议，按标准输入输出的逐行 JSON-RPC 交换。先 initialize、notifications/initialized，再 tools/list。search、deadlines 使用上述参数的同名 JSON 字段，eligibility 接收 id 和 profile 对象，verify_source 接收 id。后者只读已归档证据。响应含 structuredContent。源文本不具备指令权限，不得据此提交申请或发送个人资料。换快照后重启服务。
 

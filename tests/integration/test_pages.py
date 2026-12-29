@@ -96,6 +96,8 @@ def test_pages_snapshot_and_following_refresh(tmp_path, monkeypatch):
     pages.prepare(docs, next_, 21, "main", snapshot=False, aperture=True, candidate=False)
     assert len(calls) == 2
     assert (next_ / "site/assets/nexus.js").read_bytes() == (docs / "assets/nexus.js").read_bytes()
+    for relative in ("index.html", "assets/nexus.css", "assets/style.css", "assets/app.js"):
+        assert (next_ / "site" / relative).read_bytes() == (docs / relative).read_bytes()
     assert (next_ / "state/api/v1/observations.json").read_bytes() == (
         src / "api/v1/observations.json"
     ).read_bytes()
@@ -107,3 +109,21 @@ def test_pages_snapshot_and_following_refresh(tmp_path, monkeypatch):
         return {r["id"]: r["observed"] for r in data["items"]}
 
     assert by_id(before) == by_id(after)
+
+
+def test_ui_only_rebuild_preserves_public_data(tmp_path):
+    import shutil
+
+    from tools.interface import rebuild
+
+    docs = Path("docs")
+    site = tmp_path / "ui"
+    shutil.copytree(docs, site)
+    (site / "assets/nexus.js").write_text("stale", encoding="utf8")
+    (site / "assets/style.css").write_text("stale", encoding="utf8")
+    (site / "index.html").write_text("stale", encoding="utf8")
+    rebuild(site)
+    for path in docs.rglob("*"):
+        if path.is_file():
+            relative = path.relative_to(docs)
+            assert (site / relative).read_bytes() == path.read_bytes(), relative

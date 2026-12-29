@@ -12,6 +12,7 @@ import re
 import xml.etree.ElementTree as ET
 from datetime import UTC, datetime
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from crawler.adapters import get_adapter
 from crawler.adapters.base import Entry
@@ -179,7 +180,10 @@ def test_every_generated_link_resolves_inside_the_built_site(tmp_path):
             if ref.startswith(("https://", "http://", "mailto:", "data:")):
                 continue
             checked += 1
-            target = (base / ref).resolve()
+            local = urlsplit(ref)
+            assert not local.scheme and not local.netloc and local.path
+            target = (base / local.path).resolve()
+            assert target.is_relative_to(site.resolve())
             assert target.exists() or (target / "index.html").exists(), f"{page.name}: {ref}"
     assert checked > 20
 

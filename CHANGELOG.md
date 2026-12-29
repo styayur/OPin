@@ -3,6 +3,13 @@
 All dates are the date the work landed. Format follows Keep a Changelog; the project follows
 semantic versioning.
 
+## [v0.9.1 · Legibility Stable](https://github.com/styayur/OPin/releases/tag/v0.9.1) · 2026-12-29
+
+- Read deadlines, restrictions and publishers in a bilingual directory with persistent filters, input composition support and a more compact mobile layout.
+- Share individual records, navigate with Back and Forward, and return to the same position and keyboard focus after closing a dialog.
+- Review evidence by field and compare conflicting sources. Group conditions without usable evidence and keep the original evidence JSON available on demand.
+- Rebuild both interfaces from the checked snapshot without advancing its dates. Keep API v1, the classic dataset, subscriptions, storage keys and matching rules compatible. See the [design and operating guide](DISCOVERY.md#legibility-v091).
+
 ## [v0.9.0 · Nexus Stable](https://github.com/styayur/OPin/releases/tag/v0.9.0) · 2026-12-29
 
 - Carry forward checked data between scheduled Pages updates. Validate each artifact digest, isolate failed collectors and support restoring the repository snapshot without fetching.

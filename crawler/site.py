@@ -112,7 +112,7 @@ def _shell(
         ("index", "Discover", f"{up}index.html"),
         ("open", "Calls to check", f"{up}open.html"),
         ("categories", "Categories", f"{up}categories.html"),
-        ("method", "ⓘ", f"{up}method.html"),
+        ("method", "Information", f"{up}method.html"),
     ]
     links = "".join(
         f'<a href="{esc(href)}"{' aria-label="Information" title="Information"' if key == "method" else ""}{' aria-current="page"' if key == active else ""}>{esc(text)}</a>'
@@ -128,7 +128,7 @@ def _shell(
 <meta name="robots" content="index, follow">
 <meta name="description" content="{esc(description)}">
 <title>{esc(title)}</title>
-<link rel="stylesheet" href="{up}assets/style.css">
+<link rel="stylesheet" href="{up}assets/style.css?v={BRAND.version}">
 <link rel="alternate" type="application/rss+xml" title="{esc(BRAND.product_name)} feed" href="{up}feed.xml">
 <link title="Software license" rel="help" href="{esc(BRAND.repo_url)}/blob/main/LICENSE">
 {extra_head}
@@ -152,11 +152,11 @@ def _shell(
   <p><a href="{esc(BRAND.repo_url)}">source</a> · <a href="{esc(BRAND.repo_url)}/security/policy">security policy</a> ·
   <a href="{up}data/opportunities.json">dataset (JSON)</a> · <a href="{up}feed.xml">RSS</a> ·
   <a href="{up}calendar.ics">calendar (ICS)</a> · Software / 代码 <a href="{esc(BRAND.repo_url)}/blob/main/LICENSE">{esc(BRAND.license_id)}</a></p>
-  <p><a href="{esc(BRAND.repo_url)}/commits/main/docs/index.html">Web 2026.12.28</a> · <a href="{esc(BRAND.repo_url)}/releases">Releases / 发行</a> · <a href="{esc(BRAND.repo_url)}/blob/main/README.md#licence">Rights / 权利说明</a></p>
+  <p><a href="{esc(BRAND.repo_url)}/commits/main/docs/index.html">Web history</a> · <a href="{esc(BRAND.repo_url)}/releases">Releases / 发行</a> · <a href="{esc(BRAND.repo_url)}/blob/main/README.md#licence">Rights / 权利说明</a></p>
   <p>Notices retain publisher rights. 公告按原发布者条款使用。</p>
 </footer>
-<script src="{up}assets/locale.js" defer></script>
-<script src="{up}assets/app.js" defer></script>
+<script src="{up}assets/locale.js?v={BRAND.version}" defer></script>
+<script src="{up}assets/app.js?v={BRAND.version}" defer></script>
 </body>
 </html>
 """
@@ -178,7 +178,7 @@ def _format(o):
 
 
 def _save(o):
-    return f'<button class="save" data-id="{esc(o.id)}" data-state="{esc(o.status)}|{esc(_key_date(o))}" aria-pressed="false">☆ Save</button>'
+    return f'<button class="save" data-id="{esc(o.id)}" data-state="{esc(o.status)}|{esc(_key_date(o))}" aria-pressed="false">Save</button>'
 
 
 @lru_cache(maxsize=1)
@@ -301,7 +301,7 @@ def _card(opp: Opportunity, *, now: datetime, depth: int = 0, hidden=False) -> s
     <strong class="cutoff">{esc(_deadline_text(opp))}</strong><span class="remaining"></span>{_freshness(opp, info)}</div>
     <div class="meta">{_context(opp, info)}</div>
     <h3><a href="{up}opportunity/{esc(opp.id)}/">{esc(opp.title)}</a></h3>
-    <p class="sub"><a href="{esc(opp.source.canonical_url)}" rel="external nofollow noopener"><span>Original notice</span> ↗</a> · <a href="{up}source/{esc(opp.source.source_id)}/">{esc(org if opp.organizers else opp.source.source_id)}</a></p>
+    <p class="sub"><a href="{esc(opp.source.canonical_url)}" rel="external nofollow noopener"><span>Original notice</span></a> · <a href="{up}source/{esc(opp.source.source_id)}/">{esc(org if opp.organizers else opp.source.source_id)}</a></p>
     <p class="sub"><span>{esc(e.note or "Eligibility unknown")}</span></p>
     <p class="sub"><span>{_FEE_LABEL[opp.entry_fee.status]}</span> · <span>{esc(opp.prize.description or "Funding not stated")}</span></p>
     <div class="bottom"><div>{cats}</div>{_save(opp)}</div></article>"""
@@ -394,9 +394,9 @@ def detail_page(opp: Opportunity, *, depth: int = 2, now: datetime | None = None
         rows.append(f"<tr><th>Rights stated</th><td>{esc(opp.copyright_terms)}</td></tr>")
 
     evidence_rows = "".join(
-        f"<tr><th>{esc(field)}</th><td>{esc(item.excerpt or '(no excerpt)')}"
+        f"<tr><th>{esc(field)}</th><td>{esc(item.excerpt or 'See source')}"
         f"<br><a class='src' href='{esc(item.source_url)}' rel='external nofollow noopener'>{esc(item.source_url)}</a>"
-        f"<br><span class='hint'>{esc(item.method)} · observed {esc(str(item.observed_at)[:16])}</span></td></tr>"
+        f"<br><span class='hint'><span>Observed</span> {esc(item.observed_at.isoformat() if item.observed_at else '—')}</span></td></tr>"
         for field, item in sorted(opp.verification.field_evidence.items())
     )
     warnings = "".join(
@@ -432,7 +432,7 @@ def detail_page(opp: Opportunity, *, depth: int = 2, now: datetime | None = None
   <table class="fields">
 {chr(10).join(rows)}
   </table>
-  <details><summary>ⓘ Evidence and limitations</summary><p><span>Grade</span> {esc(opp.verification.source_grade)} · {esc(opp.source.health)} · {esc(str(opp.date_precision))}</p>
+  <details><summary>Evidence and limitations</summary><p><span>Grade</span> {esc(opp.verification.source_grade)} · {esc(opp.source.health)}</p>
   <table class="fields">
 {evidence_rows}
   </table>
@@ -530,9 +530,6 @@ def build(
         "sources": len(by_source),
         "quarantined": len(list(db.quarantined())),
     }
-    checked = max(
-        (o.verification.reviewed_at for o in records if o.verification.reviewed_at), default=None
-    )
     counts.update(
         {
             "registered": len(db.source_rows()),
@@ -550,6 +547,68 @@ def build(
     }
     dataset = build_dataset(records, generated_at=generated, counts=counts)
     report = quality_report(json.loads(dataset))
+    written, retired = render_pages(db, out_dir, records, now)
+
+    data_dir = out_dir / "data"
+    data_dir.mkdir(parents=True, exist_ok=True)
+    _atomic(data_dir / "retired.json", json.dumps(retired, indent=2))
+    for uid in retired:
+        _atomic(
+            out_dir / "opportunity" / uid / "calendar.ics", build_ics([], generated_at=generated)
+        )
+    for cat, items in by_cat.items():
+        folder = out_dir / "category" / cat
+        _atomic(
+            folder / "feed.xml",
+            build_rss(items, site_url=site_url or BRAND.site_url, generated_at=generated),
+        )
+        _atomic(folder / "calendar.ics", build_ics(items, generated_at=generated))
+    for o in records:
+        _atomic(
+            out_dir / "opportunity" / o.id / "calendar.ics", build_ics([o], generated_at=generated)
+        )
+    _atomic(data_dir / "schema.json", json.dumps(Opportunity.model_json_schema(), indent=2))
+    ids = {o.id for o in records}
+    changes = [
+        {k: r[k] for k in ("opportunity_id", "kind", "field", "detected_at")}
+        for r in db.recent_changes(500)
+        if r["opportunity_id"] in ids
+    ]
+    history = data_dir / "changes.json"
+    if history.exists():
+        for event in json.loads(history.read_text(encoding="utf8")):
+            if event.get("opportunity_id") in ids and event not in changes:
+                changes.append(event)
+    _atomic(history, json.dumps(changes[:500], indent=2))
+    _atomic(data_dir / "opportunities.json", dataset)
+    _atomic(data_dir / "dataset-v1-schema.json", json.dumps(dataset_schema(), indent=2))
+    _atomic(data_dir / "quality.json", json.dumps(report, indent=2))
+    _atomic(
+        out_dir / "feed.xml",
+        build_rss(records, site_url=site_url or BRAND.site_url, generated_at=generated),
+    )
+    _atomic(out_dir / "calendar.ics", build_ics(records, generated_at=generated))
+    _atomic(
+        data_dir / "status.json",
+        build_status(
+            generated_at=generated,
+            run=_last_run(db),
+            counts=counts,
+            sources=_source_rows(db),
+            warnings=_limits(counts),
+        ),
+    )
+    return {"generated_at": generated, "pages": written, "records": len(records), "counts": counts}
+
+
+def render_pages(db, out_dir, records, now):
+    """Render the classic interface from the same public rows and clock as the feeds."""
+    by_source = _group(records, lambda o: o.source.source_id)
+    by_cat = _group(records, lambda o: o.categories)
+    live = [o for o in records if o.status in ("open", "upcoming", "rolling")]
+    checked = max(
+        (o.verification.reviewed_at for o in records if o.verification.reviewed_at), default=None
+    )
     intro = (
         f"<b>{len(live)}</b> <span>calls to check</span> · "
         f"<span>Latest page check</span> {esc(str(checked or '—')[:16])} UTC"
@@ -718,62 +777,13 @@ def build(
         _atomic(target, body)
         written += 1
 
-    data_dir = out_dir / "data"
-    data_dir.mkdir(parents=True, exist_ok=True)
-    _atomic(data_dir / "retired.json", json.dumps(retired, indent=2))
-    for uid in retired:
-        _atomic(
-            out_dir / "opportunity" / uid / "calendar.ics", build_ics([], generated_at=generated)
-        )
-    for cat, items in by_cat.items():
-        folder = out_dir / "category" / cat
-        _atomic(
-            folder / "feed.xml",
-            build_rss(items, site_url=site_url or BRAND.site_url, generated_at=generated),
-        )
-        _atomic(folder / "calendar.ics", build_ics(items, generated_at=generated))
-    for o in records:
-        _atomic(
-            out_dir / "opportunity" / o.id / "calendar.ics", build_ics([o], generated_at=generated)
-        )
-    _atomic(data_dir / "schema.json", json.dumps(Opportunity.model_json_schema(), indent=2))
-    ids = {o.id for o in records}
-    changes = [
-        {k: r[k] for k in ("opportunity_id", "kind", "field", "detected_at")}
-        for r in db.recent_changes(500)
-        if r["opportunity_id"] in ids
-    ]
-    history = data_dir / "changes.json"
-    if history.exists():
-        for event in json.loads(history.read_text(encoding="utf8")):
-            if event.get("opportunity_id") in ids and event not in changes:
-                changes.append(event)
-    _atomic(history, json.dumps(changes[:500], indent=2))
-    _atomic(data_dir / "opportunities.json", dataset)
-    _atomic(data_dir / "dataset-v1-schema.json", json.dumps(dataset_schema(), indent=2))
-    _atomic(data_dir / "quality.json", json.dumps(report, indent=2))
-    _atomic(
-        out_dir / "feed.xml",
-        build_rss(records, site_url=site_url or BRAND.site_url, generated_at=generated),
-    )
-    _atomic(out_dir / "calendar.ics", build_ics(records, generated_at=generated))
-    _atomic(
-        data_dir / "status.json",
-        build_status(
-            generated_at=generated,
-            run=_last_run(db),
-            counts=counts,
-            sources=_source_rows(db),
-            warnings=_limits(counts),
-        ),
-    )
     assets = out_dir / "assets"
     assets.mkdir(parents=True, exist_ok=True)
     _copy_asset(assets / "style.css", "style.css")
     _copy_asset(assets / "locale.js", "locale.js")
     _copy_asset(assets / "app.js", "app.js")
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
-    return {"generated_at": generated, "pages": written, "records": len(records), "counts": counts}
+    return written, retired
 
 
 def _depth(path: str) -> int:

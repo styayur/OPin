@@ -6,38 +6,69 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self';style-src 'self';img-src 'self' data:;connect-src 'self';form-action 'none';base-uri 'none';object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>OPin · 开放机会索引</title>
-<link rel="stylesheet" href="assets/nexus.css">
-<script defer src="assets/nexus.js"></script>
+<link rel="stylesheet" href="assets/nexus.css?v=0.9.1">
+<link rel="alternate" type="application/rss+xml" title="OPin" href="api/v1/feed.xml">
+<script defer src="assets/nexus.js?v=0.9.1"></script>
 </head>
 <body>
+<a class="skip" href="#q" data-en="Skip to search">跳到搜索</a>
 <header><nav>
 <a class="wordmark" href="./"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M2 12a12 12 0 1124 0c0 6-6 11-12 16C8 23 2 18 2 12Zm6 0a6 6 0 1012 0 6 6 0 00-12 0Z"/><circle cx="14" cy="12" r="2.6" fill="currentColor"/></svg>OPin</a>
 <button id="discover" aria-pressed="true" data-en="Discover">发现</button>
-<button id="saved" aria-pressed="false" data-en="Saved">收藏</button>
+<button id="saved" aria-pressed="false" data-icon="bookmark" data-en="Saved">收藏</button>
 <span class="space"></span>
-<button id="pref" data-en="Profile">个人资料</button>
-<button id="lang">EN</button>
-<button id="info" aria-label="信息 · About">ⓘ</button>
+<button id="pref" data-icon="user"><span data-en="Profile">个人资料</span></button>
+<button id="lang" lang="en">EN</button>
+<button id="info" data-icon="info" aria-label="关于 OPin · About OPin"></button>
 </nav></header>
 <main>
-<div class="heading"><h1 data-en="Discover opportunities">发现机会</h1><span id="asof"></span></div>
-<div class="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l6 6"/></svg><input type="search" id="q" aria-label="搜索 · Search" placeholder="搜索主题、机构或地点" maxlength="250"><button id="remember" data-en="Save search">保存搜索</button></div>
-<div class="bar" id="filters">
-<select id="kind" aria-label="领域 · Area"></select>
-<select id="source" aria-label="来源 · Source"></select>
-<select id="sort" aria-label="排序 · Sort"><option value="deadline" data-en="Deadline">截止时间</option><option value="updated" data-en="Recently updated">最近更新</option><option value="title" data-en="Title">标题</option></select>
-<label><input type="checkbox" id="cn"><span data-en="Mainland CN undergraduates">中国大陆本科生</span></label>
-<button id="reset" data-en="Reset">重置</button><span class="space"></span>
-<button id="manage" data-en="Searches &amp; export">搜索与导出</button></div>
+<div class="heading bar">
+<h1 id="heading" data-en="Opportunity index">开放机会索引</h1>
+<span class="space"></span>
+<div class="tools bar">
+<button id="timeline" hidden data-icon="calendar" data-en="Application timeline">申请时间轴</button>
+</div>
+</div>
+<div role="search">
+<div class="search bar">
+<span data-icon="search"></span>
+<input type="search" id="q" aria-label="搜索 · Search" placeholder="搜索主题、机构或地点" maxlength="250" autocomplete="off" enterkeyhint="search">
+<button id="clear" hidden data-icon="close" aria-label="清除关键词 · Clear query"></button>
+<button id="toggle" data-icon="filter" aria-expanded="false" aria-controls="filters" data-en="Filters">筛选</button>
+</div>
+<div id="filters" hidden>
+<label><span data-en="Topic">类别</span><select id="kind"></select></label>
+<label><span data-en="Source">来源</span><select id="source"></select></label>
+<label class="preset"><input type="checkbox" id="cn"><span data-en="Mainland China undergraduates">中国大陆本科生</span></label>
+</div>
+<div class="bar" id="selection">
+<div class="bar" id="applied"></div>
+<button id="reset" hidden data-en="Clear all">全部清除</button>
+<button id="manage" data-icon="download" data-en="Searches &amp; export">搜索与导出</button>
+<span class="space"></span><button id="remember" data-icon="plus" data-en="Save search">保存搜索</button>
+</div>
+</div>
+<div class="bar sections">
 <div id="scope" class="bar"></div>
-<button hidden id="timeline" class="secondary" data-en="Application timeline">申请时间轴</button>
+<span class="space"></span>
+<label class="sort"><span data-en="Sort by">排序</span><select id="sort"><option value="deadline" data-en="Deadline">截止日期</option><option value="updated" data-en="Last updated">最近更新</option><option value="title" data-en="Title">标题</option></select></label>
+</div>
 <p id="explain" hidden></p>
-<div class="count" role="status" id="count">加载中… / Loading…</div>
+<div class="bar caption"><h2 class="sr" data-en="Results">检索结果</h2><span role="status" id="count">加载中… / Loading…</span><span class="space"></span><span id="asof"></span></div>
+<p id="warning" role="alert" hidden></p><p id="feedback" class="sr" role="status"></p>
+<noscript>浏览静态页面请访问 <a href="classic.html">经典索引 · Classic index</a>。</noscript>
 <div id="rows"></div>
-<button id="more" hidden data-en="Show more">显示更多</button>
-<p id="warning" hidden></p>
-<footer><a href="classic.html" data-en="Classic index">经典索引</a><span>OPin · <a href="api/v1/index.json">JSON</a> · <a href="api/v1/openapi.json">OpenAPI</a></span></footer>
+<button id="more" hidden data-icon="down" data-en="Show more">显示更多</button>
+<footer class="bar">
+<a href="classic.html" data-en="Classic index">经典索引</a>
+<a href="method.html" data-en="Methods">收录方法</a>
+<a href="api/v1/feed.xml">RSS</a><a href="api/v1/calendar.ics">ICS</a><a href="api/v1/index.json">JSON</a><a href="api/v1/openapi.json">OpenAPI</a>
+<span class="space"></span><a href="https://github.com/styayur/OPin/releases/tag/v0.9.1">OPin 0.9.1 · Legibility</a>
+</footer>
 </main>
-<dialog id="panel" aria-labelledby="panelTitle"><div class="bar"><h2 id="panelTitle"></h2><span class="space"></span><button id="close" aria-label="关闭 · Close">×</button></div><div id="body"></div></dialog>
-<template id="bookmark"><svg width="20" height="20" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M6 4a1 1 0 011-1h10a1 1 0 011 1v17l-6-4-6 4Z"/></svg></template>
+<dialog id="panel" aria-labelledby="panelTitle">
+<div class="panelHead bar"><h2 id="panelTitle"></h2><button id="close" data-icon="close" aria-label="关闭 · Close" autofocus></button></div>
+<div id="body" tabindex="0" role="region" aria-labelledby="panelTitle"></div>
+<p id="notice" role="status" hidden></p>
+</dialog>
 </body></html>
