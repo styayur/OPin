@@ -333,8 +333,11 @@ def describe(row: Record):
         if field == "eligibility":
             guide = row.evidence.get("guidance")
             if guide:
-                item.update(url=guide["url"],observed=guide["observed"],
-                            expires=row.rules["degree"]["expires"])
+                item.update(
+                    url=guide["url"],
+                    observed=guide["observed"],
+                    expires=row.rules["degree"]["expires"],
+                )
             elif isinstance(data.get("eligibility"), dict):
                 item.update(observed=data["eligibility"].get("observed_at"))
         facts.append(item)
