@@ -2,7 +2,7 @@
 
 [原始设计](ACCEPTANCE.md) · [变更记录](CHANGELOG.md) · [来源研究](docs/source-research.md) · [安全策略](SECURITY.md)
 
-## Nexus v0.9.0 开发接口
+## Nexus v0.9.0 稳定接口
 
 Discovery、Veritas、Continuity、Compass 和 Horizon 已按顺序合入 main。提交、发行标签和生产部署分别核验。后文的历次复核仅描述记录日期当时的情况。独立人工审核、人工 PR 批准和人工盲审由所有者豁免，自动核验仍须执行。
 
@@ -10,7 +10,7 @@ Discovery、Veritas、Continuity、Compass 和 Horizon 已按顺序合入 main�
 
 数据的 license 字段为 NOASSERTION。软件使用 AGPL-3.0-only。第三方公告需逐条核对原发布者条款，开放读取不构成统一转载许可。经典公告的简述由事实生成，移除原文摘要和版权段落。分类、费用和奖项只保留核验元数据，费用规则使用已观察到的结构化状态。技术说明入口可查看网页变更、发行记录和权利说明。
 
-以 [api/v1](docs/api/v1/) 为基准目录。在本地从仓库根目录启动 `uv run python -m http.server 8000 --bind 127.0.0.1 --directory docs`。打开 `http://127.0.0.1:8000/`。线上路由只有随本分支部署后才可用。Pages 只提供 GET 文件，未运行远程查询服务。
+以 [api/v1](docs/api/v1/) 为基准目录。在本地从仓库根目录启动 `uv run python -m http.server 8000 --bind 127.0.0.1 --directory docs`。打开 `http://127.0.0.1:8000/`。线上目录为 [api/v1](https://styayur.github.io/OPin/api/v1/index.json)。Pages 只提供 GET 文件，未运行远程查询服务。
 
 | 文件 | 内容及使用方式 |
 |---|---|
@@ -65,7 +65,7 @@ MCP 客户端使用 stdio 启动已安装的 `opindex`，参数为 `["mcp","--in
 
 #### 生产刷新与恢复
 
-本分支的 [刷新工作流](.github/workflows/refresh.yml) 使用 [GitHub Pages 的自定义工作流](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)。上线时在 Pages 设置中选择 GitHub Actions。受保护的 main 分支提供程序和已冻结的初始 docs。定时任务每六小时检查一次到期来源，调度可能延迟。生产快照可以比仓库里的发行快照新。以 index.json 的 generated 和每条记录的 observed、expires 为准。
+主分支的 [刷新工作流](.github/workflows/refresh.yml) 使用 [GitHub Pages 的自定义工作流](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)。上线时在 Pages 设置中选择 GitHub Actions。受保护的 main 分支提供程序和已冻结的初始 docs。定时任务每六小时检查一次到期来源，调度可能延迟。生产快照可以比仓库里的发行快照新。以 index.json 的 generated 和每条记录的 observed、expires 为准。
 
 采集与组装任务只有读取权限。组装任务从同仓库、同分支的刷新记录中恢复与当前初始索引摘要对应的七个 JSON 文件。校验制品摘要后，仅使用本次通过核验的采集任务。单条来源回滚不会续期，两个任务均失败时保留线上版本。工作流按当前程序重新生成页面，校验字段基准、索引、证据、订阅和站点。预览分支只能打包。只有受保护 main 的当前提交可以进入 github-pages 环境发布，不向仓库写回数据或改动分支保护。
 

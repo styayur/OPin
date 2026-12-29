@@ -1,9 +1,9 @@
 {
   "dataset": "openopportunityindex",
   "schema_version": 1,
-  "dataset_version": "2026-12-29T03:18:48Z",
+  "dataset_version": "2026-12-29T12:33:35Z",
   "software_version": "0.9.0",
-  "generated_at": "2026-12-29T03:18:48Z",
+  "generated_at": "2026-12-29T12:33:35Z",
   "license": "NOASSERTION",
   "attribution": "Open Opportunity Index v0.9.0 — https://github.com/styayur/OPin",
   "counts": {
@@ -23,7 +23,7 @@
       "open_or_upcoming": 0,
       "with_stated_deadline": 0,
       "sources": 0,
-      "quarantined": 1,
+      "quarantined": 0,
       "registered": 0,
       "verified_open": 0,
       "organizers": 0,

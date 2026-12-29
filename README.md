@@ -9,15 +9,15 @@
 
 Find competitions, grants, hackathons and calls for submissions. Follow the source link beside each extracted field to check its wording. An unstated fee is unknown. A prize pool may cover several awards. Verify deadlines with the organizer.
 
-## Nexus development preview
+## Nexus Stable · v0.9.0
 
 [Design and data guide](DISCOVERY.md) · [Change history](CHANGELOG.md) · [Nexus snapshot](docs/api/v1/index.json) · [OpenAPI](docs/api/v1/openapi.json) · [Coverage](docs/api/v1/metrics.json)
 
-The published release is [Discovery v0.2.0-rc.1](https://github.com/styayur/OPin/releases/tag/v0.2.0-rc.1), a prerelease. The merged Discovery through Horizon changes are in main. This branch previews v0.9.0. Check the release history for production availability.
+[Nexus v0.9.0](https://github.com/styayur/OPin/releases/tag/v0.9.0) is the stable release. The [live index](https://styayur.github.io/OPin/api/v1/index.json), [RSS](https://styayur.github.io/OPin/api/v1/feed.xml) and [calendar](https://styayur.github.io/OPin/api/v1/calendar.ics) can be newer than the release files. Check the observation and expiry times before using a record.
 
 Nexus separates fresh explicit openings, unconfirmed leads and past editions. The browser applies bilingual search, saved searches, bookmarks and optional profile matching locally. Unknown conditions remain unknown. The saved view includes an application timeline. Filtered RSS, ICS, JSON and change downloads are snapshots. The original [Horizon dataset](docs/data/opportunities.json) and [classic view](docs/classic.html) remain available separately.
 
-Run `uv sync --locked --extra dev` and `uv run opindex search --q internship --limit 5` at the repository root. Use `uv run opindex mcp` for read-only stdio access. Pages serves files. Filtering and matching run in the client. The preview includes [scheduled Pages refresh and snapshot recovery](DISCOVERY.md#生产刷新与恢复).
+Run `uv sync --locked --extra dev` and `uv run opindex search --q internship --limit 5` at the repository root. Use `uv run opindex mcp` for read-only stdio access. Pages serves files. Filtering and matching run in the client. See [scheduled Pages refresh and snapshot recovery](DISCOVERY.md#生产刷新与恢复).
 
 ## Classic pipeline
 
