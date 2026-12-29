@@ -54,7 +54,7 @@
         const field = rule.as_of ? "birth_date" : rule.field;
         const value = profile?.[field] === "" ? null : profile?.[field] ?? null;
         const [state,reason] = leaf(row, rule, value, now);
-        trace.push({field:rule.field,state,reason,evidence:rule.evidence || "",value,role});
+        trace.push({field:rule.field,state,reason,evidence:rule.evidence || "",input_field:field,provided:value != null,role});
         return [state, reason === "no_profile" ? [field] : [], [U,C].includes(state) ? [rule.field] : []];
       }
       if (!["not","if","all","any","waiver"].includes(rule.op)

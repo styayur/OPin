@@ -151,7 +151,8 @@ def decide(row, semantic, profile, now: datetime):
                     state=state,
                     reason=reason,
                     evidence=rule.evidence,
-                    value=profile.get(field),
+                    input_field=field,
+                    provided=field in profile,
                     role=role,
                 )
             )
