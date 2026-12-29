@@ -45,7 +45,7 @@ def check_compass(page):
     expect(page.locator("#compass output")).to_have_text("文件格式错误" if zh else "Invalid file")
     assert page.locator("#compass select").first.input_value() == "no"
     page.click("#forget")
-    page.goto(base)
+    page.goto(base + "classic.html")
 
 
 out = Path("data/private/screens")
@@ -62,7 +62,7 @@ with sync_playwright() as engine:
                 page = browser.new_page(viewport={"width": width, "height": 900}, locale=language)
                 errors = []
                 page.on("pageerror", errors.append)
-                page.goto(base)
+                page.goto(base + "classic.html")
                 page.select_option("#theme", theme)
                 name = f"{width}-{language}-{theme}"
                 page.screenshot(path=out / (name + ".png"))
@@ -119,7 +119,7 @@ with sync_playwright() as engine:
                         "id=>localStorage.setItem('opin.saved',JSON.stringify([[id,'open']]))",
                         retired,
                     )
-                    page.goto(base + "?saved=1")
+                    page.goto(base + "classic.html?saved=1")
                     page.get_by_text("移除收藏", exact=True).click()
                     assert page.evaluate("localStorage.getItem('opin.saved')") == "[]"
                     page.goto(base + "opportunity/" + retired + "/")

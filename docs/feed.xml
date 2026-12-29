@@ -5,7 +5,7 @@
     <link>https://styayur.github.io/OPin/</link>
     <description>Public calls, competitions and funding — with the evidence attached.</description>
     <language>zh-CN,en</language>
-    <lastBuildDate>Sat, 26 Dec 2026 04:53:59 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 03:18:48 GMT</lastBuildDate>
     <item>
       <title>NMIT Hacks</title>
       <link>https://styayur.github.io/OPin/opportunity/mlh-d91c96b725576f4a/</link>
@@ -93,13 +93,13 @@
       <title>Space Weather Training Course 2027</title>
       <link>https://styayur.github.io/OPin/opportunity/esa-2e910add32beef5a/</link>
       <guid isPermaLink="false">esa-2e910add32beef5a</guid>
-      <description>Deadline only · opening unconfirmed. Source wording on 2026-12-18 UTC — Open. Recheck at source. esa · research academic · registration deadline 2026-12-27. Check eligibility and rights at the original source.</description>
+      <description>Deadline passed. Source wording on 2026-12-18 UTC — Open. esa · research academic · registration deadline 2026-12-27. Check eligibility and rights at the original source.</description>
       <opind:sourceId>esa</opind:sourceId>
       <opind:canonicalUrl>https://education.esa.int/apply-for-the-space-weather-training-course-2027</opind:canonicalUrl>
       <opind:grade>B</opind:grade>
       <opind:updated>2026-12-18T08:16:03.528934+00:00</opind:updated>
-      <opind:status>open</opind:status>
-      <opind:availability>deadline_only</opind:availability>
+      <opind:status>closed</opind:status>
+      <opind:availability>expired</opind:availability>
       <opind:verifiedOpen>false</opind:verifiedOpen>
       <pubDate>Fri, 18 Dec 2026 08:16:03 GMT</pubDate>
       <category>research_academic</category>
@@ -297,11 +297,11 @@
       <title>Competition: Pump it Up: Data Mining the Water Table</title>
       <link>https://styayur.github.io/OPin/opportunity/drivendata-e6c9e5e1ce22c27f/</link>
       <guid isPermaLink="false">drivendata-e6c9e5e1ce22c27f</guid>
-      <description>Deadline only · opening unconfirmed. Recheck at source. Date only · time and zone unspecified. drivendata · other · submission deadline 2028-10-02. Check eligibility and rights at the original source.</description>
+      <description>Deadline only · opening unconfirmed. Date only · time and zone unspecified. drivendata · other · submission deadline 2028-10-02. Check eligibility and rights at the original source.</description>
       <opind:sourceId>drivendata</opind:sourceId>
       <opind:canonicalUrl>https://www.drivendata.org/competitions/7/pump-it-up-data-mining-the-water-table</opind:canonicalUrl>
       <opind:grade>B</opind:grade>
-      <opind:updated>2026-12-18T07:35:13+00:00</opind:updated>
+      <opind:updated>2026-12-28T04:12:56+00:00</opind:updated>
       <opind:status>open</opind:status>
       <opind:availability>deadline_only</opind:availability>
       <opind:verifiedOpen>false</opind:verifiedOpen>
@@ -314,11 +314,11 @@
       <title>Competition: DengAI: Predicting Disease Spread</title>
       <link>https://styayur.github.io/OPin/opportunity/drivendata-c3b292fd42dffdf2/</link>
       <guid isPermaLink="false">drivendata-c3b292fd42dffdf2</guid>
-      <description>Deadline only · opening unconfirmed. Recheck at source. Date only · time and zone unspecified. drivendata · other · submission deadline 2028-10-02. Check eligibility and rights at the original source.</description>
+      <description>Deadline only · opening unconfirmed. Date only · time and zone unspecified. drivendata · other · submission deadline 2028-10-02. Check eligibility and rights at the original source.</description>
       <opind:sourceId>drivendata</opind:sourceId>
       <opind:canonicalUrl>https://www.drivendata.org/competitions/44/dengai-predicting-disease-spread</opind:canonicalUrl>
       <opind:grade>B</opind:grade>
-      <opind:updated>2026-12-18T07:35:12+00:00</opind:updated>
+      <opind:updated>2026-12-28T04:12:55+00:00</opind:updated>
       <opind:status>open</opind:status>
       <opind:availability>deadline_only</opind:availability>
       <opind:verifiedOpen>false</opind:verifiedOpen>
@@ -331,11 +331,11 @@
       <title>Competition: Richter&apos;s Predictor: Modeling Earthquake Damage</title>
       <link>https://styayur.github.io/OPin/opportunity/drivendata-4e0e7da8b7f28ba8/</link>
       <guid isPermaLink="false">drivendata-4e0e7da8b7f28ba8</guid>
-      <description>Deadline only · opening unconfirmed. Recheck at source. Date only · time and zone unspecified. drivendata · other · submission deadline 2028-10-02. Check eligibility and rights at the original source.</description>
+      <description>Deadline only · opening unconfirmed. Date only · time and zone unspecified. drivendata · other · submission deadline 2028-10-02. Check eligibility and rights at the original source.</description>
       <opind:sourceId>drivendata</opind:sourceId>
       <opind:canonicalUrl>https://www.drivendata.org/competitions/57/nepal-earthquake</opind:canonicalUrl>
       <opind:grade>B</opind:grade>
-      <opind:updated>2026-12-18T07:35:10+00:00</opind:updated>
+      <opind:updated>2026-12-28T04:12:54+00:00</opind:updated>
       <opind:status>open</opind:status>
       <opind:availability>deadline_only</opind:availability>
       <opind:verifiedOpen>false</opind:verifiedOpen>
@@ -348,11 +348,11 @@
       <title>Competition: Conser-vision Practice Area: Image Classification</title>
       <link>https://styayur.github.io/OPin/opportunity/drivendata-a781fc2c0793fa48/</link>
       <guid isPermaLink="false">drivendata-a781fc2c0793fa48</guid>
-      <description>Deadline only · opening unconfirmed. Recheck at source. Date only · time and zone unspecified. drivendata · other · submission deadline 2028-10-02. Check eligibility and rights at the original source.</description>
+      <description>Deadline only · opening unconfirmed. Date only · time and zone unspecified. drivendata · other · submission deadline 2028-10-02. Check eligibility and rights at the original source.</description>
       <opind:sourceId>drivendata</opind:sourceId>
       <opind:canonicalUrl>https://www.drivendata.org/competitions/87/competition-image-classification-wildlife-conservation</opind:canonicalUrl>
       <opind:grade>B</opind:grade>
-      <opind:updated>2026-12-18T07:35:09+00:00</opind:updated>
+      <opind:updated>2026-12-28T04:12:53+00:00</opind:updated>
       <opind:status>open</opind:status>
       <opind:availability>deadline_only</opind:availability>
       <opind:verifiedOpen>false</opind:verifiedOpen>
@@ -365,11 +365,11 @@
       <title>Competition: Flu Shot Learning: Predict H1N1 and Seasonal Flu Vaccines</title>
       <link>https://styayur.github.io/OPin/opportunity/drivendata-cb6bd5f9bbbe86e1/</link>
       <guid isPermaLink="false">drivendata-cb6bd5f9bbbe86e1</guid>
-      <description>Deadline only · opening unconfirmed. Recheck at source. Date only · time and zone unspecified. drivendata · other · submission deadline 2028-07-03. Check eligibility and rights at the original source.</description>
+      <description>Deadline only · opening unconfirmed. Date only · time and zone unspecified. drivendata · other · submission deadline 2028-07-03. Check eligibility and rights at the original source.</description>
       <opind:sourceId>drivendata</opind:sourceId>
       <opind:canonicalUrl>https://www.drivendata.org/competitions/66/flu-shot-learning</opind:canonicalUrl>
       <opind:grade>B</opind:grade>
-      <opind:updated>2026-12-18T07:35:08+00:00</opind:updated>
+      <opind:updated>2026-12-28T04:12:51+00:00</opind:updated>
       <opind:status>open</opind:status>
       <opind:availability>deadline_only</opind:availability>
       <opind:verifiedOpen>false</opind:verifiedOpen>
@@ -382,11 +382,11 @@
       <title>Competition: What&apos;s Up, Docs? Document Summarization with LLMs</title>
       <link>https://styayur.github.io/OPin/opportunity/drivendata-03191c9d2dde1594/</link>
       <guid isPermaLink="false">drivendata-03191c9d2dde1594</guid>
-      <description>Deadline only · opening unconfirmed. Recheck at source. Date only · time and zone unspecified. drivendata · other · submission deadline 2028-04-03. Check eligibility and rights at the original source.</description>
+      <description>Deadline only · opening unconfirmed. Date only · time and zone unspecified. drivendata · other · submission deadline 2028-04-03. Check eligibility and rights at the original source.</description>
       <opind:sourceId>drivendata</opind:sourceId>
       <opind:canonicalUrl>https://www.drivendata.org/competitions/297/whats-up-docs</opind:canonicalUrl>
       <opind:grade>B</opind:grade>
-      <opind:updated>2026-12-18T07:35:07+00:00</opind:updated>
+      <opind:updated>2026-12-28T04:12:50+00:00</opind:updated>
       <opind:status>open</opind:status>
       <opind:availability>deadline_only</opind:availability>
       <opind:verifiedOpen>false</opind:verifiedOpen>
@@ -399,11 +399,11 @@
       <title>Competition: Data to Discovery: Advancing Space Crops &amp; Astronaut Health</title>
       <link>https://styayur.github.io/OPin/opportunity/drivendata-d5a21b78fd043be0/</link>
       <guid isPermaLink="false">drivendata-d5a21b78fd043be0</guid>
-      <description>Deadline only · opening unconfirmed. Recheck at source. drivendata · other · submission deadline 2027-02-23. Check eligibility and rights at the original source.</description>
+      <description>Deadline only · opening unconfirmed. drivendata · other · submission deadline 2027-02-23. Check eligibility and rights at the original source.</description>
       <opind:sourceId>drivendata</opind:sourceId>
       <opind:canonicalUrl>https://www.drivendata.org/competitions/314/data-to-discovery-propose</opind:canonicalUrl>
       <opind:grade>B</opind:grade>
-      <opind:updated>2026-12-18T07:35:05+00:00</opind:updated>
+      <opind:updated>2026-12-28T04:12:48+00:00</opind:updated>
       <opind:status>open</opind:status>
       <opind:availability>deadline_only</opind:availability>
       <opind:verifiedOpen>false</opind:verifiedOpen>

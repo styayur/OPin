@@ -9,6 +9,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from crawler import __version__
+
 REPO_URL = "https://github.com/styayur/OPin"
 CONTACT = "opportunity-index@proton.me"
 # Where the public portal is served. Feeds need absolute links; the pages themselves
@@ -22,8 +24,8 @@ class Brand:
     product_name: str = "Open Opportunity Index"
     short_name: str = "OpenOpportunityIndex"
     tagline: str = "Public calls, competitions and funding — with the evidence attached."
-    version: str = "0.2.0rc1"
-    release_name: str = "Discovery"
+    version: str = __version__
+    release_name: str = "Nexus"
     repo_url: str = REPO_URL
     contact: str = CONTACT
     license_id: str = "AGPL-3.0-only"

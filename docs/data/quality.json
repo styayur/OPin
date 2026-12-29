@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "dataset_version": "2026-12-26T04:53:59Z",
+  "dataset_version": "2026-12-29T03:18:48Z",
   "records": 87,
   "by_source": {
     "amgen": 3,
@@ -17,17 +17,17 @@
   },
   "by_basis": {
     "closed": 1,
-    "deadline_only": 28,
+    "deadline_only": 27,
     "declared_rolling": 1,
     "ended": 39,
-    "expired": 12,
+    "expired": 13,
     "scheduled": 3,
     "unavailable": 1,
     "unknown": 1,
     "upcoming": 1
   },
-  "active": 33,
-  "active_within_interval": 0,
+  "active": 32,
+  "active_within_interval": 7,
   "verified_open": 0,
   "eligibility_notes": 24,
   "observed_fields": {

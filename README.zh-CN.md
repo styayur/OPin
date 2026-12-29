@@ -4,17 +4,15 @@
 
 [浏览公告](https://styayur.github.io/OPin/) · [数据集](docs/data/opportunities.json) · [RSS](https://styayur.github.io/OPin/feed.xml) · [日历](https://styayur.github.io/OPin/calendar.ics) · [English](README.md)
 
-[Horizon 开发接入指南](DISCOVERY.md) · [数据集规范](docs/data/dataset-v1-schema.json) · [快照质量](docs/data/quality.json)
+## Nexus 开发预览
 
-## Compass 开发预览
+[设计与数据指南](DISCOVERY.md) · [变更记录](CHANGELOG.md) · [Nexus 快照](docs/api/v1/index.json) · [OpenAPI](docs/api/v1/openapi.json) · [覆盖率](docs/api/v1/metrics.json)
 
-[开发指南](DISCOVERY.md)介绍自愿填写的本地资格资料和保存搜索。匹配仅供参考，请核对官方条件。资料不会写入网址，普通搜索词可能出现在分享链接中。另见[变更记录](CHANGELOG.md)。
+当前已发布的 [Discovery v0.2.0-rc.1](https://github.com/styayur/OPin/releases/tag/v0.2.0-rc.1) 为预发行版。Discovery 至 Horizon 的研发变更已合入 main。本分支预览 v0.9.0，正式上线情况以发行记录为准。
 
-## Discovery v0.2.0-rc.1 候选版
+首页区分时效内明确开放的机会、待核实线索与历史届次。中英文检索、收藏、保存搜索和自愿填写的资格资料均在浏览器本地处理。缺证条件保留未知。收藏页提供申请时间轴。按筛选结果导出的 RSS、ICS、JSON 和变更集是本地快照。另保留[经典视图](docs/classic.html)和 [Horizon 数据集](docs/data/opportunities.json)。
 
-开发分支默认展示开放及即将开放的机会。切换状态可查看历史与未知记录。筛选条件保存在网址中。
-收藏只保存在本机浏览器，可导出 JSON 备份。界面支持中英文与浅色、深色和系统主题，公告保留来源链接。
-切换数据库前请阅读[数据接口与部署说明](DISCOVERY.md)和[变更记录](CHANGELOG.md)。
+从仓库根目录运行 `uv sync --locked --extra dev`，再试用 `uv run opindex search --q 实习 --limit 5`。只读 MCP 使用 `uv run opindex mcp`。Pages 提供静态文件，查询和匹配由客户端执行。开发分支提供 [Pages 定时刷新与快照恢复](DISCOVERY.md#生产刷新与恢复)。
 
 ## 公开摘录范围
 
@@ -34,7 +32,7 @@ uv run python -m pytest
 
 ## 收录边界
 
-仅抓取[已登记并通过审核的来源](sources/registry.json)。新增五个来源标记为自动审核。提取值附原文依据，证据缺失或冲突时隔离记录。新克隆不包含第三方网页快照，需完成获准的在线采集后才能重建完整索引。请勿用空数据库覆盖已发布目录。
+经典来源见[登记表](sources/registry.json)，新接入的数据源见[结构化来源登记表](sources/aperture.json)。两者均标注审核方式。提取值附原文依据，证据缺失或冲突时隔离记录。新克隆不包含第三方网页快照，需完成获准的在线采集后才能重建完整索引。请勿用空数据库覆盖已发布目录。
 
 客户端仅访问获准主机的 HTTPS 443 端口，限制请求频率与响应大小，遇到访问限制或验证页面即停止。静态门户无账户、跟踪或第三方脚本，Pages 只能用 HTML 元标签提供部分安全策略。参阅[安全说明](SECURITY.md)和[收录方法](docs/method.html)。
 

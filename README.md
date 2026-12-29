@@ -9,27 +9,23 @@
 
 Find competitions, grants, hackathons and calls for submissions. Follow the source link beside each extracted field to check its wording. An unstated fee is unknown. A prize pool may cover several awards. Verify deadlines with the organizer.
 
-[Horizon development guide](DISCOVERY.md) · [Dataset schema](docs/data/dataset-v1-schema.json) · [Snapshot quality](docs/data/quality.json)
+## Nexus development preview
 
-## Compass development preview
+[Design and data guide](DISCOVERY.md) · [Change history](CHANGELOG.md) · [Nexus snapshot](docs/api/v1/index.json) · [OpenAPI](docs/api/v1/openapi.json) · [Coverage](docs/api/v1/metrics.json)
 
-The [development guide](DISCOVERY.md) explains optional local eligibility profiles and saved searches. A match is advisory. Check the cited conditions before applying. Only the profile stays out of the URL. Ordinary search terms can appear in shared links. See the [change history](CHANGELOG.md).
+The published release is [Discovery v0.2.0-rc.1](https://github.com/styayur/OPin/releases/tag/v0.2.0-rc.1), a prerelease. The merged Discovery through Horizon changes are in main. This branch previews v0.9.0. Check the release history for production availability.
 
-## Discovery v0.2.0-rc.1
+Nexus separates fresh explicit openings, unconfirmed leads and past editions. The browser applies bilingual search, saved searches, bookmarks and optional profile matching locally. Unknown conditions remain unknown. The saved view includes an application timeline. Filtered RSS, ICS, JSON and change downloads are snapshots. The original [Horizon dataset](docs/data/opportunities.json) and [classic view](docs/classic.html) remain available separately.
 
-The development branch adds active opportunities, combined filters, local saves with JSON
-backup, Chinese and English controls, and light, dark and system themes. Original notices
-stay in their published language. Use the status filter to include closed or undated notices.
-Check [data contracts and deployment](DISCOVERY.md) before switching databases.
-[Change history](CHANGELOG.md) distinguishes this candidate from released builds.
+Run `uv sync --locked --extra dev` and `uv run opindex search --q internship --limit 5` at the repository root. Use `uv run opindex mcp` for read-only stdio access. Pages serves files. Filtering and matching run in the client. The preview includes [scheduled Pages refresh and snapshot recovery](DISCOVERY.md#生产刷新与恢复).
 
-## What it does
+## Classic pipeline
 
-1. **Collect** from reviewed sources in [`sources/registry.json`](sources/registry.json). One
-   entry = one host allowlist, one set of entry URLs, one adapter, one review record with a dated
+1. **Collect** from reviewed sources in [`sources/registry.json`](sources/registry.json). The [feed registry](sources/aperture.json) covers structured imports. A classic
+   entry has one host allowlist, one set of entry URLs, one adapter, one review record with a dated
    robots.txt decision.
 2. **Extract** structured fields with deterministic rules — no model at runtime, ever — attaching a
-   source URL, observation time and a ≤280-character excerpt to each populated field.
+   source URL, observation time and a bounded excerpt to each populated field.
 3. **Grade and gate** every record. Conflicting or missing proof quarantines the record instead of
    guessing at it, and the previous good snapshot stays published.
 4. **Publish** a static portal plus JSON, RSS and ICS feeds, written atomically and committed to
@@ -38,7 +34,7 @@ Check [data contracts and deployment](DISCOVERY.md) before switching databases.
 ## Reading the output
 
 Each record page shows three things a reader normally has to reconstruct: the **field table**, the
-**source links** and retained evidence for reviewed fields, and **what a reader
+**source links** and retained evidence for reviewed fields with a link back to the notice, and **what a reader
 should doubt** — the risk flags raised during extraction, in plain words. The footer of the index
 links to the dataset, the feeds and the [method page](docs/method.html), which lists every source,
 its grade and the commands that rebuilt this snapshot.
@@ -57,7 +53,7 @@ opindex sources check --notes     # polite live probe; writes sources/policies/<
 opindex net probe --source mlh    # resolve + classify hosts, fetches no page
 opindex crawl                     # collect from the approved registry into the local index
 opindex crawl --source mlh        # one source only
-opindex export --out docs         # rebuild the portal, the feeds and the dataset
+opindex export --out dist/preview # build a separate classic portal
 opindex validate                  # registry gate + every stored record re-parsed
 python -m pytest                  # no network access required
 ```

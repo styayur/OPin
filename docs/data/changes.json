@@ -1,5 +1,47 @@
 [
   {
+    "opportunity_id": "drivendata-e6c9e5e1ce22c27f",
+    "kind": "content_updated",
+    "field": "copyright_terms",
+    "detected_at": "2026-12-28T04:25:34Z"
+  },
+  {
+    "opportunity_id": "drivendata-c3b292fd42dffdf2",
+    "kind": "content_updated",
+    "field": "copyright_terms",
+    "detected_at": "2026-12-28T04:25:34Z"
+  },
+  {
+    "opportunity_id": "drivendata-a781fc2c0793fa48",
+    "kind": "content_updated",
+    "field": "copyright_terms",
+    "detected_at": "2026-12-28T04:25:34Z"
+  },
+  {
+    "opportunity_id": "drivendata-4e0e7da8b7f28ba8",
+    "kind": "content_updated",
+    "field": "copyright_terms",
+    "detected_at": "2026-12-28T04:25:34Z"
+  },
+  {
+    "opportunity_id": "drivendata-cb6bd5f9bbbe86e1",
+    "kind": "content_updated",
+    "field": "copyright_terms",
+    "detected_at": "2026-12-28T04:25:34Z"
+  },
+  {
+    "opportunity_id": "drivendata-03191c9d2dde1594",
+    "kind": "content_updated",
+    "field": "copyright_terms",
+    "detected_at": "2026-12-28T04:25:34Z"
+  },
+  {
+    "opportunity_id": "drivendata-d5a21b78fd043be0",
+    "kind": "content_updated",
+    "field": "copyright_terms",
+    "detected_at": "2026-12-28T04:25:34Z"
+  },
+  {
     "opportunity_id": "cie-ea378b1e052b1d59",
     "kind": "status_changed",
     "field": "status",

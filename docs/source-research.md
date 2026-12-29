@@ -1,3 +1,19 @@
+# Aperture 来源评估 · 2026-12-27
+
+| 来源 | 实测和收录界限 |
+|---|---|
+| [UKRI Funding finder](https://www.ukri.org/opportunity/) | 逐行绑定标题、详情、开放状态和日期。英国时间按 Europe/London 转换。页面明确无截止时保留空值。UKRI 内容按[使用条款](https://www.ukri.org/about-us/terms-of-use/)标注归属，第三方材料另计。 |
+| [Simpler.Grants.gov](https://simpler.grants.gov/search) | 限前 20 页公开目录，每两秒最多一次请求。单独保存公告编号、详情 UUID、机构、发布日期、状态和截止日期。按资助编号跨渠道去重。同名不同编号项目保留编号区别。只有同一行明确 Open 才进入时效判定，受邀和定向申请单独提示。[状态释义](https://www.grants.gov/help/search-grants/search-grants-tab)。 |
+| [Erasmus Mundus](https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en) | 目录中只保留可唯一配对的项目名称和欧盟项目链接。另取[一般学位要求](https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters)。年级、等效学位、报名时间和奖学金名额需向项目方确认。仅入雷达。归属与许可参见[欧盟说明](https://commission.europa.eu/legal-notice_en)。 |
+| [CCF-Deadlines](https://github.com/ccfddl/ccf-deadlines) | 公开数据集按[MIT 许可](ccfddl-license.md)引用。按全名、简称和年度区分届次。默认时间与多轮截稿不能作为官方确认。 |
+| [OIST](https://www.oist.jp/admissions/research-internship/apply-research-internship) 和 [NLnet](https://nlnet.nl/propose/) | 仅记录申请周期、资格片段或截止日期。资格年级与欧洲关联要求需另行核实。 |
+| [Greenhouse](https://developers.greenhouse.io/job-board.html) 和 [Lever](https://github.com/lever/postings-api) | 各单位公开职位板只收实习等线索。去除项目管理岗位和重复条目，无开放声明时仅入雷达。来源数按独立单位板统计，同时披露共享平台。 |
+| [EU Funding & Tenders](https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/support/apis) 和 [Grants.gov](https://www.grants.gov/api/common/search2) | 仅允许官方只读搜索。首次直连 robots 环节未通过，暂停。另测 [Grants.gov RSS](https://www.grants.gov/connect/rss-feeds)，响应无法按订阅解析，未采信。若恢复，按[官方状态解释](https://grants.gov/help/search-grants/search-grants-tab)和[使用条款](https://www.grants.gov/api/terms-conditions)复核。 |
+| [Eurodesk](https://eurodesk.eu/our-work/eurodesk-opportunity-finder/) 与 [SimplifyJobs](https://github.com/SimplifyJobs/Summer2027-Internships) | 适合发现项目。未确认可稳定再发布的授权和逐项官方证明，暂不导入。 |
+| [GSoC](https://developers.google.com/open-source/gsoc/timeline) 与 [CERN](https://careers.cern/) | 复用原有适配器、条件证据与检查点。用实际抓取时刻判定同一轮证据。 |
+
+详细白名单、暂停原因与采集预算在 [Aperture 登记表](../sources/aperture.json)，历史筛查结论按当时状态保留。
+
 # Horizon 候选预筛 · 2026-12-26
 
 以下为官方公开页面检索线索。全部保持 HOLD。没有运行采集器、登录、下载附件或扩大来源白名单。表中预算是供审核的每周期请求上限建议，包含 robots 和详情。政策、实际成本、解析稳定性、独立事实核验和多周期运行均未验收。先确认获取和字段再分发许可，再决定是否允许试采。

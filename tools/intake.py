@@ -1,0 +1,436 @@
+"""Capture only the whitelisted fields from public feeds. Never persist API tokens."""
+
+import argparse
+import json
+import re
+import time
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+
+from bs4 import BeautifulSoup
+
+from crawler.config import SOURCES_DIR
+from crawler.publish import write_atomic
+from crawler.security.client import RestrictedClient
+from crawler.security.network import GuardPolicy
+from crawler.security.urls import parse_url
+
+OUT = Path("dist/intake")
+
+
+def registry():
+    config = json.loads((SOURCES_DIR / "aperture.json").read_bytes())
+    review = config["review"]
+    if not (
+        review["decision"] == "approved"
+        and review["reviewed_by"]
+        and review["robots"]
+        and datetime.fromisoformat(review["reviewed_at"]).date() <= datetime.now(UTC).date()
+    ):
+        raise ValueError("Feed review missing")
+    return config["feeds"]
+
+
+def requests_for(key, url, limit):
+    for page in range(1, limit):
+        if key == "grants-gov":
+            yield url, {"oppStatuses": "posted", "rows": 100, "startRecordNum": (page - 1) * 100}
+        elif key == "eu-funding":
+            params = {
+                "query": {
+                    "bool": {
+                        "must": [
+                            {"terms": {"type": ["1", "2", "8"]}},
+                            {"terms": {"status": ["31094501", "31094502"]}},
+                        ]
+                    }
+                },
+                "languages": ["en"],
+                "displayFields": [
+                    "type",
+                    "identifier",
+                    "title",
+                    "status",
+                    "startDate",
+                    "deadlineDate",
+                    "deadlineModel",
+                    "frameworkProgramme",
+                    "callIdentifier",
+                ],
+            }
+            yield (
+                url + f"?apiKey=SEDIA&text=***&pageSize=100&pageNumber={page}",
+                {k: (k + ".json", json.dumps(v), "application/json") for k, v in params.items()},
+            )
+        elif key == "erasmus-mundus":
+            yield (url if page == 1 else f"{url}?page={page - 1}"), None
+        elif key == "simpler-grants":
+            yield (url if page == 1 else f"{url}?page={page}"), None
+        elif key == "ukri":
+            yield (url if page == 1 else url + f"page/{page}/"), None
+        else:
+            yield url, None
+            break
+
+
+def grants_table(body):
+    """Use one responsive table row at a time. Never infer status from search filters."""
+    soup = BeautifulSoup(body, "lxml")
+    rows = []
+    for table in soup.select("table"):
+        labels = [" ".join(h.stripped_strings) for h in table.select("thead th")]
+        if labels[:4] != ["Close date", "Status", "Title", "Agency"]:
+            continue
+        for tr in table.select("tbody tr"):
+            cols = tr.find_all("td", recursive=False)
+            if len(cols) != len(labels):
+                continue
+            anchors = cols[2].select("a[href]")
+            if len(anchors) != 1:
+                continue
+            href = anchors[0]["href"]
+            if not re.fullmatch(r"/opportunity/[a-f0-9-]{36}", href):
+                continue
+            # Select the data column, not the duplicated mobile header.
+            cells = [c.select_one("div.flex-2") for c in cols[:4]]
+            if not all(cells) or not cells[2].find("a", href=href):
+                continue
+            fields = [" ".join(c.stripped_strings) for c in cells]
+            agency, sep, extra = fields[3].partition(" Posted date")
+            posted = re.match(r"\s*:\s*([A-Z][a-z]{2} \d{1,2}, 20\d\d)\b", extra)
+            number = re.search(r"Number\s*:\s*(\S.{0,99})$", fields[2])
+            if not sep or not posted or not number or not agency:
+                continue
+            rows.append(
+                dict(
+                    path=href,
+                    title=" ".join(anchors[0].stripped_strings),
+                    number=number[1],
+                    agency=agency,
+                    posted=posted[1],
+                    status=fields[1],
+                    closing=fields[0],
+                )
+            )
+    return rows
+
+
+PROJECT = re.compile(r"https://erasmus-plus\.ec\.europa\.eu/projects/search/details/[0-9]{9}")
+
+
+def erasmus_catalogue(body):
+    soup = BeautifulSoup(body, "lxml")
+    rows = []
+    for link in soup.select("a[href]"):
+        url = link["href"]
+        if not PROJECT.fullmatch(url):
+            continue
+        # Bound each name to one project. Consortium website links are not fetched.
+        title = link.find_previous("a", href=True)
+        if not title or PROJECT.fullmatch(title["href"]):
+            continue
+        box = next((p for p in link.parents if p.find("a", href=title["href"])), None)
+        if not box or len(box.find_all("a", href=PROJECT)) != 1:
+            continue
+        text = " ".join(title.stripped_strings)
+        if not 4 <= len(text) <= 300 or text.startswith("http"):
+            continue
+        rows.append(dict(title=text, url=url))
+    return rows
+
+
+def project(key, body):
+    if key == "erasmus-mundus":
+        return erasmus_catalogue(body)
+    if key == "erasmus-guide":
+        soup = BeautifulSoup(body, "lxml")
+        lines = [" ".join(x.stripped_strings) for x in soup.select("li,p")]
+        return [
+            {"line": x}
+            for x in lines
+            if len(x) < 240
+            and re.match(
+                "have a bachelor|graduate before the master|"
+                "You may also apply if you demonstrate|Masters may also offer full scholarships",
+                x,
+            )
+        ]
+    if key == "simpler-grants":
+        return grants_table(body)
+    if key == "ukri":
+        soup = BeautifulSoup(body, "lxml")
+        rows = []
+        for link in soup.select("h3 a[href]"):
+            if not re.fullmatch(r"https://www\.ukri\.org/opportunity/[a-z0-9-]+/", link["href"]):
+                continue
+            section = next((p for p in link.parents if p.find("dt")), None)
+            if not section or len(section.select("h3 a[href]")) != 1:
+                continue
+            fields = {
+                dt.get_text(strip=True).rstrip(":"): " ".join(
+                    dt.find_next_sibling("dd").stripped_strings
+                )
+                for dt in section.select("dt")
+                if dt.find_next_sibling("dd")
+            }
+            rows.append(
+                dict(
+                    title=" ".join(link.stripped_strings),
+                    url=link["href"],
+                    fields={
+                        k: v
+                        for k, v in fields.items()
+                        if k
+                        in {
+                            "Opening date",
+                            "Closing date",
+                            "Opportunity status",
+                            "Funders",
+                            "Funding type",
+                        }
+                    },
+                )
+            )
+        return rows
+    if key == "grants-rss":
+        from lxml import etree
+
+        root = etree.fromstring(
+            body, parser=etree.XMLParser(resolve_entities=False, no_network=True)
+        )
+        return [
+            {k: item.findtext(k) for k in ("title", "link", "pubDate")}
+            for item in root.iter("item")
+        ]
+    if key in {"oist", "nlnet"}:
+        soup = BeautifulSoup(body, "lxml")
+        lines = [" ".join(p.stripped_strings) for p in soup.select("tr,p,h1,h2,h3,li")]
+        if key == "nlnet":
+            return [
+                {"line": x} for x in lines if re.search("next deadline", x, re.I) and len(x) < 160
+            ]
+        return [
+            {"line": x}
+            for x in lines
+            if re.match(
+                r"(Spring|Fall) 20\d\d Internship|Those who are currently enrolled"
+                r"|Current or graduated PhD",
+                x,
+            )
+            and len(x) < 650
+        ]
+    data = json.loads(body)
+    if key.startswith(("board-", "lever-")):
+        rows = []
+        for post in data["jobs"] if key.startswith("board-") else data:
+            title = post.get("title") or post.get("text") or ""
+            if re.search(
+                r"\b(interns?|internships?|fellowships?|co-op|working student|research fellow|"
+                r"research resident|summer student|apprenticeship)\b",
+                title,
+                re.I,
+            ):
+                rows.append(
+                    dict(
+                        id=str(post["id"]),
+                        title=title,
+                        url=post.get("absolute_url") or post.get("hostedUrl"),
+                        place=(post.get("location") or {}).get("name")
+                        or post.get("categories", {}).get("location"),
+                    )
+                )
+        return rows
+    if key == "grants-gov":
+        if data["errorcode"] != 0:
+            raise ValueError("Search failed")
+        return [
+            {
+                k: r.get(k)
+                for k in (
+                    "id",
+                    "number",
+                    "title",
+                    "agencyName",
+                    "openDate",
+                    "closeDate",
+                    "oppStatus",
+                    "docType",
+                )
+            }
+            for r in data["data"]["oppHits"]
+        ]
+    if key == "eu-funding":
+        return [
+            {
+                k: r["metadata"].get(k)
+                for k in (
+                    "identifier",
+                    "title",
+                    "status",
+                    "startDate",
+                    "deadlineDate",
+                    "type",
+                    "callIdentifier",
+                    "frameworkProgramme",
+                )
+            }
+            for r in data["results"]
+        ]
+    if key == "ccfddl":
+        return [
+            dict(
+                title=r["title"],
+                name=r.get("description"),
+                field=r.get("sub"),
+                year=c["year"],
+                edition=c["id"],
+                place=c.get("place"),
+                deadlines=[t.get("deadline") for t in c.get("timeline") or []],
+                link=c.get("link")
+                if isinstance(c.get("link"), str) and c["link"].startswith("https://")
+                else None,
+            )
+            for r in data
+            for c in r["confs"]
+            if 2025 <= int(c["year"]) <= 2028
+        ]
+    raise ValueError(key)
+
+
+def collect(key, spec):
+    url, _, limit = spec
+    parts = parse_url(url)
+    paths = tuple(parse_url(u).path for u, _ in requests_for(key, url, limit))
+    policy = GuardPolicy(frozenset([parts.host]), paths)
+    receipt = {"source": key, "pages": [], "complete": False}
+    with RestrictedClient(
+        policy,
+        max_requests=limit,
+        requests_per_second=0.5 if key in {"simpler-grants", "erasmus-mundus"} else 1.0,
+        max_redirects=0,
+        max_bytes=8000000 if key == "ccfddl" else 2500000,
+    ) as client:
+        client.enforce_robots = True
+        try:
+            for address, payload in requests_for(key, url, limit):
+                response = (
+                    client.search(address, payload=payload) if payload else client.get(address)
+                )
+                receipt.update(
+                    status=response.status,
+                    egress=client.egress_mode(),
+                    requests=client.stats.requests,
+                )
+                if not response.ok or client.egress_mode() != "direct" or response.url != address:
+                    receipt["error"] = response.error or "untrusted_response"
+                    break
+                when = datetime.now(UTC).isoformat()
+                rows = project(key, response.body)
+                if not rows:
+                    if receipt["pages"] and payload:
+                        receipt["complete"] = True
+                    else:
+                        receipt["error"] = "empty"
+                    break
+                if any(p["rows"] == rows for p in receipt["pages"]):
+                    receipt["error"] = "repeated_page"
+                    break
+                receipt["pages"].append(
+                    dict(url=address, observed=when, sha256=response.content_hash, rows=rows)
+                )
+                if key in {"simpler-grants", "erasmus-mundus"}:
+                    # A bounded window. A page with fewer extracted rows may be incomplete.
+                    continue
+                if key == "ukri" and len(rows) == 10:
+                    continue
+                if not payload or len(rows) < 100:
+                    receipt["complete"] = True
+                    break
+        except Exception as exc:
+            receipt["error"] = type(exc).__name__
+        receipt["attempted"] = datetime.now(UTC).isoformat()
+        return receipt
+
+
+def due(config, prior, now):
+    for key in registry():
+        if key in config["paused"]:
+            continue
+        previous = prior.get(key)
+        if previous:
+            elapsed = now - datetime.fromisoformat(previous["attempted"])
+            interval = config["interval_hours"]
+            if previous.get("error"):
+                interval *= 2 if previous["error"] == "empty" else 4
+            if elapsed < timedelta(hours=interval):
+                continue
+        yield key
+
+
+def refresh(checkpoint, folder):
+    config = json.loads((SOURCES_DIR / "aperture.json").read_bytes())
+    prior = json.loads(Path("docs/api/v1/observations.json").read_bytes())
+    if checkpoint.exists():
+        for key, value in json.loads(checkpoint.read_bytes()).items():
+            if key not in prior or datetime.fromisoformat(
+                value["attempted"]
+            ) > datetime.fromisoformat(prior[key]["attempted"]):
+                prior[key] = value
+    candidates = list(due(config, prior, datetime.now(UTC)))
+    folder.mkdir(parents=True, exist_ok=True)
+    checkpoint.parent.mkdir(parents=True, exist_ok=True)
+    stopped = set()
+
+    def save():
+        write_atomic(
+            checkpoint,
+            json.dumps(
+                {
+                    k: {"attempted": v["attempted"], "error": v.get("error")}
+                    for k, v in prior.items()
+                }
+            ),
+        )
+
+    save()
+    print("Due:", candidates)
+    for key in candidates:
+        spec = registry()[key]
+        host = parse_url(spec[0]).host
+        if host in stopped:
+            continue
+        if key.startswith(("board-", "lever-")):
+            time.sleep(1.2)
+        prior[key] = {
+            "attempted": (datetime.now(UTC) + timedelta(minutes=35)).isoformat(),
+            "error": "interrupted",
+        }
+        save()
+        result = collect(key, spec)
+        prior[key] = result
+        save()
+        if result.get("error") in {
+            "blocked_policy",
+            "access_denied",
+            "rate_limited",
+            "timeout",
+            "connect",
+        }:
+            stopped.add(host)
+        write_atomic(folder / (key + ".json"), json.dumps(result, ensure_ascii=False))
+        print(
+            {k: v for k, v in result.items() if k != "pages"},
+            sum(len(p["rows"]) for p in result["pages"]),
+        )
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("run_id", type=int)
+    parser.add_argument("--checkpoint", type=Path, default=Path("dist/state/aperture.json"))
+    args = parser.parse_args()
+    refresh(args.checkpoint, OUT / str(args.run_id))
+
+
+if __name__ == "__main__":
+    main()

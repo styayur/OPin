@@ -7,8 +7,8 @@ X-WR-CALNAME:Open Opportunity Index deadlines
 X-WR-TIMEZONE:UTC
 BEGIN:VEVENT
 UID:drivendata-e6c9e5e1ce22c27f@openopportunityindex
-DTSTAMP:20261226T045359Z
-SEQUENCE:1798260839
+DTSTAMP:20261229T031848Z
+SEQUENCE:1798514328
 STATUS:TENTATIVE
 X-OPIN-AVAILABILITY:deadline_only
 X-OPIN-ZONE-BASIS:not_stated
@@ -16,10 +16,9 @@ DTSTART;VALUE=DATE:20281002
 DTEND;VALUE=DATE:20281003
 SUMMARY:Submissions close — Competition: Pump it Up: Data Mining the Wate
  r Table
-DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Date o
- nly · time and zone unspecified. https://www.drivendata.org/competitions/
- 7/pump-it-up-data-mining-the-water-table Source grade B\; fee stated as un
- known.
+DESCRIPTION:Deadline only · opening unconfirmed. Date only · time and zon
+ e unspecified. https://www.drivendata.org/competitions/7/pump-it-up-data-m
+ ining-the-water-table Source grade B\; fee stated as unknown.
 URL:https://www.drivendata.org/competitions/7/pump-it-up-data-mining-the-wa
  ter-table
 TRANSP:TRANSPARENT
