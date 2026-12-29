@@ -168,6 +168,49 @@ class Profile(Strict):
     location: str = Field(default="", max_length=100)
     fee: Literal["", "free", "paid"] = ""
     funding: Literal["", "funded", "unfunded"] = ""
+    enrollment: str = Field(default="", max_length=64)
+    graduation_year: int | None = Field(default=None, ge=1900, le=2200, strict=True)
+    admission_year: int | None = Field(default=None, ge=1900, le=2200, strict=True)
+    study_year: int | None = Field(default=None, ge=1, le=30, strict=True)
+    semesters: int | None = Field(default=None, ge=0, le=100, strict=True)
+    gpa: float | None = Field(default=None, ge=0, le=100, strict=True)
+    rank_percent: float | None = Field(default=None, ge=0, le=100, strict=True)
+    work_years: float | None = Field(default=None, ge=0, le=120, strict=True)
+    membership_years: float | None = Field(default=None, ge=0, le=120, strict=True)
+    residence: str = Field(default="", max_length=100)
+    study_country: str = Field(default="", max_length=64)
+    institution_country: str = Field(default="", max_length=64)
+    target_country: str = Field(default="", max_length=64)
+    institution_type: str = Field(default="", max_length=100)
+    applicant: str = Field(default="", max_length=64)
+    nomination: Literal["", "yes", "no"] = ""
+    academician: Literal["", "yes", "no"] = ""
+    approval: Literal["", "yes", "no"] = ""
+    equivalent: Literal["", "yes", "no"] = ""
+    full_time: Literal["", "yes", "no"] = ""
+    final_two_years: Literal["", "yes", "no"] = ""
+    graduate_before_start: Literal["", "yes", "no"] = ""
+    english_medium: Literal["", "yes", "no"] = ""
+    open_license: Literal["", "yes", "no"] = ""
+    work_permit: str = Field(default="", max_length=64)
+    visa: str = Field(default="", max_length=64)
+    ielts: float | None = Field(default=None, ge=0, le=9, strict=True)
+    ielts_component: float | None = Field(default=None, ge=0, le=9, strict=True)
+    toefl: float | None = Field(default=None, ge=0, le=120, strict=True)
+    birth_date: date | None = None
+    project_start: date | None = None
+    project_end: date | None = None
+
+    @field_validator("birth_date", "project_start", "project_end", mode="before")
+    @classmethod
+    def civil_date(cls, value):
+        if (
+            value is not None
+            and not isinstance(value, date)
+            and (not isinstance(value, str) or date.fromisoformat(value).isoformat() != value)
+        ):
+            raise ValueError("Use a civil date")
+        return value
 
 
 def evaluate(row, profile, now):
@@ -180,9 +223,14 @@ def evaluate(row, profile, now):
         reason = "no_rule"
         if rule:
             expiry = rule.get("expires") or row.expires
-            if row.conflicts:
+            if row.conflicts or row.status == "unavailable":
                 reason = "conflict_or_unavailable"
-            elif not expiry or not row.observed or not moment(row.observed) <= now < moment(expiry):
+            elif (
+                not expiry
+                or not row.observed
+                or not row.expires
+                or not moment(row.observed) <= now < min(moment(expiry), moment(row.expires))
+            ):
                 reason = "expired"
             elif value is None or value == "":
                 reason = "no_profile"
@@ -228,7 +276,15 @@ class Query(Strict):
     source: str = Field(default="", max_length=80)
     kind: str = Field(default="", max_length=80)
     layer: Literal["all", "verified", "radar", "archive", "active"] = "active"
-    sort: Literal["deadline", "updated", "title"] = "deadline"
+    sort: Literal["deadline", "updated", "title", "eligibility", "funding", "completeness"] = (
+        "deadline"
+    )
+    discipline: str = Field(default="", max_length=64)
+    opportunity_type: str = Field(default="", max_length=64)
+    flags: list[str] = Field(default_factory=list, max_length=20)
+    keep_unknown: bool = False
+    decision: Literal["", "met", "ineligible", "partial", "unknown", "conflict", "review"] = ""
+    after: date | None = None
     offset: int = Field(default=0, ge=0, strict=True)
     limit: int = Field(default=20, ge=1, le=100, strict=True)
     before: date | None = None
@@ -257,6 +313,8 @@ class Index(Strict):
         return cls.model_validate_json(Path(path).read_bytes())
 
     def query(self, query, *, now=None, deadlines=False):
+        from crawler.cognition import decide, describe
+
         now = now or datetime.now(UTC)
         profile = query.profile
         if query.mainland:
@@ -264,6 +322,14 @@ class Index(Strict):
                 update={"nationality": "CN", "degree": "bachelor"}
             )
         hits = []
+        insights = {}
+        expanded = bool(
+            query.flags
+            or query.discipline
+            or query.opportunity_type
+            or query.decision
+            or query.sort in {"eligibility", "funding", "completeness"}
+        )
         for r in self.items:
             layer = classify(r, now)
             if (
@@ -278,22 +344,69 @@ class Index(Strict):
                 or (query.q and not matches(r, query.q))
             ):
                 continue
-            if (deadlines or query.before) and (
-                not r.deadline
-                or r.status == "unavailable"
-                or r.conflicts
-                or (query.before and date.fromisoformat(r.deadline[:10]) > query.before)
-            ):
-                continue
+            if deadlines or query.before or query.after:
+                if not r.deadline or r.status == "unavailable" or r.conflicts:
+                    if deadlines or not query.keep_unknown:
+                        continue
+                else:
+                    day = date.fromisoformat(r.deadline[:10])
+                    if (query.before and day > query.before) or (query.after and day < query.after):
+                        continue
             match = evaluate(r, profile, now) if profile else None
-            if query.mainland and match["result"] == "mismatch":
+            if query.mainland and decide(r, describe(r), profile, now)["overall"] == "ineligible":
                 continue
+            if expanded:
+                semantic = describe(r)
+                if (
+                    query.opportunity_type
+                    and query.opportunity_type not in semantic["types"]
+                    and not (query.keep_unknown and semantic["types"] == ["other"])
+                ):
+                    continue
+                if (
+                    query.discipline
+                    and query.discipline not in semantic["disciplines"]
+                    and not (
+                        query.discipline == "engineering" and "engineering" in semantic["flags"]
+                    )
+                    and (semantic["disciplines"] or not query.keep_unknown)
+                ):
+                    continue
+                current = (
+                    not r.conflicts
+                    and r.status != "unavailable"
+                    and r.observed
+                    and r.expires
+                    and moment(r.observed) <= now < moment(r.expires)
+                )
+                if query.flags and not current and not query.keep_unknown:
+                    continue
+                if current and any(
+                    f in semantic["excluded"]
+                    or (f not in semantic["flags"] and not query.keep_unknown)
+                    for f in query.flags
+                ):
+                    continue
+                decision = decide(r, semantic, profile or Profile(), now)
+                overall = decision["overall"]
+                if query.decision == "review":
+                    if overall == "ineligible":
+                        continue
+                elif query.decision and query.decision != overall:
+                    continue
+                insights[r.id] = {"semantic": semantic, "decision": decision}
             hits.append((r, layer, match))
         hits.sort(key=lambda h: h[0].id)
         if query.sort == "updated":
             hits.sort(key=lambda h: moment(h[0].updated), reverse=True)
         elif query.sort == "title":
             hits.sort(key=lambda h: fold(h[0].title))
+        elif query.sort == "eligibility":
+            priorities = ["met", "partial", "unknown", "conflict", "ineligible"]
+            hits.sort(key=lambda h: priorities.index(insights[h[0].id]["decision"]["overall"]))
+        elif query.sort in {"funding", "completeness"}:
+            key = "funding" if query.sort == "funding" else "facts"
+            hits.sort(key=lambda h: -len(insights[h[0].id]["semantic"][key]))
         else:
             hits.sort(
                 key=lambda h: (
@@ -315,7 +428,7 @@ class Index(Strict):
             "total": len(hits),
             "next_offset": end if end < len(hits) else None,
             "items": [
-                {**r.model_dump(), "layer": layer, "match": match}
+                {**r.model_dump(), "layer": layer, "match": match, **insights.get(r.id, {})}
                 for r, layer, match in hits[query.offset : end]
             ],
         }
