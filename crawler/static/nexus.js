@@ -45,6 +45,7 @@
     review:t("需自行核实","Review needed"), unknown:t("无法判断","Undetermined")};
   const profileLabels = {
     ...dims, applicant:t("申请主体","Applying as"), enrollment:t("学籍状态","Enrolment"),
+    target_degree:t("目标学位","Target degree"),
     study_country:t("学籍所在地","Country of study"), study_year:t("在读年级","Year of study"),
     graduation_year:t("毕业年份","Graduation year"), residence:t("居住地区","Residence"),
     admission_year:t("入学年份","Admission year"), gpa:t("平均成绩（原始分）","GPA (original score)"),
@@ -70,6 +71,7 @@
   };
   const choices = {
     degree:["bachelor","master","phd","postdoc"], enrollment:["enrolled","final_year","graduate"],
+    target_degree:["bachelor","master","phd"],
     institution_type:["university","research_institution","company","nonprofit","government"],
     fee:["free","paid"], funding:["funded","unfunded"]
   };
@@ -712,7 +714,7 @@
     }
     const aliases = {"本科":"bachelor","硕士":"master","博士":"phd"};
     const values = [...new Set((rule.values || []).map(v=>{
-      const value = rule.field==="degree" && Object.hasOwn(aliases,v) ? aliases[v] : v;
+      const value = ["degree","target_degree"].includes(rule.field) && Object.hasOwn(aliases,v) ? aliases[v] : v;
       if (["nationality","institution_country","study_country"].includes(rule.field)) {
         if (["us","美国"].includes(value)) return t("美国","US");
         if (["cn","中国"].includes(value)) return t("中国","CN");
@@ -1695,7 +1697,7 @@
     }
     const main = group(["degree","discipline","enrollment","applicant","nationality","age"]);
     const education = disclosure(t("学籍、毕业与学位","Education & graduation"),"moreProfile",
-      group(["study_country","admission_year","graduation_year","study_year","semesters","full_time",
+      group(["target_degree","study_country","admission_year","graduation_year","study_year","semesters","full_time",
         "final_two_years","graduate_before_start","equivalent","kaust_affiliation","gpa","gpa_scale","rank_percent"]));
     const additional = disclosure(t("地区、机构与项目","Residence, institution & project"),"moreProfile",
       group(["residence","birth_date","institution_type","institution_country","nomination","approval","open_license","maintenance_only",

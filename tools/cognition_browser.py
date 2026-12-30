@@ -492,6 +492,13 @@ def evidence_controls(browser, base, name, out, report):
                     dict(op="range", field="gpa", min=3.5, evidence="Minimum GPA", **proof),
                 ],
             ),
+            dict(
+                op="in",
+                field="target_degree",
+                values=["phd"],
+                evidence="Pursuing a doctorate",
+                **proof,
+            ),
         ],
     )
     # A gate is not a requirement, a preference does not confer eligibility, and
@@ -534,6 +541,7 @@ def evidence_controls(browser, base, name, out, report):
             enrollment="enrolled",
             gpa=3.6,
             gpa_scale=4,
+            target_degree="phd",
             team_size=2,
             partners=1,
             invited="yes",
@@ -559,6 +567,7 @@ def evidence_controls(browser, base, name, out, report):
     expect(page.locator(".dates")).to_contain_text("Rolling applications")
     expect(page.locator("#body")).to_contain_text("One project at a time")
     expect(page.locator(".eligibility")).to_contain_text("Maximum GPA = 4")
+    expect(page.locator(".eligibility")).to_contain_text("Target degree · Doctorate")
     expect(page.locator(".actions .apply")).to_have_attribute("href", apply)
     expect(page.locator(".actions .apply")).to_have_attribute("rel", "noreferrer noopener")
     expect(page.locator(".verdict")).to_have_text("Known requirements met")
