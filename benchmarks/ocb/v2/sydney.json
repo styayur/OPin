@@ -1,0 +1,58 @@
+[
+  {
+    "key": "sydney-copper",
+    "url": "https://www.sydney.edu.au/scholarships/b/scholarship-in-novel-high-performance-copper-based-materials-.html",
+    "sha256": "6622e84df12623cfe3125a2cbacc0c9f232c8923e2999fcb1e2526867261b7d9",
+    "observed": "2026-12-30T16:39:28.175878+00:00",
+    "section": "Highlights, How to apply, terms 2 to 4",
+    "scope": "Unconditional admission or current enrolment, Engineering research master or PhD. Relevant honours or equivalent. Approved international remote part-time starts can be permitted.",
+    "apply_url": "https://sydneyuniversity.formstack.com/forms/sc4030",
+    "verified_open": true,
+    "individual": true,
+    "international": true,
+    "undergraduate_path": false,
+    "funding": true,
+    "actionable": true,
+    "non_excluding": {
+      "degree": "bachelor",
+      "enrollment": "graduate"
+    },
+    "reject": [
+      {
+        "applicant": "company"
+      },
+      {
+        "target_country": "JP"
+      }
+    ],
+    "qualifier": "A current degree cannot rule out an unconditional offer. Supervisor nomination applies at selection. Foreign students may receive fee support subject to progress. The stipend is at the indexed RTP rate, subject to funding."
+  },
+  {
+    "key": "sydney-thales",
+    "url": "https://www.sydney.edu.au/scholarships/b/thales-scholarship-of-energy-harvesting.html",
+    "sha256": "efc6315b244c2357bf9eee941698e28d452a596a8f59f5ada894977276837c78",
+    "observed": "2026-12-30T16:39:34.096207+00:00",
+    "section": "Highlights, How to apply, terms 2 to 4",
+    "scope": "Unconditional admission or current enrolment, Electrical and Information Engineering PhD. Required willingness to work with industry. Contact before applying. The annual 5,000 expense ceiling is a reimbursement.",
+    "apply_url": "https://sydneyuniversity.formstack.com/forms/thales_scholarship",
+    "verified_open": true,
+    "individual": true,
+    "international": true,
+    "undergraduate_path": false,
+    "funding": true,
+    "actionable": true,
+    "non_excluding": {
+      "degree": "bachelor",
+      "enrollment": "graduate"
+    },
+    "reject": [
+      {
+        "applicant": "company"
+      },
+      {
+        "target_country": "JP"
+      }
+    ],
+    "qualifier": "A current degree cannot rule out an unconditional offer. Supervisor nomination applies at selection. Foreign students may receive fee support subject to progress. The stipend is at the indexed RTP rate, subject to funding."
+  }
+]
