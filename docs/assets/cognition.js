@@ -8,7 +8,10 @@
     if (op === "not") return states[0] === T ? F : states[0] === F ? T : states[0];
     if (op === "if") return states[0] === T ? states[1] : states[0] === F ? N : states[0];
     const either = op === "any" || op === "waiver";
-    return (either ? [T,C,U,F] : [F,C,U,T]).find(s => states.includes(s)) || N;
+    if (states.includes(either ? T : F)) return either ? T : F;
+    if (states.includes(C)) return C;
+    if (states.includes(U)) return U;
+    return states.includes(either ? F : T) ? (either ? F : T) : N;
   };
   const validDate = d => typeof d === "string" && /^\d{4}-\d\d-\d\d$/.test(d)
     && Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0,10) === d;
@@ -26,11 +29,20 @@
   function current(rule, now) {
     return (!rule.observed || instant(rule.observed)<=now) && (!rule.expires || now<instant(rule.expires));
   }
-  function leaf(row, rule, input, now) {
+  // Normalise published rule values once. Profile input is never cached.
+  const labels = new Map();
+  function accepted(value) {
+    if (!labels.has(value)) {
+      if (labels.size>=1024) labels.clear();
+      labels.set(value,fold(value));
+    }
+    return labels.get(value);
+  }
+  function leaf(row, rule, input, now, validRow) {
     if (row.conflicts?.length || rule.conflict) return [C,"conflict"];
     if (row.status === "unavailable") return [U,"unavailable"];
     if (!rule.evidence?.trim()) return [U,"missing_evidence"];
-    if (!(instant(row.observed) <= now && now < instant(row.expires)) || !current(rule,now)) return [U,"expired"];
+    if (!validRow || !current(rule,now)) return [U,"expired"];
     if (rule.op === "unknown") return [U,"extraction_failed"];
     if (rule.op === "unrestricted") return [T,"unrestricted"];
     let value = input;
@@ -52,8 +64,10 @@
     } else if (rule.op === "in" && rule.values?.length) {
       const fields = ["language","nationality","discipline"];
       const provided = fields.includes(rule.field) ? String(value).split(",") : [value];
-      const accepted = rule.values.map(fold);
-      ok = provided.some(x=>accepted.includes(fold(x)));
+      ok = provided.some(x=>{
+        const answer = fold(x);
+        return rule.values.some(v=>accepted(v)===answer);
+      });
     } else return [U,"extraction_failed"];
     return ok ? [T,"match"] : [F,"mismatch"];
   }
@@ -62,49 +76,67 @@
     if (!semantic?.required && !semantic?.preferences?.length && !row.conflicts?.length) {
       return {overall:"unknown",trace:[],missing:[],review:["not_stated"],url:row.url};
     }
-    const trace = [];
+    const trace = [], gaps = [], checks = [];
+    const validRow = instant(row.observed) <= now && now < instant(row.expires);
     function visit(rule, path, role = "required", depth = 0) {
-      if (!rule || depth > 16) return [U,[],["extraction_failed"]];
+      if (!rule || depth > 16) {
+        checks.push("extraction_failed");
+        return [U,false];
+      }
       if (!rule.args?.length) {
         const field = rule.as_of ? "birth_date" : rule.field;
         const value = profile?.[field] === "" ? null : profile?.[field] ?? null;
-        const [state,reason] = leaf(row, rule, value, now);
+        const [state,reason] = leaf(row, rule, value, now, validRow);
         trace.push({field:rule.field,state,reason,evidence:rule.evidence || "",input_field:field,
           provided:value != null,role,path,locator:path+".evidence"});
-        return [state, reason === "no_profile" ? [field] : [],
-          [U,C].includes(state) ? [rule.field] : [], state===T];
+        if (reason==="no_profile") gaps.push(field);
+        if (state===U || state===C) checks.push(rule.field);
+        return [state,state===T];
       }
-      if (!["not","if","all","any","waiver"].includes(rule.op)
-        || rule.args.length > 32 || (({not:1,if:2,waiver:2})[rule.op] || rule.args.length) !== rule.args.length)
-        return [U,[],["extraction_failed"]];
-      const states = [], gaps = [], checks = [];
+      const {op,args} = rule;
+      if (!["not","if","all","any","waiver"].includes(op)
+        || args.length > 32 || (({not:1,if:2,waiver:2})[op] || args.length) !== args.length) {
+        checks.push("extraction_failed");
+        return [U,false];
+      }
+      // Mark the start of this branch. A satisfied or inapplicable group discards
+      // only its unresolved answers, retaining the complete trace for inspection.
+      const states = [], gapStart = gaps.length, checkStart = checks.length;
       let satisfied = false;
-      for (const [i,child] of rule.args.entries()) {
-        let label = ({not:"exclusion",any:"alternative"})[rule.op] || role;
-        if (rule.op === "waiver") label = i ? "waiver" : "alternative";
-        if (role === "condition" || rule.op === "if" && !i) label = "condition";
-        if (rule.op === "if" && i && states[0] !== T) {
+      for (let i=0;i<args.length;i++) {
+        let label = op==="not" ? "exclusion" : op==="any" ? "alternative" : role;
+        if (op==="waiver") label = i ? "waiver" : "alternative";
+        if (role==="condition" || op==="if" && !i) label = "condition";
+        if (op==="if" && i && states[0] !== T) {
           states.push(N);
           continue;
         }
-        const [state,gap,check,passed] = visit(child,path+".args."+i,label,depth+1);
+        const [state,passed] = visit(args[i],path+".args."+i,label,depth+1);
         // A true guard or a discarded alternative proves nothing. Keep progress
         // inside a viable but incomplete route (OCB v1 graduation window).
-        if (passed && (rule.op==="all" || rule.op==="if" && i===1 ||
-          ["any","waiver"].includes(rule.op) && state===U)) satisfied = true;
+        if (passed && (op==="all" || op==="if" && i===1 ||
+          (op==="any" || op==="waiver") && state===U)) satisfied = true;
         states.push(state);
-        gaps.push(...gap);
-        checks.push(...check);
       }
-      const state = order(rule.op,states);
-      return [T,N].includes(state) ? [state,[],[],state===T] : [state,gaps,checks,state===U && satisfied];
+      const state = order(op,states);
+      if (state===T || state===N) {
+        gaps.length=gapStart;
+        checks.length=checkStart;
+      }
+      return [state,state===T || state===U && satisfied];
     }
-    let [state,gaps,checks,partial] = semantic?.required ? visit(semantic.required,"required") : [U,[],["not_stated"]];
+    let [state,partial] = semantic?.required ? visit(semantic.required,"required") : [U,false];
+    if (!semantic?.required) checks.push("not_stated");
     if (row.conflicts?.length) {
       state = C;
       checks.push(...row.conflicts);
     }
-    if (semantic?.preferences) semantic.preferences.forEach((rule,i)=>visit(rule,"preferences."+i,"preference"));
+    if (semantic?.preferences?.length) {
+      const g = gaps.length, c = checks.length;
+      semantic.preferences.forEach((rule,i)=>visit(rule,"preferences."+i,"preference"));
+      gaps.length=g;
+      checks.length=c;
+    }
     const overall = ({TRUE:"met",FALSE:"ineligible",CONFLICT:"conflict"})[state]
       || (partial && state === U ? "partial" : "unknown");
     return {overall,trace,missing:gaps.length>1 ? [...new Set(gaps)].sort() : gaps,
