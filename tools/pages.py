@@ -6,7 +6,7 @@ import json
 import os
 import shutil
 import sys
-from datetime import datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -108,6 +108,19 @@ def recover_feed_attempts(folder):
     write_atomic(folder / "aperture.json", json.dumps(combined))
 
 
+def published(prior, branch):
+    """A red workflow can still have published a checked partial update."""
+    if prior.get("conclusion", "success") == "success":
+        return True
+    if branch != "main" or prior.get("conclusion") != "failure":
+        return False
+    jobs = gh("api", f"repos/{REPO}/actions/runs/{int(prior['id'])}/jobs")["jobs"]
+    return all(
+        [j["conclusion"] for j in jobs if j["name"] == name] == ["success"]
+        for name in ("prepare-pages", "publish-pages")
+    )
+
+
 def resume(branch, site, base):
     shutil.copytree(site, base)
     # A new checked snapshot starts a new series. Ignore artifacts from other workflows,
@@ -118,12 +131,14 @@ def resume(branch, site, base):
     for prior in runs["workflow_runs"]:
         if not accepted(prior, branch):
             continue
-        if prior.get("conclusion", "success") != "success":
+        if not published(prior, branch):
             continue
         items = artifacts(prior["id"])
         if name not in items:
             if any(key.startswith("pages-state-") for key in items):
                 break
+            if branch == "main":
+                raise ValueError("Missing published snapshot")
             continue
         unpack(
             items[name],
@@ -135,12 +150,54 @@ def resume(branch, site, base):
         return
 
 
+def verify_legacy(batch, run, now):
+    audit = batch["audit"]
+    if (
+        audit["run"] != str(run)
+        or audit["build"] != os.environ["GITHUB_SHA"]
+        or sorted(audit["sources"]) != sorted(batch["expected_sources"])
+        or not now - timedelta(hours=2)
+        <= datetime.fromisoformat(batch["started"])
+        <= datetime.fromisoformat(batch["finished"])
+        <= now
+    ):
+        raise ValueError("Stale or mismatched legacy collection")
+
+
+def verify_batch(folder, run, now):
+    """Every production feed attempt, including failures, needs an immutable receipt."""
+    from tools.ledger import check_audit
+
+    manifest = read(folder / "manifest")
+    files = {p.stem: p for p in folder.glob("*.json")}
+    if (
+        manifest["run"] != str(run)
+        or manifest["build"] != os.environ["GITHUB_SHA"]
+        or manifest["receipts"] != {k: digest(path) for k, path in files.items()}
+    ):
+        raise ValueError("Missing or changed intake receipt")
+    specs = registry()
+    for key, file in files.items():
+        receipt = read(file)
+        at = datetime.fromisoformat(receipt["attempted"])
+        if (
+            not now - timedelta(hours=2) <= at <= now
+            or receipt["audit"]["build"] != manifest["build"]
+            or receipt["source"] != key
+        ):
+            raise ValueError("Stale or mismatched intake")
+        if not receipt.get("error"):
+            check_audit(receipt, specs[key][1])
+
+
 def prepare(site, work, current, branch, *, snapshot, aperture, candidate):
     output = work / "site"
     if snapshot:
         shutil.copytree(site, output)
         verify(output)
     else:
+        if not aperture and not candidate:
+            raise ValueError("Both collection jobs failed")
         base = work / "base"
         resume(branch, site, base)
         inputs = artifacts(current)
@@ -150,9 +207,12 @@ def prepare(site, work, current, branch, *, snapshot, aperture, candidate):
             folder.mkdir(parents=True)
             unpack(
                 inputs["aperture-review"],
-                {f"dist/intake/{current}/{k}.json": folder / (k + ".json") for k in registry()},
+                {f"dist/intake/{current}/{k}.json": folder / (k + ".json") for k in registry()}
+                | {f"dist/intake/{current}/manifest": folder / "manifest"},
                 optional=True,
             )
+            if os.environ.get("GITHUB_RUN_ID") == str(current):
+                verify_batch(folder, current, datetime.now(UTC))
             feeds.append(folder)
         if candidate or "cadence" in inputs:
             # Failed batches provide diagnostic counters only. They cannot refresh a record.
@@ -165,6 +225,8 @@ def prepare(site, work, current, branch, *, snapshot, aperture, candidate):
             prior_path = base / LEGACY_RECEIPTS
             batch = checkpoint / "collection.json"
             if batch.exists():
+                if candidate and os.environ.get("GITHUB_RUN_ID") == str(current):
+                    verify_legacy(read(batch), current, datetime.now(UTC))
                 if candidate and any(not r["rolled_back"] for r in read(batch)["sources"]):
                     unpack(
                         inputs["review"], {"opportunities.json": checkpoint / "opportunities.json"}
@@ -178,8 +240,6 @@ def prepare(site, work, current, branch, *, snapshot, aperture, candidate):
                     candidate,
                 )
                 write_atomic(prior_path, json.dumps(latest, sort_keys=True))
-        if not aperture and not candidate:
-            raise ValueError("Both collection jobs failed")
         assemble(base, output, legacy, feeds)
     check_fields(read(output / "data/opportunities.json"))
     for key in (*STATE, LEGACY_RECEIPTS):

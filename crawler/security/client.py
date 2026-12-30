@@ -13,12 +13,14 @@ import re
 import ssl
 import time
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
 from enum import StrEnum
 
 import httpcore
 import httpx
 
 from crawler.brand import BRAND, user_agent
+from crawler.receipts import retry_at, transport
 from crawler.security.network import BlockedTarget, GuardPolicy, filter_addresses
 
 DEFAULT_MAX_BYTES = 1_500_000
@@ -181,6 +183,8 @@ class ClientStats:
     blocked: int = 0
     failed: int = 0
     redirects: list[dict] = field(default_factory=list)
+    responses: list[dict] = field(default_factory=list)
+    retry_until: str | None = None
 
 
 class RestrictedClient:
@@ -369,6 +373,8 @@ class RestrictedClient:
         self.budget -= 1
         self.stats.requests += 1
 
+        requested = datetime.now(UTC).isoformat()
+        self.stats.responses.append(transport(url, None, requested, ""))
         headers = {}
         if etag:
             headers["If-None-Match"] = etag
@@ -384,6 +390,14 @@ class RestrictedClient:
                 result.status = response.status_code
                 result.headers = {k.lower(): v for k, v in response.headers.items()}
                 result.url = str(response.url)
+                self.stats.responses[-1] = transport(
+                    result.url, result.status, requested, result.media_type
+                )
+                if response.status_code in {429, 503}:
+                    until = retry_at(result.headers.get("retry-after"), datetime.now(UTC))
+                    if until:
+                        self.budget = 0
+                        self.stats.retry_until = until
                 # A server-supplied Content-Length above the cap stops us before reading.
                 declared = result.headers.get("content-length")
                 if declared and declared.isdigit() and int(declared) > self.max_bytes:
@@ -465,6 +479,7 @@ class RestrictedClient:
                 result.body = b"".join(chunks)
                 result.encoding = self._detect_encoding(result.headers, result.body)
                 result.content_hash = hashlib.sha256(result.body).hexdigest()
+                self.stats.responses[-1]["sha256"] = result.content_hash
                 return result, True
 
         except (TimeoutError, httpx.TimeoutException) as exc:

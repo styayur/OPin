@@ -118,6 +118,28 @@ MCP 客户端使用 stdio 启动已安装的 `opindex`，参数为 `["mcp","--in
 
 要合并多个周期，先在 Actions 记录中核对仓库、提交、运行编号和任务结论。下载的每个 ZIP 都必须与该运行的 artifact digest 一致。对于旧来源，从同一运行的 cadence 和 review 制品中取 collection.json、opportunities.json 放入同一目录。对于新来源，仅使用 aperture-review 内 dist/intake 下以运行编号命名的目录。按时间顺序传入多个 `--legacy` 或 `--feeds` 参数。例如先用 `python -m tools.stage dist/staged` 重建当前快照，再为实际增量另选一个全新目录。该命令离线组装，验证原记录身份、字段、时效和站点，不部署。没有新证据时不得改写复核时间。单个旧来源事务失败必须有回滚证明，不能从未通过核验的批次替换线上数据。
 
+#### Empiria 增量审核与离线回放
+
+经典数据的增量刷新只更新已经逐字段核对的 ID。新 ID 进入 review 制品的 held.json，
+原因 pending_field_review。对照原公告核实申请对象、日期、资格摘录与来源后，再通过单独的
+PR 一起提交记录、字段审核和队列变更。既有记录被移除、缺失审核或摘要变化时，
+原 score 门槛仍然阻止整个候选进入组装。不要用候选自动生成审核答案。
+
+[2026 年 12 月 30 日的失败运行](https://github.com/styayur/OPin/actions/runs/52701102345)
+在北大公告板发现了[一条招聘通知](https://sie.pku.edu.cn/xwgg/tzgg/6d0853bea34649669c6ba1b89be51210.htm)。
+集体户待遇被误识别为组队资格。候选共 88 条，新增项缺少独立字段审核。
+页面使用了[上一运行](https://github.com/styayur/OPin/actions/runs/52606909489)的 87 条经典记录，
+三个来源仅更新失败诊断。新目录无到期来源。两次部署的 2,709 组 ID、观察与到期时刻均相同。
+恢复时对部分失败的运行另查组装与部署两个作业。已发布的同种子快照无法验证时停止部署。
+
+新生成的 cadence/collection.json 将运行、构建、来源、访问结果、字段摘要、时间精度和审核队列
+绑定到同次候选。aperture-review 的 dist/intake/<运行号>/manifest 列出本批每份回执摘要。
+页内 rows 只保留许可的字段。audit 使用页号和行号定位记录、精度、拒绝原因与摘要。
+responses 去掉查询参数、响应头和正文。不能用旧检查点倒填缺失的响应。
+新回执需在本次工作流两小时内生成，历史制品回放仍按原观察时钟判断。
+遇到 429 或 503 时，后续检查须同时满足 Retry-After、同主机暂停和来源退避。
+验证和恢复见下节。运行回执可能包含第三方事实，发布附件只提取必要诊断。
+
 #### 生产刷新与恢复
 
 主分支的 [刷新工作流](.github/workflows/refresh.yml) 使用 [GitHub Pages 的自定义工作流](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)。上线时在 Pages 设置中选择 GitHub Actions。受保护的 main 分支提供程序和已冻结的初始 docs。定时任务每六小时检查一次到期来源，调度可能延迟。生产快照可以比仓库里的发行快照新。以 index.json 的 generated 和每条记录的 observed、expires 为准。

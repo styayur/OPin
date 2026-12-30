@@ -10,6 +10,8 @@ from tempfile import TemporaryDirectory
 from crawler.models.opportunity import DATE_FIELDS, Opportunity
 from crawler.pipeline import pending_notices
 from crawler.pipeline import run_isolated as run
+from crawler.publish import portal_record
+from crawler.receipts import fingerprint, provenance
 from crawler.record import stable_id
 from crawler.security.urls import normalize_url
 from crawler.site import build
@@ -46,6 +48,9 @@ def due_sources(specs, prior, state, now, records=()):
 
     due = []
     for spec in specs:
+        retry = state.get("retry_until", {}).get(spec.id)
+        if retry and now < datetime.fromisoformat(retry):
+            continue
         policy = Cadence(**state.get("cadence", {}).get(spec.id, {}))
         source_rows = [o for o in records if o.source.source_id == spec.id]
         wait = policy.interval(spec, source_rows, now)
@@ -128,6 +133,8 @@ def diagnostics(report):
             and re.fullmatch(r"programme_layout|(?:Check|Missing) CERN [a-z ]{1,45}", reason)
         }
         receipt["redirects"] = outcome.redirects
+        if outcome.retry_until:
+            receipt["retry_until"] = outcome.retry_until
         receipts.append(receipt)
     return receipts
 
@@ -280,6 +287,54 @@ def recovery_records(report, before, after, policies, pending):
     ]
 
 
+def hold_discoveries(db, baseline, report):
+    """Keep newly discovered IDs out of the closed, reviewed Horizon cohort.
+
+    The independent gate still sees every previously checked record and its changes.
+    A missing review for one of those records must fail the build.
+    """
+    outcomes = {o.source_id: o for o in report.outcomes if not o.rolled_back}
+    queue = {}
+    for item in list(db.iter_opportunities(publishable_only=True)):
+        if item.id in baseline:
+            continue
+        sid = item.source.source_id
+        if sid not in outcomes or stable_id(sid, item.source.canonical_url) != item.id:
+            raise ValueError("Unattributed discovery")
+        db.quarantine(item.id, "pending_field_review", source_id=sid)
+        outcomes[sid].quarantined += 1
+        queue[item.id] = dict(
+            source=sid, digest=item.source.content_hash, reason="pending_field_review"
+        )
+        print(f"::warning::Held {item.id} pending independent field review")
+    return queue
+
+
+def collection_audit(report, policies, after, queue):
+    sources = {}
+    for o in report.outcomes:
+        sid = o.source_id
+        sources[sid] = dict(
+            policy=policies[sid].policy_review.redistribution_terms,
+            responses=o.responses,
+            rolled_back=o.rolled_back,
+            observations={
+                uid: dict(
+                    precision=item.date_precision,
+                    evidence=fingerprint(
+                        portal_record(item).verification.model_dump(mode="json")["field_evidence"]
+                    ),
+                    observed=item.verification.reviewed_at.isoformat(),
+                )
+                for uid, item in after.items()
+                if not o.rolled_back and observed_in_run(item, None, report, policies[sid])
+            },
+        )
+    return dict(
+        **provenance(), run=os.getenv("GITHUB_RUN_ID", "local"), queue=queue, sources=sources
+    )
+
+
 def refresh(site, output, checkpoint, *, now=None):
     from crawler.config import load_egress
     from crawler.continuity import health, update_cadence
@@ -347,8 +402,12 @@ def refresh(site, output, checkpoint, *, now=None):
                     attempts.update({s.id: datetime.now(UTC).isoformat() for s in due})
                     save()
                 print(report.totals)
+                for outcome in report.outcomes:
+                    if outcome.retry_until:
+                        state.setdefault("retry_until", {})[outcome.source_id] = outcome.retry_until
                 update_cadence(state, report, due)
                 save()
+                queue = hold_discoveries(db, baseline, report)
                 after = {o.id: o for o in db.iter_opportunities(publishable_only=True)}
                 expected_active.update(
                     uid
@@ -368,6 +427,7 @@ def refresh(site, output, checkpoint, *, now=None):
                     checkpoint.with_name("collection.json"),
                     json.dumps(
                         {
+                            "audit": collection_audit(report, policies, after, queue),
                             "started": report.started_at,
                             "finished": report.finished_at,
                             "sources": diagnostics(report),
@@ -412,6 +472,11 @@ def refresh(site, output, checkpoint, *, now=None):
                 (staged / "data" / name).write_bytes((site / "data" / name).read_bytes())
             print(build(db, staged))
             actual = json.loads((staged / "data/opportunities.json").read_bytes())
+            if due:
+                batch_path = checkpoint.with_name("collection.json")
+                batch = json.loads(batch_path.read_bytes())
+                batch["audit"]["candidate"] = fingerprint(actual)
+                write_atomic(batch_path, json.dumps(batch, sort_keys=True))
             previous = json.loads((site / "data/opportunities.json").read_bytes())
             status = health(
                 actual,

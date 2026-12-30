@@ -16,6 +16,7 @@ from crawler.publish import write_atomic
 from crawler.security.client import RestrictedClient
 from crawler.security.network import GuardPolicy
 from crawler.security.urls import parse_url
+from tools.ledger import feed_audit
 
 OUT = Path("dist/intake")
 PAGE_SIZE = 40
@@ -445,6 +446,7 @@ def collect(key, spec):
         client.enforce_robots = True
         try:
             for address, payload in requests_for(key, url, limit):
+                requested = datetime.now(UTC).isoformat()
                 response = (
                     client.search(address, payload=payload) if payload else client.get(address)
                 )
@@ -479,7 +481,14 @@ def collect(key, spec):
                     break
                 receipt["pages"].append(
                     dict(
-                        url=address, observed=when, sha256=response.content_hash, rows=rows, **stats
+                        url=address,
+                        observed=when,
+                        sha256=response.content_hash,
+                        rows=rows,
+                        requested=requested,
+                        status=response.status,
+                        media=response.media_type,
+                        **stats,
                     )
                 )
                 if key.startswith("lever-") and limit > 2:
@@ -503,6 +512,10 @@ def collect(key, spec):
         except Exception as exc:
             receipt["error"] = type(exc).__name__
         receipt["attempted"] = datetime.now(UTC).isoformat()
+        if until := getattr(client.stats, "retry_until", None):
+            receipt["retry_until"] = until
+        receipt["responses"] = getattr(client.stats, "responses", [])
+        receipt["audit"] = feed_audit(key, receipt, spec[1])
         return receipt
 
 
@@ -542,6 +555,7 @@ def refresh(checkpoint, folder):
                     k: {
                         "attempted": v["attempted"],
                         "error": v.get("error"),
+                        **({"retry_until": v["retry_until"]} if v.get("retry_until") else {}),
                         "failures": v.get("failures", int(bool(v.get("error")))),
                     }
                     for k, v in prior.items()
@@ -570,7 +584,7 @@ def refresh(checkpoint, folder):
         result["failures"] = failures + 1 if result.get("error") else 0
         prior[key] = result
         save()
-        if result.get("error") in {
+        if result.get("retry_until") or result.get("error") in {
             "blocked_policy",
             "access_denied",
             "rate_limited",
@@ -581,7 +595,7 @@ def refresh(checkpoint, folder):
             print(f"::warning::Stopped {host} after {key}: {result['error']}")
         write_atomic(folder / (key + ".json"), json.dumps(result, ensure_ascii=False))
         print(
-            {k: v for k, v in result.items() if k != "pages"},
+            {k: v for k, v in result.items() if k not in {"pages", "audit", "responses"}},
             sum(len(p["rows"]) for p in result["pages"]),
         )
 
@@ -591,7 +605,17 @@ def main():
     parser.add_argument("run_id", type=int)
     parser.add_argument("--checkpoint", type=Path, default=Path("dist/state/aperture.json"))
     args = parser.parse_args()
-    refresh(args.checkpoint, OUT / str(args.run_id))
+    from crawler.receipts import provenance
+    from tools.bundle import digest
+
+    folder = OUT / str(args.run_id)
+    refresh(args.checkpoint, folder)
+    manifest = dict(
+        run=folder.name,
+        **provenance(),
+        receipts={file.stem: digest(file) for file in folder.glob("*.json")},
+    )
+    write_atomic(folder / "manifest", json.dumps(manifest, sort_keys=True))
 
 
 if __name__ == "__main__":

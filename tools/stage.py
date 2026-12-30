@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
 from crawler.contract import DatasetV1
+from crawler.receipts import fingerprint
 from crawler.site import build
 from crawler.sources import load_registry
 from crawler.storage.db import Database
@@ -36,6 +37,8 @@ def renew(db, specs, directory):
     batch = read(directory / "collection.json")
     data = read(directory / "opportunities.json")
     dataset = check_fields(data)
+    if "audit" in batch and batch["audit"].get("candidate") != fingerprint(data):
+        raise ValueError("Collection and candidate do not match")
     report = SimpleNamespace(
         mode="live", started_at=batch["started"], finished_at=batch["finished"]
     )
@@ -79,6 +82,15 @@ def renew(db, specs, directory):
             raise ValueError("New records require a new regression baseline")
         if not observed_in_run(item, prior.verification.reviewed_at, report, specs[sid]):
             continue
+        if "audit" in batch:
+            proof = batch["audit"]["sources"][sid]["observations"][item.id]
+            if (
+                datetime.fromisoformat(proof["observed"]) != item.verification.reviewed_at
+                or proof["precision"] != item.date_precision
+                or proof["evidence"]
+                != fingerprint(item.verification.model_dump(mode="json")["field_evidence"])
+            ):
+                raise ValueError("Missing or inconsistent record receipt")
         if item.id in data["coarse_dates"]:
             for field, value in data["coarse_dates"][item.id].items():
                 if prior.date_precision.get(field) not in {"month", "year"} or not getattr(

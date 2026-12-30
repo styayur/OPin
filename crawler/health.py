@@ -29,22 +29,30 @@ def prior_attempts(now):
 def feed_delay(config, receipt):
     """Retry on later cycles, with bounded backoff. Never retry in a request loop."""
     minimum = timedelta(hours=config["interval_hours"])
+    if receipt.get("retry_until"):
+        floor = moment(receipt["retry_until"]) - moment(receipt["attempted"])
+    else:
+        floor = timedelta()
     if not receipt.get("error"):
-        return minimum
+        return max(minimum, floor)
     base = 2 if receipt["error"] == "empty" else 4
     exponent = min(3, max(0, receipt.get("failures", 1) - 1))
-    return minimum * min(16, base * 2**exponent)
+    return max(floor, minimum * min(16, base * 2**exponent))
 
 
 def host_holds(config, prior, now):
     """An access stop applies to the whole API host, including on following runs."""
     holds = {}
     for key, receipt in prior.items():
-        if key not in config["feeds"] or receipt.get("error") not in {
-            "blocked_policy",
-            "access_denied",
-            "rate_limited",
-        }:
+        if key not in config["feeds"] or (
+            not receipt.get("retry_until")
+            and receipt.get("error")
+            not in {
+                "blocked_policy",
+                "access_denied",
+                "rate_limited",
+            }
+        ):
             continue
         until = moment(receipt["attempted"]) + feed_delay(config, receipt)
         host = parse_url(config["feeds"][key][0]).host
@@ -105,6 +113,7 @@ def legacy_attempts(prior, folder, run_id, digest, accepted):
             "digest": digest,
             "attempted": attempted,
             "cadence": cadence,
+            **({"retry_until": entry["retry_until"]} if entry.get("retry_until") else {}),
             "error": reason or None,
             **{k: entry[k] for k in ("requests", "discovered", "rejected", "quarantined")},
         }
@@ -250,6 +259,8 @@ def annotate(site, sources, rows, previous, receipts, config, now, legacy):
             rights = spec.policy_review.redistribution_terms
             policy = Cadence(**receipt.get("cadence", {}))
             interval = policy.interval(spec, original[key], now)
+            if receipt.get("retry_until"):
+                interval = max(interval, moment(receipt["retry_until"]) - moment(attempted))
             if receipt:
                 info["run"] = receipt["run"]
             expires = _time([r.expires for r in new])

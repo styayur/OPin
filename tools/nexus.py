@@ -422,8 +422,11 @@ def from_row(key, raw, page, now):
 
 
 def checked_pages(key, receipt, now):
-    url, _, limit = registry()[key]
+    from tools.ledger import check_audit
+
+    url, policy, limit = registry()[key]
     pages = receipt["pages"]
+    check_audit(receipt, policy)
     if (
         receipt["source"] != key
         or not pages
