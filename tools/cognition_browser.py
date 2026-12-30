@@ -413,6 +413,180 @@ def exercises(browser, base, name, out, report):
     print(name, "PASS", flush=True)
 
 
+def evidence_controls(browser, base, name, out, report):
+    """Exercise independent expiry, official links and profile scales with loopback data."""
+    data, tags = fixtures()
+    student = next(r for r in data["items"] if r["id"] == "known")
+    terms = tags["items"]["known"]
+    proof = dict(observed="2026-12-29T13:00:00Z", expires="2026-12-29T15:00:00Z")
+    apply = "https://example.org/portal"
+    student["deadline"] = ""
+    student["evidence"]["detail"] = dict(
+        url="https://example.org/terms",
+        section="Admission and fees",
+        materials=[
+            dict(kind="cv", label="CV", status="required"),
+            dict(kind="transcript", label="Transcript", status="later"),
+        ],
+        money=[dict(kind="registration_fee", label="Registration fee: EUR 20")],
+        facts=dict(apply_url=apply, rolling="Year round", limit="One project at a time"),
+        **proof,
+    )
+    terms["materials"] = ["CV (required)", "Transcript (later)"]
+    for field, value, key in [
+        ("registration_fee", "Registration fee: EUR 20", "money.0.label"),
+        ("cv", "CV", "materials.0.label"),
+        ("transcript", "Transcript", "materials.1.label"),
+        ("apply_url", apply, "facts.apply_url"),
+        ("rolling", "Year round", "facts.rolling"),
+        ("limit", "One project at a time", "facts.limit"),
+    ]:
+        terms["facts"].append(
+            dict(field=field, value=value, locator="evidence.detail." + key, **proof)
+        )
+    terms["required"] = dict(
+        op="all",
+        args=[
+            dict(
+                op="in",
+                field="degree",
+                values=["bachelor"],
+                evidence="Undergraduates only",
+                **proof,
+            ),
+            dict(
+                op="not",
+                args=[
+                    dict(
+                        op="all",
+                        args=[
+                            dict(
+                                op="in",
+                                field="degree",
+                                values=["phd"],
+                                evidence="Doctoral students",
+                                **proof,
+                            ),
+                            dict(
+                                op="in",
+                                field="enrollment",
+                                values=["enrolled"],
+                                evidence="Enrolled",
+                                **proof,
+                            ),
+                        ],
+                    )
+                ],
+            ),
+            dict(
+                op="if",
+                args=[
+                    dict(
+                        op="range",
+                        field="gpa_scale",
+                        min=4,
+                        max=4,
+                        evidence="Four-point scale",
+                        **proof,
+                    ),
+                    dict(op="range", field="gpa", min=3.5, evidence="Minimum GPA", **proof),
+                ],
+            ),
+        ],
+    )
+    # A gate is not a requirement, a preference does not confer eligibility, and
+    # active links still need an explicit source and safe public destination.
+    tags["items"]["long-title"].update(
+        required=dict(
+            op="if",
+            args=[
+                dict(op="in", field="invited", values=["yes"], evidence="If invited"),
+                dict(op="unknown", field="applicant", evidence="Check terms"),
+            ],
+        ),
+        preferences=[dict(op="range", field="age", min=18, evidence="Preference")],
+    )
+    tags["items"]["long-title"]["facts"].extend(
+        dict(field="apply_url", value=url, locator="evidence.detail.facts.apply_url")
+        for url in (
+            "javascript:void(0)",
+            "https://localhost/path",
+            "https://user@example.org/",
+            "https://127.0.0.1/path",
+        )
+    )
+    page = browser.new_page(locale="en", viewport={"width": 360, "height": 780}, has_touch=True)
+    errors = []
+    page.on("pageerror", lambda exc: errors.append(str(exc)))
+    page.clock.set_fixed_time(legibility.CLOCK)
+    if name == "chromium":
+        page.add_init_script(
+            files("axe_playwright_python").joinpath("axe.min.js").read_text(encoding="utf8")
+        )
+    page.route("**/api/v1/index.json", lambda route: route.fulfill(json=data))
+    page.route("**/api/v1/semantics.json", lambda route: route.fulfill(json=tags))
+    page.goto(base)
+    page.wait_for_selector(".entry")
+    fill_profile(
+        page,
+        dict(
+            degree="bachelor",
+            enrollment="enrolled",
+            gpa=3.6,
+            gpa_scale=4,
+            team_size=2,
+            partners=1,
+            invited="yes",
+            kaust_affiliation="no",
+        ),
+    )
+    page.tap("#toggle")
+    page.tap("#actionable")
+    assert {r["id"] for r in download(page)} == {"restricted", "known"}
+    page.tap("#apply")
+    expect(page.locator(".entry")).to_have_attribute("data-id", "known")
+    for key in ("cost", "funding_evidence", "materials", "requirements"):
+        page.tap("#" + key)
+        expect(page.locator(".entry")).to_have_attribute("data-id", "known")
+    page.tap("#remember")
+    page.click("#close")
+    page.reload()
+    page.wait_for_selector(".entry")
+    expect(page.locator("#actionable")).to_be_checked()
+    expect(page.locator("#keep")).to_be_checked()
+    expect(page.locator(".entry .date")).to_have_text("Rolling applications")
+    page.tap(".entry h3 button")
+    expect(page.locator(".dates")).to_contain_text("Rolling applications")
+    expect(page.locator("#body")).to_contain_text("One project at a time")
+    expect(page.locator(".eligibility")).to_contain_text("Maximum GPA = 4")
+    expect(page.locator(".actions .apply")).to_have_attribute("href", apply)
+    expect(page.locator(".actions .apply")).to_have_attribute("rel", "noreferrer noopener")
+    expect(page.locator(".verdict")).to_have_text("Known requirements met")
+    expect(page.locator(".materials")).to_contain_text("Later stage")
+    expect(page.locator(".checks .mismatch")).to_have_count(0)
+    expect(page.locator(".checks")).to_contain_text("required.args.2.args.1.evidence")
+    assert page.evaluate("panel.clientWidth>=innerWidth-1 && panel.clientHeight>=innerHeight-1")
+    if name == "chromium":
+        page.eval_on_selector(".money", "el=>el.scrollIntoView()")
+        capture(page, out, "documents-360", report)
+    page.clock.set_fixed_time("2026-12-29T15:00:00Z")
+    page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+    expect(page.locator(".actions .apply")).to_have_count(0)
+    expect(page.locator(".materials")).to_have_count(0)
+    expect(page.locator(".dates")).not_to_contain_text("Rolling applications")
+    expect(page.locator("#body > .risk")).not_to_contain_text("One project at a time")
+    expect(page.locator(".money")).not_to_contain_text("EUR 20")
+    expect(page.locator(".verdict")).to_have_text("Insufficient information")
+    page.click("#close")
+    expect(page.locator(".entry")).to_have_count(0)
+    page.click("#reset")
+    page.click("[data-id=long-title] h3 button")
+    expect(page.locator(".actions .apply")).to_have_count(0)
+    assert not errors, errors
+    page.close()
+    report.setdefault("empiria", {})[name] = "PASS"
+
+
 def reference_filter(index, extension, filters, strict):
     """Audit browser inclusion against the published tags only, without re-labelling sources."""
     found = set()
@@ -480,7 +654,7 @@ def scenarios(browser, base, site, report):
     extension = json.loads((site / "api/v1/semantics.json").read_bytes())
     assert index["generated"] == extension["generated"]
     report["snapshot"] = dict(generated=index["generated"], sha256=hashlib.sha256(raw).hexdigest())
-    year = datetime.fromisoformat(index["generated"]).year + 1
+    # Keep the v0.10.0 profile fixed even when the refreshed corpus crosses New Year.
     paths = {
         "A": (
             dict(
@@ -490,8 +664,8 @@ def scenarios(browser, base, site, report):
                 study_country="CN",
                 residence="CN",
                 funding="funded",
-                project_start=f"{year}-06-01",
-                project_end=f"{year}-09-01",
+                project_start="2027-06-01",
+                project_end="2027-09-01",
             ),
             dict(type="research_internship", discipline="marine", support="funded", summer=True),
             "Confirm project dates, eligibility, location outside mainland China and funding.",
@@ -693,6 +867,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--site", type=Path, default=Path("docs"))
+    parser.add_argument(
+        "--webkit-path", type=Path, help="WebKit launcher with local runtime libraries"
+    )
     parser.add_argument("--legacy", action="store_true")
     parser.add_argument("--chrome", action="store_true")
     parser.add_argument("--zoom", action="store_true")
@@ -736,8 +913,11 @@ def main():
             for name in args.engines + (["chrome"] if args.chrome else []):
                 engine = p.chromium if name == "chrome" else getattr(p, name)
                 opts = {"channel": "chrome"} if name == "chrome" else {}
+                if name == "webkit" and args.webkit_path:
+                    opts = {"executable_path": str(args.webkit_path.resolve())}
                 with engine.launch(**opts) as browser:
                     exercises(browser, base, name, out, report)
+                    evidence_controls(browser, base, name, out, report)
                     if name == "chromium":
                         scenarios(browser, base, args.site, report)
                         pending = [

@@ -390,6 +390,10 @@
   function validFact(fact,now) {
     return (!fact.observed || Date.parse(fact.observed)<=now) && (!fact.expires || now<Date.parse(fact.expires));
   }
+  function rolling(r,now) {
+    return !r.deadline && classify(r,now)==="verified" &&
+      semantics(r).facts.some(f=>f.field==="rolling" && f.value && validFact(f,now)) ? dateNames.rolling : "";
+  }
   const backingFields = {
     individual:["applicants","institution"], bachelor:["eligibility"], master:["eligibility"],
     international:["eligibility"], mainland:["eligibility"], free:["fee"], waiver:["language_waiver"],
@@ -689,15 +693,23 @@
       if (rule.args.length===1 && ["all","any"].includes(rule.op)) return expression(rule.args[0],depth+1);
       const terms = rule.args.map(x=>expression(x,depth+1));
       if (rule.op==="not") return t("排除以下情况 · ","Excluded when ")+terms[0];
-      if (rule.op==="if") return t("若 ","If ")+terms[0]+t("，则需 ",", also require ")+terms[1];
+      if (rule.op==="if") {
+        const inverse = rule.args[0].op==="not";
+        const condition = inverse ? expression(rule.args[0].args?.[0],depth+2) : terms[0];
+        return (inverse ? t("若不满足 ","Unless ") : t("若 ","If "))+condition+
+          t("，则需 ",", also require ")+terms[1];
+      }
       const operator = rule.op==="all" ? t(" 且 "," and ") : t(" 或 "," or ");
       return depth ? t("（","(")+terms.join(operator)+t("）",")") : terms.join(operator);
     }
     const label = fieldLabel(rule.field);
     if (rule.op==="unknown") return reviewLabel(rule.field)+" · "+states.review;
     if (rule.op==="unrestricted") return label+" · "+reasons.unrestricted;
-    if (rule.op==="range") return [label,rule.min!=null && "≥ "+rule.min,rule.max!=null && "≤ "+rule.max,
-      rule.as_of && t("以此日期为准 ","as of ")+rule.as_of].filter(Boolean).join(" ");
+    if (rule.op==="range") {
+      const bounds = rule.min!=null && rule.min===rule.max ? ["= "+rule.min]
+        : [rule.min!=null && "≥ "+rule.min,rule.max!=null && "≤ "+rule.max];
+      return [label,...bounds,rule.as_of && t("以此日期为准 ","as of ")+rule.as_of].filter(Boolean).join(" ");
+    }
     const aliases = {"本科":"bachelor","硕士":"master","博士":"phd"};
     const values = [...new Set((rule.values || []).map(v=>{
       const value = rule.field==="degree" && Object.hasOwn(aliases,v) ? aliases[v] : v;
@@ -764,6 +776,14 @@
       const text = node("p",note);
       group.append(required?.args?.length && note.length>200 ?
         disclosure(t("查看来源中的资格说明","Read eligibility wording"),"steps",text) : text);
+    }
+    const at = Date.now();
+    if (currentRow(r,at)) for (const fact of semantics(r).facts) {
+      if (!["language_waiver","international","human_authorship","eu_scope","insurance_required"].includes(fact.field)
+        || !fact.locator?.startsWith("evidence.detail.") || !fact.value || shown.has(fact.value)
+        || !validFact(fact,at) || note?.includes(fact.value)) continue;
+      group.append(node("p",fieldLabel(fact.field)+" · "+fact.value,"hint"));
+      shown.add(fact.value);
     }
     if (r.evidence.guidance) group.append(link(t("项目通用条件","Programme guidance"),r.evidence.guidance.url));
     const links = Object.entries(r.evidence.guides || {});
@@ -900,6 +920,7 @@
     housing_support:t("住宿支持","Housing support"), visa:t("签证支持","Visa support"),
     marine_science:t("海洋科学","Marine sciences"), english_score:t("英语成绩","English proficiency"),
     human_authorship:t("撰写要求","Authorship"), invitation:t("邀请条件","Invitation"),
+    limit:t("申请数量限制","Application limit"), insurance_required:t("保险要求","Insurance requirements"),
     invited_deadline:t("受邀提交截止","Invited submission deadline"), nomination_optional:t("提名要求","Nomination")
   };
   const fieldLabel = key => fieldNames[key] || profileLabels[key] || factNames[key] || dateNames[key] || String(key).replaceAll("_"," ");
@@ -1083,8 +1104,9 @@
     dialog.setAttribute("aria-labelledby","panelTitle noticeTitle");
     add(title,node("p",[publisher(r),r.location,r.program].filter(Boolean).join(" · "),"byline"));
     const dates = node("div",null,"dates");
-    const deadline = node("p",t("截止","Deadline"));
-    deadline.append(node("strong",r.deadline ? day(r.deadline) : t("未列明","Unspecified")));
+    const schedule = rolling(r,now);
+    const deadline = node("p",schedule ? t("申请时间","Application period") : t("截止","Deadline"));
+    deadline.append(node("strong",r.deadline ? day(r.deadline) : schedule || t("未列明","Unspecified")));
     if (r.deadline) {
       const exact = node("span",precision(r.deadline),"hint");
       exact.append(info("time",fieldLabel("deadline")));
@@ -1101,12 +1123,17 @@
     const individual = individualStatus(r,now);
     const summary = [covered.actionable ? facets.actionable : covered.requirements && facets.requirements,
       s.flags.includes("individual") && individual,
-      currentRow(r,now) && s.flags.includes("bachelor") && supported(s,"bachelor",now) && facets.bachelor,
+      currentRow(r,now) && s.flags.includes("bachelor") && !s.excluded.includes("bachelor") &&
+        supported(s,"bachelor",now) && facets.bachelor,
       covered.cost && facets.cost,covered.funding_evidence && facets.funding_evidence,
       covered.materials && facets.materials].filter(Boolean);
     if (summary.length) add(node("p",summary.join(" · "),"evidenceSummary"));
     const warnings = flags({...r,current});
     if (individual && s.excluded.includes("individual")) warnings.push(individual);
+    if (currentRow(r,now)) for (const f of s.facts) {
+      if (["limit","invitation"].includes(f.field) && f.value && validFact(f,now) &&
+          f.locator?.startsWith("evidence.detail.")) warnings.push(fieldLabel(f.field)+" · "+f.value);
+    }
     if (r.conflicts.length) warnings.push(r.conflicts.map(fieldLabel).join(" / "));
     if (r.conflicts.length || r.status === "unavailable") warnings.push(t("日期仅供回顾","Dates for reference only"));
     if (r.evidence.applicant_restriction) warnings.push(r.evidence.applicant_restriction);
@@ -1161,7 +1188,7 @@
           const notes = [entry.guaranteed===false && t("非保证发放","Not guaranteed"),
             entry.guaranteed===true && t("保证发放","Guaranteed"),
             entry.separate_application===true && t("需另行申请","Separate application required"),
-            entry.applies_to,entry.conditions].filter(Boolean);
+            entry.covers,entry.applies_to,entry.conditions].filter(Boolean);
           if (notes.length) money.append(node("p",[fieldLabel(entry.kind),...notes].join(" · "),"hint"));
         }
       }
@@ -1276,7 +1303,7 @@
     }),"chosen");
     row(t("申请状态","Application status"),selected.map(r=>layers[classify(r,now)]));
     row(facets.individual,selected.map(r=>individualStatus(r,now)));
-    row(fieldNames.closing,selected.map(r=>when(r.deadline)));
+    row(fieldNames.closing,selected.map(r=>when(r.deadline) || rolling(r,now)));
     row(t("项目周期","Programme dates"),facts.map(s=>s.dates
       .filter(d=>["project_start","project_end","duration"].includes(d.event))
       .map(d=>dateNames[d.event]+" · "+displayDate(d.value)).join(" / ")));
@@ -1297,7 +1324,7 @@
     row(t("待核实","To check"),results.map((result,i)=>{
       const f = facts[i], r = selected[i];
       const pending = [...flags({...r,current:classify(r,now)}),...toCheck(r,result),
-        !r.deadline && fieldNames.closing, !f.disciplines.length && factNames.disciplines,
+        !r.deadline && !rolling(r,now) && fieldNames.closing, !f.disciplines.length && factNames.disciplines,
         !documents(r,now).length && factNames.materials, !f.dates.some(d=>d.event==="project_start") && dateNames.project_start,
         !f.dates.some(d=>d.event==="project_end") && dateNames.project_end].filter(Boolean);
       return joined([...new Set(pending)]);
@@ -1496,7 +1523,8 @@
   function entry(r) {
     const row = node("article",null,"entry");
     row.dataset.id = r.id;
-    const date = node(r.deadline ? "time" : "span",r.deadline ? day(r.deadline) : t("未列截止","No date listed"),"date");
+    const date = node(r.deadline ? "time" : "span",r.deadline ? day(r.deadline)
+      : rolling(r,Date.now()) || t("未列截止","No date listed"),"date");
     if (r.deadline) {
       date.dateTime = r.deadline;
       const soon = r.current !== "archive" && !r.conflicts.length && r.status !== "unavailable"
@@ -1755,7 +1783,7 @@
       for(const {r,date,when} of group)describe(r,when,date==="opens"?t("开始","Opens"):t("截止","Deadline"));
     }
     if(undated.length)add(node("h3",t("日期待核对","Dates to confirm")));
-    for(const r of undated)describe(r);
+    for(const r of undated)describe(r,"",rolling(r,now));
   }
   async function download(type){
     render(false);
