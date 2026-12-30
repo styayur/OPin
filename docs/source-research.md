@@ -18,6 +18,10 @@
 | [UKRI 目录](https://www.ukri.org/opportunity/)、[国际大洋钻探](https://www.ukri.org/opportunity/uk-international-ocean-drilling-programme-moratorium-awards/)和[MRC](https://www.ukri.org/opportunity/mrc-research-grant-applicant-led/) | 离线核查 11 页中 110 个条目，38 项可识别明确必要条件。只对单条完整语句支持的受邀或英国合格研究机构限制生成条件。机构所在地不能推出申请人国籍。项目上限、总预算、个人津贴分别处理。按 [UKRI 使用条款](https://www.ukri.org/about-us/terms-of-use/)标注归属。 |
 | [东京大学 Amgen](https://www.u-tokyo.ac.jp/en/prospective-students/amgen_program.html)与[悉尼大学铜基材料](https://www.sydney.edu.au/scholarships/b/scholarship-in-novel-high-performance-copper-based-materials-.html)、[能量采集](https://www.sydney.edu.au/scholarships/b/thales-scholarship-of-energy-harvesting.html) | 另批登记的院校证据，见登记表中的政策和时间。前者绑定既有 2027 ID，保留返校和英语授课证明的条件。后两项按研究型学位、录取或就读条件、导师要求及各自的滚动日期表核实。目标学位和申请人已取得的资格分开。 |
 
+## 暑校补查
+
+本轮另行抽查 [Utrecht Summer School](https://utrechtsummerschool.nl/) 143 门课程中的三门。S17 Python 有早鸟开放说明，T15 责任 AI 对学生和新校友的优惠有条件，T17 数字孪生要求技术背景与动机信，但不同栏目的授课日互相矛盾。课程各自可选，共用申请与付款流程。目录另有明确关闭项目，不推断整批开放。这三项仍需逐项建模费用和条件、核查日期并登记定向采集权利。[LSE](https://www.lse.ac.uk/) 网站条款第 9.3 节限制深链，未纳入定向采集。以上研究不进入生产计数。
+
 ## 中文官方公告
 
 [大连海事大学](https://www.dlmu.edu.cn/wzsy/hzjl.htm)及[大连理工大学国际处](https://dutdice.dlut.edu.cn/)的 robots 检查均为 404，公开公告返回 HTML。未获得整页转载授权。只登记四个明确的公告 URL，按学校署名，保留条款事实。程序要求标题、发文日和规范化公告正文的 SHA-256 一致。变更须复评，不访问附件、校内系统或第三方表单。三份大工公告共用一个主机预算，独立计时。校内限定、年度冲突或缺乏开放声明的记录保留在待核实层。
@@ -80,6 +84,16 @@
 | B · 材料本科生 | [RoboBoat 2027](https://roboboat.org/programs/2027/)团队至少三人，全日制学生占比至少 75%，报名费 USD 1,500。2026-12-01 报名结束，2027-01-13 为后续交件。上述冶金赛也缺本届国际个人通道。 |
 | C · 独立维护者 | NLnet 接受个人和改进项目，纯维护不合格。[OTF 可持续基金](https://www.opentech.fund/funds/free-and-open-source-software-sustainability-fund/)明确停收。[Sovereign Tech Fund](https://www.sovereign.tech/programs/fund)可支持维护，成本须超过 EUR 50,000，另有合同签署权、项目历史、生态依赖及重复公共资助限制，未证实本轮个人通道。[Outreachy](https://www.outreachy.org/docs/applicant/)为有日程限制的实习。 |
 | D · 海外英语授课学生 | [Schwarzman](https://www.schwarzmanscholars.org/admissions/)上届已关，下一轮全球申请期为 2027 年 4–9 月。本科主要授课语言为英语至少两年，或硕士及以上英语学习至少两年，可豁免考试。画像未给出年数。[Gates Cambridge FAQ](https://www.gatescambridge.org/apply/frequently-asked-questions/)明确奖学金自身无英语分数门槛，但入学另核。[时间表](https://www.gatescambridge.org/apply/timeline/)中相应课程通常于 2026-12-08 或 2027-01-06 截止，还要遵守可能更早的课程申请日。 |
+
+## 补充核查与正式回放
+
+下列检查与上方 94 主机的研究批次分开。原始页面不进入公开附件。受保护主线在每次采集前对登记路径单独核对 robots，保留最少的条件事实、机构归属与官网链接。
+
+- [东京大学 Amgen 2027](https://www.u-tokyo.ac.jp/en/prospective-students/amgen_program.html) 的主办校指南与原项目页按原 ID、学校和届次绑定。校方给出日本时间 2027 年 2 月 1 日 15 时截止。要求亚洲高校在读本科生，完成一年级课程、项目后仍有学期、英语能力及可接受的授课语言证明需要分别核实。280,000 日元补助附参与条件，保险须自理。遵守[校方使用条件](https://www.u-tokyo.ac.jp/en/general/site_policy.html)。
+- 悉尼大学两份工程研究奖学金的开放及截止栏均明确为持续接受申请，且分别链接到对应表单。[铜基材料](https://www.sydney.edu.au/scholarships/b/scholarship-in-novel-high-performance-copper-based-materials-.html)面向研究型硕士或博士，涉及荣誉学位、同等学历和获批境外起读的例外。[能量采集](https://www.sydney.edu.au/scholarships/b/thales-scholarship-of-energy-harvesting.html)要求博士方向，并在申请前联系导师。页面摘要所列 35,950 澳元与可按年调整的 RTP 条款分开，年度 5,000 澳元运营费用需凭票报销。两项均要求相应的无条件录取或在读身份，导师提名属于评选阶段。只索引事实及地址，保留[学校版权](https://www.sydney.edu.au/disclaimer.html)，不访问表单。
+- 悉尼大学[海洋机器人奖学金](https://www.sydney.edu.au/scholarships/b/postgraduate-research-scholarship-in-marine-robotics.html)仍见于目录，详情已于 2025 年 3 月 31 日截止。[储氢合金](https://www.sydney.edu.au/scholarships/b/embrittlement-tolerant-alloys.html)和[低排放建筑传热](https://www.sydney.edu.au/scholarships/b/postgraduate-research-scholarship-in-heat-and-mass-transfer.html)的历史窗口也已结束。均未作为新增机会。昆士兰大学和墨尔本大学的公开检索入口不足以逐项确认资格和可再用范围。
+- [首次采集](https://github.com/styayur/OPin/actions/runs/52793306498)命中了全部 38 个待核目录，共得到 189 条有效记录。因证据排序差异先隔离，经摘要和回放核验后合入。六个经典来源按各自时钟更新。[后续运行](https://github.com/styayur/OPin/actions/runs/52796028718)只轮询了大连海事、大连理工和悉尼大学三个到期来源，两次均由工作流手动触发。
+- 公开目录的可决策项目没有覆盖全部现实条件。KAUST 各项目有单独的申请路径，共用同一份 VSRP 通则。UKRI 的复合机构条款和部分邀请制资助仍需逐项核实。与第三方平台共用目录的雇主按平台另行合并。详见[定义和复验步骤](../DISCOVERY.md#empiria-v0101)。
 
 # Cognition 来源评估 · 2026-12-29
 

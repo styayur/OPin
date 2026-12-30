@@ -9,17 +9,19 @@
 
 Find competitions, grants, hackathons and calls for submissions. Follow the source link beside each extracted field to check its wording. An unstated fee is unknown. A prize pool may cover several awards. Verify deadlines with the organizer.
 
-## Cognition · v0.10.0
+## Empiria · v0.10.1
 
-[Design and data guide](DISCOVERY.md#cognition-v0100) · [Change history](CHANGELOG.md) · [Stable releases](https://github.com/styayur/OPin/releases/latest) · [OpenAPI](docs/api/v1/openapi.json) · [Source health](docs/api/v1/health.json) · [Coverage](docs/api/v1/metrics.json)
+[Design and data guide](DISCOVERY.md#empiria-v0101) · [Change history](CHANGELOG.md) · [Stable releases](https://github.com/styayur/OPin/releases/latest) · [OpenAPI](docs/api/v1/openapi.json) · [Source health](docs/api/v1/health.json) · [Coverage](docs/api/v1/metrics.json)
+
+Select **Actionable** to see verified openings with at least one checkable requirement supported by current official evidence. Narrow the results to individual applications, undergraduate paths, costs, funding or materials. Check availability on the linked official page or form. See [evidence coverage](docs/api/v1/actionability.json) and [OCB v2 validation](benchmarks/ocb/v2/METHOD.md).
 
 Find confirmed openings, leads awaiting verification and past editions. Filter by subject, applicant or support, keep unknown conditions in view and compare up to three records. Check dates, restrictions, costs, funding and the official evidence in the details. A match covers only the documented requirements tested. Individual programmes can have additional conditions.
 
 Optional profile fields, bookmarks, saved searches and the application timeline stay in your browser. You can export or delete your profile. **Copy link** shares only the public record ID. **Searches & export** downloads filtered snapshots. The [classic view](docs/classic.html) and [Horizon data](docs/data/opportunities.json) remain available.
 
-The [v0.10.0 tag](https://github.com/styayur/OPin/releases/tag/v0.10.0) identifies the fixed snapshot when published. The [live index](https://styayur.github.io/OPin/api/v1/index.json), [RSS](https://styayur.github.io/OPin/api/v1/feed.xml) and [calendar](https://styayur.github.io/OPin/api/v1/calendar.ics) roll forward independently. Check observation and expiry times. Development branches can contain changes beyond the latest release.
+The [v0.10.1 tag](https://github.com/styayur/OPin/releases/tag/v0.10.1) identifies the fixed snapshot when published. The [live index](https://styayur.github.io/OPin/api/v1/index.json), [RSS](https://styayur.github.io/OPin/api/v1/feed.xml) and [calendar](https://styayur.github.io/OPin/api/v1/calendar.ics) roll forward independently. Check observation and expiry times. Development branches can contain changes beyond the latest release.
 
-Run `uv sync --locked --extra dev` and `uv run opindex search --q internship --limit 5` at the repository root. Use `uv run opindex mcp` for read-only stdio access. Pages serves static files. See [semantic data](docs/api/v1/semantics-schema.json), [OCB v1](benchmarks/ocb/METHOD.md) and [scheduled refresh and recovery](DISCOVERY.md#生产刷新与恢复). The Python test suite also needs Node.js for browser rule comparisons.
+Run `uv sync --locked --extra dev` and `uv run opindex search --flag actionable --flag individual --limit 5` at the repository root. Use `uv run opindex mcp` for read-only stdio access. Pages serves static files. See [semantic data](docs/api/v1/semantics-schema.json), [OCB v1](benchmarks/ocb/METHOD.md) and [scheduled refresh and recovery](DISCOVERY.md#生产刷新与恢复). The Python test suite also needs Node.js for browser rule comparisons.
 
 ## Classic pipeline
 

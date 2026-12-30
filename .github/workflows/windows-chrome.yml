@@ -1,0 +1,38 @@
+name: Windows Chrome acceptance
+on:
+  workflow_dispatch:
+    inputs:
+      production:
+        type: boolean
+        description: Check the public site in a fresh anonymous context
+        default: false
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          enable-cache: false
+      - name: Exercise Chrome without personal data
+        env:
+          LIVE: ${{ inputs.production }}
+        run: |
+          $options = @()
+          if ($env:LIVE -eq "true") { $options += "--production" }
+          uv run --locked --with playwright==1.66.1 python -m tools.empiria_browser dist/chrome --engine chrome @options
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: windows-chrome
+          path: dist/chrome/
+          if-no-files-found: warn
+          retention-days: 14

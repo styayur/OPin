@@ -3,6 +3,13 @@
 All dates are the date the work landed. Format follows Keep a Changelog; the project follows
 semantic versioning.
 
+## [v0.10.1 · Empiria](https://github.com/styayur/OPin/releases/tag/v0.10.1) · 2026-12-30
+
+- Quarantine unreviewed classic discoveries, distinguish household registration from team requirements and preserve source clocks across failed or partial deployments. Bind new projections to run manifests and replay them in deterministic order.
+- Add scoped terms for research placements, engineering scholarships and Chinese university notices. Distinguish individual, institutional, nomination and invitation paths. Track targeted degree, dates, fees, stipends and application stages with field evidence.
+- Publish [actionability v1](docs/api/v1/actionability.json) and matching local filters for the site, CLI and MCP. Improve narrow-screen details, evidence navigation, deadline sorting and evaluation of partially known alternatives.
+- Retain [OCB v1](benchmarks/ocb/METHOD.md) and add [OCB v2](benchmarks/ocb/v2/METHOD.md) with independent labels, grouped evaluation, uncertainty estimates and a separate census of actionable records. See the [data guide](DISCOVERY.md#empiria-v0101) for definitions and limits.
+
 ## [v0.10.0 · Cognition](https://github.com/styayur/OPin/releases/tag/v0.10.0) · 2026-12-29
 
 - Compare opportunities, keep unknowns in filtered results, check the evidence for each condition and manage an optional local profile in English or Chinese.

@@ -698,6 +698,7 @@
     return [...new Set([...result.missing, ...fields])].map(fieldLabel);
   }
   const reviewLabel = field => ({
+    applicant:t("申请人其他限制","Other applicant restrictions"),
     open_license:t("许可范围","Licence scope"), maintenance_only:t("维护范围","Maintenance scope"),
     location:t("地区要求","Geographic restrictions")
   })[field] || fieldLabel(field);
@@ -726,6 +727,7 @@
     }
     const aliases = {"本科":"bachelor","硕士":"master","博士":"phd"};
     const values = [...new Set((rule.values || []).map(v=>{
+      if (rule.field==="applicant" && v==="个人") return answers.individual;
       const value = ["degree","target_degree"].includes(rule.field) && Object.hasOwn(aliases,v) ? aliases[v] : v;
       if (["nationality","institution_country","study_country"].includes(rule.field)) {
         if (["us","美国"].includes(value)) return t("美国","US");

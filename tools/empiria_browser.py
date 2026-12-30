@@ -408,7 +408,9 @@ def main():
     p.add_argument("--production", action="store_true")
     p.add_argument("--site", type=Path, default=Path("docs"))
     p.add_argument("--baseline", action="store_true", help="Explicit Cognition baseline only")
-    p.add_argument("--engine", choices=["chromium", "firefox", "webkit"], default="chromium")
+    p.add_argument(
+        "--engine", choices=["chromium", "firefox", "webkit", "chrome"], default="chromium"
+    )
     p.add_argument("--webkit-path", type=Path, help="WebKit launcher with local runtime libraries")
     p.add_argument(
         "--no-screenshots",
@@ -434,7 +436,10 @@ def main():
             opts = {}
             if args.engine == "webkit" and args.webkit_path:
                 opts["executable_path"] = str(args.webkit_path.resolve())
-            with getattr(pw, args.engine).launch(**opts) as browser:
+            engine = pw.chromium if args.engine == "chrome" else getattr(pw, args.engine)
+            if args.engine == "chrome":
+                opts["channel"] = "chrome"
+            with engine.launch(**opts) as browser:
                 report["engine_version"] = browser.version
                 inspect(browser, base, args.output, report, "0.10.0" if args.baseline else "0.10.1")
                 report["status"] = "PASS"
