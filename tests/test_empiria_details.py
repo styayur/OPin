@@ -193,3 +193,10 @@ def test_new_endpoint_review_cannot_expand_hosts_or_skip_pages():
     config["feeds"][details.KAUST][0] = "https://unrelated.example/"
     with pytest.raises(ValueError):
         details.check_registry(config)
+
+
+def test_proofs_have_the_same_order_after_sorted_json_round_trip():
+    # The publisher canonicalizes keys. A receipt's insertion order is not evidence.
+    row = kaust()
+    decoded = type(row).model_validate_json(json.dumps(row.model_dump(), sort_keys=True))
+    assert describe(row) == describe(decoded)

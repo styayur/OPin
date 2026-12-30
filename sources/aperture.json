@@ -761,6 +761,21 @@
       "https://www.u-tokyo.ac.jp/en/prospective-students/amgen_program.html",
       "https://www.u-tokyo.ac.jp/en/general/site_policy.html",
       2
+    ],
+    "dlmu-msem": [
+      "https://www.dlmu.edu.cn/info/1665/212808.htm",
+      "https://www.dlmu.edu.cn/info/1665/212808.htm",
+      2
+    ],
+    "dlut-international": [
+      "https://dutdice.dlut.edu.cn/info/1007/22290.htm",
+      "https://dutdice.dlut.edu.cn/info/1007/22290.htm",
+      4
+    ],
+    "sydney-engineering": [
+      "https://www.sydney.edu.au/scholarships/b/scholarship-in-novel-high-performance-copper-based-materials-.html",
+      "https://www.sydney.edu.au/disclaimer.html",
+      3
     ]
   },
   "paused": {
@@ -1249,6 +1264,43 @@
         "robots_sha256": "5ad670d3d1198473789cf35142146896f7bbef45a81fc3a9dd4f37fc4b1a3b6c",
         "scope": "Only the named programme notice after live robots check. No application form or documents.",
         "basis": "Public host notice and site link policy. Attribute and link to original. Index dates, amounts and factual eligibility only."
+      },
+      "dlmu-msem": {
+        "publisher": "大连海事大学 (Dalian Maritime University)",
+        "urls": [
+          "https://www.dlmu.edu.cn/info/1665/212808.htm"
+        ],
+        "policy": "https://www.dlmu.edu.cn/robots.txt",
+        "policy_observed": "2026-12-30T16:18:38.801348+00:00",
+        "status": 404,
+        "scope": "Fixed public notices at ≤0.5 requests/s. Require live policy check each run. No forms, attachments, login, personal details or republication.",
+        "basis": "Public university admissions notice for 2027. Only factual fees and conditions with source credit. No blanket licence. No confirmed opening or form."
+      },
+      "dlut-international": {
+        "publisher": "大连理工大学国际合作与交流处 (Dalian University of Technology)",
+        "urls": [
+          "https://dutdice.dlut.edu.cn/info/1007/22290.htm",
+          "https://dutdice.dlut.edu.cn/info/1007/22280.htm",
+          "https://dutdice.dlut.edu.cn/info/1007/22010.htm"
+        ],
+        "policy": "https://dutdice.dlut.edu.cn/robots.txt",
+        "policy_observed": "2026-12-30T16:29:04.814060+00:00",
+        "status": 404,
+        "scope": "Fixed public notices at ≤0.5 requests/s. Require live policy check each run. No forms, attachments, login, personal details or republication.",
+        "basis": "Public notices for the home university. Only factual conditions with source credit. No blanket licence. Preserve campus-only paths and conflicting nomination date."
+      },
+      "sydney-engineering": {
+        "publisher": "The University of Sydney",
+        "urls": [
+          "https://www.sydney.edu.au/scholarships/b/scholarship-in-novel-high-performance-copper-based-materials-.html",
+          "https://www.sydney.edu.au/scholarships/b/thales-scholarship-of-energy-harvesting.html"
+        ],
+        "policy": "https://www.sydney.edu.au/disclaimer.html",
+        "policy_observed": "2026-12-30T16:37:35.870479+00:00",
+        "status": 200,
+        "robots_sha256": "8549c7cbf3331a5e1d75f374e4604dc433950979bc6e789c92d163cdfbc94f9d",
+        "scope": "Two named research scholarships at most once per day. Live robots check and 0.5 requests/s. Never fetch applications.",
+        "basis": "Public highlights and terms of two rolling scholarships. Only indexed facts, attribution and direct links. University copyright applies. No copied descriptions, forms, contact details or application data."
       }
     }
   }

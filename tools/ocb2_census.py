@@ -49,6 +49,12 @@ def opened(r, when):
     if r.get("deadline") and when >= boundary(r["deadline"], start=False):
         return False
     fields = proof.get("fields", {})
+    if r["source"] == "sydney-engineering":
+        return (
+            fields.get("window") == "ongoing"
+            and {"portal", "eligibility"} <= set(fields.get("terms", []))
+            and bool(proof.get("detail", {}).get("facts", {}).get("rolling"))
+        )
     if r["source"] == "simpler-grants":
         return fields.get("status") == "Open" and r[
             "url"
@@ -90,6 +96,7 @@ def witnesses(r, when):
     if (
         source == "sydney-engineering"
         and receipt(proof, "www.sydney.edu.au")
+        and receipt(detail, "www.sydney.edu.au")
         and r["url"] == proof["url"]
         and "phd" in text.casefold()
         and detail.get("facts", {})
@@ -141,7 +148,13 @@ def witnesses(r, when):
         return {"open_license"}
     if source == "simpler-grants":
         guide = proof.get("guides", {}).get("nsf-sstem", {})
-        if guide.get("facts", {}).get("institution") and current(guide, when):
+        if (
+            receipt(proof, "simpler.grants.gov")
+            and receipt(guide, "www.nsf.gov")
+            and fields.get("number") == "25-514"
+            and "higher education institutions" in guide.get("facts", {}).get("institution", "")
+            and current(guide, when)
+        ):
             return {"applicant"}
     field = fields.get("eligibility", {})
     if (

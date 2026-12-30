@@ -259,7 +259,9 @@ def test_failed_collection_reserves_only_due_sources(tmp_path, monkeypatch):
     monkeypatch.setenv("CI", "true")
     monkeypatch.delenv("OPIN_HOLD_FROM", raising=False)
     state = tmp_path / "cadence.json"
-    now = NOW + timedelta(days=10)
+    # Advance from this snapshot, including the latest successful ESA observation.
+    generated = json.loads(Path("docs/api/v1/index.json").read_bytes())["generated"]
+    now = datetime.fromisoformat(generated) + timedelta(days=10)
     state.write_text(json.dumps({"attempts": {"mlh": now.isoformat()}}))
 
     def interrupted(due, db):

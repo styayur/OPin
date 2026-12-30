@@ -164,6 +164,7 @@ class Profile(Strict):
     age: int | None = Field(default=None, ge=0, le=120, strict=True)
     discipline: str = Field(default="", max_length=100)
     degree: str = Field(default="", max_length=60)
+    target_degree: str = Field(default="", max_length=60)
     language: str = Field(default="", max_length=100)
     location: str = Field(default="", max_length=100)
     fee: Literal["", "free", "paid"] = ""

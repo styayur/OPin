@@ -9,7 +9,7 @@ from itertools import combinations
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from crawler import details, summer
+from crawler import details, summer, sydney
 from crawler.actionability import coverage
 from crawler.cognition import decide, describe
 from crawler.extraction.dates import parse_date_token
@@ -24,6 +24,7 @@ from tools.ocb2_inputs import (
     vacancy_url,
     validate_calls,
     validate_groups,
+    verify_scholarships,
     verify_xml,
 )
 from tools.ocb2_stats import DECISIVE, ratio, score, stratify
@@ -420,11 +421,29 @@ def native_fields(by_url):
     return stratify(checked)
 
 
+def retained(value):
+    """Compare all retained facts, excluding independently reported clocks and page hashes."""
+    if isinstance(value, dict):
+        return {
+            k: retained(v)
+            for k, v in value.items()
+            if k not in {"observed", "expires", "updated", "sha256", "layer"}
+        }
+    if isinstance(value, list):
+        return [retained(v) for v in value]
+    return value
+
+
 def audit(rows, now, *, frozen=False):
     """Check held source judgements against actual production record projections."""
     by_url = defaultdict(list)
     for row in rows:
         by_url[row.url].append(row)
+    originals = (
+        {}
+        if frozen
+        else {r.url: retained(r.model_dump()) for r in projected_rows(read("projection.json"))}
+    )
     decisions = []
     for gold in read("audit.json"):
         url = gold["url"]
@@ -494,6 +513,7 @@ def audit(rows, now, *, frozen=False):
                 layer=facts["layer"],
                 decision=result["overall"],
                 same_digest=same_digest,
+                same_fields=None if frozen else retained(row.model_dump()) == originals.get(url),
                 necessary_recalled=located if required else None,
                 probe_ok=(
                     result["overall"] == "ineligible"
@@ -513,11 +533,15 @@ def audit(rows, now, *, frozen=False):
         or not r.get("probe_ok")
         or (r["required"] and not r.get("necessary_recalled"))
         or not r.get("flags_ok")
+        or r.get("same_fields") is False
     ]
     return dict(
         at=now.isoformat(),
         actionable=score(decisions),
         unchanged_pages=ratio((r["cluster"], r.get("same_digest", False), 1) for r in decisions),
+        unchanged_fields=None
+        if frozen
+        else ratio((r["cluster"], r.get("same_fields", False), 1) for r in decisions),
         by_source={
             s: score([r for r in decisions if r["source"] == s])
             for s in sorted({r["source"] for r in decisions})
@@ -585,8 +609,20 @@ def scholarship_review(rows, now):
         )
         outcomes.append(result)
     return dict(
+        at=now.isoformat(),
         inputs=SUPPLEMENT,
         actionable=score(outcomes),
+        rejected_probes=ratio(
+            (r["cluster"], p["decision"] == "ineligible", 1)
+            for r in outcomes
+            for p in r.get("exclusions", [])
+        ),
+        missed_exclusions=[
+            dict(id=r["id"], **p)
+            for r in outcomes
+            for p in r.get("exclusions", [])
+            if p["decision"] != "ineligible"
+        ],
         observations=outcomes,
         errors=[
             x
@@ -649,9 +685,12 @@ def verify_snapshot(index):
     return result
 
 
-def run(index=None, xml=None, sources=None):
+def run(index=None, xml=None, sources=None, scholarships=None):
     projections = read("projection.json")
-    raw = {"xml": "NOT_RUN", "programmes": "NOT_RUN"}
+    raw = {"xml": "NOT_RUN", "programmes": "NOT_RUN", "scholarships": "NOT_RUN"}
+    if scholarships is not None:
+        verify_scholarships(scholarships)
+        raw["scholarships"] = "PASS"
     if xml is not None:
         raw["xml_rows"] = verify_xml(xml)
         raw["xml"] = "PASS"
@@ -667,6 +706,10 @@ def run(index=None, xml=None, sources=None):
     duplicate = duplicate_checks()
     synthetic = adverse()
     direct = audit(projected_rows(projections), AT, frozen=True)
+    late = scholarship_review(
+        [sydney.record(page) for page in read("sydney-input.json")],
+        datetime.fromisoformat("2026-12-30T16:41:00Z"),
+    )
     checks = {
         "no_unsafe_pass": baseline["unsafe_admission"]["n"] == 0,
         "no_false_exclusion": baseline["false_exclusion"]["n"] == 0,
@@ -681,6 +724,11 @@ def run(index=None, xml=None, sources=None):
         "official_restrictions": direct["necessary_recall"]["value"] == 1,
         "actionable_no_false_positives": direct["actionable"]["precision"]["value"] == 1,
         "operational_fields": not direct["operational_fields"]["errors"],
+        "scholarship_evidence": not late["errors"]
+        and all(r["same_digest"] for r in late["observations"]),
+        "target_degree": not any(
+            "target_degree" in r["profile"] for r in late["missed_exclusions"]
+        ),
         "official_path_flags": all(x.get("flags_ok") for x in direct["observations"]),
         "adverse_examples": not synthetic["errors"],
         "official_negative_probes": all(r.get("probe_ok") for r in direct["observations"]),
@@ -735,6 +783,7 @@ def run(index=None, xml=None, sources=None):
         deduplication=duplicate,
         synthetic=synthetic,
         official_projection=direct,
+        later_scholarships=late,
         checks={k: "PASS" if v else "FAIL" for k, v in checks.items()},
         status="PASS" if all(checks.values()) else "FAIL",
     )
@@ -751,9 +800,10 @@ def main():
     )
     cli.add_argument("--xml", type=Path, help="Optional private XML receipts for exact replay")
     cli.add_argument("--sources", type=Path, help="Optional private HTML receipts for exact replay")
+    cli.add_argument("--scholarships", type=Path, help="Optional private Sydney receipt directory")
     cli.add_argument("--gate", action="store_true")
     args = cli.parse_args()
-    result = run(args.index, args.xml, args.sources)
+    result = run(args.index, args.xml, args.sources, args.scholarships)
     text = json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2)
     if args.out:
         args.out.write_text(text + "\n", encoding="utf8", newline="\n")

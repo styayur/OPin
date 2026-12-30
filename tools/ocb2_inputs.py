@@ -12,6 +12,7 @@ from lxml import etree
 
 ROOT = Path(__file__).resolve().parents[1] / "benchmarks/ocb/v2"
 SUPPLEMENT = {
+    "sydney-input.json": "3a3114a8a935be99e66e90e6f5000d4c94e7d97c77a149c11237dd02fe2dffb8",
     "sydney.json": "d4553ab3c970fc1ce1190f1c1fe8e16b8bd8f513e8571058e70acebe02338d19",
 }
 PINS = {
@@ -142,3 +143,22 @@ def project_private(directory):
                 {**ref, "rows": [r for r in rows if "url" not in r or r["url"] in selected]}
             )
     return result
+
+
+def verify_scholarships(directory):
+    from crawler import sydney
+
+    pages = []
+    for ref in read("sydney.json"):
+        digest = ref["sha256"]
+        raw = verified_bytes(directory / digest, digest)
+        pages.append(
+            {
+                "observed": ref["observed"],
+                "url": ref["url"],
+                "sha256": digest,
+                "rows": sydney.project(raw.decode("utf8")),
+            }
+        )
+    if pages != read("sydney-input.json"):
+        raise ValueError("Sydney scholarship replay mismatch")

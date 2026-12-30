@@ -1,0 +1,36 @@
+[
+  {
+    "url": "https://www.sydney.edu.au/scholarships/b/scholarship-in-novel-high-performance-copper-based-materials-.html",
+    "sha256": "6622e84df12623cfe3125a2cbacc0c9f232c8923e2999fcb1e2526867261b7d9",
+    "observed": "2026-12-30T16:39:28.175878+00:00",
+    "rows": [
+      {
+        "award": "copper",
+        "window": "ongoing",
+        "terms": [
+          "eligibility",
+          "selection",
+          "value",
+          "portal"
+        ]
+      }
+    ]
+  },
+  {
+    "url": "https://www.sydney.edu.au/scholarships/b/thales-scholarship-of-energy-harvesting.html",
+    "sha256": "efc6315b244c2357bf9eee941698e28d452a596a8f59f5ada894977276837c78",
+    "observed": "2026-12-30T16:39:34.096207+00:00",
+    "rows": [
+      {
+        "award": "thales",
+        "window": "ongoing",
+        "terms": [
+          "eligibility",
+          "selection",
+          "value",
+          "portal"
+        ]
+      }
+    ]
+  }
+]

@@ -94,6 +94,13 @@ document.addEventListener("DOMContentLoaded",()=>{
 RUN = """async args=>{
  const el = id=>document.getElementById(id), list = q=>document.querySelectorAll(q);
  const frame=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+ // history.back() is asynchronous. Keep its wait out of the next timed interaction.
+ const closeDetail=async ()=>{
+   el("close").click();
+   for(let i=0;i<60 && el("panel").open;i++)await frame();
+   if(el("panel").open)throw Error("detail not closed");
+   await frame();
+ };
  const time=async (key,fn)=>{
    const start=performance.now();fn();await frame();
    (sample[key]??=[]).push(performance.now()-start);
@@ -119,7 +126,7 @@ RUN = """async args=>{
    await time("details",()=>openers[0].click());
    if(!el("panel").open)throw Error("detail not open");
    await time("evidence",()=>list("#body .field summary")[0].click());
-   el("close").click();await frame();
+   await closeDetail();
    if(args.modern){
      for(const x of [...list(".entry .pick")].slice(0,2))x.click();
      await time("comparison",()=>el("compare").click());
@@ -166,6 +173,7 @@ STRESS = """async rounds=>{
   $('.entry h3 button').click();await frame();
   $('#body .field summary').click();await frame();
   $('#close').click();await frame();
+  for(let j=0;j<120 && $('#panel').open;j++)await frame();
   if($('#panel').open)throw Error('modal leak');
   $('#reset').click();
  }
@@ -187,6 +195,16 @@ def benchmark(browser, site, size, loads, repeat, rounds):
                 sha256=hashlib.sha256(v).hexdigest(),
             )
             for key, v in raw.items()
+        },
+        "site_assets": {
+            path: dict(
+                bytes=len(blob),
+                gzip=len(gzip.compress(blob, mtime=0)),
+                sha256=hashlib.sha256(blob).hexdigest(),
+            )
+            for path in ["index.html", "assets/nexus.js", "assets/nexus.css", "assets/cognition.js"]
+            if (site / path).exists()
+            for blob in [(site / path).read_bytes()]
         },
         "errors": [],
         "samples": {"first": [], "visible": [], "load": []},
@@ -252,7 +270,7 @@ def main():
     p.add_argument("--loads", type=int, default=8)
     p.add_argument("--repeat", type=int, default=20)
     p.add_argument("--rounds", type=int, default=20)
-    p.add_argument("--sizes", nargs="+", type=int, default=[0, 5000, 10000, 25000])
+    p.add_argument("--sizes", nargs="+", type=int, default=[0, 5000, 10000, 25000, 50000])
     args = p.parse_args()
     if args.site.resolve() in args.output.resolve().parents or args.output.exists():
         raise ValueError("Use a new output file outside the site")

@@ -8,7 +8,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
-from crawler import details, summer, tokyo
+from crawler import campus, details, summer, sydney, tokyo
 from crawler.eligibility import Rule, decide
 from crawler.nexus import Record, fold, moment
 
@@ -185,6 +185,10 @@ def conditions(row, flags, excluded):
     ):
         return None
     guides = proof.get("guides", {})
+    if source in campus.URLS and proof.get("detail"):
+        return campus.conditions(row, flags, excluded)
+    if source == sydney.SOURCE and proof.get("detail"):
+        return sydney.conditions(row, flags)
     if source == tokyo.SOURCE and proof.get("detail"):
         return tokyo.conditions(row, flags)
     if source in summer.URLS and proof.get("detail"):

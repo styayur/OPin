@@ -165,8 +165,14 @@ def test_fixed_sources_and_regressions():
     assert report["population"]["human_signatures"] == 0
     assert report["XML_template_sensitivity"]["false_admission"]["clusters"] == 35
     assert report["synthetic"] == {"cases": 17, "errors": []}
-    assert report["private_replay"] == {"xml": "NOT_RUN", "programmes": "NOT_RUN"}
+    assert report["private_replay"] == {
+        "xml": "NOT_RUN",
+        "programmes": "NOT_RUN",
+        "scholarships": "NOT_RUN",
+    }
     assert report["deduplication"]["pairs"] == 55
+    assert report["later_scholarships"]["actionable"]["accuracy"]["n"] == 2
+    assert report["later_scholarships"]["rejected_probes"]["d"] == 7
     assert report["official_projection"]["necessary_recall"]["d"] == 19
     operational = report["official_projection"]["operational_fields"]
     assert operational["groups"]["all"]["accuracy"]["d"] == 14

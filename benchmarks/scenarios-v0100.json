@@ -1,0 +1,69 @@
+{
+  "A": {
+    "synthetic_profile": {
+      "degree": "bachelor",
+      "enrollment": "enrolled",
+      "discipline": "marine",
+      "study_country": "CN",
+      "residence": "CN",
+      "funding": "funded",
+      "project_start": "2027-06-01",
+      "project_end": "2027-09-01"
+    },
+    "filters": {
+      "type": "research_internship",
+      "discipline": "marine",
+      "support": "funded",
+      "summer": true
+    },
+    "retained": 58,
+    "confirmed_filter_values": 0
+  },
+  "B": {
+    "synthetic_profile": {
+      "degree": "bachelor",
+      "enrollment": "enrolled",
+      "discipline": "materials",
+      "applicant": "individual"
+    },
+    "filters": {
+      "type": "competition",
+      "discipline": "engineering",
+      "individual": true,
+      "students": "international"
+    },
+    "retained": 38,
+    "confirmed_filter_values": 0
+  },
+  "C": {
+    "synthetic_profile": {
+      "applicant": "individual",
+      "nomination": "no",
+      "open_license": "yes",
+      "maintenance_only": "yes"
+    },
+    "filters": {
+      "type": "grant",
+      "open_source": true,
+      "individual": true
+    },
+    "retained": 638,
+    "confirmed_filter_values": 0
+  },
+  "D": {
+    "synthetic_profile": {
+      "applicant": "individual",
+      "enrollment": "enrolled",
+      "nationality": "IN",
+      "study_country": "FR",
+      "english_medium": "yes"
+    },
+    "filters": {
+      "type": "scholarship",
+      "students": "international",
+      "waiver": true
+    },
+    "retained": 35,
+    "confirmed_filter_values": 0
+  }
+}

@@ -613,7 +613,7 @@ def _project_doc(doc, prefix, facts, flags, materials, costs, funding):
             )
         )
 
-    for key, value in doc["facts"].items():
+    for key, value in sorted(doc["facts"].items()):
         add(key, value, "facts." + key)
         if key == "language_waiver":
             flags.add("waiver")
@@ -627,7 +627,17 @@ def _project_doc(doc, prefix, facts, flags, materials, costs, funding):
     for i, item in enumerate(doc["money"]):
         add(item["kind"], item["label"], f"money.{i}.label")
         category = (
-            costs if item["kind"] in {"application_fee", "registration_fee", "tuition"} else funding
+            costs
+            if item["kind"]
+            in {
+                "fee",
+                "application_fee",
+                "registration_fee",
+                "tuition",
+                "accommodation",
+                "insurance",
+            }
+            else funding
         )
         category.append(item["label"])
         if item["kind"] == "stipend":

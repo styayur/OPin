@@ -23,7 +23,7 @@ adapters/__init__ adapters/base adapters/html adapters/markdown adapters/program
 extraction/__init__ extraction/dates extraction/fields extraction/textnorm
 models/__init__ models/opportunity models/source
 security/__init__ security/client security/network security/urls
-storage/__init__ storage/db
+storage/__init__ storage/db sydney
 """.split()
 TOOLS = "intake nexus ledger ocb2_inputs ocb2_census ocb2_stats ocb_v2 ocb2_bundle".split()
 FILES = (

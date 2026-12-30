@@ -8,6 +8,7 @@ Chromium tab zoom and --chrome where a system Chrome installation is available.
 import argparse
 import hashlib
 import json
+from collections import Counter
 from datetime import UTC, datetime
 from functools import partial
 from http.server import ThreadingHTTPServer
@@ -596,7 +597,7 @@ def evidence_controls(browser, base, name, out, report):
     report.setdefault("empiria", {})[name] = "PASS"
 
 
-def reference_filter(index, extension, filters, strict):
+def reference_filter(index, extension, filters, strict, pending=None):
     """Audit browser inclusion against the published tags only, without re-labelling sources."""
     found = set()
     at = datetime.fromisoformat(index["generated"])
@@ -649,11 +650,26 @@ def reference_filter(index, extension, filters, strict):
             and r["expires"]
             and datetime.fromisoformat(r["observed"]) <= at < datetime.fromisoformat(r["expires"])
         )
-        if strict and (not fresh or flags - verified(s["flags"], s["facts"])):
+        missing_flags = flags - verified(s["flags"], s["facts"]) if fresh else flags
+        if strict and (not fresh or missing_flags):
             continue
         if fresh and flags.intersection(verified(s["excluded"], s["facts"])):
             continue
         found.add(r["id"])
+        if pending is not None:
+            missing = set(missing_flags)
+            if filters["type"] not in s["types"]:
+                missing.add("type:" + filters["type"])
+            if (
+                discipline
+                and not s["disciplines"]
+                and not (discipline == "engineering" and "engineering" in s["flags"])
+            ):
+                missing.add("discipline:" + discipline)
+            if not fresh:
+                missing.add("source_needs_review")
+            if missing:
+                pending[r["id"]] = sorted(missing)
     return found
 
 
@@ -746,15 +762,31 @@ def scenarios(browser, base, site, report):
         assert {r["id"] for r in strict} <= {r["id"] for r in discovery}
         audit = {}
         if case != "E":
+            pending = {}
             for label, items in [("retained", discovery), ("strict", strict)]:
-                expected = reference_filter(index, extension, filters, label == "strict")
+                expected = reference_filter(
+                    index,
+                    extension,
+                    filters,
+                    label == "strict",
+                    pending if label == "retained" else None,
+                )
                 observed = {r["id"] for r in items}
                 audit[label] = dict(
                     expected=len(expected),
+                    set_sha256=hashlib.sha256("\n".join(sorted(observed)).encode()).hexdigest(),
                     false_inclusions=sorted(observed - expected),
                     false_exclusions=sorted(expected - observed),
                 )
+                assert len(observed) == len(items)
                 assert observed == expected, (case, label, audit)
+            assert set(pending) == {r["id"] for r in discovery} - {r["id"] for r in strict}
+            audit["missing_among_retained_only_nonexclusive"] = Counter(
+                key for values in pending.values() for key in values
+            )
+            audit["active_universe"] = sum(r["layer"] != "archive" for r in index["items"])
+            audit["verified_among_retained"] = sum(r["layer"] == "verified" for r in discovery)
+            audit["verified_among_strict"] = sum(r["layer"] == "verified" for r in strict)
         else:
             unruled = {
                 r["id"]
@@ -787,7 +819,9 @@ def scenarios(browser, base, site, report):
             eligibility = dict(
                 after_excluding_ineligible=len(potential),
                 known_requirements_met=len(met),
+                verified_and_known_requirements_met=sum(r["layer"] == "verified" for r in met),
                 still_uncertain=len(potential) - len(met),
+                explicitly_ineligible=len(strict) - len(potential),
             )
         if spot["in_snapshot"]:
             page.goto(base + "#opportunity=" + uid)
