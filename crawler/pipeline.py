@@ -64,6 +64,8 @@ class SourceOutcome:
     parser_failures: dict[str, str] = field(default_factory=dict)
     rolled_back: bool = False
     redirects: list[dict] = field(default_factory=list)
+    responses: list[dict] = field(default_factory=list)
+    retry_until: str | None = None
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -641,6 +643,8 @@ def run(
         if own is not None:
             outcome.egress_mode = own.egress_mode()
             outcome.redirects = own.stats.redirects
+            outcome.responses = own.stats.responses
+            outcome.retry_until = own.stats.retry_until
         if not offline:
             _mark_source(db, spec, outcome)
         elif not db.source_row(spec.id):
