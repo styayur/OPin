@@ -72,6 +72,9 @@ NUMERIC = {
     "toefl",
     "work_years",
     "gpa",
+    "gpa_scale",
+    "partners",
+    "team_size",
     "rank_percent",
     "semesters",
     "membership_years",
@@ -137,9 +140,10 @@ def decide(row, semantic, profile, now: datetime):
         raise ValueError("Use an instant with offset")
     profile = Profile.model_validate(profile).model_dump(mode="json", exclude_defaults=True)
     trace = []
+    partial = False
     missing, review = set(), set()
 
-    def visit(rule, role="required", depth=0):
+    def visit(rule, path="required", role="required", depth=0):
         if depth > 16:
             raise ValueError("Rule nesting limit exceeded")
         if not rule.args:
@@ -154,24 +158,34 @@ def decide(row, semantic, profile, now: datetime):
                     input_field=field,
                     provided=field in profile,
                     role=role,
+                    path=path,
+                    locator=path + ".evidence",
                 )
             )
             return (
                 state,
                 {field} if reason == "no_profile" else set(),
                 ({rule.field} if state in {UNKNOWN, CONFLICT} else set()),
+                state == TRUE,
             )
         states, gaps, checks = [], set(), set()
+        progress = False
         for i, child in enumerate(rule.args):
             label = {"not": "exclusion", "any": "alternative"}.get(rule.op, role)
-            if rule.op == "if" and not i:
+            if rule.op == "waiver":
+                label = "waiver" if i else "alternative"
+            if role == "condition" or (rule.op == "if" and not i):
                 label = "condition"
-            if rule.op == "waiver" and i:
-                label = "waiver"
             if rule.op == "if" and i and states[0] != TRUE:
                 states.append(NA)
                 continue
-            status, gap, check = visit(child, label, depth + 1)
+            status, gap, check, matched = visit(child, f"{path}.args.{i}", label, depth + 1)
+            if (
+                rule.op == "all"
+                or (rule.op == "if" and i)
+                or (rule.op in {"any", "waiver"} and status == UNKNOWN)
+            ):
+                progress |= matched
             states.append(status)
             gaps |= gap
             checks |= check
@@ -179,10 +193,10 @@ def decide(row, semantic, profile, now: datetime):
         if state in (TRUE, NA):
             gaps.clear()
             checks.clear()
-        return state, gaps, checks
+        return state, gaps, checks, state == TRUE or (state == UNKNOWN and progress)
 
     if semantic and semantic.get("required"):
-        state, missing, review = visit(Rule.model_validate(semantic["required"]))
+        state, missing, review, partial = visit(Rule.model_validate(semantic["required"]))
     else:
         state = UNKNOWN
         review.add("not_stated")
@@ -190,9 +204,8 @@ def decide(row, semantic, profile, now: datetime):
         state = CONFLICT
         review.update(row.conflicts)
     # Preferences must never qualify or disqualify someone.
-    partial = any(t["state"] == TRUE and t["role"] not in {"condition", "exclusion"} for t in trace)
-    for test in (semantic or {}).get("preferences", []):
-        visit(Rule.model_validate(test), "preference")
+    for i, test in enumerate((semantic or {}).get("preferences", [])):
+        visit(Rule.model_validate(test), f"preferences.{i}", "preference")
     overall = {TRUE: "met", FALSE: "ineligible", CONFLICT: "conflict"}.get(
         state, "partial" if partial and state == UNKNOWN else "unknown"
     )

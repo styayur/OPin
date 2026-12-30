@@ -8,6 +8,7 @@ from crawler.nexus import moment
 
 # Providers submit their own vacancies. An additional platform view shows shared infrastructure.
 FAMILIES = {
+    "utokyo-amgen": "amgen",
     "simpler-grants": "us-grants",
     "grants-gov": "us-grants",
     "grants-rss": "us-grants",
@@ -28,6 +29,7 @@ REGIONS = {
     "the netherlands": "NL",
     "nl": "NL",
     "singapore": "SG",
+    "saudi arabia": "SA",
     "china": "CN",
     "hong kong": "HK",
     "japan": "JP",

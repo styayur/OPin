@@ -11,8 +11,9 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from crawler import __version__
+from crawler import __version__, details, summer, tokyo
 from crawler import health as source_health
+from crawler.actionability import grouped
 from crawler.availability import cutoff_field
 from crawler.cognition import SemanticIndex, project
 from crawler.config import SOURCES_DIR
@@ -191,6 +192,8 @@ def from_row(key, raw, page, now):
         expires=(observed + timedelta(hours=36)).isoformat(),
         official=key == "ukri",
     )
+    if key == summer.HKU:
+        return summer.hku_record(page)
     if key == "mozilla-2027":
         return mozilla(raw, page, common)
     if key == "ccfddl":
@@ -233,6 +236,7 @@ def from_row(key, raw, page, now):
                 return None
             end = datetime.strptime(m[2], "%B %d, %Y, %H:%M").replace(tzinfo=ZoneInfo("Asia/Tokyo"))
             name = "OIST Research " + m[1]
+            details.oist_proof(requirements, page, proof)
             evidence = next(
                 (
                     r["line"]
@@ -269,6 +273,7 @@ def from_row(key, raw, page, now):
             if end.tzname() != "CET":
                 raise ValueError("Inconsistent CET")
             name = "NLnet Open Source Grant"
+            details.nlnet_proof(raw, page, proof, common, end)
             if requirements.get("funding"):
                 rules["funding"] = {"evidence": requirements["funding"]}
         return Record(
@@ -291,7 +296,8 @@ def from_row(key, raw, page, now):
         end = uk_date(f["Closing date"])
         if start and end and moment(start[:10]) > moment(end[:10]):
             raise ValueError("Inverted window")
-        status = f["Opportunity status"]
+        details.ukri_proof(raw, page, proof)
+        status = "unknown" if raw.get("signals", {}).get("suspended") else f["Opportunity status"]
         if status == "Open" and (end or f["Closing date"] == "Open - no closing date"):
             proof["declaration"] = status
         return Record(
@@ -307,6 +313,7 @@ def from_row(key, raw, page, now):
             deadline=end,
             rules={"funding": {"allow": ["funded"], "evidence": f["Funding type"]}}
             if f.get("Funding type") in {"Grant", "Fellowship"}
+            and not raw.get("signals", {}).get("no_funding")
             else {},
         )
     if key.startswith(("lever-", "board-")):
@@ -494,6 +501,14 @@ def erasmus_terms(receipt, now):
 
 
 def import_feed(key, receipt, now):
+    if key == summer.WHOI:
+        if not receipt.get("complete"):
+            raise ValueError("Missing summer guidance")
+        return [summer.whoi_record(checked_pages(key, receipt, now))], 0
+    if key == details.KAUST:
+        if not receipt.get("complete"):
+            raise ValueError("Missing VSRP page")
+        return list(details.kaust_records(checked_pages(key, receipt, now), uid)), 0
     records = []
     rejected = 0
     for page in checked_pages(key, receipt, now):
@@ -589,6 +604,13 @@ def derive(site, receipts, now, previous=None):
             "requests": receipt.get("requests", 0),
         }
         try:
+            if key == tokyo.SOURCE:
+                (page,) = checked_pages(key, receipt, now)
+                if not receipt["complete"]:
+                    raise ValueError("Incomplete host evidence")
+                tokyo.attach(rows, page)
+                info.update(scope="programme_guidance", rejected=0, complete=True)
+                continue
             if key in GUIDES and key != "mozilla-2027":
                 (page,) = checked_pages(key, receipt, now)
                 (raw,) = page["rows"]
@@ -604,7 +626,7 @@ def derive(site, receipts, now, previous=None):
             extra, rejected = import_feed(key, receipt, now)
         except (ValueError, TypeError, KeyError, AttributeError, IndexError) as exc:
             info["error"] = receipt.get("error", type(exc).__name__)
-            if previous:
+            if previous and key != tokyo.SOURCE:
                 for row in previous.items:
                     if row.source == key:
                         rows.append(
@@ -768,6 +790,7 @@ def openapi():
         "semantics": "Semantic facets, evidence locators and local eligibility rules by record ID",
         "semantics-schema": "JSON Schema for the version 1 semantic extension",
         "health": "Source health and diagnostic counters at generation time",
+        "actionability": "Evidence coverage by type, opening, applicant, publisher and field",
         "metrics": "Quality and coverage as of the snapshot",
         "changes": "Latest delta from base to version. Refetch the snapshot on base mismatch.",
         "observations": "Redacted direct feed observations and page hashes",
@@ -826,6 +849,7 @@ def extensions(index):
         "semantics": semantics,
         "semantics-schema": SemanticIndex.model_json_schema(),
         "metrics": measurements(index, semantics),
+        "actionability": grouped(index, semantics, moment(index.generated)),
         "health": {
             "generated": index.generated,
             "sources": {key: info["health"] for key, info in index.sources.items()},

@@ -203,6 +203,11 @@ def test_replay_partial_does_not_delete_and_outage_does_not_renew():
     selected["rows"].remove(original.evidence["fields"])
     data["complete"] = False
     data["attempted"] = (instant + timedelta(seconds=1)).isoformat()
+    if "audit" in data:
+        # Model a newly collected bounded page, with the receipt for that projection.
+        from tools.ledger import feed_audit
+
+        data["audit"] = feed_audit(source, data, data["audit"]["policy"])
     partial = derive(SITE, feeds, instant + timedelta(seconds=2), previous)
     held = next(r for r in partial.items if r.id == original.id)
     assert held.expires == original.expires and held.observed == original.observed
