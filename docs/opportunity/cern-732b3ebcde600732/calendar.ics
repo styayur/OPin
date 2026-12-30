@@ -7,16 +7,16 @@ X-WR-CALNAME:Open Opportunity Index deadlines
 X-WR-TIMEZONE:UTC
 BEGIN:VEVENT
 UID:cern-732b3ebcde600732-registration@openopportunityindex
-DTSTAMP:20261230T163317Z
-SEQUENCE:1798648397
+DTSTAMP:20261230T164452Z
+SEQUENCE:1798649092
 STATUS:TENTATIVE
 X-OPIN-AVAILABILITY:deadline_only
 X-OPIN-ZONE-BASIS:stated
 DTSTART:20270303T225900Z
 SUMMARY:Registration closes — Technical Studentship - Mechanical Engineer
  ing 2027-2
-DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. https:
- //careers.cern/jobs/tsc-me Source grade B\; fee stated as unknown.
+DESCRIPTION:Deadline only · opening unconfirmed. https://careers.cern/jobs
+ /tsc-me Source grade B\; fee stated as unknown.
 URL:https://careers.cern/jobs/tsc-me
 TRANSP:TRANSPARENT
 END:VEVENT

@@ -1,0 +1,114 @@
+{
+  "jobs": {
+    "url": "https://free.taiwanjobs.gov.tw/webservice_taipei/Webservice.ashx?count=1000",
+    "start": "2026-12-30T16:17:31Z",
+    "observed": "2026-12-30T16:17:39Z",
+    "sha256": "d992b441f604eea7cf3dfc7112bb19d5bdec624efe3ed493252d52ccc950da4e",
+    "rows": 1000,
+    "code": 200
+  },
+  "070116": {
+    "url": "https://free.taiwanjobs.gov.tw/webservice_taipei/Webservice.ashx?jobno=070116&count=1000",
+    "start": "2026-12-30T16:18:25+00:00",
+    "observed": "2026-12-30T16:18:27+00:00",
+    "code": 200,
+    "sha256": "fb7d84dfdeb031253d487d534e6a1800d918a0586551c87d475610dd1fe6a8e4",
+    "rows": 3
+  },
+  "070119": {
+    "url": "https://free.taiwanjobs.gov.tw/webservice_taipei/Webservice.ashx?jobno=070119&count=1000",
+    "start": "2026-12-30T16:18:20+00:00",
+    "observed": "2026-12-30T16:18:22+00:00",
+    "code": 200,
+    "sha256": "3bbf4a1b6bf819fde5a7ad2acffefe7fc3cad3eb981e70ee51adfad290f09c51",
+    "rows": 2
+  },
+  "070204": {
+    "url": "https://free.taiwanjobs.gov.tw/webservice_taipei/Webservice.ashx?jobno=070204&count=1000",
+    "start": "2026-12-30T16:18:17+00:00",
+    "observed": "2026-12-30T16:18:18+00:00",
+    "code": 200,
+    "sha256": "eb3bb0869deae81b736b39919bebab68c067e5fdc9f39e2168995b24045cefde",
+    "rows": 2
+  },
+  "070218": {
+    "url": "https://free.taiwanjobs.gov.tw/webservice_taipei/Webservice.ashx?jobno=070218&count=1000",
+    "start": "2026-12-30T16:18:13+00:00",
+    "observed": "2026-12-30T16:18:14+00:00",
+    "code": 200,
+    "sha256": "c5812bd2639fa84959094a4c9b5cea2475071dd29efb77e13290decf6b014874",
+    "rows": 9
+  },
+  "140202": {
+    "url": "https://free.taiwanjobs.gov.tw/webservice_taipei/Webservice.ashx?jobno=140202&count=1000",
+    "start": "2026-12-30T16:18:09+00:00",
+    "observed": "2026-12-30T16:18:10+00:00",
+    "code": 200,
+    "sha256": "a2f0887dbf9ae29ebcb41400fa09300a8d4e4edddbd61134640e9c47e1544462",
+    "rows": 4
+  },
+  "202": {
+    "url": "https://free.taiwanjobs.gov.tw/webservice_taipei/Webservice.ashx?zipno=202&count=1000",
+    "start": "2026-12-30T16:18:48+00:00",
+    "observed": "2026-12-30T16:18:49+00:00",
+    "code": 200,
+    "sha256": "254981eccb9390eaa7ae2f6a4c6a54ffc09401c4db07bcdac051d9edc19a327f",
+    "rows": 33
+  },
+  "300": {
+    "url": "https://free.taiwanjobs.gov.tw/webservice_taipei/Webservice.ashx?zipno=300&count=1000",
+    "start": "2026-12-30T16:18:33+00:00",
+    "observed": "2026-12-30T16:18:41+00:00",
+    "code": 200,
+    "sha256": "c9c13b66e94d7c7061764b351345bb6a595446115855a2b8f842dfbcf673f743",
+    "rows": 1000
+  },
+  "302": {
+    "url": "https://free.taiwanjobs.gov.tw/webservice_taipei/Webservice.ashx?zipno=302&count=1000",
+    "start": "2026-12-30T16:19:44+00:00",
+    "observed": "2026-12-30T16:19:51+00:00",
+    "code": 200,
+    "sha256": "e37d237dc8015b61e40013a1747664b9a90a63bec70f71ad03b9f84706115398",
+    "rows": 458
+  },
+  "407": {
+    "url": "https://free.taiwanjobs.gov.tw/webservice_taipei/Webservice.ashx?zipno=407&count=1000",
+    "start": "2026-12-30T16:19:53+00:00",
+    "observed": "2026-12-30T16:19:58+00:00",
+    "code": 200,
+    "sha256": "9915a5b5e4d9a5be5566488311472c959d38428c654d2c1ef4dbbebbd7731412",
+    "rows": 257
+  },
+  "744": {
+    "url": "https://free.taiwanjobs.gov.tw/webservice_taipei/Webservice.ashx?zipno=744&count=1000",
+    "start": "2026-12-30T16:18:51+00:00",
+    "observed": "2026-12-30T16:18:54+00:00",
+    "code": 200,
+    "sha256": "2eb1c3f14beba17f48baf07649c844bbca39bf25d6fd984f3a7e97c164e7018a",
+    "rows": 108
+  },
+  "804": {
+    "url": "https://free.taiwanjobs.gov.tw/webservice_taipei/Webservice.ashx?zipno=804&count=1000",
+    "start": "2026-12-30T16:18:44+00:00",
+    "observed": "2026-12-30T16:18:45+00:00",
+    "code": 200,
+    "sha256": "258b2f59ff240167334663b9d6e7488ef89144af13aa825dd9296c76d07f1820",
+    "rows": 46
+  },
+  "806": {
+    "url": "https://free.taiwanjobs.gov.tw/webservice_taipei/Webservice.ashx?zipno=806&count=1000",
+    "start": "2026-12-30T16:20:06+00:00",
+    "observed": "2026-12-30T16:20:08+00:00",
+    "code": 200,
+    "sha256": "05afc107f7822abc5a6ffc5957c5e0c27728d56cad79359fa7231349f6a810c8",
+    "rows": 194
+  },
+  "811": {
+    "url": "https://free.taiwanjobs.gov.tw/webservice_taipei/Webservice.ashx?zipno=811&count=1000",
+    "start": "2026-12-30T16:20:01+00:00",
+    "observed": "2026-12-30T16:20:03+00:00",
+    "code": 200,
+    "sha256": "72660d10bd18f21158f558f711346ff8e5f42061c46b0ee81d27e9be5147284a",
+    "rows": 195
+  }
+}

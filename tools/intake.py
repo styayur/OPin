@@ -9,7 +9,7 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
-from crawler import details, summer, tokyo
+from crawler import campus, details, summer, sydney, tokyo
 from crawler.config import SOURCES_DIR
 from crawler.health import feed_delay, host_holds, prior_attempts
 from crawler.programmes import GUIDES, extract
@@ -21,9 +21,10 @@ from tools.ledger import feed_audit
 
 OUT = Path("dist/intake")
 PAGE_SIZE = 40
+FIXED = {**campus.URLS, **summer.URLS, sydney.SOURCE: sydney.URLS}
 HTML = {
     *GUIDES,
-    *summer.URLS,
+    *FIXED,
     tokyo.SOURCE,
     details.KAUST,
     "oist",
@@ -109,6 +110,16 @@ def registry():
     ):
         raise ValueError("Feed review missing")
     details.check_registry(config)
+    campus.check_registry(config)
+    spec = config["programme_review"]["sources"][sydney.SOURCE]
+    if (
+        config["feeds"][sydney.SOURCE] != [sydney.URLS[0], sydney.POLICY, 3]
+        or spec["urls"] != list(sydney.URLS)
+        or spec["policy"] != sydney.POLICY
+        or not spec["scope"]
+        or not spec["basis"]
+    ):
+        raise ValueError("Unreviewed scholarship endpoint")
     review = config["programme_review"]["sources"][tokyo.SOURCE]
     if (
         config["feeds"][tokyo.SOURCE] != [tokyo.URL, tokyo.POLICY, 2]
@@ -150,8 +161,8 @@ def registry():
 
 
 def requests_for(key, url, limit):
-    if key in summer.URLS:
-        for link in summer.URLS[key]:
+    if key in FIXED:
+        for link in FIXED[key]:
             yield link, None
         return
     if key == details.KAUST:
@@ -268,6 +279,10 @@ def erasmus_catalogue(body):
 
 
 def project(key, body, *, stats=None):
+    if key in campus.URLS:
+        return campus.page(key, body)
+    if key == sydney.SOURCE:
+        return sydney.project(body)
     if key == tokyo.SOURCE:
         return tokyo.project(body)
     if key in summer.URLS:
@@ -488,7 +503,7 @@ def collect(key, spec):
         policy,
         max_requests=limit,
         requests_per_second=0.5
-        if key in {"simpler-grants", "erasmus-mundus", details.KAUST, *summer.URLS}
+        if key in {"simpler-grants", "erasmus-mundus", details.KAUST, *FIXED}
         else 1.0,
         max_redirects=0,
         max_bytes=8_000_000 if key in {"ccfddl", "board-spacex"} else 2_500_000,
@@ -550,7 +565,7 @@ def collect(key, spec):
                 if key in {"simpler-grants", "erasmus-mundus"}:
                     # A bounded window. A page with fewer extracted rows may be incomplete.
                     continue
-                if key in summer.URLS and address != summer.URLS[key][-1]:
+                if key in FIXED and address != FIXED[key][-1]:
                     continue
                 if key == details.KAUST and address == details.KAUST_GUIDE:
                     continue

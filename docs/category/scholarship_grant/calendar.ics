@@ -7,8 +7,8 @@ X-WR-CALNAME:Open Opportunity Index deadlines
 X-WR-TIMEZONE:UTC
 BEGIN:VEVENT
 UID:amgen-4a8cb4ba67e9d1a0-registration@openopportunityindex
-DTSTAMP:20261230T163317Z
-SEQUENCE:1798648397
+DTSTAMP:20261230T164452Z
+SEQUENCE:1798649092
 STATUS:TENTATIVE
 X-OPIN-AVAILABILITY:deadline_only
 X-OPIN-ZONE-BASIS:not_stated
@@ -16,18 +16,18 @@ DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:Registration closes — Amgen Scholars 2027 — International Insti
  tution of Information Technology\, Hyderabad (India)
-DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Date o
- nly · time and zone unspecified. https://amgenscholars.com/university/int
- ernational-institution-of-information-technology-hyderabad Source grade B\
- ; fee stated as unknown.
+DESCRIPTION:Deadline only · opening unconfirmed. Date only · time and zon
+ e unspecified. https://amgenscholars.com/university/international-institut
+ ion-of-information-technology-hyderabad Source grade B\; fee stated as unk
+ nown.
 URL:https://amgenscholars.com/university/international-institution-of-infor
  mation-technology-hyderabad
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:amgen-6588440a3498f4ba-registration@openopportunityindex
-DTSTAMP:20261230T163317Z
-SEQUENCE:1798648397
+DTSTAMP:20261230T164452Z
+SEQUENCE:1798649092
 STATUS:TENTATIVE
 X-OPIN-AVAILABILITY:deadline_only
 X-OPIN-ZONE-BASIS:not_stated
@@ -35,16 +35,16 @@ DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:Registration closes — Amgen Scholars 2027 — Kyoto University (J
  apan)
-DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Date o
- nly · time and zone unspecified. https://amgenscholars.com/university/kyo
- to-university Source grade B\; fee stated as unknown.
+DESCRIPTION:Deadline only · opening unconfirmed. Date only · time and zon
+ e unspecified. https://amgenscholars.com/university/kyoto-university Sourc
+ e grade B\; fee stated as unknown.
 URL:https://amgenscholars.com/university/kyoto-university
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:amgen-bf2e2650d31a4579-registration@openopportunityindex
-DTSTAMP:20261230T163317Z
-SEQUENCE:1798648397
+DTSTAMP:20261230T164452Z
+SEQUENCE:1798649092
 STATUS:TENTATIVE
 X-OPIN-AVAILABILITY:deadline_only
 X-OPIN-ZONE-BASIS:not_stated
@@ -52,9 +52,9 @@ DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:Registration closes — Amgen Scholars 2027 — The University of T
  okyo (Japan)
-DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Date o
- nly · time and zone unspecified. https://amgenscholars.com/university/the
- -university-of-tokyo Source grade B\; fee stated as unknown.
+DESCRIPTION:Deadline only · opening unconfirmed. Date only · time and zon
+ e unspecified. https://amgenscholars.com/university/the-university-of-toky
+ o Source grade B\; fee stated as unknown.
 URL:https://amgenscholars.com/university/the-university-of-tokyo
 TRANSP:TRANSPARENT
 END:VEVENT

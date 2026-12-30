@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "dataset_version": "2026-12-30T16:33:17Z",
+  "dataset_version": "2026-12-30T16:44:52Z",
   "records": 87,
   "by_source": {
     "amgen": 3,
@@ -17,7 +17,8 @@
   },
   "by_basis": {
     "closed": 1,
-    "deadline_only": 27,
+    "deadline_only": 25,
+    "declared_open": 2,
     "declared_rolling": 1,
     "ended": 39,
     "expired": 13,
@@ -27,14 +28,17 @@
     "upcoming": 1
   },
   "active": 32,
-  "active_within_interval": 0,
-  "verified_open": 0,
+  "active_within_interval": 15,
+  "verified_open": 2,
   "eligibility_notes": 24,
   "observed_fields": {
     "eligibility": 23,
     "event_end": 39,
     "event_start": 38,
     "format": 38,
+    "listing_kind": 3,
+    "listing_period": 3,
+    "listing_state": 3,
     "listing_status": 3,
     "organizers": 12,
     "published_at": 24,

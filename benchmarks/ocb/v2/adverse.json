@@ -1,0 +1,19 @@
+[
+  {"key":"institution-grant","rule":{"op":"in","field":"applicant","values":["university"]},"profile":{"applicant":"individual","institution_country":"US","nationality":"US"},"expected":"ineligible"},
+  {"key":"participation-is-not-submission","rule":{"op":"all","args":[{"op":"in","field":"applicant","values":["team"]},{"op":"unknown","field":"nationality"}]},"profile":{"applicant":"individual","nationality":"CN"},"expected":"ineligible"},
+  {"key":"unspecified-price","requirements":{"funding":"Travel may be reimbursed"},"fields":{"free":false,"application_fee":null}},
+  {"key":"pool-is-not-award","requirements":{"prize_pool":"CNY 150000"},"fields":{"prize_pool":"CNY 150000","award":null}},
+  {"key":"budget-is-not-stipend","requirements":{"budget":"GBP 5500000"},"fields":{"budget":"GBP 5500000","stipend":null}},
+  {"key":"deadline-in-past","deadline":"2026-10-11","expected_layer":"archive"},
+  {"key":"year-unspecified","raw":"6月30日","fields":{"deadline":""}},
+  {"key":"waiver-or-test","rule":{"op":"waiver","args":[{"op":"range","field":"ielts","min":7.5},{"op":"all","args":[{"op":"in","field":"english_medium","values":["yes"]},{"op":"in","field":"approval","values":["yes"]}]}]},"profile":{"ielts":6.5,"english_medium":"yes","approval":"yes"},"expected":"met"},
+  {"key":"age-on-the-day","rule":{"op":"range","field":"age","min":18,"as_of":"2027-06-30"},"profile":{"birth_date":"2009-07-01","age":18},"expected":"ineligible"},
+  {"key":"major-is-only-preferred","rule":{"op":"in","field":"applicant","values":["individual"]},"preferences":[{"op":"in","field":"discipline","values":["materials"]}],"profile":{"applicant":"individual","discipline":"marine"},"expected":"met"},
+  {"key":"nomination-before-application","rule":{"op":"all","args":[{"op":"in","field":"nomination","values":["yes"]},{"op":"in","field":"degree","values":["bachelor"]}]},"profile":{"nomination":"no","degree":"bachelor"},"expected":"ineligible"},
+  {"key":"do-not-splice-or-arms","rule":{"op":"any","args":[{"op":"all","args":[{"op":"in","field":"degree","values":["master"]},{"op":"in","field":"nationality","values":["JP"]}]},{"op":"all","args":[{"op":"in","field":"degree","values":["bachelor"]},{"op":"in","field":"nationality","values":["CN"]}]}]},"profile":{"degree":"master","nationality":"CN"},"expected":"ineligible"},
+  {"key":"aggregator-conflict","deadline":"2027-03-31","alternative_deadline":"2027-02-01","rule":{"op":"in","field":"degree","values":["bachelor"]},"profile":{"degree":"bachelor"},"expected":"conflict","expected_layer":"radar"},
+  {"key":"unresolved-condition","rule":{"op":"all","args":[{"op":"in","field":"degree","values":["master"]},{"op":"unknown","field":"discipline"}]},"profile":{"degree":"master"},"expected":"partial"},
+  {"key":"no-evidence","rule":{"op":"in","field":"degree","values":["master"],"evidence":""},"profile":{"degree":"master"},"expected":"unknown"},
+  {"key":"expired-waiver","rule":{"op":"waiver","args":[{"op":"range","field":"ielts","min":7},{"op":"in","field":"english_medium","values":["yes"],"expires":"2026-12-30T16:26:00Z"}]},"profile":{"ielts":5,"english_medium":"yes"},"expected":"unknown"},
+  {"key":"preference-cannot-resolve","rule":{"op":"unknown","field":"degree"},"preferences":[{"op":"in","field":"discipline","values":["engineering"]}],"profile":{"discipline":"engineering"},"expected":"unknown"}
+]

@@ -5,19 +5,19 @@
     <link>https://styayur.github.io/OPin/</link>
     <description>Public calls, competitions and funding — with the evidence attached.</description>
     <language>zh-CN,en</language>
-    <lastBuildDate>Wed, 30 Dec 2026 16:33:17 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 16:44:52 GMT</lastBuildDate>
     <item>
       <title>Space Standards Training Course 2027</title>
       <link>https://styayur.github.io/OPin/opportunity/esa-af9b479c7aa5b31c/</link>
       <guid isPermaLink="false">esa-af9b479c7aa5b31c</guid>
-      <description>Deadline only · opening unconfirmed. Source wording on 2026-12-18 UTC — Open. Recheck at source. esa · research academic · registration deadline 2027-02-28. Check eligibility and rights at the original source.</description>
+      <description>Source reported open. Source wording on 2026-12-30 UTC — Open. esa · research academic · registration deadline 2027-02-28. Check eligibility and rights at the original source.</description>
       <opind:sourceId>esa</opind:sourceId>
       <opind:canonicalUrl>https://education.esa.int/apply-for-the-space-standards-training-course-2027</opind:canonicalUrl>
       <opind:grade>B</opind:grade>
       <opind:updated>2026-12-18T08:16:03.528934+00:00</opind:updated>
       <opind:status>open</opind:status>
-      <opind:availability>deadline_only</opind:availability>
-      <opind:verifiedOpen>false</opind:verifiedOpen>
+      <opind:availability>declared_open</opind:availability>
+      <opind:verifiedOpen>true</opind:verifiedOpen>
       <pubDate>Fri, 18 Dec 2026 08:16:03 GMT</pubDate>
       <category>research_academic</category>
       <opind:registration>2027-02-28T23:55:00+01:00</opind:registration>
@@ -27,7 +27,7 @@
       <title>Space Weather Training Course 2027</title>
       <link>https://styayur.github.io/OPin/opportunity/esa-2e910add32beef5a/</link>
       <guid isPermaLink="false">esa-2e910add32beef5a</guid>
-      <description>Deadline passed. Source wording on 2026-12-18 UTC — Open. esa · research academic · registration deadline 2026-12-27. Check eligibility and rights at the original source.</description>
+      <description>Deadline passed. Source wording on 2026-12-30 UTC — Open. esa · research academic · registration deadline 2026-12-27. Check eligibility and rights at the original source.</description>
       <opind:sourceId>esa</opind:sourceId>
       <opind:canonicalUrl>https://education.esa.int/apply-for-the-space-weather-training-course-2027</opind:canonicalUrl>
       <opind:grade>B</opind:grade>
@@ -44,14 +44,14 @@
       <title>Climate Action Training Course 2027</title>
       <link>https://styayur.github.io/OPin/opportunity/esa-148121b4c44a5c48/</link>
       <guid isPermaLink="false">esa-148121b4c44a5c48</guid>
-      <description>Deadline only · opening unconfirmed. Source wording on 2026-12-18 UTC — Open. Recheck at source. esa · research academic · registration deadline 2027-01-24. Check eligibility and rights at the original source.</description>
+      <description>Source reported open. Source wording on 2026-12-30 UTC — Open. esa · research academic · registration deadline 2027-01-24. Check eligibility and rights at the original source.</description>
       <opind:sourceId>esa</opind:sourceId>
       <opind:canonicalUrl>https://education.esa.int/apply-for-the-first-edition-of-the-climate-action-training-course</opind:canonicalUrl>
       <opind:grade>B</opind:grade>
       <opind:updated>2026-12-18T08:16:03.528934+00:00</opind:updated>
       <opind:status>open</opind:status>
-      <opind:availability>deadline_only</opind:availability>
-      <opind:verifiedOpen>false</opind:verifiedOpen>
+      <opind:availability>declared_open</opind:availability>
+      <opind:verifiedOpen>true</opind:verifiedOpen>
       <pubDate>Fri, 18 Dec 2026 08:16:03 GMT</pubDate>
       <category>research_academic</category>
       <opind:registration>2027-01-24T23:55:00+01:00</opind:registration>
@@ -61,7 +61,7 @@
       <title>DOE CCI Internship — Summer 2027</title>
       <link>https://styayur.github.io/OPin/opportunity/doe-8123d48396431274/</link>
       <guid isPermaLink="false">doe-8123d48396431274</guid>
-      <description>Within listed dates · check availability. Recheck at source. Date only · time and zone unspecified. doe · research academic · registration deadline 2027-01-06. Check eligibility and rights at the original source.</description>
+      <description>Within listed dates · check availability. Date only · time and zone unspecified. doe · research academic · registration deadline 2027-01-06. Check eligibility and rights at the original source.</description>
       <opind:sourceId>doe</opind:sourceId>
       <opind:canonicalUrl>https://science.osti.gov/wdts/cci/Key-Dates</opind:canonicalUrl>
       <opind:grade>B</opind:grade>
@@ -78,7 +78,7 @@
       <title>DOE SULI Internship — Summer 2027</title>
       <link>https://styayur.github.io/OPin/opportunity/doe-87074c05f6c2410b/</link>
       <guid isPermaLink="false">doe-87074c05f6c2410b</guid>
-      <description>Within listed dates · check availability. Recheck at source. Date only · time and zone unspecified. doe · research academic · registration deadline 2027-01-06. Check eligibility and rights at the original source.</description>
+      <description>Within listed dates · check availability. Date only · time and zone unspecified. doe · research academic · registration deadline 2027-01-06. Check eligibility and rights at the original source.</description>
       <opind:sourceId>doe</opind:sourceId>
       <opind:canonicalUrl>https://science.osti.gov/wdts/suli/Key-Dates</opind:canonicalUrl>
       <opind:grade>B</opind:grade>
@@ -95,7 +95,7 @@
       <title>Short-Term Internship 2027 - Data Science, AI &amp; Analytics</title>
       <link>https://styayur.github.io/OPin/opportunity/cern-f84184bc14e5e57a/</link>
       <guid isPermaLink="false">cern-f84184bc14e5e57a</guid>
-      <description>Deadline only · opening unconfirmed. Recheck at source. cern · research academic · registration deadline 2027-11-01. Check eligibility and rights at the original source.</description>
+      <description>Deadline only · opening unconfirmed. cern · research academic · registration deadline 2027-11-01. Check eligibility and rights at the original source.</description>
       <opind:sourceId>cern</opind:sourceId>
       <opind:canonicalUrl>https://careers.cern/jobs/short-term-internship-2027-data-science-ai-analytics</opind:canonicalUrl>
       <opind:grade>B</opind:grade>
@@ -112,7 +112,7 @@
       <title>Short Term Internship 2027 - Mechanical Engineering</title>
       <link>https://styayur.github.io/OPin/opportunity/cern-fdef4d81d06c57e4/</link>
       <guid isPermaLink="false">cern-fdef4d81d06c57e4</guid>
-      <description>Deadline only · opening unconfirmed. Recheck at source. cern · research academic · registration deadline 2027-11-01. Check eligibility and rights at the original source.</description>
+      <description>Deadline only · opening unconfirmed. cern · research academic · registration deadline 2027-11-01. Check eligibility and rights at the original source.</description>
       <opind:sourceId>cern</opind:sourceId>
       <opind:canonicalUrl>https://careers.cern/jobs/short-term-internship-2027-mechanical-engineering</opind:canonicalUrl>
       <opind:grade>B</opind:grade>
@@ -129,7 +129,7 @@
       <title>CERN Summer Student Programme 2027 (Member and Non-Member State)</title>
       <link>https://styayur.github.io/OPin/opportunity/cern-30daccdf20b26f2e/</link>
       <guid isPermaLink="false">cern-30daccdf20b26f2e</guid>
-      <description>Deadline only · opening unconfirmed. Recheck at source. cern · research academic · registration deadline 2027-01-21. Check eligibility and rights at the original source.</description>
+      <description>Deadline only · opening unconfirmed. cern · research academic · registration deadline 2027-01-21. Check eligibility and rights at the original source.</description>
       <opind:sourceId>cern</opind:sourceId>
       <opind:canonicalUrl>https://careers.cern/jobs/cern-summer-student-programme-2026-member-and-non-member-state</opind:canonicalUrl>
       <opind:grade>B</opind:grade>
@@ -146,7 +146,7 @@
       <title>CERN OPENLAB Summer Student Programme 2027</title>
       <link>https://styayur.github.io/OPin/opportunity/cern-16dd63d83502f19f/</link>
       <guid isPermaLink="false">cern-16dd63d83502f19f</guid>
-      <description>Deadline only · opening unconfirmed. Recheck at source. cern · research academic · registration deadline 2027-01-21. Check eligibility and rights at the original source.</description>
+      <description>Deadline only · opening unconfirmed. cern · research academic · registration deadline 2027-01-21. Check eligibility and rights at the original source.</description>
       <opind:sourceId>cern</opind:sourceId>
       <opind:canonicalUrl>https://careers.cern/jobs/cern-openlab-summer-student-programme-2027</opind:canonicalUrl>
       <opind:grade>B</opind:grade>
@@ -163,7 +163,7 @@
       <title>Administrative Student Programme 2027-2</title>
       <link>https://styayur.github.io/OPin/opportunity/cern-5c663e4313a36f9d/</link>
       <guid isPermaLink="false">cern-5c663e4313a36f9d</guid>
-      <description>Deadline only · opening unconfirmed. Recheck at source. cern · research academic · registration deadline 2027-03-03. Check eligibility and rights at the original source.</description>
+      <description>Deadline only · opening unconfirmed. cern · research academic · registration deadline 2027-03-03. Check eligibility and rights at the original source.</description>
       <opind:sourceId>cern</opind:sourceId>
       <opind:canonicalUrl>https://careers.cern/jobs/tsc-admin</opind:canonicalUrl>
       <opind:grade>B</opind:grade>
@@ -180,7 +180,7 @@
       <title>Technical Studentship - IT, Mathematics &amp; Robotics 2027-2</title>
       <link>https://styayur.github.io/OPin/opportunity/cern-cd015f8a1f4c2dd3/</link>
       <guid isPermaLink="false">cern-cd015f8a1f4c2dd3</guid>
-      <description>Deadline only · opening unconfirmed. Recheck at source. cern · research academic · registration deadline 2027-03-03. Check eligibility and rights at the original source.</description>
+      <description>Deadline only · opening unconfirmed. cern · research academic · registration deadline 2027-03-03. Check eligibility and rights at the original source.</description>
       <opind:sourceId>cern</opind:sourceId>
       <opind:canonicalUrl>https://careers.cern/jobs/tsc-co</opind:canonicalUrl>
       <opind:grade>B</opind:grade>
@@ -197,7 +197,7 @@
       <title>Technical Studentship - Mechanical Engineering 2027-2</title>
       <link>https://styayur.github.io/OPin/opportunity/cern-732b3ebcde600732/</link>
       <guid isPermaLink="false">cern-732b3ebcde600732</guid>
-      <description>Deadline only · opening unconfirmed. Recheck at source. cern · research academic · registration deadline 2027-03-03. Check eligibility and rights at the original source.</description>
+      <description>Deadline only · opening unconfirmed. cern · research academic · registration deadline 2027-03-03. Check eligibility and rights at the original source.</description>
       <opind:sourceId>cern</opind:sourceId>
       <opind:canonicalUrl>https://careers.cern/jobs/tsc-me</opind:canonicalUrl>
       <opind:grade>B</opind:grade>

@@ -11,7 +11,7 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from crawler import __version__, details, summer, tokyo
+from crawler import __version__, campus, details, summer, sydney, tokyo
 from crawler import health as source_health
 from crawler.actionability import grouped
 from crawler.availability import cutoff_field
@@ -192,6 +192,10 @@ def from_row(key, raw, page, now):
         expires=(observed + timedelta(hours=36)).isoformat(),
         official=key == "ukri",
     )
+    if key in campus.URLS:
+        return campus.record(key, page)
+    if key == sydney.SOURCE:
+        return sydney.record(page)
     if key == summer.HKU:
         return summer.hku_record(page)
     if key == "mozilla-2027":
@@ -501,6 +505,12 @@ def erasmus_terms(receipt, now):
 
 
 def import_feed(key, receipt, now):
+    if key in campus.URLS or key == sydney.SOURCE:
+        pages = checked_pages(key, receipt, now)
+        expected = sydney.URLS if key == sydney.SOURCE else campus.URLS[key]
+        if not receipt["complete"] or tuple(p["url"] for p in pages) != expected:
+            raise ValueError("Incomplete admissions evidence")
+        return [from_row(key, p["rows"][0], p, now) for p in pages], 0
     if key == summer.WHOI:
         if not receipt.get("complete"):
             raise ValueError("Missing summer guidance")
