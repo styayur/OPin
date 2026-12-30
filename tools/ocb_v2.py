@@ -804,12 +804,11 @@ def main():
     cli.add_argument("--gate", action="store_true")
     args = cli.parse_args()
     result = run(args.index, args.xml, args.sources, args.scholarships)
-    text = json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2)
+    # The detailed evidence report is an explicit file export. Keep it out of CI logs.
     if args.out:
+        text = json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2)
         args.out.write_text(text + "\n", encoding="utf8", newline="\n")
-        print(result["status"], result["checks"])
-    else:
-        print(text)
+    print("OCB v2 passed" if result["status"] == "PASS" else "OCB v2 failed")
     if args.gate and result["status"] != "PASS":
         raise SystemExit(1)
 

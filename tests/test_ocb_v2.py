@@ -196,3 +196,12 @@ def test_bundle_deterministic_and_private_paths_excluded():
     ):
         with pytest.raises(ValueError):
             archive(entry)
+
+
+def test_summary_does_not_log_the_evidence_report(monkeypatch, capsys):
+    from tools import ocb_v2
+
+    monkeypatch.setattr("sys.argv", ["tools.ocb_v2", "--gate"])
+    monkeypatch.setattr(ocb_v2, "run", lambda *_: {"status": "PASS", "notes": "local-only"})
+    ocb_v2.main()
+    assert capsys.readouterr().out == "OCB v2 passed\n"
