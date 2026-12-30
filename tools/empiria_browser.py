@@ -6,6 +6,7 @@ The report contains counts, IDs, checksums and screenshots, no exported profile.
 """
 
 import argparse
+import base64
 import hashlib
 import json
 import re
@@ -68,14 +69,28 @@ def verify_resources(page, raw, log, target):
         resources.append("actionability.json")
     for resource in resources:
         path = "api/v1/" + resource
-        # Exercise the same origin, TLS trust and proxy path as the actual page.
+        # DevTools may decode text/calendar as Windows-1252 when charset is absent.
+        # Hash the actual browser fetch bytes, including CRLF and UTF-8 characters.
         with page.expect_response(log["origin"] + path) as event:
-            page.evaluate("path=>fetch(path,{cache:'no-cache'}).then(r=>r.ok)", path)
+            encoded = page.evaluate(
+                """async path=>{
+                  const response=await fetch(path,{cache:'no-cache'});
+                  const body=await response.blob();
+                  return new Promise((resolve,reject)=>{
+                    const reader=new FileReader();
+                    reader.onerror=()=>reject(reader.error);
+                    reader.onload=()=>resolve(reader.result.split(',').pop());
+                    reader.readAsDataURL(body);
+                  });
+                }""",
+                path,
+            )
         response = event.value
         assert response.ok, (resource, response.status)
-        raw[path] = response.body()
+        raw[path] = base64.b64decode(encoded, validate=True)
     assert ET.fromstring(raw["api/v1/feed.xml"]).find("channel") is not None  # noqa: S314
     assert raw["api/v1/calendar.ics"].startswith(b"BEGIN:VCALENDAR\r\n")
+    assert raw["api/v1/calendar.ics"].decode("utf-8").endswith("END:VCALENDAR\r\n")
     spec = json.loads(raw["api/v1/openapi.json"])
     assert spec["openapi"].startswith("3.") and spec["paths"]
     for path in ("index.json", "terms.json", "semantics.json"):
