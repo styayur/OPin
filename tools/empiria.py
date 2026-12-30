@@ -9,12 +9,13 @@ from collections import Counter, defaultdict
 from datetime import timedelta
 from hashlib import sha256
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from crawler.actionability import grouped
 from crawler.cognition import current_facets
 from crawler.config import SOURCES_DIR
 from crawler.eligibility import decide
-from crawler.nexus import Index, moment
+from crawler.nexus import Index, fold, moment
 
 SCENARIOS = SOURCES_DIR.parent / "benchmarks/scenarios-v0100.json"
 FIELDS = [
@@ -117,6 +118,61 @@ def scenarios(index, sem, items, at):
     return out
 
 
+def structure(index, items):
+    """Account for shared platforms separately. Unidentified publishers do not get new IDs."""
+    axes = defaultdict(lambda: defaultdict(Counter))
+    for row in index.items:
+        c = items[row.id]
+        labels = [
+            ("publisher", fold(row.organizer) if row.organizer else None),
+            ("official_link_host", urlsplit(row.url).hostname if row.official else None),
+            ("listing_host", urlsplit(index.sources[row.source]["url"]).hostname),
+            (
+                "mechanism",
+                "public_job_board_json"
+                if row.source.startswith(("board-", "lever-"))
+                else "community_json"
+                if row.source == "ccfddl"
+                else "legacy"
+                if index.sources[row.source].get("origin") == "horizon"
+                else "public_search"
+                if row.source in {"simpler-grants", "ukri", "erasmus-mundus"}
+                else "official_notice",
+            ),
+        ]
+        if row.source.startswith(("board-", "lever-")):
+            labels.append(
+                ("shared_job_platform", row.source.split("-")[0].replace("board", "greenhouse"))
+            )
+        if row.source in {"simpler-grants", "ukri", "ccfddl", "erasmus-mundus"}:
+            labels.append(("shared_catalogue", row.source))
+        for group, include in (
+            ("all", True),
+            ("active", c["layer"] != "archive"),
+            ("verified", c["verified_open"]),
+            ("actionable", c["actionable"]),
+        ):
+            if include:
+                for key, label in labels:
+                    axes[group][key][label or "unspecified"] += 1
+    for dimensions in axes.values():
+        for name, counter in list(dimensions.items()):
+            unresolved = counter.pop("unspecified", 0)
+            total = counter.total()
+            dimensions[name] = dict(
+                known=total,
+                unknown=unresolved,
+                distinct=len(counter),
+                hhi=sum(v * v for v in counter.values()) / (total * total) if total else None,
+                counts=counter,
+                **{
+                    f"top{k}": sum(v for _, v in counter.most_common(k)) / total if total else None
+                    for k in (1, 4, 10)
+                },
+            )
+    return axes
+
+
 def snapshot(folder, when=None):
     raw = (folder / "index.json").read_bytes()
     ext = (folder / "semantics.json").read_bytes()
@@ -126,6 +182,7 @@ def snapshot(folder, when=None):
     result = grouped(index, sem, at, details=True)
     result.update(index_sha256=sha256(raw).hexdigest(), semantics_sha256=sha256(ext).hexdigest())
     data = result["items"]
+    result["structure"] = structure(index, data)
     result["scenarios"] = scenarios(index, sem["items"], data, at)
     result["health"] = Counter(source["health"]["state"] for source in index.sources.values())
     result["layers"] = Counter(c["layer"] for c in data.values())

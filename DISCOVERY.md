@@ -2,6 +2,53 @@
 
 [原始设计](ACCEPTANCE.md) · [变更记录](CHANGELOG.md) · [来源研究](docs/source-research.md) · [安全策略](SECURITY.md)
 
+## Empiria v0.10.1
+
+[版本记录](CHANGELOG.md) · [可决策指标](docs/api/v1/actionability.json) · [OCB v2 独立复验](benchmarks/ocb/v2/METHOD.md) · [来源边界](docs/source-research.md)
+
+### 如何使用条件证据
+
+先选“确认开放”，再按需要筛选个人、本科生、费用、资助或材料。可决策指当前开放并至少有一条能实际检查的必要条件。即使同时具备申请入口和资助说明，仍应逐条核对未知条件。比如 KAUST 的项目共用申请通则，项目独有要求仍须查阅原页。WHOI 的海外学生还需考虑入境和研究限制。悉尼大学可以接受持无条件录取通知的申请人，目标学位与已获学历应分别填写。项目所在国家、学籍、国籍与目的地偏好也分别处理。
+
+`requirements`、`actionable`、`cost`、`funding_evidence`、`materials`、`apply` 六个开关要求有效依据，保留未知不会放宽这些开关。其余发现标签继续支持未知。示例可在仓库根目录使用，MCP 的 search 使用同名 flags 数组。只有个人、本科生等发现标签时，结果也可能包含尚未核实开放的线索。
+
+```sh
+uv run opindex search --layer verified --flag actionable --flag individual --limit 5
+uv run opindex search --flag materials --flag funding_evidence --flag bachelor
+uv run opindex verify_source whoi-ssf-2027
+uv run python -m tools.empiria --api docs/api/v1 --out dist/coverage.json
+uv run python -m tools.ocb_v2 --index docs/api/v1/index.json --out dist/ocb-v2.json --gate
+```
+
+Windows 环境可通过[手动 Chrome 测试](.github/workflows/windows-chrome.yml)启动安装在 GitHub 托管运行器上的 Chrome。默认读取检出的站点，选择 production 时使用匿名上下文访问线上站点。检查包含本地的虚构资料、历史链接、筛选及资源一致性。请选用有当前开放证据的构建，保留工作流生成的报告和截图。仅作专项检查，不改变采集计划。
+
+### 可决策指标 v1
+
+以带偏移的 `as_of` 为评价时刻，默认取索引生成时间。以合并后的机会 ID 为单位，重新按窗口、官方开放声明、证据有效期、可用性和冲突计算分区。日精度日期保留全球民用日的边界不确定性。只有未过期、无冲突、具备非空证据的集合或范围判断才能计入可计算条件。排除偏好、单独的条件触发器、未限制、无法解析的条款和仅有费用或资助的记录。一个有效条件不足以推出其余条件都成立。遇到未知的必要条件时，个体结论保留未知或部分符合。只有完备且成立的替代或豁免路径才能解除该路径上的疑点。
+
+| 层级 | 当级所需的事实 |
+|---|---|
+| 0 | 有线索，标题、链接、主办方未全部明确 |
+| 1 | 有标题、链接和主办方，开放尚未核实或已归档 |
+| 2 | 当前有官方开放证据 |
+| 3 | 当前开放且至少有一条可计算必要条件 |
+| 4 | 在 3 的基础上，有官方指定入口，能判断是否允许个人申请 |
+| 5 | 在 4 的基础上，所有已建模的必要条款有有效可执行证据或明确不限，同时有费用、材料、截止时间或明确的滚动窗口。费用和材料两项均须满足 |
+
+层级反映公告的信息完整性。无录取概率含义。条件完整仅限已建模范围，未发现的限制仍可能存在。未列费用保持未知，明确免申请费只涉及申请阶段。材料按 required、optional、conditional、later 等标注，未列出的项目不推断为可选。金额保留原币、区间、周期、受益人、发放方式、覆盖范围、适用条件、是否保证或需另行申请。空值为未知。项目预算、资助上限、薪资、报销、奖金池和个人津贴分开记录。年度基准可调时，按当期官方费率确认。有效入口表示观察到指定申请表、项目申请页或带对应入口的官方指南，并通过 HTTPS 地址检查。没有尝试登录、提交或验证名额余量。
+
+`actionability.json` 中 `snapshot` 应等于索引和语义文件的 `generated`。每个单元格的 `n` 是分母，其余计数为分子。totals 分全部、非归档、确认开放、可决策四组。cross 按类别、供给方、平台、发布机构、域名、明确地区、学科、申请主体、分区、层级及资格完整性分组。多地区或多学科记录可在不同组出现。冲突、证据到期和未知有各自定义，不能相加。历史 metrics 保留原始覆盖口径，可能含过时字段。重新比较时应使用同一个版本的计算工具和各自导出的语义文件。
+
+`tools.empiria` 可接受 `--at` 指定评价时间，`--baseline` 指向旧版 api/v1 目录。报告逐 ID 标记缺失项和优先顺序，分别导出[冻结的四组画像](benchmarks/scenarios-v0100.json)的保留结果、严格标签命中及资格结论。画像和条件来自 v0.10.0 发行证据的 ui/release/report.json。申请日期固定，保留未知不等于符合。无任何个人输入写入索引。
+
+供给方合并同一项目的指导页、不同官方目录和补充来源。平台口径再合并 Greenhouse 与 Lever 各自承载的雇主。structure 单列已知发布机构、链接主机、目录主机、采集方式和共享目录，按公开名称归一化去重，联合署名保留原组合，域名按主机统计。无明确发布方的数量另列，不将“未知”虚构成机构。Top 1、4、10 为各组前若干位总占比，HHI 为各份额平方和，取值上限 1。榜单反映本次收录，不能外推市场份额。
+
+### 增量刷新与回放
+
+登录信息、表单正文、私有凭据和下载原文不进入发行证据。新回执中 run 指向 Actions 运行号，audit 记录构建提交、解析器版本、政策、分页状态、投影和行摘要、日期精度、稳定 ID 或拒绝原因。responses 保存请求时刻、去查询串的地址、状态、媒体类型及可得的摘要。合法页面投影在 pages 中。原始响应摘要用于识别当次字节，不能据此还原受限正文。历史批次只有时钟时不得补造回执。最早复核时刻仍受同主机停止策略、Retry-After 和来源预算约束。
+
+经典路径中未进入回归基线的新 ID 先入待核队列。公告出现不等于已有字段审核。单路失败仍须通过组装、字段回归、收据及站点一致性校验。双路失败或恢复制品缺失时停止发布。失败运行若确实部署了通过检查的局部结果，下次从该已部署状态恢复。回放隔离批次前要核对官方运行及 SHA、制品摘要、逐文件 manifest、时钟和原路径，修复后在独立目录运行 `tools.stage` 和全套检查。将可核实的恢复结果作为受保护分支上的变更评审。不得通过手改时钟或混入未核验原件修补缺口。
+
 ## Cognition v0.10.0
 
 [发行记录](https://github.com/styayur/OPin/releases/tag/v0.10.0) · [API v1 文件清单](#数据与时效) · [OCB 方法及复验](benchmarks/ocb/METHOD.md) · [定时刷新与恢复](#生产刷新与恢复)
@@ -74,6 +121,9 @@ uv run opindex health --source simpler-grants
 | [changes.json](docs/api/v1/changes.json) | 单次变更集。仅在本地版本等于 base、目标快照 generated 等于 version 时应用。按 id 从新快照取 insert 和 update，以 remove 删除旧索引项。版本断档时完整替换本地副本。移出索引不证明活动取消。 |
 | [observations.json](docs/api/v1/observations.json) | 新来源投影及失败原因。run 指向仓库的 Actions 运行编号。sha256 对应下载响应，所列字段只保留必要片段，无法用片段重算原页摘要。 |
 | [graph.json](docs/api/v1/graph.json) | 来源机构、主办方、地点、领域、计划、类别、系列到记录 ID 的反向索引。系列下按 edition 查往届。原文不同的机构名可能分开。 |
+| [actionability.json](docs/api/v1/actionability.json) | 指标 v1 的分组分子、分母、分层与集中度。使用 [Empiria 定义](#可决策指标-v1) 核对时点。 |
+| [health.json](docs/api/v1/health.json) | 来源状态、待处理异常和最早允许复核时刻。 |
+| [semantics.json](docs/api/v1/semantics.json) | 每条机会的必要条件树、偏好、结构化事实定位与筛选标签。 |
 | [metrics.json](docs/api/v1/metrics.json) | 生成时各层、各来源数量和非归档记录的时效、资格说明、偏好规则字段覆盖。 |
 | [terms.json](docs/api/v1/terms.json) | 客户端共享的中英文扩展词表。 |
 | [feed.xml](docs/api/v1/feed.xml) 和 [calendar.ics](docs/api/v1/calendar.ics) | 生成时确认开放的机会与其中列有截止日期的提醒。原根目录订阅继续对应 Horizon。 |
@@ -140,11 +190,13 @@ responses 去掉查询参数、响应头和正文。不能用旧检查点倒填�
 遇到 429 或 503 时，后续检查须同时满足 Retry-After、同主机暂停和来源退避。
 验证和恢复见下节。运行回执可能包含第三方事实，发布附件只提取必要诊断。
 
+[首次 Empiria 采集](https://github.com/styayur/OPin/actions/runs/52793306498)中，按键排序保存的 JSON 改变了详情事实的迭代顺序。128 条记录的语义数组重放顺序不一致，检查中止了该路发布。生产只采用了六个通过核验的经典来源。修复在投影前排序，核对了原分支及运行、制品和 123 份逐文件摘要，从该次局部部署重放隔离批次并通过 [PR 24](https://github.com/styayur/OPin/pull/24) 恢复。后续[手动复验](https://github.com/styayur/OPin/actions/runs/52796028718)只访问剩余三个新来源。两次均不计入自然调度。
+
 #### 生产刷新与恢复
 
 主分支的 [刷新工作流](.github/workflows/refresh.yml) 使用 [GitHub Pages 的自定义工作流](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)。上线时在 Pages 设置中选择 GitHub Actions。受保护的 main 分支提供程序和已冻结的初始 docs。定时任务每六小时检查一次到期来源，调度可能延迟。生产快照可以比仓库里的发行快照新。以 index.json 的 generated 和每条记录的 observed、expires 为准。
 
-采集与组装任务只有读取权限。组装任务从同仓库、同分支的刷新记录中恢复与当前初始索引摘要对应的七个 JSON 文件。校验制品摘要后，仅使用本次通过核验的采集任务。单条来源回滚不会续期，两个任务均失败时保留线上版本。工作流按当前程序重新生成页面，校验字段基准、索引、证据、订阅和站点。预览分支只能打包。只有受保护 main 的当前提交可以进入 github-pages 环境发布，不向仓库写回数据或改动分支保护。
+采集与组装任务只有读取权限。组装任务从同仓库、同分支的刷新记录中恢复与当前初始索引摘要对应的七个 JSON 文件及已有的经典路径回执。校验制品摘要后，仅使用本次通过核验的采集任务。单条来源回滚不会续期，两个任务均失败时保留线上版本。工作流按当前程序重新生成页面，校验字段基准、索引、证据、订阅和站点。预览分支只能打包。只有受保护 main 的当前提交可以进入 github-pages 环境发布，不向仓库写回数据或改动分支保护。
 
 需要恢复已验收快照时，先在受保护分支核实 docs 和校验值。运行 `gh workflow run refresh.yml --ref main -f snapshot=true` 可跳过采集并恢复该目录。此操作会把后续增量的起点重置为该快照，保留原始发布时间与证据时间。核对 Actions 的发布结果并匿名复验。正常刷新可用 `gh workflow run refresh.yml --ref main`，提交前检查是否已有任务。下载制品时区分 pages-state 开头的数据、github-pages 站点和各采集任务的回执。
 

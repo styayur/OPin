@@ -47,3 +47,22 @@ def test_rolling_offers_and_research_degree(key):
         item = row.evidence["detail"]["money"][-1]
         assert item["kind"] == "reimbursement" and item["max"] == 5000
         assert row.evidence["detail"]["money"][0]["min"] is None
+
+
+def test_student_application_and_destination_preference():
+    now = datetime(2026, 12, 30, 16, 42, tzinfo=UTC)
+    raw = {
+        "award": "copper",
+        "window": "ongoing",
+        "terms": ["eligibility", "selection", "value", "portal"],
+    }
+    page = dict(observed=now.isoformat(), sha256="f" * 64, url=sydney.URLS[0], rows=[raw])
+    row = sydney.record(page)
+    s = describe(row)
+    assert decide(row, s, {"applicant": "company"}, now)["overall"] == "ineligible"
+    decision = decide(row, s, {"target_country": "JP", "applicant": "individual"}, now)
+    assert decision["overall"] == "partial"
+    assert any(
+        t["role"] == "preference" and t["field"] == "target_country" and t["state"] == "FALSE"
+        for t in decision["trace"]
+    )

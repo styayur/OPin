@@ -1,0 +1,1814 @@
+{
+  "version": 1,
+  "reviewed_by": "OPin automated research",
+  "scope": "Non-production, exploratory public HTTPS via the cloud environment. Observed is a local request clock, not the time of a confirmed production observation. Never use these results to schedule a fetch, declare a source healthy, renew eligibility or label OCB.",
+  "rights": "Facts, digests and official references only. No licences or new production fetching permissions are granted by this file. Zero raw pages, attachments or forms.",
+  "index_sha256": "a7c1d2755732b42976c255745fc5b0defae2821432689738bccc587723bb5308",
+  "index_generated": "2026-12-30T07:14:45.744899+00:00",
+  "request_count": 234,
+  "host_count": 94,
+  "maritime_search": {
+    "as_of": "2026-12-30T07:14:45.744899+00:00",
+    "denominator": 2709,
+    "matches": 3,
+    "layers": {
+      "radar": 3
+    },
+    "subjects": {
+      "Marine Engineering": [
+        "erasmus-mundus-a4b951700cbe6d30"
+      ],
+      "Naval Architecture": [
+        "board-aevexaerospace-bd99541ade384399"
+      ],
+      "Ocean Engineering": [],
+      "Marine Propulsion": [],
+      "Maritime Technology": [],
+      "Ship Design": [],
+      "Offshore Engineering": [],
+      "Maritime Decarbonisation": [],
+      "Sustainable Shipping": [],
+      "Marine Robotics": [],
+      "Marine Energy": [],
+      "Ship Machinery": [],
+      "Thermal Engineering": [
+        "board-muonspace-50141e1f30d6fc41"
+      ]
+    }
+  },
+  "grant_method": "Targeted, nonrandom comparison to an existing v1 snapshot. Eligibility and additional eligibility sections, Summary for NASA, Award details, Closing, Agency and referral as shown. Award amounts are not necessarily personal benefits. No endorsement or validation of referral destinations. Unknown fees and forms remain unknown.",
+  "grant_reviews": [
+    {
+      "id": "simpler-grants-00a579d6ab07ab65",
+      "program": "DOS-MANAMA-PD-2027-001",
+      "url": "https://simpler.grants.gov/opportunity/f8d5c767-df25-414e-96a2-a739fa8a7b6d",
+      "deadline": "2027-08-15",
+      "status_as_printed": "Open",
+      "award_min_usd": 5000,
+      "award_max_usd": 80000,
+      "referral": "https://www.grants.gov/search-results-detail/364307",
+      "eligibility_sha256": "6bd078594065ade4e91523017323bcb77604245c02d887424dc3a325dae6ae17",
+      "response_sha256": "a07b955a5282c8b215c7935d0422c60789c91bb316a0b6aeab6c2904b9404b9b",
+      "observed": "2026-12-30T16:16:39.667115+00:00",
+      "submission_scope": "mixed",
+      "limits_zh": "附加条款列个人及若干机构类型，不能仅凭非营利分类排除个人。"
+    },
+    {
+      "id": "simpler-grants-390dba2e27bf0166",
+      "program": "24-588",
+      "url": "https://simpler.grants.gov/opportunity/b1294532-ea01-4038-890c-0bf56d09ffd5",
+      "deadline": "2027-06-01",
+      "status_as_printed": "Open",
+      "award_min_usd": 477000,
+      "award_max_usd": 3180000,
+      "referral": "https://www.grants.gov/search-results-detail/355270",
+      "eligibility_sha256": "d6ada9bd58f3887c80182fac254c5feedad4b24260ff5c585ec56ee854afb0a4",
+      "response_sha256": "529c91f5f3bc015247dbf40c0feae56c6bc98da342b32556d709c6b9b42b60db",
+      "observed": "2026-12-30T16:30:04.986996+00:00",
+      "submission_scope": "institution",
+      "limits_zh": "限在美国获认证且设校区的两年或四年制高校。境外分校经费须说明，主要人员任职、休假及合同期限另核。"
+    },
+    {
+      "id": "simpler-grants-3f1a6fc8ce87ee98",
+      "program": "OFOP0004052",
+      "url": "https://simpler.grants.gov/opportunity/393a2acb-a2b7-4d32-a5ea-6853fadddb3e",
+      "deadline": "2027-02-01",
+      "status_as_printed": "Open",
+      "award_min_usd": 150000,
+      "award_max_usd": 150000,
+      "referral": "https://www.grants.gov/search-results-detail/364480",
+      "eligibility_sha256": "ae9d1c7a199ff28c054609b7f26942104ea7eedaf69a434c8e9a97f1f923c80d",
+      "response_sha256": "978dcc5d2346c9ca19aac9588946c8e81bd09b94c1c8e071241ea6ebca9630ce",
+      "observed": "2026-12-30T16:30:08.041825+00:00",
+      "submission_scope": "institution",
+      "limits_zh": "所列非营利机构及高校，未列个人。资助额面向承办项目。"
+    },
+    {
+      "id": "simpler-grants-5e7e554b8439bb5c",
+      "program": "23-603",
+      "url": "https://simpler.grants.gov/opportunity/793e4716-44ff-4f29-9a06-326f00e9bae9",
+      "deadline": "2027-10-20",
+      "status_as_printed": "Open",
+      "award_min_usd": 190000,
+      "award_max_usd": null,
+      "referral": "https://www.grants.gov/search-results-detail/349280",
+      "eligibility_sha256": "679208c239501978d620bd2a4d9dc2e24836d4f7b42d13d827b792e4c70f2666",
+      "response_sha256": "4037dce7e094482b321f76f2dc6d0a477393c491b41b5836d50b607f2c35a48b",
+      "observed": "2026-12-30T16:30:11.692227+00:00",
+      "submission_scope": "individual",
+      "limits_zh": "本人提交，需依托机构。美国公民、国民或合法永久居民身份要求，博士时限、既往获奖和重复项目另核。"
+    },
+    {
+      "id": "simpler-grants-7533f85a51256bee",
+      "program": "NOAA-NMFS-FHQ-2027-33398",
+      "url": "https://simpler.grants.gov/opportunity/9bffe3e0-30da-4eab-ae75-ee47e29fca88",
+      "deadline": "2027-01-22",
+      "status_as_printed": "Open",
+      "award_min_usd": 50000,
+      "award_max_usd": 400000,
+      "referral": "https://www.grants.gov/search-results-detail/363692",
+      "eligibility_sha256": "b1c2fdb5ebc5bf8f4460705696fe4d4572c6ef29127c2cf3f54f0d20e8830c39",
+      "response_sha256": "4f0904645160a30dfe33087225aa31625b0ab1af30188c20269c5cac4ff728d6",
+      "observed": "2026-12-30T16:30:14.535414+00:00",
+      "submission_scope": "mixed",
+      "limits_zh": "允许个人、高校和其他列明主体，排除联邦机构等。未据此认定外国学生符合。"
+    },
+    {
+      "id": "simpler-grants-8c1ca093065f6b16",
+      "program": "NOAA-NOS-NCCOS-2026-32934",
+      "url": "https://simpler.grants.gov/opportunity/d7849569-60f9-44bc-879c-d356b0460132",
+      "deadline": "2027-02-12",
+      "status_as_printed": "Open",
+      "award_min_usd": 500000,
+      "award_max_usd": 2000000,
+      "referral": "https://www.grants.gov/search-results-detail/363958",
+      "eligibility_sha256": "0aecf638169c5a8a12da2548ff578de4e5df52c77801973ec46b7e81961ffd8c",
+      "response_sha256": "a343a36e271f144dcd0960a7c1cbad664c5dcd7e3b00f5dba89902eaa5d1e6b5",
+      "observed": "2026-12-30T16:30:18.001858+00:00",
+      "submission_scope": "institution",
+      "limits_zh": "列明美国高校、非营利机构、地方政府等，联邦机构另须有法律授权。"
+    },
+    {
+      "id": "simpler-grants-94f3a6cead6fc825",
+      "program": "23-601",
+      "url": "https://simpler.grants.gov/opportunity/19553c47-f333-4b57-b6c3-74f38305903f",
+      "deadline": "2027-08-18",
+      "status_as_printed": "Open",
+      "award_min_usd": 5000,
+      "award_max_usd": 500000,
+      "referral": "https://www.grants.gov/search-results-detail/348985",
+      "eligibility_sha256": "981fb0f3ff415708ae4938e825716e2aacf325da07617fe16c75a94e04958996",
+      "response_sha256": "a2ea2e139f4075e0c8dcc2ba6d5282d8dd358ca79d0a893c15ade8ee5f32e9f3",
+      "observed": "2026-12-30T16:30:20.980612+00:00",
+      "submission_scope": "unresolved",
+      "limits_zh": "这里规定 REU 站点项目负责人，学生名额须另向各站点申请。"
+    },
+    {
+      "id": "simpler-grants-9d73d0f4614c9af4",
+      "program": "NOAA-NMFS-SE-2027-33642",
+      "url": "https://simpler.grants.gov/opportunity/9e1fb21e-b96a-4daf-a0ad-0b3b2f53cbbe",
+      "deadline": "2027-01-13",
+      "status_as_printed": "Open",
+      "award_min_usd": 25000,
+      "award_max_usd": 300000,
+      "referral": "https://www.grants.gov/search-results-detail/363729",
+      "eligibility_sha256": "ff55cf7365f4297f7af83a8ced4bacce337b949b6e9e911abff8f043232ca38b",
+      "response_sha256": "4173b6d5c9ecfd75f3f8755f53888494cc820507403e1ad1db036a8c13f7b926",
+      "observed": "2026-12-30T16:30:23.884819+00:00",
+      "submission_scope": "mixed",
+      "limits_zh": "可含个人。排除联邦机构、外国政府及其管辖的组织、国际组织，不能推成外国个人全部禁申。"
+    },
+    {
+      "id": "simpler-grants-bb50b61362d54d27",
+      "program": "NNH26ZTR001N-26NSTGRO-B4",
+      "url": "https://simpler.grants.gov/opportunity/6863a14d-24f8-4e59-a77b-8a4bc88aa94a",
+      "deadline": "2027-03-18",
+      "status_as_printed": "Open",
+      "award_min_usd": 0,
+      "award_max_usd": 84000,
+      "referral": "https://www.grants.gov/search-results-detail/364247",
+      "eligibility_sha256": "6a6f4377b184225485917e840e8a2d3d6f90983a569a89fa4c5c84824e535bb1",
+      "response_sha256": "cd6e83981dfaf0a8c765f90fcd898f11aca5163bc4f348151f60bc27422d4b22",
+      "observed": "2026-12-30T16:30:31.755820+00:00",
+      "submission_scope": "unresolved",
+      "limits_zh": "详情要求另核正式公告。正文提到美国身份、2027 年秋前学士学位和美国高校全日制硕博就读，未判定个人申报路径。"
+    },
+    {
+      "id": "simpler-grants-c396e0e1c1a902b8",
+      "program": "DE-FOA-0003673",
+      "url": "https://simpler.grants.gov/opportunity/06db55bd-0a2a-4057-bfcd-eb2ebb4a13ab",
+      "deadline": "2027-01-12",
+      "status_as_printed": "Open",
+      "award_min_usd": 12000000,
+      "award_max_usd": 25000000,
+      "referral": "https://www.grants.gov/search-results-detail/364033",
+      "eligibility_sha256": "f41e62cc3cc9dbe088448c95059ada7ce938da44b4939da6da918a5afdbb3865",
+      "response_sha256": "61c911baab795797a02c84fb04d94fa621bf2f4765334319434e1f29d9854772",
+      "observed": "2026-12-30T16:30:35.077891+00:00",
+      "submission_scope": "institution",
+      "limits_zh": "牵头方限美国高校或本国博士学位授予机构。企业等可作分包方。"
+    },
+    {
+      "id": "simpler-grants-cc41f5935890dca8",
+      "program": "26-504",
+      "url": "https://simpler.grants.gov/opportunity/26ddba31-5cad-48a7-9b78-ac5a5e15154a",
+      "deadline": "2027-09-28",
+      "status_as_printed": "Open",
+      "award_min_usd": 220000,
+      "award_max_usd": null,
+      "referral": "https://www.grants.gov/search-results-detail/361249",
+      "eligibility_sha256": "7e511a973a02fd8846bda7aa84ca9df8a2962c4eafcca38161e25e1b5ddec55a",
+      "response_sha256": "fdcdfcc4fda1ec132e95c225f2380e8d261d8095938e8fb7530f40d9b109a4be",
+      "observed": "2026-12-30T16:30:38.824398+00:00",
+      "submission_scope": "individual",
+      "limits_zh": "个人申请，需导师及接收单位。须满足美国身份、博士学位、博士岗位月数和报送次数等限制。"
+    },
+    {
+      "id": "simpler-grants-d62a1fb1b2e4630e",
+      "program": "22-621",
+      "url": "https://simpler.grants.gov/opportunity/70e5bb00-3652-4fab-89e6-652ec4aa4ca1",
+      "deadline": "2027-10-15",
+      "status_as_printed": "Open",
+      "award_min_usd": 110000,
+      "award_max_usd": null,
+      "referral": "https://www.grants.gov/search-results-detail/342747",
+      "eligibility_sha256": "253b3614eab30d622700077d675c7be35b0d1afb61858c81c7c88cf4bf1e5456",
+      "response_sha256": "10cfdcaf09b00307f0e3d380aae15aece9ebda26cd8edf6ce41e90ecad6dd6d0",
+      "observed": "2026-12-30T16:30:41.441843+00:00",
+      "submission_scope": "individual",
+      "limits_zh": "申请人本人提交，需符合美国身份和博士时间窗，导师与接收机构另核。"
+    },
+    {
+      "id": "simpler-grants-ef2139731bbdbdd7",
+      "program": "25-514",
+      "url": "https://simpler.grants.gov/opportunity/521e78f6-0598-41f6-bebd-6b6c086adb20",
+      "deadline": "2027-03-02",
+      "status_as_printed": "Open",
+      "award_min_usd": 1000000,
+      "award_max_usd": 5000000,
+      "referral": "https://www.grants.gov/search-results-detail/357498",
+      "eligibility_sha256": "4a5d651be6bf8666b2a8849250f21c1e53880b6b01e799e4f707c37f031b2558",
+      "response_sha256": "e21586a2f97018842166f82a8bf987ac4ce92239f632d74379efcf8207fdb333",
+      "observed": "2026-12-30T16:30:44.801854+00:00",
+      "submission_scope": "institution",
+      "limits_zh": "须由美国获认证且设校区的两年或四年制高校提交，负责人条件按赛道细分。"
+    }
+  ],
+  "requests": [
+    {
+      "url": "https://www.oist.jp/robots.txt",
+      "observed": "2026-12-30T16:16:15.703564+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "1139c8fbe3201da192339711ca0af7245bb91c893591f286ab877a83e5a14e24"
+    },
+    {
+      "url": "https://simpler.grants.gov/robots.txt",
+      "observed": "2026-12-30T16:16:15.711522+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "45b7c60c26cb243cb3b912abdc64ce5a8f495bb7d5f5e734104b369ffeacef41"
+    },
+    {
+      "url": "https://www.ukri.org/robots.txt",
+      "observed": "2026-12-30T16:16:15.723034+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "90d8caf26d2886a1b78a1867c056d5c97fac3b7e61e1637e74e4e4be2cc10825"
+    },
+    {
+      "url": "https://www.grants.gov/robots.txt",
+      "observed": "2026-12-30T16:16:15.727846+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "44f3f8eafdf064cf69acb05f23ee4dfc9ab5b3d67d81c64246bc29f7e438789a"
+    },
+    {
+      "url": "https://www.oist.jp/robots.txt",
+      "observed": "2026-12-30T16:16:16.245298+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "1139c8fbe3201da192339711ca0af7245bb91c893591f286ab877a83e5a14e24"
+    },
+    {
+      "url": "https://www.grants.gov/robots.txt",
+      "observed": "2026-12-30T16:16:16.323705+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "44f3f8eafdf064cf69acb05f23ee4dfc9ab5b3d67d81c64246bc29f7e438789a"
+    },
+    {
+      "url": "https://simpler.grants.gov/robots.txt",
+      "observed": "2026-12-30T16:16:16.415629+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "45b7c60c26cb243cb3b912abdc64ce5a8f495bb7d5f5e734104b369ffeacef41"
+    },
+    {
+      "url": "https://www.ukri.org/robots.txt",
+      "observed": "2026-12-30T16:16:16.503640+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "90d8caf26d2886a1b78a1867c056d5c97fac3b7e61e1637e74e4e4be2cc10825"
+    },
+    {
+      "url": "https://nlnet.nl/robots.txt",
+      "observed": "2026-12-30T16:16:16.639294+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "61b43cf3b5f372d8636650706cab7822e1ea51833bdb9d0d5fee66b6686fe2e5"
+    },
+    {
+      "url": "https://www.nsf.gov/robots.txt",
+      "observed": "2026-12-30T16:16:16.683342+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "f0af524b77e4d113513258fcc69fa67a2e448ad5de05766cae80eea2eb9804c4"
+    },
+    {
+      "url": "https://www.nsf.gov/robots.txt",
+      "observed": "2026-12-30T16:16:16.983877+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "f0af524b77e4d113513258fcc69fa67a2e448ad5de05766cae80eea2eb9804c4"
+    },
+    {
+      "url": "https://nlnet.nl/robots.txt",
+      "observed": "2026-12-30T16:16:17.329299+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "61b43cf3b5f372d8636650706cab7822e1ea51833bdb9d0d5fee66b6686fe2e5"
+    },
+    {
+      "url": "https://www.grants.gov/xml-extract",
+      "observed": "2026-12-30T16:16:36.527138+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "b44153236d43c3b9bf636e966835a546c643a364496a3e3f86b699e80ade09aa"
+    },
+    {
+      "url": "https://simpler.grants.gov/",
+      "observed": "2026-12-30T16:16:36.528706+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "cac0f858d94e1fa9a956052fb0ae692f4888f32169f125622a7b6b73d9d989b1"
+    },
+    {
+      "url": "https://nlnet.nl/propose/",
+      "observed": "2026-12-30T16:16:36.529296+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "125a4e26d3bcc8ae3552b9fae81b8792d4c8faefe0a6ca462d26b7dc0f08edcc"
+    },
+    {
+      "url": "https://www.ukri.org/opportunity/uk-international-ocean-drilling-programme-moratorium-awards/",
+      "observed": "2026-12-30T16:16:36.546542+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "4952d130594dc936079e8e7a39d4238fe18b85858c4d1c8ba0d251517cbe0c43"
+    },
+    {
+      "url": "https://simpler.grants.gov/opportunity/f8d5c767-df25-414e-96a2-a739fa8a7b6d",
+      "observed": "2026-12-30T16:16:39.667115+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "a07b955a5282c8b215c7935d0422c60789c91bb316a0b6aeab6c2904b9404b9b"
+    },
+    {
+      "url": "https://www.ukri.org/opportunity/mrc-research-grant-applicant-led/",
+      "observed": "2026-12-30T16:16:39.816075+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "a838a9d22562cfcf2849a182abfc9a4de3d0210c9b12c894e28ace4be91b5eb3"
+    },
+    {
+      "url": "https://www.oist.jp/admissions/research-internship/apply-research-internship",
+      "observed": "2026-12-30T16:16:47.012560+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "6e2d7b2ba2a9852afecf2e84a82840cda8b282aba3e0a1bd405ddde1f3f97d02"
+    },
+    {
+      "url": "https://prod-grants-gov-chatbot.s3.amazonaws.com/robots.txt",
+      "observed": "2026-12-30T16:16:48.474674+00:00",
+      "code": 403,
+      "type": "application/xml"
+    },
+    {
+      "url": "https://api.simpler.grants.gov/robots.txt",
+      "observed": "2026-12-30T16:16:48.511408+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "d82327e503cca00fcd9da690e2b3f22e75a5eca51a555b8724a9323395c89425"
+    },
+    {
+      "url": "https://wiki.simpler.grants.gov/robots.txt",
+      "observed": "2026-12-30T16:16:48.513062+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "c30c9de1fdea5699563cc1f8e3062f6de9d8e5d0efdf2b5fbfa0db86d3a803d8"
+    },
+    {
+      "url": "https://wiki.simpler.grants.gov/",
+      "observed": "2026-12-30T16:16:51.650192+00:00",
+      "code": 200,
+      "type": "text/markdown",
+      "sha256": "3b65c0de2e493173a5de1929aae0b0dad50a2c21f4d1aea442dd5cf0359f233d"
+    },
+    {
+      "url": "https://www.ukri.org/opportunity/",
+      "observed": "2026-12-30T16:17:06.357006+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "6ff655f30fc3ba6c671cb5239ec6790c898ef13fd5793fb23c049dc64049a94b"
+    },
+    {
+      "url": "https://nlnet.nl/news/2026/20261103-call.html",
+      "observed": "2026-12-30T16:17:06.360993+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "5b8cbcc998880336992dc4394b7d7f978f228c91e05b41e12086817696de8019"
+    },
+    {
+      "url": "https://simpler.grants.gov/search",
+      "observed": "2026-12-30T16:17:06.362749+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "e106bd4123f414e1c5957c3f4320718b157164d22c30f926a61884a9456535a9"
+    },
+    {
+      "url": "https://www.oist.jp/admissions/research-internship",
+      "observed": "2026-12-30T16:17:14.253797+00:00",
+      "code": 301,
+      "type": "text/html"
+    },
+    {
+      "url": "https://www.oist.jp/admissions/research-internship/program-description",
+      "observed": "2026-12-30T16:17:24.835431+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "c0cddffc40e9dd77e0edb46bdc4e938cfc44040b1cbdaa3c98f742d53a4769a6"
+    },
+    {
+      "url": "https://www.ukri.org/opportunity/page/2/",
+      "observed": "2026-12-30T16:17:38.068125+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "aedc3b4894adfb1f5ec2503df2a0b08ac39c60c4bdd1c2c80664800eb3f5cc0d"
+    },
+    {
+      "url": "https://www.ukri.org/opportunity/page/3/",
+      "observed": "2026-12-30T16:17:40.904113+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "765333a124f8ffa3fc31e109360c658a2d603f7b8fc86476f8c9d3eef70fb6d5"
+    },
+    {
+      "url": "https://www.ukri.org/opportunity/page/4/",
+      "observed": "2026-12-30T16:17:44.040066+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "d4dc7f0ec9a813b604628ae93ff0e592d8e9eaab75ed970b2b1e6f5dc310cf58"
+    },
+    {
+      "url": "https://www.ukri.org/opportunity/page/5/",
+      "observed": "2026-12-30T16:17:46.760063+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "c87c190c6fc2280edf9d011120ee6fc21ca484a470b8bab0e386e0f95b1e15b8"
+    },
+    {
+      "url": "https://www.ukri.org/opportunity/page/6/",
+      "observed": "2026-12-30T16:17:49.477925+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "dea311748f6883744cf02e7a4baa7858605999c5001f1edfc3403b25d63e048c"
+    },
+    {
+      "url": "https://www.ukri.org/opportunity/page/7/",
+      "observed": "2026-12-30T16:17:52.168430+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "0a9f4b6950e006ec44f360518f83919054269008cd94492e3b738ee25a6cc4d2"
+    },
+    {
+      "url": "https://www.summer.cuhk.edu.hk/robots.txt",
+      "observed": "2026-12-30T16:17:54.311364+00:00",
+      "code": 503,
+      "type": "text/plain"
+    },
+    {
+      "url": "https://gradsch.hku.hk/robots.txt",
+      "observed": "2026-12-30T16:17:54.313606+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "8bf105e7048939b31a020ba1d6b525d019315d900bf0de458d0b30e9859256c7"
+    },
+    {
+      "url": "https://summercampus.hkust.edu.hk/robots.txt",
+      "observed": "2026-12-30T16:17:54.314477+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "773fb8d35bb9a39d35335ee6db8dc5c912d2aacbfb823152d9c61cd647dd902d"
+    },
+    {
+      "url": "https://admissions.kaust.edu.sa/robots.txt",
+      "observed": "2026-12-30T16:17:54.316393+00:00",
+      "code": 404,
+      "type": "text/html"
+    },
+    {
+      "url": "https://www.ukri.org/opportunity/page/8/",
+      "observed": "2026-12-30T16:17:54.856282+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "7bf7e29c5da6f3f0932661f1066f5d5f15e1b945266737a34fb1e14bb0dc2e6d"
+    },
+    {
+      "url": "https://ims.nus.edu.sg/robots.txt",
+      "observed": "2026-12-30T16:17:55.293836+00:00",
+      "code": null,
+      "error": "ReadTimeout"
+    },
+    {
+      "url": "https://www.ukri.org/opportunity/page/9/",
+      "observed": "2026-12-30T16:17:57.638883+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "e8dbc195cb8b4d5ca13c07388a8bc42e053825e2151ca1bdd74042ad6fddeda3"
+    },
+    {
+      "url": "https://gradsch.hku.hk/news_and_events/news_and_future_events/summer-research-programme-2027",
+      "observed": "2026-12-30T16:17:57.694731+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "a386b023cdda7e63f9f4d4eeb381ddc7b0d8884c78d3f9fb2929af46ba2d6498"
+    },
+    {
+      "url": "https://summercampus.hkust.edu.hk/summer-school-ug-application",
+      "observed": "2026-12-30T16:17:57.701854+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "288d20200db24d00955955708fd7ffe336ea53d99877bb71cf93438c1a5b7c36"
+    },
+    {
+      "url": "https://admissions.kaust.edu.sa/study/internships",
+      "observed": "2026-12-30T16:17:57.892394+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "3795a93884140c3478cef1636963d9ce75eeb1bb7811442065d3207c89362d6d"
+    },
+    {
+      "url": "https://www.ntu.edu.sg/robots.txt",
+      "observed": "2026-12-30T16:17:58.292418+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "76c356cccf5bf8668cfe6b30f31e0fc62b1097df070b4d2e47989638e91a71a3"
+    },
+    {
+      "url": "https://www.s.u-tokyo.ac.jp/robots.txt",
+      "observed": "2026-12-30T16:17:58.592913+00:00",
+      "code": 404,
+      "type": "text/html"
+    },
+    {
+      "url": "https://ir.postech.ac.kr/robots.txt",
+      "observed": "2026-12-30T16:17:58.862601+00:00",
+      "code": 404,
+      "type": "text/html"
+    },
+    {
+      "url": "https://www.ukri.org/opportunity/page/10/",
+      "observed": "2026-12-30T16:18:00.949980+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "80a609d19aec8c916f3a1fc7a92f7b0a20606233ac1ae7bd5f5f38d81838679a"
+    },
+    {
+      "url": "https://www.ntu.edu.sg/",
+      "observed": "2026-12-30T16:18:01.304492+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "3ec5811e8f014c395296c810ec758e4fd35740dd613e735f6a950d67357087e4",
+      "url_redacted": "Deep link omitted under site terms"
+    },
+    {
+      "url": "https://www.a-star.edu.sg/robots.txt",
+      "observed": "2026-12-30T16:18:02.015731+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "c21076ff28354d67812a98f194035d33320b1d8858e4f4af7e925dd16fe2fb10"
+    },
+    {
+      "url": "https://www.s.u-tokyo.ac.jp/en/utrip/apply-now/index.html",
+      "observed": "2026-12-30T16:18:02.217722+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "8f121420d043ef202b86bdede9e2fca27eb451a239545bd4eb1ca1198b8bea96"
+    },
+    {
+      "url": "https://ir.postech.ac.kr/",
+      "observed": "2026-12-30T16:18:02.671052+00:00",
+      "code": 302,
+      "type": ""
+    },
+    {
+      "url": "https://www.daad.de/robots.txt",
+      "observed": "2026-12-30T16:18:03.453717+00:00",
+      "code": 302,
+      "type": ""
+    },
+    {
+      "url": "https://www.ukri.org/opportunity/page/11/",
+      "observed": "2026-12-30T16:18:03.530637+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "4e20d5eff523d3e6446306c3df6e4d9ad9a709599bf0aa92545562d815f1df11"
+    },
+    {
+      "url": "https://www.pks.mpg.de/robots.txt",
+      "observed": "2026-12-30T16:18:03.804936+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "6a62fb1ea2ffd27b41a0c5b19164f9dc82aa1a9ddd3449933f61279d5c342834"
+    },
+    {
+      "url": "https://inf.ethz.ch/robots.txt",
+      "observed": "2026-12-30T16:18:04.440663+00:00",
+      "code": 404,
+      "type": "text/html",
+      "retry_after": "5"
+    },
+    {
+      "url": "https://www.a-star.edu.sg/Scholarships/for-undergraduate-studies/singapore-international-pre-graduate-award-sipga",
+      "observed": "2026-12-30T16:18:05.484026+00:00",
+      "code": 308,
+      "type": ""
+    },
+    {
+      "url": "https://www.epfl.ch/robots.txt",
+      "observed": "2026-12-30T16:18:05.490665+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "https://www.stat.ubc.ca/robots.txt",
+      "observed": "2026-12-30T16:18:06.070994+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "8e8cb58d810473a52cce903be5ffb73d948eef981bbd101cffbf8dc2c02fcf4e"
+    },
+    {
+      "url": "https://www.imo.org/robots.txt",
+      "observed": "2026-12-30T16:18:06.831458+00:00",
+      "code": 301,
+      "type": "text/html"
+    },
+    {
+      "url": "https://www.pks.mpg.de/de/biophys-internship",
+      "observed": "2026-12-30T16:18:07.231165+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "831f4d490b04ac7e99752d47a230f6e50b5b1234dfd31b58d94b84aa521bda09"
+    },
+    {
+      "url": "https://sname.org/robots.txt",
+      "observed": "2026-12-30T16:18:07.522540+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "773fb8d35bb9a39d35335ee6db8dc5c912d2aacbfb823152d9c61cd647dd902d"
+    },
+    {
+      "url": "https://www.rina.org.uk/robots.txt",
+      "observed": "2026-12-30T16:18:07.821540+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "72ea146c3e63166f0927adbfdfce85e7310d59cad7a8c85654da3e1a27daf940"
+    },
+    {
+      "url": "https://www.whoi.edu/robots.txt",
+      "observed": "2026-12-30T16:18:08.760306+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "eb348562b49e3b6e76e95b7eef4790f94f4979d91b4a2301df733f87687dbf10"
+    },
+    {
+      "url": "https://www.stat.ubc.ca/summer-undergraduate-research",
+      "observed": "2026-12-30T16:18:09.040297+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "30db6e91197319e504c502784040e15b175faa73bc0daee999a346ff1c599c91"
+    },
+    {
+      "url": "https://sname.org/scholarships",
+      "observed": "2026-12-30T16:18:09.877716+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "1400ce4158c02cc27dbc72b7dcc11b65180c9d3836d2e3b5e60251bd09d73f29"
+    },
+    {
+      "url": "https://www.marin.nl/robots.txt",
+      "observed": "2026-12-30T16:18:10.023365+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "fc9a7e5e5ec8894524589fe41a0f49dfcd84cc26428296a7f57f88b0d06a3a0a"
+    },
+    {
+      "url": "https://www.dnv.com/robots.txt",
+      "observed": "2026-12-30T16:18:10.058707+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "46f202815fd4935d437771608ce1c6a77befa65e6e1adb55ccd179511d6bbf8c"
+    },
+    {
+      "url": "https://www.marineenergywales.co.uk/robots.txt",
+      "observed": "2026-12-30T16:18:10.930567+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "d295d1acbf57cd87d65a866ef651287a60c7ef46fecd9533f2d94c607432bc27"
+    },
+    {
+      "url": "https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/",
+      "observed": "2026-12-30T16:18:11.628443+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "4582dbad7b7e0261a4b051da86602efaea37111dfbd7004bcb11988992d534b7"
+    },
+    {
+      "url": "https://www.abb.com/robots.txt",
+      "observed": "2026-12-30T16:18:12.234338+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "180fabf793546148470f80930c259a4bc426dfafb584b4296533faaefdbda2d7"
+    },
+    {
+      "url": "https://www.dnv.com/careers/",
+      "observed": "2026-12-30T16:18:12.677522+00:00",
+      "code": 301,
+      "type": ""
+    },
+    {
+      "url": "https://www.wartsila.com/robots.txt",
+      "observed": "2026-12-30T16:18:13.095412+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "7b0f54bc7dd852182dfbe88c580e56f70aa16f733da891fd9fc57618960ff142"
+    },
+    {
+      "url": "https://www.marin.nl/en/working-at-marin",
+      "observed": "2026-12-30T16:18:13.335425+00:00",
+      "code": 404,
+      "type": "text/html"
+    },
+    {
+      "url": "https://www.hydrocontest.org/robots.txt",
+      "observed": "2026-12-30T16:18:13.934479+00:00",
+      "code": null,
+      "error": "ProxyError"
+    },
+    {
+      "url": "https://www.abb.com/global/en/careers",
+      "observed": "2026-12-30T16:18:15.389371+00:00",
+      "code": 404,
+      "type": "text/html"
+    },
+    {
+      "url": "https://www.outreachy.org/robots.txt",
+      "observed": "2026-12-30T16:18:16.101985+00:00",
+      "code": 404,
+      "type": "text/html"
+    },
+    {
+      "url": "https://www.wartsila.com/careers/students-graduates",
+      "observed": "2026-12-30T16:18:16.272503+00:00",
+      "code": 404,
+      "type": "text/html"
+    },
+    {
+      "url": "https://www.nasa.gov/robots.txt",
+      "observed": "2026-12-30T16:18:17.167836+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "44d72c5ad1a94bb45f25caaba917c39b39b383af3a121b59a5a7e46fbe3ccb05"
+    },
+    {
+      "url": "https://www.marineenergywales.co.uk/",
+      "observed": "2026-12-30T16:18:18.481834+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "a69d87753fa5bd66520dc270b19ab17a1278d6513608d502977dcd3a270ebbd7"
+    },
+    {
+      "url": "https://www.outreachy.org/docs/applicant/",
+      "observed": "2026-12-30T16:18:18.922777+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "4fda58075bfe9268c588232c35a5615faac83a5fed371bf1a85bb2ad151313a9"
+    },
+    {
+      "url": "https://www.opentech.fund/robots.txt",
+      "observed": "2026-12-30T16:18:19.024603+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "a49c834789437999bba697a224dd222efbcc2e54d20f20c6d68c2e320ee081da"
+    },
+    {
+      "url": "https://www.sovereign.tech/robots.txt",
+      "observed": "2026-12-30T16:18:19.135814+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "20cb438a383213435eae3539dbe4748b39ac88cd6e3e74219f978e67b8948a5b"
+    },
+    {
+      "url": "https://www.marinesociety.org/robots.txt",
+      "observed": "2026-12-30T16:18:19.355220+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "84f7242b69a0d079d88d20a768e20124979f0499d2b0e5b947cc4b32bc07dff9"
+    },
+    {
+      "url": "https://www.nasa.gov/learning-resources/internship-programs/",
+      "observed": "2026-12-30T16:18:19.521257+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "88cbc3103751ebba12f6d6c70c6652fe1af1fe787dc9fbdc864afa14a6668b56"
+    },
+    {
+      "url": "https://www.csc.edu.cn/robots.txt",
+      "observed": "2026-12-30T16:18:19.769452+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "65ea525f25e15ecad703cd61c5610f4596538f808b6b3e715ec5c869beaf1129"
+    },
+    {
+      "url": "https://www.cast.org.cn/robots.txt",
+      "observed": "2026-12-30T16:18:20.913834+00:00",
+      "code": 404,
+      "type": "text/html"
+    },
+    {
+      "url": "https://www.marinesociety.org/",
+      "observed": "2026-12-30T16:18:21.810509+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "6dc9c7fc93bb488bb0520a6c780a8d3c0fb5486a4711aca49b4c53fac7393023"
+    },
+    {
+      "url": "https://www.sovereign.tech/programs/fund",
+      "observed": "2026-12-30T16:18:21.981844+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "f1e0210ea59ea6f120ab1a93ed24520a50d1bea4b19148e8b622eecaff5e7129"
+    },
+    {
+      "url": "https://www.cmes.org/robots.txt",
+      "observed": "2026-12-30T16:18:21.987987+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "96258c21618897d95b0c759bbcb53eae7ce4572651693c668d1a7508fcf9ad33"
+    },
+    {
+      "url": "https://www.opentech.fund/funds/",
+      "observed": "2026-12-30T16:18:22.209031+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "29fa86eda08193b06aa3c80e908c86b7ce8bb90b95cdecbd9e278666bca9788e"
+    },
+    {
+      "url": "https://www.csm.org.cn/robots.txt",
+      "observed": "2026-12-30T16:18:22.783393+00:00",
+      "code": 404,
+      "type": "text/html"
+    },
+    {
+      "url": "https://www.csname.org.cn/robots.txt",
+      "observed": "2026-12-30T16:18:22.838684+00:00",
+      "code": 503,
+      "type": "text/plain"
+    },
+    {
+      "url": "https://www.hku.hk/robots.txt",
+      "observed": "2026-12-30T16:18:23.408017+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "1ca31b76b777acb62a5630701726a306ef7a9b9c69b2512493f297ee1ffc3617"
+    },
+    {
+      "url": "https://www.kaust.edu.sa/robots.txt",
+      "observed": "2026-12-30T16:18:23.410036+00:00",
+      "code": 302,
+      "type": "text/html"
+    },
+    {
+      "url": "https://admissions.kaust.edu.sa/internship/search",
+      "observed": "2026-12-30T16:18:25.489689+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "e043aa725ebf84b460afccfceb346a7ad93be67fbed482fb3e89ec62fc6b2be3"
+    },
+    {
+      "url": "https://www.ntu.edu.sg/",
+      "observed": "2026-12-30T16:18:25.513860+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "0b17010a7107d232063a0254ae1b6c8e46508f1fcd24926089f5919004520988",
+      "url_redacted": "Deep link omitted under site terms"
+    },
+    {
+      "url": "https://www.cast.org.cn/",
+      "observed": "2026-12-30T16:18:26.387571+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "f7bc3fe190359ad537e5cbf6aace6db5bf73d5148b06763bc54875577f568d9a"
+    },
+    {
+      "url": "https://www.hku.hk/disclaimer/",
+      "observed": "2026-12-30T16:18:27.234560+00:00",
+      "code": 404,
+      "type": "text/html"
+    },
+    {
+      "url": "https://www.csm.org.cn/col/col6291/art/2026/art_a2c7fffaba614ded893020a092878872.html",
+      "observed": "2026-12-30T16:18:28.194873+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "f286c87a8ef99442875c7aad9e5c69483d65626d242676dbd1127092bc2e5585"
+    },
+    {
+      "url": "https://www.cinnet.cn/robots.txt",
+      "observed": "2026-12-30T16:18:29.006072+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "0f518892f9d957cde281c98a06c898571f24c1e242a0e08b7923644a647cd02c"
+    },
+    {
+      "url": "https://www.gcxl.edu.cn/robots.txt",
+      "observed": "2026-12-30T16:18:29.336327+00:00",
+      "code": 404,
+      "type": "text/html"
+    },
+    {
+      "url": "https://www.cmes.org/notice/010c5f85554e440e99d702008b58a26f.html",
+      "observed": "2026-12-30T16:18:30.251348+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "cea63b185a1a640a141651432bbd766bab2ca502590f638a24de3272145e4659"
+    },
+    {
+      "url": "https://www.whut.edu.cn/robots.txt",
+      "observed": "2026-12-30T16:18:31.427658+00:00",
+      "code": 404,
+      "type": "text/html"
+    },
+    {
+      "url": "https://jwc.sjtu.edu.cn/robots.txt",
+      "observed": "2026-12-30T16:18:32.343169+00:00",
+      "code": 404,
+      "type": "text/html"
+    },
+    {
+      "url": "https://www.gcxl.edu.cn/",
+      "observed": "2026-12-30T16:18:34.084490+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "6119d70332c5d0f28b3441ac75cb9e71fcbdf74743d0dedfd03340ca08d0d3d4"
+    },
+    {
+      "url": "https://qihang.hrbeu.edu.cn/robots.txt",
+      "observed": "2026-12-30T16:18:35.978775+00:00",
+      "code": 503,
+      "type": "text/plain"
+    },
+    {
+      "url": "https://www.whut.edu.cn/",
+      "observed": "2026-12-30T16:18:36.250435+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "30c62b505ba37ec33629d1c152a6c883e2d0c78484ad0a36395155ce613ad0f0"
+    },
+    {
+      "url": "https://www.cinnet.cn/",
+      "observed": "2026-12-30T16:18:36.797098+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "71478fd903a6e05040066ba254aee4af7a37b7dd850b5bb249da9f9ca2098cc8"
+    },
+    {
+      "url": "https://jwc.sjtu.edu.cn/info/1258/125971.htm",
+      "observed": "2026-12-30T16:18:37.791571+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "59d9b3a8da99555d64aa2829ec7ebf3a8b4da29b65eb2184f609732b9dc01778"
+    },
+    {
+      "url": "https://www.dlmu.edu.cn/robots.txt",
+      "observed": "2026-12-30T16:18:38.801348+00:00",
+      "code": 404,
+      "type": "text/html"
+    },
+    {
+      "url": "https://www.dlut.edu.cn/robots.txt",
+      "observed": "2026-12-30T16:18:40.455940+00:00",
+      "code": 404,
+      "type": "text/html"
+    },
+    {
+      "url": "https://www.hust.edu.cn/robots.txt",
+      "observed": "2026-12-30T16:18:41.253597+00:00",
+      "code": 404,
+      "type": "text/html"
+    },
+    {
+      "url": "https://www.zju.edu.cn/robots.txt",
+      "observed": "2026-12-30T16:18:43.118588+00:00",
+      "code": 404,
+      "type": "text/html"
+    },
+    {
+      "url": "https://www.dlmu.edu.cn/",
+      "observed": "2026-12-30T16:18:44.860331+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "1b16037a2e70c763ca1b7dcc1ea534420ea0dc5af5a43a8985f2c7385e90b4e2"
+    },
+    {
+      "url": "https://www.dlut.edu.cn/",
+      "observed": "2026-12-30T16:18:45.591872+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "1760769424ce82f5b4868ba93a93be154ba2f9212d6ef448ed152025eb5a0f40"
+    },
+    {
+      "url": "https://www.hust.edu.cn/",
+      "observed": "2026-12-30T16:18:46.969728+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "9dfed4c94930c8a2078418b34aa7fd584cb22ecfb88f2ec235e26b03fcde6a18"
+    },
+    {
+      "url": "https://www.tju.edu.cn/robots.txt",
+      "observed": "2026-12-30T16:18:47.651403+00:00",
+      "code": 404,
+      "type": "text/html"
+    },
+    {
+      "url": "https://admissions.kaust.edu.sa/internship/search/project/machine-learning-for-new-solid-state-battery-materials-discovery-",
+      "observed": "2026-12-30T16:18:48.033141+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "a310a4a534419fca60b29af38e2814db7a5fac5d05fa4de90aed533072404d2e"
+    },
+    {
+      "url": "https://www.nwpu.edu.cn/robots.txt",
+      "observed": "2026-12-30T16:18:48.326148+00:00",
+      "code": 404,
+      "type": "text/html"
+    },
+    {
+      "url": "https://admissions.kaust.edu.sa/internship/search/project/upscaling-marine-fisheries-stock-assessment-in-the-red-sea",
+      "observed": "2026-12-30T16:18:50.720032+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "501e1c6da8e8def3e7fd01c5d5adf4f2d985e1bbbc72ab4b0bfb49f8e8a633cc"
+    },
+    {
+      "url": "https://www.tju.edu.cn/",
+      "observed": "2026-12-30T16:18:52.285885+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "8c67f54e2923f66ea921425753cb82c2825e9ba5cb2d8c7bd26bd7514ca12f0e"
+    },
+    {
+      "url": "https://admissions.kaust.edu.sa/internship/search/project/computational-modeling-of-ammonia-hydrogen-combustion-stability",
+      "observed": "2026-12-30T16:18:53.393839+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "d27aa67550ab9132562b4129e85dd5e3509a815297bbd5cd22e722b3dd642823"
+    },
+    {
+      "url": "https://www.nwpu.edu.cn/",
+      "observed": "2026-12-30T16:18:55.662926+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "3e49bedc71b23d2dfeb9a71471f538bf286b447b0b78727f639afa902be78749"
+    },
+    {
+      "url": "https://www.zju.edu.cn/",
+      "observed": "2026-12-30T16:18:59.006950+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "5df2800837c5c5eacffd1cee619d5a93074d3d643af8685202e6b7e6cba2921a"
+    },
+    {
+      "url": "https://apply.kaust.edu.sa/robots.txt",
+      "observed": "2026-12-30T16:19:13.190166+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "1d609720c091f83824bfdac3416b8265fa2bf0e06d2d3baed86b3184e2eec85c"
+    },
+    {
+      "url": "https://admissions.kaust.edu.sa/info-and-contact/faqs",
+      "observed": "2026-12-30T16:19:15.288127+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "034f924d9dbac74d502e169abff0eab7638ff4f85412d5be2b129e7a62e2249d"
+    },
+    {
+      "url": "https://apply.kaust.edu.sa/portal/vsrp",
+      "observed": "2026-12-30T16:19:16.517206+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "5dc3e8ff59482766b0b508c87edf2f2531ec00997a9d7fa5c53839c046ba7bfa"
+    },
+    {
+      "url": "https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/ssf-admissions/",
+      "observed": "2026-12-30T16:24:10.244090+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "3f150db21a075c92bb28ee783c7dea8f35cd23b99ac03419615a770c8eb8b424"
+    },
+    {
+      "url": "https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/ssf-faqs/",
+      "observed": "2026-12-30T16:24:13.306484+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "8f16cfcd1cc7b6308f3b52d24585e590a112431c852e2613d987335ac342e44e"
+    },
+    {
+      "url": "https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/ssf-program-overview/",
+      "observed": "2026-12-30T16:24:16.022768+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "e354599a1c48e5cb9798f51cb23e605b29a1101b7b36d826ef3095ee63a07948"
+    },
+    {
+      "url": "https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/2027-potential-projects/",
+      "observed": "2026-12-30T16:24:18.678026+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "07453ffd4426a6771f09ac110742220faafc2923876b3c620c5f6131cde8fd90"
+    },
+    {
+      "url": "https://www.whoi.edu/privacy-policy/",
+      "observed": "2026-12-30T16:24:21.466003+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "1413346de67a0e5f0c1d5c4140d3a1f69735a9fbee10b061ed3813a052b32a92"
+    },
+    {
+      "url": "https://apply.whoi.edu/robots.txt",
+      "observed": "2026-12-30T16:24:56.589388+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "1d609720c091f83824bfdac3416b8265fa2bf0e06d2d3baed86b3184e2eec85c"
+    },
+    {
+      "url": "https://www.nsf.gov/funding/opportunities/reu-research-experiences-undergraduates/nsf23-601/solicitation",
+      "observed": "2026-12-30T16:24:58.700815+00:00",
+      "code": 403,
+      "type": "text/html"
+    },
+    {
+      "url": "https://grants.nih.gov/robots.txt",
+      "observed": "2026-12-30T16:29:01.572070+00:00",
+      "code": 403,
+      "type": "text/html"
+    },
+    {
+      "url": "https://apply.sovereign.tech/robots.txt",
+      "observed": "2026-12-30T16:29:01.573648+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "e5c4b84484ee4216e9373be99380320c25dd94805f99f0a805846f087636553f"
+    },
+    {
+      "url": "https://www.sovereign.tech/legal",
+      "observed": "2026-12-30T16:29:03.675604+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "53f9aa26c6296b8e6173b9b5ab02824d9bdd96db0fe0076c0db87d9b7732447b"
+    },
+    {
+      "url": "https://wiki.simpler.grants.gov/llms.txt",
+      "observed": "2026-12-30T16:29:03.677674+00:00",
+      "code": 200,
+      "type": "text/markdown",
+      "sha256": "e7c5653a3f23ab394a19a8b99166c679806d9076c534acdd5d8b0cdc6b0fff43"
+    },
+    {
+      "url": "https://www.grants.gov/search-results-detail/364307",
+      "observed": "2026-12-30T16:29:04.042826+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "0335b01fe8074913878b44d5e169ae14278638174f14927e387f9fbb50b6a9a4"
+    },
+    {
+      "url": "https://apply.sovereign.tech/",
+      "observed": "2026-12-30T16:29:04.459902+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "772dc0de304c067f66ae591918a136eb06443073c30ee1ddd369feb30dbb047c"
+    },
+    {
+      "url": "https://gjc.whut.edu.cn/robots.txt",
+      "observed": "2026-12-30T16:29:04.562033+00:00",
+      "code": 503,
+      "type": "text/plain"
+    },
+    {
+      "url": "https://dutdice.dlut.edu.cn/robots.txt",
+      "observed": "2026-12-30T16:29:04.814060+00:00",
+      "code": 404,
+      "type": "text/html"
+    },
+    {
+      "url": "https://www.opentech.fund/funds/free-and-open-source-software-sustainability-fund/",
+      "observed": "2026-12-30T16:29:06.621295+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "520e75489b9d939ffea76a055c09acdd4ac86a80eb315e99cb2ab4d8102ea925"
+    },
+    {
+      "url": "https://www.hust.edu.cn/hzjl/gjjl.htm",
+      "observed": "2026-12-30T16:29:07.328437+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "9d0e234ff310066fd8fb6fa75b20f6ff5d1942baadb646ebaca7a3a8e1e5c143"
+    },
+    {
+      "url": "https://www.tju.edu.cn/gjjl.htm",
+      "observed": "2026-12-30T16:29:09.288916+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "3fd4731bb6dbaf2daa1a7b050a899cacd368de1c7846fab0e46735adce0bc9a7"
+    },
+    {
+      "url": "https://dutdice.dlut.edu.cn/",
+      "observed": "2026-12-30T16:29:10.832939+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "59468d5007174591eb8a51845f6017337498efd436ea3d6a4ff251fa8d111189"
+    },
+    {
+      "url": "https://oia.hust.edu.cn/robots.txt",
+      "observed": "2026-12-30T16:29:24.110448+00:00",
+      "code": 503,
+      "type": "text/plain"
+    },
+    {
+      "url": "https://wiki.simpler.grants.gov/product/api/extracts.md",
+      "observed": "2026-12-30T16:29:26.207473+00:00",
+      "code": 200,
+      "type": "text/markdown",
+      "sha256": "406fc7bb26594e60a31833588dce9a397144f85c3cadb3a78ff64da1f03513aa"
+    },
+    {
+      "url": "https://sname.org/undergraduate-scholarships-requirements-procedures",
+      "observed": "2026-12-30T16:29:26.214433+00:00",
+      "code": 301,
+      "type": "text/html"
+    },
+    {
+      "url": "https://dutdice.dlut.edu.cn/xszcq/zdqcg_j_xm/gzzd/gzzd.htm",
+      "observed": "2026-12-30T16:29:26.214870+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "7f9103c5a2495c982c44f0844d70c745a1dd4dc6efd3edca244a4f26164ef37b"
+    },
+    {
+      "url": "https://oice.nwpu.edu.cn/robots.txt",
+      "observed": "2026-12-30T16:29:27.113341+00:00",
+      "code": null,
+      "error": "ProxyError"
+    },
+    {
+      "url": "https://sname.org/copyright-policies",
+      "observed": "2026-12-30T16:29:28.659457+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "65e24b8b6c9e4698aa392ccca2c4b81681c2a13c6dc559e84e0f8adb2a5d6602"
+    },
+    {
+      "url": "https://www.is.zju.edu.cn/robots.txt",
+      "observed": "2026-12-30T16:29:28.906875+00:00",
+      "code": null,
+      "error": "ProxyError"
+    },
+    {
+      "url": "https://ice.dlmu.edu.cn/robots.txt",
+      "observed": "2026-12-30T16:29:29.516383+00:00",
+      "code": null,
+      "error": "ProxyError"
+    },
+    {
+      "url": "https://www.tju.edu.cn/yjszs/xly.htm",
+      "observed": "2026-12-30T16:29:31.167319+00:00",
+      "code": 404,
+      "type": "text/html"
+    },
+    {
+      "url": "https://simpler.grants.gov/opportunity/b1294532-ea01-4038-890c-0bf56d09ffd5",
+      "observed": "2026-12-30T16:30:04.986996+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "529c91f5f3bc015247dbf40c0feae56c6bc98da342b32556d709c6b9b42b60db"
+    },
+    {
+      "url": "https://simpler.grants.gov/opportunity/393a2acb-a2b7-4d32-a5ea-6853fadddb3e",
+      "observed": "2026-12-30T16:30:08.041825+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "978dcc5d2346c9ca19aac9588946c8e81bd09b94c1c8e071241ea6ebca9630ce"
+    },
+    {
+      "url": "https://simpler.grants.gov/opportunity/793e4716-44ff-4f29-9a06-326f00e9bae9",
+      "observed": "2026-12-30T16:30:11.692227+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "4037dce7e094482b321f76f2dc6d0a477393c491b41b5836d50b607f2c35a48b"
+    },
+    {
+      "url": "https://simpler.grants.gov/opportunity/9bffe3e0-30da-4eab-ae75-ee47e29fca88",
+      "observed": "2026-12-30T16:30:14.535414+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "4f0904645160a30dfe33087225aa31625b0ab1af30188c20269c5cac4ff728d6"
+    },
+    {
+      "url": "https://simpler.grants.gov/opportunity/d7849569-60f9-44bc-879c-d356b0460132",
+      "observed": "2026-12-30T16:30:18.001858+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "a343a36e271f144dcd0960a7c1cbad664c5dcd7e3b00f5dba89902eaa5d1e6b5"
+    },
+    {
+      "url": "https://simpler.grants.gov/opportunity/19553c47-f333-4b57-b6c3-74f38305903f",
+      "observed": "2026-12-30T16:30:20.980612+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "a2ea2e139f4075e0c8dcc2ba6d5282d8dd358ca79d0a893c15ade8ee5f32e9f3"
+    },
+    {
+      "url": "https://simpler.grants.gov/opportunity/9e1fb21e-b96a-4daf-a0ad-0b3b2f53cbbe",
+      "observed": "2026-12-30T16:30:23.884819+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "4173b6d5c9ecfd75f3f8755f53888494cc820507403e1ad1db036a8c13f7b926"
+    },
+    {
+      "url": "https://simpler.grants.gov/opportunity/6863a14d-24f8-4e59-a77b-8a4bc88aa94a",
+      "observed": "2026-12-30T16:30:31.755820+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "cd6e83981dfaf0a8c765f90fcd898f11aca5163bc4f348151f60bc27422d4b22"
+    },
+    {
+      "url": "https://simpler.grants.gov/opportunity/06db55bd-0a2a-4057-bfcd-eb2ebb4a13ab",
+      "observed": "2026-12-30T16:30:35.077891+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "61c911baab795797a02c84fb04d94fa621bf2f4765334319434e1f29d9854772"
+    },
+    {
+      "url": "https://simpler.grants.gov/opportunity/26ddba31-5cad-48a7-9b78-ac5a5e15154a",
+      "observed": "2026-12-30T16:30:38.824398+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "fdcdfcc4fda1ec132e95c225f2380e8d261d8095938e8fb7530f40d9b109a4be"
+    },
+    {
+      "url": "https://simpler.grants.gov/opportunity/70e5bb00-3652-4fab-89e6-652ec4aa4ca1",
+      "observed": "2026-12-30T16:30:41.441843+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "10cfdcaf09b00307f0e3d380aae15aece9ebda26cd8edf6ce41e90ecad6dd6d0"
+    },
+    {
+      "url": "https://simpler.grants.gov/opportunity/521e78f6-0598-41f6-bebd-6b6c086adb20",
+      "observed": "2026-12-30T16:30:44.801854+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "e21586a2f97018842166f82a8bf987ac4ce92239f632d74379efcf8207fdb333"
+    },
+    {
+      "url": "https://www.tms.org/robots.txt",
+      "observed": "2026-12-30T16:33:13.363129+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "9845d5e2dd5c85662de1a3ef26c1077c4c1fd390071f8264aedc2ae0ea8eeed9"
+    },
+    {
+      "url": "https://www.sae.org/robots.txt",
+      "observed": "2026-12-30T16:33:13.371524+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "b2467771e2e54dcf9fced50fee70213ab6461f782f764f2270b55068a9cf9387"
+    },
+    {
+      "url": "https://www.asme.org/robots.txt",
+      "observed": "2026-12-30T16:33:13.394757+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "2813a6936d368c06b8bbeaf2eb5752e70ddf7b55627702de487a9b55fbf80931"
+    },
+    {
+      "url": "https://www.gatescambridge.org/robots.txt",
+      "observed": "2026-12-30T16:33:13.401413+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "3202d963099d933febdaf45c98e80d4e52913418be341ad67a664010246be07a"
+    },
+    {
+      "url": "https://www.sae.org/attend/student-events",
+      "observed": "2026-12-30T16:33:15.748704+00:00",
+      "code": 202,
+      "type": "text/html"
+    },
+    {
+      "url": "https://www.tms.org/portal/Professional_Development/Students/Student_Competitions/portal/Professional_Development/Students/Student_Competitions.aspx",
+      "observed": "2026-12-30T16:33:15.779306+00:00",
+      "code": 302,
+      "type": "text/html"
+    },
+    {
+      "url": "https://www.ox.ac.uk/robots.txt",
+      "observed": "2026-12-30T16:33:16.008474+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "06a2f016f42aff0ec26a4a2da5d193f0fbfaf68071885c7f173f943ca4f5a8f5"
+    },
+    {
+      "url": "https://www.postgraduate.study.cam.ac.uk/robots.txt",
+      "observed": "2026-12-30T16:33:16.068104+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "8e8cb58d810473a52cce903be5ffb73d948eef981bbd101cffbf8dc2c02fcf4e"
+    },
+    {
+      "url": "https://www.asme.org/conferences-events/competitions",
+      "observed": "2026-12-30T16:33:16.069589+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "11faa7e46edf7638f4d8308bde27e0afce3bec399bd8bc2628aa3954370bd973"
+    },
+    {
+      "url": "https://www.chevening.org/robots.txt",
+      "observed": "2026-12-30T16:33:16.313194+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "004ea1552be1ffd66f5c762bc51e4bbf52a7a4c7a5237dace20dddca30d4c65c"
+    },
+    {
+      "url": "https://www.gatescambridge.org/apply/how-to-apply/",
+      "observed": "2026-12-30T16:33:16.545103+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "ab96307051a685c3151e2965b566936a63c394697043d57ae9568420b38db0ff"
+    },
+    {
+      "url": "https://www.schwarzmanscholars.org/robots.txt",
+      "observed": "2026-12-30T16:33:17.161834+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "2cffa768f17d0aa1d5df06ff2cc713545c96541912b5a33a3d3fbb144fdac012"
+    },
+    {
+      "url": "https://www.robotx.org/robots.txt",
+      "observed": "2026-12-30T16:33:17.447817+00:00",
+      "code": 301,
+      "type": "text/html"
+    },
+    {
+      "url": "https://roboboat.org/robots.txt",
+      "observed": "2026-12-30T16:33:18.403663+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "cf7b9cca8960e173ccb2812a368a6d074da8ee1fe30900276fb44b798de19e0a"
+    },
+    {
+      "url": "https://www.postgraduate.study.cam.ac.uk/international/competence-english",
+      "observed": "2026-12-30T16:33:19.420571+00:00",
+      "code": 302,
+      "type": "text/html"
+    },
+    {
+      "url": "https://www.solarboatchallenge.org/robots.txt",
+      "observed": "2026-12-30T16:33:20.485682+00:00",
+      "code": null,
+      "error": "ProxyError"
+    },
+    {
+      "url": "https://www.usna.edu/robots.txt",
+      "observed": "2026-12-30T16:33:20.575867+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "2a6ff95f903d0f75e1b5f13809cdd43e5962ac551c72cf5b4b6c111227b1bff3"
+    },
+    {
+      "url": "https://roboboat.org/",
+      "observed": "2026-12-30T16:33:21.236720+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "58358f55105e070b1cf63bb7bccc9d7bdac45719bf865ebd0b9d37bbc6986928"
+    },
+    {
+      "url": "https://name.engin.umich.edu/robots.txt",
+      "observed": "2026-12-30T16:33:21.510079+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "9a9509cafac59a756da2bf261ae40d00ae315544ad4eaa10336b6289989d4cef"
+    },
+    {
+      "url": "https://name.engin.umich.edu/research/",
+      "observed": "2026-12-30T16:33:24.148382+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "802a16d1e3d0c986357b1b4c7e70a7e5d846d963f0517693b84d91af6789dd0b"
+    },
+    {
+      "url": "https://www.southampton.ac.uk/robots.txt",
+      "observed": "2026-12-30T16:33:25.155760+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "f19a9e6f1f51cb3b2f3ae42f7e5a715df5e9c939a7f714867a8a45e7df53eb79"
+    },
+    {
+      "url": "https://www.schwarzmanscholars.org/admissions/",
+      "observed": "2026-12-30T16:33:27.427982+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "b8dba7108124b353d627655ff28a8b8e0a7c0cc162bfb4171394a188a8cc78c3"
+    },
+    {
+      "url": "https://www.southampton.ac.uk/research/institutes-centres/maritime-engineering",
+      "observed": "2026-12-30T16:33:28.526099+00:00",
+      "code": 404,
+      "type": "text/html"
+    },
+    {
+      "url": "https://www.chevening.org/scholarships/who-can-apply/eligibility/",
+      "observed": "2026-12-30T16:33:28.673245+00:00",
+      "code": 301,
+      "type": "text/html"
+    },
+    {
+      "url": "https://www.usna.edu/NAOE/index.php",
+      "observed": "2026-12-30T16:33:31.334996+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "333623a4f56e14d82773e0a0018ca1f69daf393ab4bf6e377c2fa7942adbef7e"
+    },
+    {
+      "url": "https://efests.asme.org/robots.txt",
+      "observed": "2026-12-30T16:33:52.510119+00:00",
+      "code": 200,
+      "type": "text/plain",
+      "sha256": "3a125e84a637dc3f5442bb6949fa200056f37db4627b4c2a3addc55bbb89b703"
+    },
+    {
+      "url": "https://name.engin.umich.edu/home/research/labs-facilities/",
+      "observed": "2026-12-30T16:33:54.739314+00:00",
+      "code": 301,
+      "type": "text/html"
+    },
+    {
+      "url": "https://efests.asme.org/istudent-design-competition",
+      "observed": "2026-12-30T16:33:55.344405+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "3af9acf5cb2914767a32e77a62d630fd646ce3985ac0b4c10407a4b9f3a32f9a"
+    },
+    {
+      "url": "https://efests.asme.org/innovative-additive-manufacturing",
+      "observed": "2026-12-30T16:33:57.934371+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "f1ee295716a2cadec54316cf1b48e9b09293f6b3d7ad17b52088cf53a0fdaa8c"
+    },
+    {
+      "url": "https://name.engin.umich.edu/home/research/research-areas/",
+      "observed": "2026-12-30T16:33:57.993823+00:00",
+      "code": 301,
+      "type": "text/html"
+    },
+    {
+      "url": "https://www.gatescambridge.org/apply/timeline/",
+      "observed": "2026-12-30T16:34:08.429935+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "0e8e35ade3d60e9ccd62d6838805312f7c9913a22a4747edd9bdf7060f79784c"
+    },
+    {
+      "url": "https://roboboat.org/programs/2027/",
+      "observed": "2026-12-30T16:34:08.434299+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "905ff6c20619f332d874d51dd50678f857685cda7e073998a4dde5ae906aba5a"
+    },
+    {
+      "url": "https://www.gatescambridge.org/apply/frequently-asked-questions/",
+      "observed": "2026-12-30T16:34:11.627819+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "67ffa93f90cf34171e1b3b879753623382f7ff529a508ef1ee514a70e9a7f80f"
+    },
+    {
+      "url": "https://www.schwarzmanscholars.org/admissions/application-instructions/",
+      "observed": "2026-12-30T16:34:16.316128+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "2f6d8a6457298aecaa81ec7de86fd28978ff3ecea5ad344feb18c1d403909aa4"
+    },
+    {
+      "url": "https://jwc.whut.edu.cn/robots.txt",
+      "observed": "2026-12-30T16:36:03.900669+00:00",
+      "code": 503,
+      "type": "text/plain"
+    },
+    {
+      "url": "https://www.cast.org.cn/xw/TZGG/index.html",
+      "observed": "2026-12-30T16:36:05.997836+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "34090143985897d7dc1e27c891c359da992a2dd5c21af18bbd94bb719c5ffebb"
+    },
+    {
+      "url": "https://www.whut.edu.cn/guojijiaoyu/gjjyxm/",
+      "observed": "2026-12-30T16:36:05.999734+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "b5c56ca274fc74da5d74f1beb51934c3f31208cf9890b669ba3fe4b7c103eb2a"
+    },
+    {
+      "url": "https://www.cinnet.cn/zh-hans/notes1",
+      "observed": "2026-12-30T16:36:06.000133+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "a58a68f8e8d560c5a862576832f9f7f37b284602747fd3ea4d80c3efcd981cca"
+    },
+    {
+      "url": "https://www.whut.edu.cn/hezuojiaoliu/xsjl/",
+      "observed": "2026-12-30T16:36:10.953950+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "a0c13177b9fefbc9180fe9ba71e9adb7d6d8cf43ade8c754a2ecee8afdc0b2ef"
+    },
+    {
+      "url": "https://www.cast.org.cn/xs/TZGG/index.html",
+      "observed": "2026-12-30T16:36:11.008465+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "28ff7ed52e130d637b85ebf9db44b4bcddf87c1d4ae5e98c853272305efd48ae"
+    },
+    {
+      "url": "https://jwc.dlmu.edu.cn/robots.txt",
+      "observed": "2026-12-30T16:36:12.034414+00:00",
+      "code": 503,
+      "type": "text/plain"
+    },
+    {
+      "url": "https://www.dlmu.edu.cn/wzsy/hzjl.htm",
+      "observed": "2026-12-30T16:36:12.439109+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "45df7d709d16c182b43893ef0fd34620121787d78d36f94bfc1a9ff815398812"
+    },
+    {
+      "url": "https://dutdice.dlut.edu.cn/info/1007/22290.htm",
+      "observed": "2026-12-30T16:36:14.450036+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "4f1376a3df5b4664b453da1aca04408a8231ebc6732ce5186346814ad4dfc40f"
+    },
+    {
+      "url": "https://www.hrbeu.edu.cn/robots.txt",
+      "observed": "2026-12-30T16:36:15.289749+00:00",
+      "code": 404,
+      "type": "text/html"
+    },
+    {
+      "url": "https://www.tju.edu.cn/zsjy/xly.htm",
+      "observed": "2026-12-30T16:36:17.763726+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "46ea8cbc38a16c7500fa158b3887122493ac43067236c0b75b1fbddd863cc8d1"
+    },
+    {
+      "url": "https://guoji.nwpu.edu.cn/robots.txt",
+      "observed": "2026-12-30T16:36:18.242300+00:00",
+      "code": 404,
+      "type": "text/html"
+    },
+    {
+      "url": "https://dutdice.dlut.edu.cn/info/1007/22280.htm",
+      "observed": "2026-12-30T16:36:20.041861+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "1781e0aa25c74e94067a62b47fe1a7ab34e2f26ee3ec610e1da0534afa8cadc2"
+    },
+    {
+      "url": "https://www.hrbeu.edu.cn/",
+      "observed": "2026-12-30T16:36:20.233207+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "b52724443c36b760f4b2b76b1c0110d9456beaf59624f3e41b78d131afd2f5ee"
+    },
+    {
+      "url": "https://www.tju.edu.cn/info/1044/1231.htm",
+      "observed": "2026-12-30T16:36:22.615775+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "53d4c2035dab565152b9a0fc97b5dcf5096ac64f46b70c9c7c22c7eea2cefab0"
+    },
+    {
+      "url": "https://studyabroad.hust.edu.cn/robots.txt",
+      "observed": "2026-12-30T16:36:23.504317+00:00",
+      "code": 503,
+      "type": "text/plain"
+    },
+    {
+      "url": "https://dutdice.dlut.edu.cn/info/1007/22010.htm",
+      "observed": "2026-12-30T16:36:23.531559+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "f7bb9372de579e8a2fe715414f0e522529b751a50022130b14f2ec394b7d9509"
+    },
+    {
+      "url": "https://www.cso.org.cn/robots.txt",
+      "observed": "2026-12-30T16:36:24.102940+00:00",
+      "code": 503,
+      "type": "text/plain"
+    },
+    {
+      "url": "https://guoji.nwpu.edu.cn/",
+      "observed": "2026-12-30T16:36:25.096945+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "a64f1408718ed9c780d40e1cd7d862dd9d70ceaaf3c166ce585c4ce4c06e00c2"
+    },
+    {
+      "url": "https://tjusee.tju.edu.cn/robots.txt",
+      "observed": "2026-12-30T16:36:43.590622+00:00",
+      "code": 404,
+      "type": "text/html"
+    },
+    {
+      "url": "https://fao.hrbeu.edu.cn/robots.txt",
+      "observed": "2026-12-30T16:36:43.604327+00:00",
+      "code": 503,
+      "type": "text/plain"
+    },
+    {
+      "url": "https://www.dlmu.edu.cn/info/1665/212808.htm",
+      "observed": "2026-12-30T16:36:45.697614+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "b6134d8d1df695ed8ad2d1f16f6d63dd3104aca190fe5c54352217f01f7f80ea"
+    },
+    {
+      "url": "https://guoji.nwpu.edu.cn/info/1030/10043.htm",
+      "observed": "2026-12-30T16:36:45.727360+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "458dc7125385b25c91127aa1050b4bd6aa06a26192712156cffd4d7bdab7ebf1"
+    },
+    {
+      "url": "https://tjusee.tju.edu.cn/info/1126/4667.htm",
+      "observed": "2026-12-30T16:36:48.943870+00:00",
+      "code": 404,
+      "type": "text/html"
+    },
+    {
+      "url": "https://arch.tju.edu.cn/robots.txt",
+      "observed": "2026-12-30T16:36:50.415561+00:00",
+      "code": 404,
+      "type": "text/html"
+    },
+    {
+      "url": "https://www.oice.zju.edu.cn/robots.txt",
+      "observed": "2026-12-30T16:36:50.982987+00:00",
+      "code": null,
+      "error": "ProxyError"
+    },
+    {
+      "url": "https://www.dlmu.edu.cn/wzsy/hzjl/hzxm/jxjxm.htm",
+      "observed": "2026-12-30T16:36:51.453611+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "3d10a3d4e8c3fcffd38f9fa8bd31159dab25a2a349163c2896b0f5eda674e30d"
+    },
+    {
+      "url": "https://www.ugrs.zju.edu.cn/robots.txt",
+      "observed": "2026-12-30T16:36:52.115324+00:00",
+      "code": null,
+      "error": "ProxyError"
+    },
+    {
+      "url": "https://www.ocean.zju.edu.cn/robots.txt",
+      "observed": "2026-12-30T16:36:52.563341+00:00",
+      "code": null,
+      "error": "ProxyError"
+    },
+    {
+      "url": "https://www.naoce.sjtu.edu.cn/robots.txt",
+      "observed": "2026-12-30T16:36:53.240995+00:00",
+      "code": null,
+      "error": "ProxyError"
+    },
+    {
+      "url": "https://guoji.nwpu.edu.cn/info/1030/10013.htm",
+      "observed": "2026-12-30T16:36:54.472676+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "e6e30a3d3a05e41550caed717020d3d5c7ab5b150ed74b386f50529e0db8eee6"
+    },
+    {
+      "url": "https://arch.tju.edu.cn/info/1165/5151.htm",
+      "observed": "2026-12-30T16:36:54.947326+00:00",
+      "code": 200,
+      "type": "text/html",
+      "sha256": "924b9c2c8251420caa57228785489cda9eb4c649ae4f48202b6810c7ccdd6534"
+    }
+  ]
+}

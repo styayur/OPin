@@ -566,6 +566,24 @@ def describe(row: Record):
         fact(key, value, path)
     details.project_detail(row, facts, flags, materials, costs, funding)
     required = conditions(row, flags, excluded)
+    # The student is the applicant. A later supervisor nomination is a separate step.
+    individual_calls = {sydney.SOURCE, tokyo.SOURCE, summer.WHOI, details.KAUST}
+    detail = row.evidence.get("detail", {})
+    if (
+        required
+        and row.source in individual_calls
+        and (applicants := detail.get("facts", {}).get("applicants"))
+    ):
+        required["args"].append(
+            dict(
+                op="in",
+                field="applicant",
+                values=["individual", "个人"],
+                evidence=applicants,
+                observed=detail["observed"],
+                expires=detail["expires"],
+            )
+        )
     if required:
         fact(
             "eligibility",
@@ -577,6 +595,16 @@ def describe(row: Record):
             else "evidence.requirements",
         )
     preferences = []
+    if row.source == sydney.SOURCE and row.location == "Sydney, Australia":
+        # Target country is a search preference, not citizenship or a residency restriction.
+        preferences.append(
+            dict(
+                op="in",
+                field="target_country",
+                values=["AU", "Australia", "澳大利亚"],
+                evidence=row.location,
+            )
+        )
     for field in ("fee", "funding", "location"):
         rule = row.rules.get(field, {})
         if rule.get("allow") and rule.get("evidence"):

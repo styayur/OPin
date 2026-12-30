@@ -299,8 +299,20 @@
     if (help) el.append(info(help,title));
     return el;
   }
+  // Notices often share a publication clock or closing date. Only public record
+  // timestamps use this bounded cache. The current time is supplied per render.
+  const clockValues = new Map();
+  function noticeTime(s) {
+    let value = clockValues.get(s);
+    if (value===undefined) {
+      if (clockValues.size>=8192) clockValues.clear();
+      value = Date.parse(s);
+      clockValues.set(s,value);
+    }
+    return value;
+  }
   function bound(s,late){
-    return Date.parse(s)+(s.length===10?(late?36:-14)*3600000:0);
+    return noticeTime(s)+(s.length===10?(late?36:-14)*3600000:0);
   }
   // Only parse stable instants once. The current classification always uses the caller's time.
   const times = new WeakMap();
@@ -308,7 +320,7 @@
     let value = times.get(r);
     if (!value) {
       value = {
-        observed:Date.parse(r.observed), expires:Date.parse(r.expires), updated:Date.parse(r.updated),
+        observed:noticeTime(r.observed), expires:noticeTime(r.expires), updated:noticeTime(r.updated),
         opens:r.opens ? bound(r.opens,true) : -Infinity,
         early:r.deadline ? bound(r.deadline,false) : Infinity,
         late:r.deadline ? bound(r.deadline,true) : Infinity
@@ -686,6 +698,7 @@
     return [...new Set([...result.missing, ...fields])].map(fieldLabel);
   }
   const reviewLabel = field => ({
+    applicant:t("申请人其他限制","Other applicant restrictions"),
     open_license:t("许可范围","Licence scope"), maintenance_only:t("维护范围","Maintenance scope"),
     location:t("地区要求","Geographic restrictions")
   })[field] || fieldLabel(field);
@@ -714,6 +727,7 @@
     }
     const aliases = {"本科":"bachelor","硕士":"master","博士":"phd"};
     const values = [...new Set((rule.values || []).map(v=>{
+      if (rule.field==="applicant" && v==="个人") return answers.individual;
       const value = ["degree","target_degree"].includes(rule.field) && Object.hasOwn(aliases,v) ? aliases[v] : v;
       if (["nationality","institution_country","study_country"].includes(rule.field)) {
         if (["us","美国"].includes(value)) return t("美国","US");
@@ -1340,12 +1354,27 @@
   // checks the current clock, source status, saved set and local eligibility.
   const sorted = new Map(), searchesByText = new Map();
   const compareTitle = new Intl.Collator().compare;
+  const byTitle = (a,b)=>compareTitle(a.title,b.title);
+  function byDeadline() {
+    // All rows with a common closing instant have the same date rank. Compare
+    // titles only within that group, retaining source order for equal titles.
+    const groups = new Map(), rows = [];
+    for (const row of items) {
+      const time = timing(row).early;
+      if (!groups.has(time)) groups.set(time,[]);
+      groups.get(time).push(row);
+    }
+    for (const time of [...groups.keys()].sort((a,b)=>a-b)) {
+      const group = groups.get(time);
+      if (group.length>1) group.sort(byTitle);
+      for (const row of group) rows.push(row);
+    }
+    return rows;
+  }
   function textMatches(query,order) {
     if (!sorted.has(order)) {
-      const compare = order==="updated" ? (a,b)=>timing(b).updated-timing(a).updated
-        : order==="title" ? (a,b)=>compareTitle(a.title,b.title)
-        : (a,b)=>timing(a).early-timing(b).early || compareTitle(a.title,b.title);
-      sorted.set(order,items.slice().sort(compare));
+      const compare = order==="updated" ? (a,b)=>timing(b).updated-timing(a).updated : byTitle;
+      sorted.set(order,order==="deadline" ? byDeadline() : items.slice().sort(compare));
     }
     const rows = sorted.get(order);
     if (!query) return rows;
@@ -1988,6 +2017,7 @@
       data=snapshot;
       terms=dict;
       items=data.items;
+      clockValues.clear();
       sorted.clear();
       searchesByText.clear();
       annotations = compatible(extension,data) ? extension.items : null;
