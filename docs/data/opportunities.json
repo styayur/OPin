@@ -1,11 +1,11 @@
 {
   "dataset": "openopportunityindex",
   "schema_version": 1,
-  "dataset_version": "2026-12-29T12:33:35Z",
-  "software_version": "0.9.0",
-  "generated_at": "2026-12-29T12:33:35Z",
+  "dataset_version": "2026-12-30T16:33:17Z",
+  "software_version": "0.10.1",
+  "generated_at": "2026-12-30T16:33:17Z",
   "license": "NOASSERTION",
-  "attribution": "Open Opportunity Index v0.9.0 — https://github.com/styayur/OPin",
+  "attribution": "Open Opportunity Index v0.10.1 — https://github.com/styayur/OPin",
   "counts": {
     "publishable": 87,
     "open_or_upcoming": 32,
@@ -642,7 +642,7 @@
       "availability": {
         "basis": "deadline_only",
         "verified_open": false,
-        "within_interval": true,
+        "within_interval": false,
         "refresh_due_at": "2026-12-30T04:12:48+00:00",
         "declaration": null,
         "dates": {
@@ -937,7 +937,7 @@
       "availability": {
         "basis": "deadline_only",
         "verified_open": false,
-        "within_interval": true,
+        "within_interval": false,
         "refresh_due_at": "2026-12-30T04:12:50+00:00",
         "declaration": null,
         "dates": {
@@ -959,7 +959,7 @@
       "availability": {
         "basis": "deadline_only",
         "verified_open": false,
-        "within_interval": true,
+        "within_interval": false,
         "refresh_due_at": "2026-12-30T04:12:51+00:00",
         "declaration": null,
         "dates": {
@@ -981,7 +981,7 @@
       "availability": {
         "basis": "deadline_only",
         "verified_open": false,
-        "within_interval": true,
+        "within_interval": false,
         "refresh_due_at": "2026-12-30T04:12:54+00:00",
         "declaration": null,
         "dates": {
@@ -1003,7 +1003,7 @@
       "availability": {
         "basis": "deadline_only",
         "verified_open": false,
-        "within_interval": true,
+        "within_interval": false,
         "refresh_due_at": "2026-12-30T04:12:53+00:00",
         "declaration": null,
         "dates": {
@@ -1025,7 +1025,7 @@
       "availability": {
         "basis": "deadline_only",
         "verified_open": false,
-        "within_interval": true,
+        "within_interval": false,
         "refresh_due_at": "2026-12-30T04:12:55+00:00",
         "declaration": null,
         "dates": {
@@ -1047,7 +1047,7 @@
       "availability": {
         "basis": "deadline_only",
         "verified_open": false,
-        "within_interval": true,
+        "within_interval": false,
         "refresh_due_at": "2026-12-30T04:12:56+00:00",
         "declaration": null,
         "dates": {

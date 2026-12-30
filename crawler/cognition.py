@@ -8,6 +8,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
+from crawler import details, summer, tokyo
 from crawler.eligibility import Rule, decide
 from crawler.nexus import Record, fold, moment
 
@@ -26,7 +27,7 @@ DISCIPLINES = {
     ),
     "energy": (
         r"\b(energy|combustion|thermodynamics|power systems?|"
-        r"propulsion)\b|能源|动力工程"
+        r"propulsion|thermal engineering|marine energy)\b|能源|动力工程|热能工程"
     ),
     "electrical": r"\b(electrical|power electronics|electric power)\b|电气|电力",
     "electronics": (
@@ -45,11 +46,15 @@ DISCIPLINES = {
     "physics": r"\b(physics|astrophysics|quantum|photonics|astronomy)\b|物理|量子|天文",
     "chemistry": r"\b(chemistry|chemical|biochemistry)\b|化学",
     "ocean": (
-        r"\b(naval architecture|offshore engineering|ocean engineering|"
+        r"\b(naval architecture|offshore engineering|ocean(?:ographic)? engineering|"
         r"ship design|maritime technology|marine robotics|"
-        r"sustainable shipping|shipbuilding)\b|船舶|海洋工程|海洋技术|造船"
+        r"maritime decarboni[sz]ation|marine energy|sustainable shipping|shipbuilding)\b|"
+        r"船舶|海洋工程|海洋技术|造船|海洋能|航运脱碳"
     ),
-    "marine": r"\b(marine (engineering|propulsion|engines?)|ship propulsion)\b|轮机|船舶动力",
+    "marine": (
+        r"\b(marine (engineering|propulsion|engines?)|ship (propulsion|machinery))\b|"
+        r"轮机|船舶动力|船用机械"
+    ),
     "environment": r"\b(environment(al)?|ecology|climate|sustainability)\b|环境|生态|气候",
     "economics": r"\b(economics?|econometrics|finance)\b|经济|金融",
     "management": r"\b(management|business administration)\b|管理",
@@ -180,6 +185,14 @@ def conditions(row, flags, excluded):
     ):
         return None
     guides = proof.get("guides", {})
+    if source == tokyo.SOURCE and proof.get("detail"):
+        return tokyo.conditions(row, flags)
+    if source in summer.URLS and proof.get("detail"):
+        return summer.conditions(row, flags)
+    if source == details.KAUST and proof.get("detail"):
+        return details.kaust_conditions(row, flags)
+    if source == "ukri" and proof.get("fields", {}).get("signals"):
+        return details.ukri_conditions(row)
     if not note and not extra and not guides:
         return None
     clock = {}
@@ -382,8 +395,12 @@ def describe(row: Record):
                     observed=guide["observed"],
                     expires=row.rules["degree"]["expires"],
                 )
+            elif doc := row.evidence.get("detail"):
+                item.update({key: doc[key] for key in ("url", "observed", "expires")})
             elif isinstance(data.get("eligibility"), dict):
                 item.update(observed=data["eligibility"].get("observed_at"))
+        if field == "fee" and (doc := row.evidence.get("detail")):
+            item.update({key: doc[key] for key in ("url", "observed", "expires")})
         facts.append(item)
 
     def event(name, value, path):
@@ -487,7 +504,7 @@ def describe(row: Record):
             flags.add("free")
         else:
             excluded.add("free")
-        if "application_fee" not in extra:
+        if "application_fee" not in extra and not row.evidence.get("detail"):
             costs.append("Entry fee: " + value)
         fact("fee", value, "rules.fee.evidence")
     if row.source == "ukri" and row.program == "Loan":
@@ -518,6 +535,12 @@ def describe(row: Record):
         if not isinstance(value, str) or not value:
             continue
         path = "evidence.requirements." + key
+        if (
+            row.source == "oist"
+            and row.evidence.get("detail")
+            and key in {*MATERIALS, "photo", "english_score", "application_fee"}
+        ):
+            continue
         if key in MONEY:
             dest = (
                 costs
@@ -537,6 +560,7 @@ def describe(row: Record):
         if key == "language_waiver":
             flags.add("waiver")
         fact(key, value, path)
+    details.project_detail(row, facts, flags, materials, costs, funding)
     required = conditions(row, flags, excluded)
     if required:
         fact(

@@ -57,6 +57,9 @@ h1 { font-size:clamp(1.75rem,3vw,2.25rem); line-height:1.3; font-weight:600; let
 #filters,.profile { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-block:16px }
 #filters { grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(15rem,1fr); align-items:end; gap:12px 24px }
 #conditions,#retention { grid-column:1/-1 }
+#proofFilters { grid-column:1/-1; min-width:0; margin:0; padding:0; border:none }
+#proofFilters legend { padding:0; font-weight:550; font-size:.94rem }
+#proofFilters .hint { margin-top:2px }
 #conditions { border-block:1px solid var(--line) }
 #conditions>summary { justify-content:start }
 #conditions>summary::after { margin-left:0 }
@@ -153,6 +156,13 @@ dialog::backdrop { background:rgb(23 36 30 / 30%) }
 .steps[open] { padding-bottom:8px }
 .verdict { font-weight:600 }
 .verdict.alert { margin-inline:0 }
+.evidenceSummary { font-size:.91rem; font-weight:550; color:var(--link) }
+.materials ul { margin:0; padding-left:1.25rem }
+.materials li+li { margin-top:6px }
+.materials li::marker { color:var(--accent) }
+.linkOrigin { margin-left:4px }
+.tracePath { font-size:.86rem; color:var(--muted) }
+#asof .issuesLink { padding:4px; min-height:32px; font-size:inherit; color:var(--warn); text-decoration:underline; text-underline-offset:4px }
 .annotations dl+dl,.moreProfile { border-top:1px solid var(--line) }
 .annotations dl { padding-block:12px }
 .moreProfile[open]>.profile { margin-top:8px }
@@ -210,6 +220,7 @@ details[open]>summary::after { transform:rotate(180deg) }
 }
 @media(max-width:48rem) {
   :root { --edge:16px; --group:20px }
+  :root.locked { scrollbar-gutter:auto }
   nav { gap:4px; min-height:58px }
   nav button { font-size:.875rem; padding:8px }
   .wordmark { margin-right:6px; gap:4px; font-size:1.25rem }
@@ -229,6 +240,7 @@ details[open]>summary::after { transform:rotate(180deg) }
   .sections { border-bottom:0; margin-bottom:2px }
   .sort { margin-top:6px }
   .caption { padding:0 0 8px; min-height:36px }
+  #asof { flex-wrap:wrap }
   dialog,.reading[open],.comparing[open] { width:100%; max-height:100dvh; height:100dvh; border-radius:0 }
   .matrix .cells { grid-template-columns:1fr; gap:12px }
   .panelHead { padding:6px 12px 6px var(--edge) }
@@ -267,6 +279,7 @@ details[open]>summary::after { transform:rotate(180deg) }
   .reading h2 { font-size:.9rem }
   #asof,#count { font-size:.82rem }
   #asof { gap:0 }
+  #asof .issuesLink { margin-right:6px }
   #asof .tip { margin:0 }
   dl { grid-template-columns:minmax(5rem,32%) minmax(0,1fr) }
 }

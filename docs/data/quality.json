@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "dataset_version": "2026-12-29T12:33:35Z",
+  "dataset_version": "2026-12-30T16:33:17Z",
   "records": 87,
   "by_source": {
     "amgen": 3,
@@ -27,7 +27,7 @@
     "upcoming": 1
   },
   "active": 32,
-  "active_within_interval": 7,
+  "active_within_interval": 0,
   "verified_open": 0,
   "eligibility_notes": 24,
   "observed_fields": {

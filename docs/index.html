@@ -6,10 +6,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self';style-src 'self';img-src 'self' data:;connect-src 'self';form-action 'none';base-uri 'none';object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>OPin · 开放机会索引</title>
-<link rel="stylesheet" href="assets/nexus.css?v=0.10.0">
+<link rel="stylesheet" href="assets/nexus.css?v=0.10.1">
 <link rel="alternate" type="application/rss+xml" title="OPin" href="api/v1/feed.xml">
-<script defer src="assets/cognition.js?v=0.10.0"></script>
-<script defer src="assets/nexus.js?v=0.10.0"></script>
+<script defer src="assets/cognition.js?v=0.10.1"></script>
+<script defer src="assets/nexus.js?v=0.10.1"></script>
 </head>
 <body>
 <a class="skip" href="#q" data-en="Skip to search">跳到搜索</a>
@@ -50,6 +50,11 @@
 <option value="review" data-en="Include uncertain outcomes">符合或待核实</option>
 <option value="pending" data-en="Needs checking">仅待核实</option>
 </select></label>
+<fieldset id="proofFilters" aria-describedby="proofHint">
+<legend data-en="Evidence required">须有依据</legend>
+<div class="bar options" id="proofOptions"></div>
+<p class="hint" id="proofHint" data-en="Actionable means verified open with at least one requirement you can check. These filters always require current evidence.">可决策机会已确认开放，至少有一项必要条件可比对。本组筛选始终要求依据有效。</p>
+</fieldset>
 <details id="conditions">
 <summary data-en="Applicants, funding &amp; dates">申请人、资助与时间</summary>
 <div class="criteria">
@@ -61,7 +66,7 @@
 <div class="bar options" id="flags"></div>
 </div>
 </details>
-<label class="preset" id="retention"><input type="checkbox" id="keep" checked><span data-en="Keep opportunities with unconfirmed information">保留筛选条件尚未核实的机会</span></label>
+<label class="preset" id="retention"><input type="checkbox" id="keep" checked><span data-en="Keep uncertain matches for other criteria">其他筛选条件保留待核实结果</span></label>
 </div>
 <div class="bar" id="selection">
 <div class="bar" id="applied"></div>
@@ -94,7 +99,8 @@
 <a href="classic.html" data-en="Classic index">经典索引</a>
 <a href="method.html" data-en="Methods">收录方法</a>
 <a href="api/v1/feed.xml">RSS</a><a href="api/v1/calendar.ics">ICS</a><a href="api/v1/index.json">JSON</a><a href="api/v1/openapi.json">OpenAPI</a>
-<span class="space"></span><a href="https://github.com/styayur/OPin/releases/tag/v0.10.0">OPin 0.10.0 · Cognition</a>
+<span class="space"></span><span id="build" data-en="Build OPin 0.10.1 · Empiria">当前构建 OPin 0.10.1 · Empiria</span>
+<a href="https://github.com/styayur/OPin/releases/latest" data-en="Latest stable release">最新正式版</a>
 </footer>
 </main>
 <dialog id="panel" aria-labelledby="panelTitle">

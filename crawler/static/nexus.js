@@ -1,5 +1,8 @@
 "use strict";
 (() => {
+  // Revalidate all three public resources while the shell initialises. No profile
+  // information is read or included in these same-origin requests.
+  const initial = loadSnapshot();
   const $ = id => document.getElementById(id);
   const key = "opin.nexus.";
   let storageError = false;
@@ -44,6 +47,12 @@
     ...dims, applicant:t("申请主体","Applying as"), enrollment:t("学籍状态","Enrolment"),
     study_country:t("学籍所在地","Country of study"), study_year:t("在读年级","Year of study"),
     graduation_year:t("毕业年份","Graduation year"), residence:t("居住地区","Residence"),
+    admission_year:t("入学年份","Admission year"), gpa:t("平均成绩（原始分）","GPA (original score)"),
+    gpa_scale:t("成绩满分","Maximum GPA"), rank_percent:t("专业排名（前 %）","Rank (top %)"),
+    work_permit:t("工作许可","Work permit"), visa:t("签证","Visa"), work_years:t("工作年限","Years of experience"),
+    invited:t("已获邀请","Invited"), team_size:t("团队人数","Team size"),
+    partners:t("合作机构数","Partner organisations"),
+    kaust_affiliation:t("KAUST 在读学生或校友","KAUST student or alumnus"),
     birth_date:t("出生日期","Birth date"), nomination:t("已获提名","Nominated"),
     institution_type:t("所在机构类型","Institution type"), english_medium:t("英语授课证明","English-medium proof"),
     ielts:t("雅思总分","IELTS overall"), target_country:t("目标国家或地区","Target country or region"),
@@ -65,7 +74,8 @@
     fee:["free","paid"], funding:["funded","unfunded"]
   };
   for (const field of ["nomination","english_medium","approval","equivalent","full_time",
-    "final_two_years","graduate_before_start","open_license","maintenance_only","academician"]) choices[field] = ["yes","no"];
+    "final_two_years","graduate_before_start","open_license","maintenance_only","academician",
+    "invited","kaust_affiliation"]) choices[field] = ["yes","no"];
   choices.applicant = ["individual","team",...choices.institution_type];
   const answers = {
     "":t("未填写","Unspecified"), bachelor:t("本科","Bachelor’s"), master:t("硕士","Master’s"),
@@ -96,7 +106,10 @@
     arts:t("艺术","Arts"), interdisciplinary:t("跨学科","Interdisciplinary")
   };
   const facets = {
-    individual:t("个人申请","Individual applicants"), bachelor:t("本科生","Undergraduates"), master:t("硕士生","Master’s students"),
+    actionable:t("可决策机会","Actionable"), requirements:t("可比对必要条件","Checkable requirements"),
+    cost:t("费用明确","Costs listed"), funding_evidence:t("资助或奖励明确","Funding or awards listed"),
+    materials:t("材料明确","Materials listed"), apply:t("有申请入口","Application link"),
+    individual:t("可个人申请","Individual applicants"), bachelor:t("本科生申请路径","Undergraduate route"), master:t("硕士生","Master’s students"),
     international:t("国际学生","International students"), mainland:t("中国大陆学生","Mainland China students"),
     free:t("免申请费","No application fee"), full:t("全额资助","Fully funded"), stipend:t("提供补贴","Stipend"),
     funded:t("有资助说明","Funding listed"), summer:t("暑期项目","Summer programme"), remote:t("远程参与","Remote"),
@@ -146,7 +159,8 @@
     SimbeRobotics:"Simbe Robotics", shieldai:"Shield AI", weride:"WeRide", allenai:"Allen AI",
     "nlnet-guide":t("NLnet 资助说明","NLnet funding guide"), "nlnet-faq":t("NLnet 常见问题","NLnet FAQ"),
     "oist-support":t("OIST 项目与资助","OIST programme & support"), "nsf-sstem":"NSF S-STEM",
-    "mozilla-2027":"Mozilla Fellowship 2027"
+    "mozilla-2027":"Mozilla Fellowship 2027", "kaust-vsrp":"KAUST VSRP",
+    "whoi-ssf":"Woods Hole Oceanographic Institution", "hku-srp":"University of Hong Kong"
   };
   function sourceName(key) {
     const id = key.replace(/^(board|lever)-/, "");
@@ -314,6 +328,10 @@
     types:[], disciplines:[], flags:[], excluded:[], materials:[], costs:[], funding:[], modes:[], dates:[], facts:[]
   };
   const semantics = r => annotations?.[r.id] || unknownFacts;
+  const evidenceFor = (r,now)=>annotations && globalThis.Cognition?.coverage
+    ? Cognition.coverage(r,semantics(r),now,classify(r,now)==="verified") : {};
+  const currentRow = (r,now)=>!r.conflicts.length && r.status!=="unavailable" &&
+    timing(r).observed<=now && now<timing(r).expires;
   function compatible(extension,snapshot) {
     if (!globalThis.Cognition || extension?.version!==1 || extension.generated!==snapshot.generated ||
         !extension.items) return false;
@@ -336,7 +354,7 @@
       if (r.conflicts.length) { state = "CONFLICT"; reason = "conflict"; }
       else if (r.status === "unavailable") reason = "unavailable";
       else if (!evidence) reason = "missing_evidence";
-      else if (!(Date.parse(r.observed)<=now && now<Date.parse(rule.expires || r.expires))) reason = "expired";
+      else if (!currentRow(r,now) || rule.expires && !(now<Date.parse(rule.expires))) reason = "expired";
       else if (value == null || value === "") reason = "no_profile";
       else {
         if (field === "age" && ("min" in rule || "max" in rule))
@@ -390,15 +408,42 @@
   }
   function funds(r,now=Date.now()) {
     const s = semantics(r);
-    const costs = s.costs.length ? s.costs : [feeText(r)].filter(Boolean);
+    const costs = currentValues(r,s.costs.length ? s.costs : [feeText(r)].filter(Boolean),now);
     const award = r.evidence.fields?.fields?.["Funding type"] || r.rules.funding?.evidence;
     let funding = s.funding.length ? s.funding : award ? [award] : [];
-    funding = funding.filter(v=>{
-      const facts = s.facts.filter(f=>v===f.value || v.endsWith(": "+f.value));
-      return !facts.length || facts.some(f=>validFact(f,now));
-    });
+    funding = currentValues(r,funding,now);
     if (funding.length>1) funding = funding.filter(v=>!s.facts.some(f=>f.field==="applicants" && f.value===v));
     return {costs:joined(costs.map(v=>v.startsWith("Entry fee: ") && feeText(r) || v)),funding:joined(funding)};
+  }
+  function currentValues(r,values,now) {
+    if (!currentRow(r,now)) return [];
+    const s = semantics(r);
+    return values.filter(v=>{
+      // Values without a separate source clock in older snapshots inherit the record clock.
+      const facts = s.facts.filter(f=>v===f.value || v.endsWith(": "+f.value) ||
+        f.locator?.startsWith("evidence.detail.materials.") && v.startsWith(f.value+" ("));
+      return !facts.length || facts.some(f=>validFact(f,now));
+    });
+  }
+  const materialStatus = {
+    required:t("必需","Required"), optional:t("可选","Optional"),
+    conditional:t("符合特定条件时必需","Conditionally required"), later:t("后续阶段","Later stage"),
+    unknown:t("要求未说明","Requirement unspecified")
+  };
+  function documents(r,now) {
+    const detail = r.evidence.detail;
+    return currentValues(r,semantics(r).materials,now).flatMap(value=>{
+      const doc = detail?.materials?.find(d=>value===d.label+" ("+d.status+")" || value===d.label);
+      if (!doc) return [value];
+      if (!validFact(detail,now)) return [];
+      return [(materialStatus[doc.status] || materialStatus.unknown)+" · "+doc.label];
+    });
+  }
+  function individualStatus(r,now) {
+    const s = semantics(r);
+    if (!currentRow(r,now) || !supported(s,"individual",now)) return "";
+    if (s.excluded.includes("individual")) return t("不接受个人申请","No individual applications");
+    return s.flags.includes("individual") ? facets.individual : "";
   }
   function countryNames(value) {
     if (typeof value!=="string" || !value) return [];
@@ -462,13 +507,17 @@
   let opener, y = 0, detail, needsRender = false, refreshPanel;
   function watchDates(records,draw) {
     const at = Date.now(), edges = [];
+    function watch(item,depth=0) {
+      if (!item || depth>16) return;
+      if (item.observed) edges.push(Date.parse(item.observed));
+      if (item.expires) edges.push(Date.parse(item.expires));
+      if (Array.isArray(item.args)) for (const child of item.args) watch(child,depth+1);
+    }
     for (const r of records) {
       const {observed,expires,early,late} = timing(r);
       edges.push(observed,expires,early,late);
-      for (const item of [...Object.values(r.evidence.guides || {}),...semantics(r).facts]) {
-        if (item.observed) edges.push(Date.parse(item.observed));
-        if (item.expires) edges.push(Date.parse(item.expires));
-      }
+      const s = semantics(r);
+      for (const item of [...Object.values(r.evidence.guides || {}),...s.facts,s.required,...(s.preferences || [])]) watch(item);
     }
     // Never rebuild a reader while someone is using it unless a clock boundary was crossed.
     refreshPanel = () => {
@@ -590,7 +639,7 @@
       messages.push(t("补充条件已过期","Supplementary terms expired"));
     else if (r.current !== "archive" && semantics(r).facts.some(f=>!validFact(f,Date.now())))
       messages.push(t("部分依据尚待核验","Some evidence needs review"));
-    if (Object.values(r.evidence.fields).some(f => f?.state === "needs_review"))
+    if (Object.values(r.evidence.fields || {}).some(f => f?.state === "needs_review"))
       messages.push(t("部分内容待复核","Review needed"));
     return messages;
   }
@@ -615,13 +664,19 @@
     return b;
   }
   function toCheck(r,result) {
-    const known = new Set(result.trace.filter(x=>x.evidence).map(x=>x.field));
+    const known = new Set(result.trace.filter(x=>x.evidence && !["expired","unavailable","conflict"].includes(x.reason)).map(x=>x.field));
     const money = funds(r);
     if (money.costs) known.add("fee");
     const s = semantics(r);
     if (money.funding && s.flags.includes("funded") && supported(s,"funded",Date.now())) known.add("funding");
     if (r.location) known.add("location");
     const fields = Object.keys(dims).filter(k=>!known.has(k));
+    if (annotations) {
+      const now = Date.now(), coverage = evidenceFor(r,now);
+      if (!individualStatus(r,now)) fields.push("applicant");
+      if (!coverage.materials) fields.push("materials");
+      if (!coverage.apply) fields.push("apply_url");
+    }
     return [...new Set([...result.missing, ...fields])].map(fieldLabel);
   }
   const reviewLabel = field => ({
@@ -665,9 +720,17 @@
     const warn = result.overall === "ineligible" || result.overall === "conflict";
     group.append(node("p",overall[result.overall],"verdict"+(warn ? " alert" : "")));
     const shown = new Set([note, r.evidence.applicant_restriction]);
+    // Matching one term in NOT(AND(...)) does not by itself imply an exclusion.
+    function directExclusion(item) {
+      if (item.role!=="exclusion") return false;
+      const path = item.path?.split(".").slice(0,-2) || [];
+      let parent = semantics(r);
+      for (const key of path) parent = parent?.[key];
+      return parent?.op==="not";
+    }
     if (result.overall==="ineligible") {
       const blockers = result.trace.filter(x=>x.role==="required" && x.state==="FALSE" ||
-        x.role==="exclusion" && x.state==="TRUE");
+        directExclusion(x) && x.state==="TRUE");
       if (blockers.length) {
         const failed = [...new Set(blockers.map(x=>fieldLabel(x.field)))];
         const issue = node("p",t("受限条件 · ","Blocking requirements · ")+joined(failed),"risk");
@@ -696,7 +759,7 @@
       group.append(node("p",required.op==="any"
         ? t("其中一条路径即可满足这组条件。","One of these routes satisfies this requirement.")
         : t("请逐项核对以下必要条件。","Check each of the following requirements."),"hint"),paths);
-    } else if (required?.args?.length) group.append(node("p",expression(required),"hint"));
+    } else if (required) group.append(node("p",expression(required),"hint"));
     if (note && note !== r.evidence.applicant_restriction) {
       const text = node("p",note);
       group.append(required?.args?.length && note.length>200 ?
@@ -725,13 +788,18 @@
         const {field,state,reason,role} = item;
         const dim = node("dt",reason==="extraction_failed" ? reviewLabel(field) : fieldLabel(field));
         if (!preference && role !== "required") dim.append(node("small",roles[role]));
-        const exclusion = role==="exclusion", neutral = ["alternative","waiver","condition"].includes(role);
-        const cls = state === "TRUE" ? exclusion ? "mismatch" : "match"
+        const exclusion = directExclusion(item), composite = !exclusion && role==="exclusion";
+        const neutral = ["alternative","waiver","condition"].includes(role);
+        const cls = composite || role==="condition" ? "unknown-value" : state === "TRUE" ? exclusion ? "mismatch" : "match"
           : state === "FALSE" ? neutral ? "unknown-value" : exclusion ? "match" : "mismatch" : "unknown-value";
         const explanation = exclusion && state==="TRUE" ? t("受此限制","Exclusion applies") :
           exclusion && state==="FALSE" ? t("不受此限制","Exclusion does not apply") :
+          (composite || role==="condition") && state==="TRUE" ? t("此项为真","True for this term") :
+          (composite || role==="condition") && state==="FALSE" ? t("此项为假","False for this term") :
+          neutral && state==="FALSE" ? t("此路径未满足","This route is unmet") :
           reasons[reason] || states[cls] || states.review;
         const value = node("dd",explanation,cls);
+        if (item.path) value.dataset.path = item.path;
         const personal = input[item.input_field || field];
         if (present(personal)) {
           const answer = choices[field] && Object.hasOwn(answers,personal) ? answers[personal] : String(personal);
@@ -743,6 +811,14 @@
           const quote = node("p",text,"hint");
           value.append(text.length>160 ? disclosure(t("查看依据","Read evidence"),"steps",quote) : quote);
           shown.add(text);
+        }
+        if (item.locator && item.evidence) {
+          const evidence = disclosure(t("依据位置","Evidence location"),"tracePath",
+            node("code",item.locator));
+          const fact = semantics(r).facts.find(f=>f.value===item.evidence && f.url);
+          const origin = fact?.url || r.evidence.detail?.url || r.evidence.guidance?.url || r.url;
+          if (origin) evidence.append(link(siteName(origin),origin,"linkOrigin"));
+          value.append(evidence);
         }
         list.append(dim,value);
       }
@@ -770,6 +846,8 @@
     return group;
   }
   function feeText(r) {
+    const fee = r.evidence.detail?.money?.find(m=>m.kind==="application_fee");
+    if (fee) return fee.label;
     const status = r.rules.fee?.allow?.[0];
     if (status === "free") return t("免报名费","No entry fee");
     if (status === "paid") return t("需付费","Fee applies");
@@ -794,6 +872,14 @@
     "Opportunity status":t("公告状态","Opportunity status")
   };
   const factNames = {
+    apply_url:t("官方申请入口","Official application link"), motivation:t("动机信","Motivation letter"),
+    detail:t("项目说明","Programme details"), support:t("支持政策","Support"),
+    facts:t("已核实信息","Verified facts"), label:t("说明","Wording"),
+    signals:t("资格与金额","Eligibility and amounts"), money:t("费用与资助","Fees and funding"),
+    anchors:t("原文位置","Source sections"), international:facets.international,
+    tax:t("税费","Taxes"), projects:t("项目目录","Project directory"),
+    salary:t("薪资","Salary"), living_allowance:t("生活补助","Living allowance"),
+    material:t("材料要求","Document requirements"), other:t("其他要求","Other requirements"),
     types:t("机会类型","Opportunity type"), disciplines:t("学科","Discipline"), flags:t("项目特征","Characteristics"),
     materials:t("申请材料","Application materials"), costs:t("费用","Costs"), funding:dims.funding,
     modes:t("参与方式","Participation"), dates:t("关键日期","Key dates"), required:t("必要条件","Requirements"),
@@ -847,6 +933,7 @@
           "Opening date":"opens","Opportunity status":"status"})[key]);
       const state = conflict ? t("依据有冲突","Conflicting evidence")
         : proof.state === "needs_review" ? t("待复核","Review needed")
+        : proof.method === "carry_forward" ? t("沿用上次记录","Retained observation")
         : record.status === "unavailable" ? t("上次未能核实","Last check failed")
         : stale(record) ? t("核验已过期","Verification expired") : t("已采集","Observed");
       const native = Array.isArray(raw) ? raw.join(" · ") : typeof raw !== "object" ? String(raw) : "";
@@ -882,6 +969,12 @@
     if (r.observed) line.append(t(" · 采集于 "," · Observed ")+timestamp(r.observed));
     proof.append(line);
     if (r.expires) proof.append(node("p",t("下次复核时间 · ","Next review · ")+timestamp(r.expires),"hint"));
+    for (const guide of [r.evidence.detail,r.evidence.detail?.support]) {
+      if (!guide?.url || !guide.section) continue;
+      const section = node("p",null,"hint");
+      section.append(link(t("申请说明","Application guidance"),guide.url),guide.section);
+      proof.append(section);
+    }
     if (r.conflicts.length) proof.append(node("p",t("来源说法不一，请分别核对。","Sources disagree. Compare each record."),"risk"));
     proof.append(...evidenceRows(r,legacy));
     const facts = semantics(r).facts;
@@ -967,7 +1060,7 @@
     }
   }
   function details(r) {
-    const current = classify(r,Date.now());
+    const now = Date.now(), current = classify(r,now);
     panel(topic(r.kind),r);
     const status = node("span",layers[current],"tag "+current);
     const context = node("span",topic(r.kind));
@@ -1004,7 +1097,16 @@
     const s = semantics(r);
     const overview = [joined(s.disciplines,subjects),joined(s.modes,modes)].filter(Boolean);
     if (overview.length) add(node("p",overview.join(" · "),"hint"));
+    const covered = evidenceFor(r,now);
+    const individual = individualStatus(r,now);
+    const summary = [covered.actionable ? facets.actionable : covered.requirements && facets.requirements,
+      s.flags.includes("individual") && individual,
+      currentRow(r,now) && s.flags.includes("bachelor") && supported(s,"bachelor",now) && facets.bachelor,
+      covered.cost && facets.cost,covered.funding_evidence && facets.funding_evidence,
+      covered.materials && facets.materials].filter(Boolean);
+    if (summary.length) add(node("p",summary.join(" · "),"evidenceSummary"));
     const warnings = flags({...r,current});
+    if (individual && s.excluded.includes("individual")) warnings.push(individual);
     if (r.conflicts.length) warnings.push(r.conflicts.map(fieldLabel).join(" / "));
     if (r.conflicts.length || r.status === "unavailable") warnings.push(t("日期仅供回顾","Dates for reference only"));
     if (r.evidence.applicant_restriction) warnings.push(r.evidence.applicant_restriction);
@@ -1026,7 +1128,21 @@
     const label = r.source === "ccfddl" ? t("查看会议日历","Conference calendar")
       : r.status === "unavailable" ? t("重试原链接","Try source link")
       : r.official ? t("查看官方公告","View official notice") : t("查看来源页面","View source");
-    actions.append(link(label,r.url,"primary"),bookmark(r),comparisonButton(r),
+    const apply = current==="verified" && covered.apply;
+    if (apply) {
+      const direct = link(factNames.apply_url,apply,"primary apply");
+      direct.onclick = event=>{
+        const at = Date.now();
+        if (classify(r,at)!=="verified" || evidenceFor(r,at).apply!==apply) {
+          event.preventDefault();
+          details(r);
+          notify(t("入口依据已过期，请核对官方公告。","The application link needs rechecking. See the notice."));
+        }
+      };
+      actions.append(direct);
+    }
+    if (apply!==r.url) actions.append(link(label,r.url,apply ? "text" : "primary"));
+    actions.append(bookmark(r),comparisonButton(r),
       button(t("复制链接","Copy link"),()=>copy(location.origin+location.pathname+"#opportunity="+encodeURIComponent(r.id)),"text","share"));
     add(actions,eligibility(r));
     syncComparison();
@@ -1034,13 +1150,29 @@
     const {costs,funding} = funds(r);
     if (costs || funding) {
       money.append(heading(t("费用与资助","Fees & funding"),"prize"));
-      if (costs) money.append(node("p",costs));
-      if (funding) money.append(node("p",funding));
+      if (costs) money.append(node("p",dims.fee+" · "+costs));
+      if (funding) money.append(node("p",t("资助与奖励","Funding & awards")+" · "+funding));
+      const detail = r.evidence.detail;
+      for (const source of [detail,detail?.support]) {
+        if (!source?.money || !validFact(source,now)) continue;
+        if (source.facts?.tax) money.append(node("p",source.facts.tax,"risk"));
+        for (const entry of source.money) {
+          if (![costs,funding].some(value=>value.includes(entry.label))) continue;
+          const notes = [entry.guaranteed===false && t("非保证发放","Not guaranteed"),
+            entry.guaranteed===true && t("保证发放","Guaranteed"),
+            entry.separate_application===true && t("需另行申请","Separate application required"),
+            entry.applies_to,entry.conditions].filter(Boolean);
+          if (notes.length) money.append(node("p",[fieldLabel(entry.kind),...notes].join(" · "),"hint"));
+        }
+      }
     }
     add(money);
-    if (s.materials.length) {
+    const materials = documents(r,now);
+    if (materials.length) {
       const section = node("section",null,"materials");
-      section.append(heading(factNames.materials),node("p",joined(s.materials)));
+      const list = node("ul");
+      for (const item of materials) list.append(node("li",item));
+      section.append(heading(factNames.materials),list);
       add(section);
     }
     add(proof);
@@ -1143,6 +1275,7 @@
       return item;
     }),"chosen");
     row(t("申请状态","Application status"),selected.map(r=>layers[classify(r,now)]));
+    row(facets.individual,selected.map(r=>individualStatus(r,now)));
     row(fieldNames.closing,selected.map(r=>when(r.deadline)));
     row(t("项目周期","Programme dates"),facts.map(s=>s.dates
       .filter(d=>["project_start","project_end","duration"].includes(d.event))
@@ -1160,12 +1293,12 @@
     row(dims.fee,selected.map(r=>funds(r).costs));
     row(dims.funding,selected.map(r=>funds(r).funding));
     row(fieldNames.place,selected.map((r,i)=>[r.location,joined(facts[i].modes,modes)].filter(Boolean).join(" · ")));
-    row(factNames.materials,facts.map(s=>joined(s.materials)));
+    row(factNames.materials,selected.map(r=>joined(documents(r,now))));
     row(t("待核实","To check"),results.map((result,i)=>{
       const f = facts[i], r = selected[i];
       const pending = [...flags({...r,current:classify(r,now)}),...toCheck(r,result),
         !r.deadline && fieldNames.closing, !f.disciplines.length && factNames.disciplines,
-        !f.materials.length && factNames.materials, !f.dates.some(d=>d.event==="project_start") && dateNames.project_start,
+        !documents(r,now).length && factNames.materials, !f.dates.some(d=>d.event==="project_start") && dateNames.project_start,
         !f.dates.some(d=>d.event==="project_end") && dateNames.project_end].filter(Boolean);
       return joined([...new Set(pending)]);
     }));
@@ -1174,23 +1307,48 @@
     watchDates(selected,compare);
   }
   const texts = new WeakMap();
+  // Only text and public, immutable sort keys survive a render. Every filter still
+  // checks the current clock, source status, saved set and local eligibility.
+  const sorted = new Map(), searchesByText = new Map();
+  const compareTitle = new Intl.Collator().compare;
+  function textMatches(query,order) {
+    if (!sorted.has(order)) {
+      const compare = order==="updated" ? (a,b)=>timing(b).updated-timing(a).updated
+        : order==="title" ? (a,b)=>compareTitle(a.title,b.title)
+        : (a,b)=>timing(a).early-timing(b).early || compareTitle(a.title,b.title);
+      sorted.set(order,items.slice().sort(compare));
+    }
+    const rows = sorted.get(order);
+    if (!query) return rows;
+    const id = order+" "+query;
+    if (!searchesByText.has(id)) {
+      const words = query.split(/\s+/).map(expand);
+      if (searchesByText.size===8) searchesByText.delete(searchesByText.keys().next().value);
+      searchesByText.set(id,rows.filter(r=>matchText(r,words)));
+    }
+    return searchesByText.get(id);
+  }
   function expand(word) {
     const group = Object.entries(terms).find(([k,v])=>word===k || v.includes(word));
     return (group ? [group[0],...group[1]] : [word]).map(w =>
       /^(?:[a-z]{1,3}|interns?|co-op)$/.test(w) ? new RegExp("\\b"+w+"\\b") : w);
   }
   function matchText(r,words) {
-    const s = semantics(r);
-    const text = texts.get(r) ?? fold([r.title,r.kind,r.location,r.organizer,r.source,
-      r.program,r.field,r.series,r.edition,sourceName(r.source),topic(r.kind),
-      joined(s.types,types),joined(s.disciplines,subjects)].join(" "));
-    texts.set(r,text);
+    let text = texts.get(r);
+    if (text===undefined) {
+      const s = semantics(r);
+      text = fold([r.title,r.kind,r.location,r.organizer,r.source,
+        r.program,r.field,r.series,r.edition,sourceName(r.source),topic(r.kind),
+        joined(s.types,types),joined(s.disciplines,subjects)].join(" "));
+      texts.set(r,text);
+    }
     return words.every(group => group.some(w => typeof w==="string" ? text.includes(w) : w.test(text)));
   }
   const switches = ["individual","free","summer","remote","marine","open_source","waiver"];
-  const extensions = ["type","discipline","fit","audience","students","support",...switches];
+  const proofs = ["actionable","requirements","cost","funding_evidence","materials","apply"];
+  const extensions = ["type","discipline","fit","audience","students","support",...switches,...proofs];
   const fields = ["kind","source","type","discipline","fit","audience","students","support","after","before"];
-  const toggles = ["cn","keep",...switches];
+  const toggles = ["cn","keep",...switches,...proofs];
   function fillOptions(id,values,placeholder) {
     $(id).add(new Option(placeholder,""));
     for (const [key,label] of Object.entries(values)) $(id).add(new Option(label,key));
@@ -1200,12 +1358,12 @@
   for (const [id,values] of Object.entries({
     audience:["bachelor","master"], students:["international","mainland"], support:["funded","full","stipend"]
   })) fillOptions(id,Object.fromEntries(values.map(k=>[k,facets[k]])),t("不限","Any"));
-  for (const id of switches) {
+  for (const id of [...switches,...proofs]) {
     const box = node("label",null,"preset"), input = node("input");
     input.type = "checkbox";
     input.id = id;
     box.append(input,node("span",facets[id]));
-    $("flags").append(box);
+    $(proofs.includes(id) ? "proofOptions" : "flags").append(box);
   }
   function filterState() {
     const state = {layer,savedOnly};
@@ -1256,11 +1414,17 @@
   }
 
   // Keep temporary judgements out of records so JSON, RSS and changes never carry a profile.
-  const explanations = new WeakMap();
+  const explanations = new Map();
+  const plainOutcomes = Object.fromEntries(Object.keys(overall).map(outcome=>
+    [outcome,{hits:[],pending:[],outcome,priority:0,why:""}]));
+  function accepts(fit,outcome) {
+    if (fit==="met") return outcome==="met";
+    if (fit==="pending") return outcome!=="met" && outcome!=="ineligible";
+    return fit!=="review" || outcome!=="ineligible";
+  }
   function compareCriteria(r,state,wanted,now,input) {
     const s = semantics(r), hits = [], pending = [];
-    const time = timing(r);
-    const current = !r.conflicts.length && r.status!=="unavailable" && time.observed<=now && now<time.expires;
+    const current = currentRow(r,now);
     if (state.type) {
       if (s.types.includes(state.type)) hits.push(types[state.type]);
       else if (!s.types.length || s.types.length===1 && s.types[0]==="other") pending.push(types[state.type]);
@@ -1290,10 +1454,9 @@
     if (state.fit || state.cn || state.sort==="eligibility") {
       const result = decision(r,now,input);
       outcome = result.overall;
-      if ((state.fit==="met" && outcome!=="met") ||
-          (state.fit==="pending" && ["met","ineligible"].includes(outcome)) ||
-          (state.fit==="review" || state.cn) && outcome==="ineligible") return;
-      preferences = result.trace.filter(x=>x.role==="preference" && x.state==="TRUE").length;
+      if (!accepts(state.fit,outcome) || state.cn && outcome==="ineligible") return;
+      if (state.sort==="eligibility")
+        for (const x of result.trace) if (x.role==="preference" && x.state==="TRUE") preferences++;
       if (state.cn && (outcome!=="met" ||
           !["degree","nationality"].every(k=>result.trace.some(x=>x.field===k && x.state==="TRUE"))))
         pending.push(t("本科学历与国籍","Degree & citizenship"));
@@ -1313,7 +1476,7 @@
     } else if (state.sort==="completeness") {
       const money = funds(r,now);
       const dimensions = [r.deadline,r.location,r.evidence.eligibility || s.required,s.disciplines.length,
-        money.costs,money.funding,s.materials.length,s.modes.length];
+        money.costs,money.funding,currentValues(r,s.materials,now).length,s.modes.length];
       priority = dimensions.filter(Boolean).length;
       why = t("已列信息 ","Information listed ")+priority+" / "+dimensions.length;
     } else if (state.sort==="relevance" && state.q.trim()) {
@@ -1349,6 +1512,9 @@
     const meta = node("p",[publisher(r),topic(r.kind),r.location].filter(Boolean).join(" · "),"meta");
     const risks = flags(r);
     if (risks.length) meta.append(node("span",risks.join(" · "),"alert"));
+    if (r.current==="verified" && evidenceFor(r,Date.now()).actionable) {
+      meta.append(node("span"," · "+facets.actionable,"match"));
+    }
     text.append(name,meta);
     const reason = explainResult(explanations.get(r));
     if (reason) text.append(node("p",reason,"hint why"));
@@ -1372,13 +1538,14 @@
     if (resetLimit) limit = 25;
     const state = filterState(), now = Date.now(), input = profileNow();
     const {q,cn,source,kind,sort} = state;
-    const words = fold(q).split(/\s+/).filter(Boolean).map(expand);
+    const order = sort==="title" || sort==="updated" ? sort : "deadline";
     if (annotations) try { sessionStorage.setItem(key+"view",JSON.stringify(state)); } catch { /* Optional session continuity. */ }
     $("discover").setAttribute("aria-pressed",!savedOnly);
     $("saved").setAttribute("aria-pressed",savedOnly);
     $("timeline").hidden = !savedOnly;
     $("heading").textContent = savedOnly ? t("我的收藏","Saved opportunities") : t("开放机会索引","Opportunity index");
     const wanted = [state.audience,state.students,state.support,...switches.filter(id=>state[id])].filter(Boolean);
+    const requiredEvidence = proofs.filter(id=>state[id]);
     const criteria = wanted.length || state.type || state.discipline || state.after || state.before || cn;
     const rank = ["eligibility","funding","completeness","relevance"].includes(sort);
     const assess = criteria || rank || state.fit;
@@ -1386,26 +1553,45 @@
     const notes = [];
     if (backwards) notes.push(t("截止区间的结束日期应不早于开始日期。","The end of the deadline range must not precede the start."));
     if (cn) notes.push(t("按中国国籍和本科学历预筛。","Preset uses CN and bachelor’s level."));
+    if (state.actionable) notes.push(t("可决策说明有条件可核对，个人资格请查看详情。",
+      "Actionable records have requirements to check. See details for personal eligibility."));
     if (layer==="radar") notes.push(messages.radar);
     if (state.fit || sort==="eligibility") notes.push(t("只比对已知要求。偏好仅用于同等结果的排序。","Only known requirements are checked. Preferences break ties."));
     if (sort==="completeness") notes.push(t("按已列明的截止日期、地点、资格、学科、费用、资助、材料和形式排序。",
       "Counts listed deadlines, locations, requirements, disciplines, costs, funding, materials and formats."));
     if (sort==="funding") notes.push(t("按全额资助、补贴、其他资助说明排序。","Full funding first, then stipends and other funding information."));
     if (sort==="relevance") notes.push(t("优先匹配标题和机构。","Prioritises title and organisation matches."));
-    const pool = items.filter(r => (!savedOnly || saved.includes(r.id)) && (!source || r.source === source)
-      && (!kind || r.kind === kind) && (!words.length || matchText(r,words))
-      && !backwards && (!assess || meetsFilters(r)));
-    function meetsFilters(r) {
-      const result = compareCriteria(r,state,wanted,now,input);
-      if (result) explanations.set(r,result);
-      return !!result;
+    function hasEvidence(r) {
+      const coverage = evidenceFor(r,now);
+      return requiredEvidence.every(key=>coverage[key]);
     }
+    const rows = backwards ? [] : textMatches(fold(q),order);
+    const bookmarks = savedOnly ? new Set(saved) : null;
+    const verifiedFirst = layer==="active" && order==="deadline", leads = [];
+    explanations.clear();
+    filtered = [];
     const counts = {active:0,verified:0,radar:0,archive:0};
-    for (const r of pool) {
+    for (const r of rows) {
+      if (bookmarks && !bookmarks.has(r.id) || source && r.source!==source || kind && r.kind!==kind) continue;
+      if (requiredEvidence.length && !hasEvidence(r)) continue;
+      let explanation;
+      if (criteria || rank) {
+        explanation = compareCriteria(r,state,wanted,now,input);
+        if (!explanation) continue;
+      } else if (state.fit) {
+        const outcome = decision(r,now,input).overall;
+        if (!accepts(state.fit,outcome)) continue;
+        explanation = plainOutcomes[outcome];
+      }
       r.current = classify(r,now);
       counts[r.current]++;
       if (r.current !== "archive") counts.active++;
+      if (layer==="active" ? r.current==="archive" : r.current!==layer) continue;
+      if (assess) explanations.set(r,explanation);
+      if (verifiedFirst && r.current==="radar") leads.push(r);
+      else filtered.push(r);
     }
+    if (leads.length) filtered = filtered.concat(leads);
     for (const b of $("scope").querySelectorAll("[data-layer]")) {
       const id = b.dataset.layer;
       b.setAttribute("aria-pressed",id===layer);
@@ -1416,7 +1602,6 @@
       $("scope").append(info(layer,layers[layer]));
       $("scope").dataset.help = layer;
     }
-    filtered = pool.filter(r => layer==="active" ? r.current!=="archive" : r.current===layer);
     if (criteria && state.keep && filtered.length) {
       const pending = filtered.filter(r=>explanations.get(r).pending.length).length;
       if (pending) notes.push(t("含 "+number.format(pending)+" 条条件待核实的机会，依据较完整的排在前面。",
@@ -1424,22 +1609,15 @@
     }
     $("explain").hidden = !notes.length;
     $("explain").textContent = notes.join(" ");
-    filtered.sort((a,b)=>{
-      if (assess) {
-        const x = explanations.get(a), y = explanations.get(b);
-        const diff = x.pending.length-y.pending.length || y.priority-x.priority;
-        if (diff) return diff;
-      }
-      if (sort==="title") return a.title.localeCompare(b.title);
-      if (sort==="updated") return timing(b).updated-timing(a).updated;
-      return (cn && layer==="active" ? Number(["grant","research funding"].includes(a.kind))-Number(["grant","research funding"].includes(b.kind)) : 0) ||
-        (layer==="active" ? Number(b.current==="verified")-Number(a.current==="verified") : 0) ||
-        timing(a).early-timing(b).early||a.title.localeCompare(b.title);
+    // A stable sort keeps the same title/date and verified-first tie breakers.
+    if (criteria || rank) filtered.sort((a,b)=>{
+      const x = explanations.get(a), y = explanations.get(b);
+      return x.pending.length-y.pending.length || y.priority-x.priority ||
+        (cn && verifiedFirst ? Number(["grant","research funding"].includes(a.kind))-Number(["grant","research funding"].includes(b.kind)) : 0);
     });
     applied(state);
     $("count").textContent = number.format(filtered.length)+t(" 条结果",filtered.length===1 ? " result" : " results");
     const visible = filtered.slice(0,limit);
-    if (!assess) visible.forEach(r=>explanations.delete(r));
     $("rows").replaceChildren(...(filtered.length ? visible.map(entry) : [empty()]));
     syncComparison();
     $("more").hidden = limit >= filtered.length;
@@ -1455,6 +1633,8 @@
       "Optional. Saved only in this browser. Unanswered questions stay open."),"hint");
     intro.append(info("privacy",t("本地隐私","Privacy")));
     const inputs = {}, numbers = {age:[0,120],graduation_year:[1900,2200],study_year:[1,30],semesters:[0,100],membership_years:[0,120,0.5],
+      admission_year:[1900,2200],gpa:[0,100,"any"],gpa_scale:[0.01,100,"any"],rank_percent:[0,100,"any"],
+      work_years:[0,120,"any"],team_size:[1,1000000],partners:[0,1000000],
       ielts:[0,9,0.5],ielts_component:[0,9,0.5],toefl:[0,120]};
     function group(names) {
       const grid = node("div",null,"profile");
@@ -1471,7 +1651,7 @@
           input.type = "date";
           if (k==="birth_date") input.max = new Date().toISOString().slice(0,10);
         } else {
-          input.maxLength = k==="nationality" || k.endsWith("_country") ? 64 : 100;
+          input.maxLength = ["nationality","work_permit","visa"].includes(k) || k.endsWith("_country") ? 64 : 100;
           if (k==="nationality" || k==="residence" || k.endsWith("_country"))
             input.placeholder = t("两位地区代码，如 CN","Two letters, e.g. CN");
           if (k==="language") input.placeholder = t("多项用英文逗号分隔","Separate with commas");
@@ -1487,10 +1667,11 @@
     }
     const main = group(["degree","discipline","enrollment","applicant","nationality","age"]);
     const education = disclosure(t("学籍、毕业与学位","Education & graduation"),"moreProfile",
-      group(["study_country","graduation_year","study_year","semesters","full_time","final_two_years","graduate_before_start","equivalent"]));
+      group(["study_country","admission_year","graduation_year","study_year","semesters","full_time",
+        "final_two_years","graduate_before_start","equivalent","kaust_affiliation","gpa","gpa_scale","rank_percent"]));
     const additional = disclosure(t("地区、机构与项目","Residence, institution & project"),"moreProfile",
       group(["residence","birth_date","institution_type","institution_country","nomination","approval","open_license","maintenance_only",
-        "membership_years","academician"]));
+        "membership_years","academician","invited","team_size","partners","work_years","work_permit","visa"]));
     const language = disclosure(t("语言与考试","Language & tests"),"moreProfile",
       group(["language","english_medium","ielts","ielts_component","toefl"]));
     const interests = disclosure(t("地点、时间与费用偏好","Location, dates & cost preferences"),"moreProfile",
@@ -1512,6 +1693,7 @@
     actions.append(button(t("保存资料","Save profile"),()=>{
       const next = {...profile};
       inputs.project_end.min = inputs.project_start.value;
+      inputs.gpa.max = inputs.gpa_scale.value || "100";
       for (const [k,input] of Object.entries(inputs)) {
         if (!input.checkValidity()) {
           const more = input.closest("details");
@@ -1652,8 +1834,7 @@
         STALE:t("核验过期","Stale"), BLOCKED_POLICY:t("访问政策受限","Access restricted"),
         QUARANTINED:t("暂停使用","Quarantined"), RETIRED:t("停止维护","Retired")
       };
-      const problems = sources.filter(([,s])=>s.health ? !["HEALTHY","EMPTY_VALID"].includes(s.health.state)
-        : s.error || s.complete===false);
+      const problems = sources.filter(hasIssue);
       const observations = items.map(r=>r.observed).filter(Boolean).sort((a,b)=>Date.parse(b)-Date.parse(a));
       const active = items.filter(r=>classify(r,Date.now())!=="archive");
       const coverage = active.filter(r=>r.evidence.eligibility).length;
@@ -1694,6 +1875,8 @@
       link("OpenAPI","api/v1/openapi.json"),link("GitHub · CLI · MCP",repo+"/blob/main/DISCOVERY.md"));
     if (data) add(disclosure(t("来源与署名","Attribution"),"credits",...data.attribution.map(s=>node("p",s,"hint"))));
   }
+  const hasIssue = ([,s])=>s.health ? !["HEALTHY","EMPTY_VALID"].includes(s.health.state)
+    : s.error || s.complete===false;
   document.documentElement.lang = zh ? "zh-CN" : "en";
   document.title = "OPin · "+t("开放机会索引","Open Opportunity Index");
   if (!zh) {
@@ -1764,20 +1947,25 @@
     if (!response.ok) throw Error();
     return response.json();
   }
-  async function start() {
+  function loadSnapshot() {
+    return Promise.all([load("index"),load("terms"),load("semantics").catch(()=>null)]);
+  }
+  async function start(request=loadSnapshot()) {
     $("rows").replaceChildren();
     $("count").textContent=t("正在载入机会…","Loading opportunities…");
     try {
-      const [snapshot,dict,extension] = await Promise.all([load("index"),load("terms"),load("semantics").catch(()=>null)]);
+      const [snapshot,dict,extension] = await request;
       data=snapshot;
       terms=dict;
       items=data.items;
+      sorted.clear();
+      searchesByText.clear();
       annotations = compatible(extension,data) ? extension.items : null;
       $("availability").hidden = !!annotations;
       $("availability").replaceChildren(t("部分资料未能同步。已保留基础索引，暂不应用扩展筛选。",
         "Some data did not sync. Basic search is available. Additional filters are paused."),
         button(t("重试","Retry"),()=>location.reload(),"text"));
-      for (const id of extensions) $(id).disabled = !annotations;
+      for (const id of extensions) $(id).disabled = !annotations || proofs.includes(id) && !globalThis.Cognition?.coverage;
       for (const option of $("sort").options) {
         if (["eligibility","funding","completeness"].includes(option.value)) option.disabled = !annotations;
       }
@@ -1789,10 +1977,19 @@
         const control = $(k);
         control.replaceChildren(new Option(k==="kind" ? t("全部类别","All topics") : t("全部来源","All sources"),""));
         const label = k==="kind" ? topic : sourceName;
-        [...new Set(items.map(r=>r[k]))].sort((a,b)=>label(a).localeCompare(label(b),locale))
+        const collator = new Intl.Collator(locale);
+        [...new Set(items.map(r=>r[k]))].sort((a,b)=>collator.compare(label(a),label(b)))
           .forEach(v=>control.add(new Option(label(v),v)));
       }
       $("asof").replaceChildren(t("索引更新 · ","Updated ")+day(data.generated)+" UTC",info("fresh",t("数据时效","Freshness")));
+      const issues = Object.entries(data.sources).filter(hasIssue).length;
+      if (issues) $("asof").prepend(button(t(issues+" 个来源需复核",issues+" source checks to review"),()=>{
+        about();
+        const problems = body.querySelector(".issues");
+        problems.open = true;
+        problems.querySelector("summary").focus();
+        problems.scrollIntoView({block:"start"});
+      },"issuesLink"));
       try { restore(JSON.parse(sessionStorage.getItem(key+"view"))); } catch { /* Keep defaults. */ }
       render();
       if (routeId()) route();
@@ -1808,10 +2005,10 @@
       $("count").textContent=t("数据暂时无法载入","Index unavailable");
       const error = node("section",null,"empty");
       error.append(node("p",t("请检查网络后重试，或浏览经典索引。","Check your connection or browse the classic index.")),
-        button(t("重新载入","Retry"),start,"secondary"),link(t("经典索引","Classic index"),"classic.html"));
+        button(t("重新载入","Retry"),()=>start(),"secondary"),link(t("经典索引","Classic index"),"classic.html"));
       $("rows").replaceChildren(error);
     }
   }
   if (storageError) storageWarning();
-  start();
+  start(initial);
 })();

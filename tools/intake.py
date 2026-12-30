@@ -9,6 +9,7 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
+from crawler import details, summer, tokyo
 from crawler.config import SOURCES_DIR
 from crawler.health import feed_delay, host_holds, prior_attempts
 from crawler.programmes import GUIDES, extract
@@ -20,7 +21,18 @@ from tools.ledger import feed_audit
 
 OUT = Path("dist/intake")
 PAGE_SIZE = 40
-HTML = {*GUIDES, "oist", "nlnet", "ukri", "simpler-grants", "erasmus-mundus", "erasmus-guide"}
+HTML = {
+    *GUIDES,
+    *summer.URLS,
+    tokyo.SOURCE,
+    details.KAUST,
+    "oist",
+    "nlnet",
+    "ukri",
+    "simpler-grants",
+    "erasmus-mundus",
+    "erasmus-guide",
+}
 # Minimal facts only. Never persist form fields or the publisher's full paragraphs.
 FACTS = {
     "oist": {
@@ -49,6 +61,10 @@ FACTS = {
             "4 to 6 months",
         ),
         "transcript": ("Transcript and Diploma", "Transcript and diploma"),
+        "enrollment": (
+            "please upload a certificate of enrollment from your institution",
+            "Enrolment certificate if no diploma yet",
+        ),
         "statement": ("Statement of Purpose", "Statement of purpose"),
         "cv": ("Curriculum Vitae (CV)", "CV"),
         "references": (
@@ -92,6 +108,16 @@ def registry():
         and datetime.fromisoformat(review["reviewed_at"]).date() <= datetime.now(UTC).date()
     ):
         raise ValueError("Feed review missing")
+    details.check_registry(config)
+    review = config["programme_review"]["sources"][tokyo.SOURCE]
+    if (
+        config["feeds"][tokyo.SOURCE] != [tokyo.URL, tokyo.POLICY, 2]
+        or review["urls"] != [tokyo.URL]
+        or review["policy"] != tokyo.POLICY
+        or not review["scope"]
+        or not review["basis"]
+    ):
+        raise ValueError("Unreviewed university endpoint")
     boards = config["board_review"]
     if (
         not boards["reviewed_by"]
@@ -124,6 +150,14 @@ def registry():
 
 
 def requests_for(key, url, limit):
+    if key in summer.URLS:
+        for link in summer.URLS[key]:
+            yield link, None
+        return
+    if key == details.KAUST:
+        yield details.KAUST_GUIDE, None
+        yield details.KAUST_LIST, None
+        return
     for page in range(1, limit):
         if key == "grants-gov":
             yield url, {"oppStatuses": "posted", "rows": 100, "startRecordNum": (page - 1) * 100}
@@ -234,6 +268,12 @@ def erasmus_catalogue(body):
 
 
 def project(key, body, *, stats=None):
+    if key == tokyo.SOURCE:
+        return tokyo.project(body)
+    if key in summer.URLS:
+        return summer.page(key, body)
+    if key == details.KAUST:
+        return details.kaust_page(body)
     if key in GUIDES:
         return extract(key, body)
     if key == "erasmus-mundus":
@@ -273,6 +313,7 @@ def project(key, body, *, stats=None):
                 dict(
                     title=" ".join(link.stripped_strings),
                     url=link["href"],
+                    **details.ukri_signals(section, fields),
                     fields={
                         k: v
                         for k, v in fields.items()
@@ -305,14 +346,17 @@ def project(key, body, *, stats=None):
         ]
     if key in {"oist", "nlnet"}:
         soup = BeautifulSoup(body, "lxml")
-        lines = [" ".join(p.stripped_strings) for p in soup.select("tr,p,h1,h2,h3,li")]
+        lines = [
+            re.sub(r"\s+([.,])", r"\1", details.words(p))
+            for p in soup.select("tr,p,h1,h2,h3,li,strong")
+        ]
         facts = {
             field: fact
             for field, (anchor, fact) in FACTS[key].items()
             if any(anchor in line for line in lines)
         }
         if key == "nlnet":
-            selected = [x for x in lines if re.search("next deadline", x, re.I) and len(x) < 160]
+            selected = [x for x in lines if re.match("Next deadline:", x) and len(x) < 160]
         else:
             selected = [
                 x
@@ -320,7 +364,11 @@ def project(key, body, *, stats=None):
                 if re.match(r"(Spring|Fall) 20\d\d Internship|Those who are currently enrolled", x)
                 and len(x) < 650
             ]
-        return [{"line": line, "requirements": facts} for line in selected]
+        return [
+            {"line": line, "requirements": facts}
+            | (details.nlnet_call(soup, line) if key == "nlnet" else {})
+            for line in selected
+        ]
     data = json.loads(body)
     if key.startswith(("board-", "lever-")):
         rows = []
@@ -439,7 +487,9 @@ def collect(key, spec):
     with RestrictedClient(
         policy,
         max_requests=limit,
-        requests_per_second=0.5 if key in {"simpler-grants", "erasmus-mundus"} else 1.0,
+        requests_per_second=0.5
+        if key in {"simpler-grants", "erasmus-mundus", details.KAUST, *summer.URLS}
+        else 1.0,
         max_redirects=0,
         max_bytes=8_000_000 if key in {"ccfddl", "board-spacex"} else 2_500_000,
     ) as client:
@@ -499,6 +549,10 @@ def collect(key, spec):
                         continue
                 if key in {"simpler-grants", "erasmus-mundus"}:
                     # A bounded window. A page with fewer extracted rows may be incomplete.
+                    continue
+                if key in summer.URLS and address != summer.URLS[key][-1]:
+                    continue
+                if key == details.KAUST and address == details.KAUST_GUIDE:
                     continue
                 if key == "ukri" and len(rows) == 10:
                     continue

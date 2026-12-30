@@ -8,13 +8,36 @@ from crawler.receipts import fingerprint, provenance
 
 def feed_audit(key, receipt, policy):
     """Rows remain in the adjacent whitelisted projection. Bind it, including ordering."""
-    from tools.nexus import from_row
+    from crawler import details, summer, tokyo
+    from tools.nexus import from_row, uid
 
     pages = []
     for page in receipt["pages"]:
         records, rejected = [], []
         for n, raw in enumerate(page["rows"]):
             base = {"row": n, "digest": fingerprint(raw)}
+            if key == tokyo.SOURCE:
+                records.append(
+                    base
+                    | {"id": tokyo.TARGET, "precision": {"deadline": "instant", "opens": "date"}}
+                )
+                continue
+            if key == summer.WHOI:
+                records.append(
+                    base
+                    | (
+                        {"id": "whoi-ssf-2027", "precision": {"deadline": "instant"}}
+                        if page["url"] == summer.BASE
+                        else {"guide": key}
+                    )
+                )
+                continue
+            if key == details.KAUST:
+                if page["url"] == details.KAUST_GUIDE:
+                    records.append(base | {"guide": key})
+                else:
+                    records.append(base | {"id": uid(key, raw["url"]), "precision": {}})
+                continue
             if key in (set(GUIDES) - {"mozilla-2027"}) | {"erasmus-guide"}:
                 records.append(base | {"guide": key})
                 continue

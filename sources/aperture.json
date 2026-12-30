@@ -741,6 +741,26 @@
       "https://boards-api.greenhouse.io/v1/boards/stratolaunch/jobs",
       "https://docs.greenhouse.io/job-board.html",
       2
+    ],
+    "kaust-vsrp": [
+      "https://admissions.kaust.edu.sa/study/internships",
+      "https://admissions.kaust.edu.sa/study/internships",
+      3
+    ],
+    "whoi-ssf": [
+      "https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/",
+      "https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/",
+      4
+    ],
+    "hku-srp": [
+      "https://gradsch.hku.hk/news_and_events/news_and_future_events/summer-research-programme-2027",
+      "https://gradsch.hku.hk/news_and_events/news_and_future_events/summer-research-programme-2027",
+      2
+    ],
+    "utokyo-amgen": [
+      "https://www.u-tokyo.ac.jp/en/prospective-students/amgen_program.html",
+      "https://www.u-tokyo.ac.jp/en/general/site_policy.html",
+      2
     ]
   },
   "paused": {
@@ -1172,6 +1192,64 @@
         "Hermeus",
         "https://jobs.lever.co/hermeus/1bc5c858-1b04-4093-80a0-2ba3491afc60"
       ]
+    }
+  },
+  "programme_review": {
+    "reviewed_by": "OPin automated source review",
+    "reviewed_at": "2026-12-30",
+    "decision": "approved",
+    "rights": "Public announcements and admission facts only, attributed to the institution. No blanket licence. No project descriptions, form content, attachments, names or contact details.",
+    "sources": {
+      "kaust-vsrp": {
+        "publisher": "King Abdullah University of Science and Technology (KAUST)",
+        "urls": [
+          "https://admissions.kaust.edu.sa/study/internships",
+          "https://admissions.kaust.edu.sa/internship/search"
+        ],
+        "policy": "https://admissions.kaust.edu.sa/robots.txt",
+        "policy_observed": "2026-12-30T16:17:54.316393+00:00",
+        "status": 404,
+        "scope": "Two linked public pages at ≤0.5 requests/s. Require a fresh robots decision every run. Project and application links are not fetched.",
+        "basis": "VSRP admissions names the official active directory and directs each student to apply via a specific project. Public institutional statements support factual indexing only."
+      },
+      "whoi-ssf": {
+        "publisher": "Woods Hole Oceanographic Institution",
+        "urls": [
+          "https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/",
+          "https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/ssf-admissions/",
+          "https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/ssf-faqs/"
+        ],
+        "policy": "https://www.whoi.edu/robots.txt",
+        "policy_observed": "2026-12-30T16:18:08.760306+00:00",
+        "status": 200,
+        "robots_sha256": "eb348562b49e3b6e76e95b7eef4790f94f4979d91b4a2301df733f87687dbf10",
+        "scope": "Fixed public admissions pages at ≤0.5 requests/s, live policy check each run. No account, portal requests or downloadable files.",
+        "basis": "The 2027 call identifies an active application window. Admissions and FAQ describe requirements, stipend and international restrictions. One programme, no project expansion."
+      },
+      "hku-srp": {
+        "publisher": "The University of Hong Kong",
+        "urls": [
+          "https://gradsch.hku.hk/news_and_events/news_and_future_events/summer-research-programme-2027"
+        ],
+        "policy": "https://gradsch.hku.hk/robots.txt",
+        "policy_observed": "2026-12-30T16:17:54.313606+00:00",
+        "status": 200,
+        "robots_sha256": "8bf105e7048939b31a020ba1d6b525d019315d900bf0de458d0b30e9859256c7",
+        "scope": "Fixed public admissions pages at ≤0.5 requests/s, live policy check each run. No account, portal requests or downloadable files.",
+        "basis": "The Graduate School publishes a specific 2027 application period and requirements. A future round cannot be marked open until re-observed in the window."
+      },
+      "utokyo-amgen": {
+        "publisher": "The University of Tokyo",
+        "urls": [
+          "https://www.u-tokyo.ac.jp/en/prospective-students/amgen_program.html"
+        ],
+        "policy": "https://www.u-tokyo.ac.jp/en/general/site_policy.html",
+        "policy_observed": "2026-12-30T16:26:58.124061+00:00",
+        "status": 200,
+        "robots_sha256": "5ad670d3d1198473789cf35142146896f7bbef45a81fc3a9dd4f37fc4b1a3b6c",
+        "scope": "Only the named programme notice after live robots check. No application form or documents.",
+        "basis": "Public host notice and site link policy. Attribute and link to original. Index dates, amounts and factual eligibility only."
+      }
     }
   }
 }

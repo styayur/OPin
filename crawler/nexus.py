@@ -173,6 +173,11 @@ class Profile(Strict):
     admission_year: int | None = Field(default=None, ge=1900, le=2200, strict=True)
     study_year: int | None = Field(default=None, ge=1, le=30, strict=True)
     semesters: int | None = Field(default=None, ge=0, le=100, strict=True)
+    invited: Literal["", "yes", "no"] = ""
+    kaust_affiliation: Literal["", "yes", "no"] = ""
+    gpa_scale: float | None = Field(default=None, ge=0.01, le=100, strict=True)
+    partners: int | None = Field(default=None, ge=0, le=1000000, strict=True)
+    team_size: int | None = Field(default=None, ge=1, le=1000000, strict=True)
     gpa: float | None = Field(default=None, ge=0, le=100, strict=True)
     rank_percent: float | None = Field(default=None, ge=0, le=100, strict=True)
     work_years: float | None = Field(default=None, ge=0, le=120, strict=True)
@@ -314,6 +319,7 @@ class Index(Strict):
         return cls.model_validate_json(Path(path).read_bytes())
 
     def query(self, query, *, now=None, deadlines=False):
+        from crawler.actionability import STRICT, coverage
         from crawler.cognition import current_facets, decide, describe
 
         now = now or datetime.now(UTC)
@@ -375,6 +381,11 @@ class Index(Strict):
                 ):
                     continue
                 flags, excluded = current_facets(r, semantic, now)
+                if strict := STRICT.intersection(query.flags):
+                    proofs = coverage(r, semantic, now)
+                    if not all(proofs[k] for k in strict):
+                        continue
+                    flags.update(strict)
                 if any(
                     f in excluded or (f not in flags and not query.keep_unknown)
                     for f in query.flags
