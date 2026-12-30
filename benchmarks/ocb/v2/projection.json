@@ -1,0 +1,403 @@
+{
+  "ukri": [
+    {
+      "url": "https://www.ukri.org/opportunity/",
+      "observed": "2026-12-30T16:17:06.357006+00:00",
+      "sha256": "6ff655f30fc3ba6c671cb5239ec6790c898ef13fd5793fb23c049dc64049a94b",
+      "rows": [
+        {
+          "title": "UK International Ocean Drilling Programme moratorium awards",
+          "url": "https://www.ukri.org/opportunity/uk-international-ocean-drilling-programme-moratorium-awards/",
+          "signals": {
+            "invited": "You can apply for funding if you are invited and are a member of science parties for IODP3 drilling expeditions and SPARC projects.",
+            "institution": "You must be based at a UK research organisation eligible for NERC funding.",
+            "Total fund": "£1,000,000",
+            "Award range": "£12,500 - £50,000"
+          },
+          "fields": {
+            "Opportunity status": "Open",
+            "Funders": "Natural Environment Research Council (NERC)",
+            "Funding type": "Grant",
+            "Opening date": "23 December 2026 9:00am UK time",
+            "Closing date": "Open - no closing date"
+          }
+        },
+        {
+          "title": "Tackle group-based child sexual exploitation and abuse",
+          "url": "https://www.ukri.org/opportunity/tackle-group-based-child-sexual-exploitation-and-abuse/",
+          "signals": {
+            "institution": "You must be based at a UK research organisation eligible for ESRC funding."
+          },
+          "fields": {
+            "Opportunity status": "Open",
+            "Funders": "Economic and Social Research Council (ESRC)",
+            "Funding type": "Grant",
+            "Opening date": "21 December 2026 9:00am UK time",
+            "Closing date": "9 February 2027 4:00pm UK time"
+          }
+        },
+        {
+          "title": "UK Korea collaboration: Engineering biology for precision therapeutic delivery to the brain",
+          "url": "https://www.ukri.org/opportunity/uk-korea-collaboration-engineering-biology-for-precision-therapeutic-delivery-to-the-brain/",
+          "signals": {
+            "institution": "You must be based at a UK research organisation eligible for MRC funding."
+          },
+          "fields": {
+            "Opportunity status": "Upcoming",
+            "Funders": "Medical Research Council (MRC)",
+            "Funding type": "Grant",
+            "Opening date": "16 February 2027 9:00am UK time",
+            "Closing date": "20 April 2027 4:00pm UK time"
+          }
+        },
+        {
+          "title": "UK–Japan Collaboration: Engineering Biology for precision CNS therapeutics",
+          "url": "https://www.ukri.org/opportunity/uk-japan-collaboration-engineering-biology-for-precision-cns-therapeutics/",
+          "signals": {
+            "institution": "You must be based at a UK research organisation eligible for MRC funding."
+          },
+          "fields": {
+            "Opportunity status": "Upcoming",
+            "Funders": "Medical Research Council (MRC)",
+            "Funding type": "Grant",
+            "Opening date": "26 January 2027 9:00am UK time",
+            "Closing date": "23 March 2027 4:00pm UK time"
+          }
+        },
+        {
+          "title": "UKRI: Sustainable efficiencies in urban environments",
+          "url": "https://www.ukri.org/opportunity/ukri-sustainable-efficiencies-in-urban-environments/",
+          "signals": {
+            "institution": "You must be based at a UK research organisation eligible for UKRI funding.",
+            "Total fund": "£7,500,000",
+            "Maximum award": "£1,250,000"
+          },
+          "fields": {
+            "Opportunity status": "Open",
+            "Funders": "Natural Environment Research Council (NERC) , UK Research and Innovation",
+            "Funding type": "Grant",
+            "Opening date": "15 December 2026 9:00am UK time",
+            "Closing date": "28 April 2027 4:00pm UK time"
+          }
+        },
+        {
+          "title": "DiRAC and GridPP8 funding review",
+          "url": "https://www.ukri.org/opportunity/dirac-and-gridpp8-funding-review/",
+          "signals": {
+            "institution": "You must be based at a UK research organisation eligible for STFC funding.",
+            "Total fund": "£40,000,000"
+          },
+          "fields": {
+            "Opportunity status": "Open",
+            "Funders": "Science and Technology Facilities Council (STFC)",
+            "Funding type": "Grant",
+            "Opening date": "15 December 2026 9:00am UK time",
+            "Closing date": "18 March 2027 4:00pm UK time"
+          }
+        }
+      ]
+    },
+    {
+      "url": "https://www.ukri.org/opportunity/page/2/",
+      "observed": "2026-12-30T16:17:38.068125+00:00",
+      "sha256": "aedc3b4894adfb1f5ec2503df2a0b08ac39c60c4bdd1c2c80664800eb3f5cc0d",
+      "rows": [
+        {
+          "title": "Pre-announcement: improving multimodal stratification of brain disorders",
+          "url": "https://www.ukri.org/opportunity/improving-multimodal-stratification-of-brain-disorders/",
+          "signals": {
+            "institution": "You must be based at a UK research organisation eligible for MRC funding.",
+            "Total fund": "£2,500,000",
+            "Maximum award": "£435,000"
+          },
+          "fields": {
+            "Opportunity status": "Upcoming",
+            "Funders": "Medical Research Council (MRC)",
+            "Funding type": "Grant",
+            "Opening date": "7 January 2027 9:00am UK time",
+            "Closing date": "9 March 2027 4:00pm UK time"
+          }
+        },
+        {
+          "title": "UKRI Research on Research Security Hub",
+          "url": "https://www.ukri.org/opportunity/ukri-research-on-research-security-hub/",
+          "signals": {
+            "institution": "You must be based at a UK research organisation eligible for UKRI funding.",
+            "Total fund": "£6,250,000",
+            "Maximum award": "£6,250,000"
+          },
+          "fields": {
+            "Opportunity status": "Open",
+            "Funders": "UK Research and Innovation",
+            "Funding type": "Grant",
+            "Opening date": "11 December 2026 9:00am UK time",
+            "Closing date": "23 February 2027 4:00pm UK time"
+          }
+        }
+      ]
+    },
+    {
+      "url": "https://www.ukri.org/opportunity/page/8/",
+      "observed": "2026-12-30T16:17:54.856282+00:00",
+      "sha256": "7bf7e29c5da6f3f0932661f1066f5d5f15e1b945266737a34fb1e14bb0dc2e6d",
+      "rows": [
+        {
+          "title": "AHRC Catalyst Awards: applicant-led mode",
+          "url": "https://www.ukri.org/opportunity/ahrc-catalyst-awards-applicant-led-mode/",
+          "signals": {
+            "institution": "You must be based at a UK research organisation eligible for AHRC funding.",
+            "Award range": "£100,000 - £300,000"
+          },
+          "fields": {
+            "Opportunity status": "Open",
+            "Funders": "Arts and Humanities Research Council (AHRC)",
+            "Funding type": "Grant",
+            "Opening date": "23 September 2026 9:00am UK time",
+            "Closing date": "Open - no closing date"
+          }
+        },
+        {
+          "title": "AHRC Standard research grant: applicant-led mode",
+          "url": "https://www.ukri.org/opportunity/ahrc-responsive-mode-standard-research-grant/",
+          "signals": {
+            "institution": "You must be based at a UK research organisation eligible for AHRC funding.",
+            "Award range": "£300,000 - £1,500,000"
+          },
+          "fields": {
+            "Opportunity status": "Open",
+            "Funders": "Arts and Humanities Research Council (AHRC)",
+            "Funding type": "Grant",
+            "Opening date": "23 September 2026 9:00am UK time",
+            "Closing date": "Open - no closing date"
+          }
+        },
+        {
+          "title": "Centres of Excellence for Regulatory Science and Innovation",
+          "url": "https://www.ukri.org/opportunity/centres-of-excellence-for-regulatory-science-and-innovation/",
+          "signals": {
+            "institution": "You must be based at a UK research organisation eligible for Medical Research Council (MRC) funding.",
+            "Total fund": "£20,000,000"
+          },
+          "fields": {
+            "Opportunity status": "Open",
+            "Funders": "Medical Research Council (MRC)",
+            "Funding type": "Grant",
+            "Opening date": "22 September 2026 9:00am UK time",
+            "Closing date": "12 January 2027 4:00pm UK time"
+          }
+        },
+        {
+          "title": "Biodiversa+ 2026 to 2027: novel ecosystems (BiodivFuture)",
+          "url": "https://www.ukri.org/opportunity/biodiversa-2026-to-2027-novel-ecosystems-biodivfuture/",
+          "signals": {
+            "institution": "You must be based at a UK research organisation eligible for funding.",
+            "Total fund": "£3,750,000",
+            "Maximum award": "£375,000"
+          },
+          "fields": {
+            "Opportunity status": "Open",
+            "Funders": "Natural Environment Research Council (NERC)",
+            "Funding type": "Grant",
+            "Opening date": "9 September 2026 1:00pm UK time",
+            "Closing date": "16 April 2027 11:00am UK time"
+          }
+        },
+        {
+          "title": "Pre-announcement: ESRC applicant-led: challenge awards",
+          "url": "https://www.ukri.org/opportunity/esrc-applicant-led-challenge-awards/",
+          "signals": {
+            "institution": "You must be based at a UK research organisation eligible for ESRC funding.",
+            "Award range": "£2,000,000 - £10,000,000"
+          },
+          "fields": {
+            "Opportunity status": "Upcoming",
+            "Funders": "Economic and Social Research Council (ESRC)",
+            "Funding type": "Grant",
+            "Opening date": "22 March 2027 9:00am UK time",
+            "Closing date": "Open - no closing date"
+          }
+        }
+      ]
+    },
+    {
+      "url": "https://www.ukri.org/opportunity/page/10/",
+      "observed": "2026-12-30T16:18:00.949980+00:00",
+      "sha256": "80a609d19aec8c916f3a1fc7a92f7b0a20606233ac1ae7bd5f5f38d81838679a",
+      "rows": [
+        {
+          "title": "BBSRC standard research grant: applicant-led mode",
+          "url": "https://www.ukri.org/opportunity/bbsrc-standard-research-grant-applicant-led-mode/",
+          "signals": {
+            "institution": "You must be based at a UK research organisation eligible for BBSRC funding.",
+            "Maximum award": "£2,000,000"
+          },
+          "fields": {
+            "Opportunity status": "Open",
+            "Funders": "Biotechnology and Biological Sciences Research Council (BBSRC)",
+            "Funding type": "Grant",
+            "Opening date": "1 May 2026 9:00am UK time",
+            "Closing date": "Open - no closing date"
+          }
+        },
+        {
+          "title": "Advanced materials: highlight notice",
+          "url": "https://www.ukri.org/opportunity/advanced-materials-highlight-notice/",
+          "signals": {
+            "institution": "You must be based at a UK research organisation eligible for EPSRC funding."
+          },
+          "fields": {
+            "Opportunity status": "Open",
+            "Funders": "Engineering and Physical Sciences Research Council (EPSRC)",
+            "Funding type": "Grant",
+            "Opening date": "25 August 2025 9:00am UK time",
+            "Closing date": "To be confirmed"
+          }
+        }
+      ]
+    }
+  ],
+  "kaust": [
+    {
+      "url": "https://admissions.kaust.edu.sa/study/internships",
+      "observed": "2026-12-30T16:17:57.892394+00:00",
+      "sha256": "3795a93884140c3478cef1636963d9ce75eeb1bb7811442065d3207c89362d6d",
+      "rows": [
+        {
+          "anchors": [
+            "rolling",
+            "projects",
+            "applicants",
+            "degree",
+            "graduates",
+            "excluded",
+            "gpa",
+            "ielts",
+            "language_waiver",
+            "language",
+            "application_fee",
+            "funding",
+            "stipend",
+            "travel",
+            "housing_support",
+            "transcript",
+            "references",
+            "id",
+            "statement",
+            "cv",
+            "limit"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://admissions.kaust.edu.sa/internship/search",
+      "observed": "2026-12-30T16:18:25.489689+00:00",
+      "sha256": "e043aa725ebf84b460afccfceb346a7ad93be67fbed482fb3e89ec62fc6b2be3",
+      "rows": [
+        {
+          "url": "https://admissions.kaust.edu.sa/internship/search/project/machine-learning-for-new-solid-state-battery-materials-discovery-",
+          "title": "Machine Learning for new Solid-State Battery Materials discovery",
+          "program": "Materials Science & Engineering",
+          "posted": "2026-12-20T10:33:43",
+          "suspended": false
+        },
+        {
+          "url": "https://admissions.kaust.edu.sa/internship/search/project/upscaling-marine-fisheries-stock-assessment-in-the-red-sea",
+          "title": "Upscaling Marine Fisheries Stock Assessment in the Red Sea",
+          "program": "Marine Science",
+          "posted": "2026-06-09T17:03:07",
+          "suspended": false
+        },
+        {
+          "url": "https://admissions.kaust.edu.sa/internship/search/project/computational-modeling-of-ammonia-hydrogen-combustion-stability",
+          "title": "Computational modeling of ammonia/hydrogen combustion stability",
+          "program": "Mechanical Engineering",
+          "posted": "2025-02-17T08:36:47",
+          "suspended": false
+        }
+      ]
+    }
+  ],
+  "whoi": [
+    {
+      "url": "https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/",
+      "observed": "2026-12-30T16:18:11.628443+00:00",
+      "sha256": "4582dbad7b7e0261a4b051da86602efaea37111dfbd7004bcb11988992d534b7",
+      "rows": [
+        {
+          "anchors": [
+            "open"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/ssf-admissions/",
+      "observed": "2026-12-30T16:24:10.244090+00:00",
+      "sha256": "3f150db21a075c92bb28ee783c7dea8f35cd23b99ac03419615a770c8eb8b424",
+      "rows": [
+        {
+          "anchors": [
+            "level",
+            "graduation",
+            "interest",
+            "required",
+            "cv",
+            "transcript",
+            "official",
+            "letters",
+            "cycle",
+            "deadline"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/ssf-faqs/",
+      "observed": "2026-12-30T16:24:13.306484+00:00",
+      "sha256": "8f16cfcd1cc7b6308f3b52d24585e590a112431c852e2613d987335ac342e44e",
+      "rows": [
+        {
+          "anchors": [
+            "deadline",
+            "stipend",
+            "travel",
+            "housing",
+            "international",
+            "tax"
+          ]
+        }
+      ]
+    }
+  ],
+  "hku": [
+    {
+      "url": "https://gradsch.hku.hk/news_and_events/news_and_future_events/summer-research-programme-2027",
+      "observed": "2026-12-30T16:17:57.694731+00:00",
+      "sha256": "a386b023cdda7e63f9f4d4eeb381ddc7b0d8884c78d3f9fb2929af46ba2d6498",
+      "rows": [
+        {
+          "anchors": [
+            "name",
+            "international",
+            "start",
+            "fee",
+            "cost",
+            "condition",
+            "limit",
+            "undergraduate",
+            "alternative",
+            "master",
+            "documents",
+            "statement",
+            "proposal",
+            "cv",
+            "transcript",
+            "language",
+            "photo"
+          ]
+        }
+      ]
+    }
+  ]
+}

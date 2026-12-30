@@ -1,0 +1,417 @@
+{
+  "XML_deadlines": {
+    "accuracy": {
+      "ci95": [
+        0.9920813477915027,
+        1.0
+      ],
+      "clusters": 464,
+      "d": 464,
+      "low_support": false,
+      "method": "exact_binomial",
+      "n": 464,
+      "value": 1.0
+    },
+    "errors": []
+  },
+  "checks": {
+    "adverse_examples": "PASS",
+    "conflicts_preserved": "PASS",
+    "deduplication": "PASS",
+    "known_decisions": "PASS",
+    "no_false_exclusion": "PASS",
+    "no_unsafe_pass": "PASS",
+    "official_evidence": "PASS",
+    "official_negative_probes": "PASS",
+    "trace_links": "PASS",
+    "uncertainty_preserved": "PASS"
+  },
+  "decisions": {
+    "all": {
+      "accuracy": {
+        "ci95": [
+          0.9979006298110566,
+          1.0
+        ],
+        "clusters": 479,
+        "d": 1435,
+        "low_support": false,
+        "method": "cluster_bootstrap",
+        "n": 1434,
+        "value": 0.9993031358885017
+      },
+      "clusters": 479,
+      "conflict_recognized": {
+        "ci95": [
+          0.7150858470818455,
+          1.0
+        ],
+        "clusters": 11,
+        "d": 11,
+        "low_support": true,
+        "method": "exact_binomial",
+        "n": 11,
+        "value": 1.0
+      },
+      "determinate": {
+        "ci95": [
+          0.6501396648044693,
+          0.6611456176673568
+        ],
+        "clusters": 479,
+        "d": 1435,
+        "low_support": false,
+        "method": "cluster_bootstrap",
+        "n": 941,
+        "value": 0.6557491289198606
+      },
+      "determinate_on_known": {
+        "ci95": null,
+        "cluster_event": "any_failure",
+        "cluster_event_ci95": [
+          0.0,
+          0.007935687087289867
+        ],
+        "clusters": 463,
+        "d": 941,
+        "low_support": false,
+        "method": "constant_cluster_ratios",
+        "n": 941,
+        "value": 1.0
+      },
+      "evidence": {
+        "ci95": null,
+        "cluster_event": "any_failure",
+        "cluster_event_ci95": [
+          0.0,
+          0.0076716313791290736
+        ],
+        "clusters": 479,
+        "d": 1435,
+        "low_support": false,
+        "method": "constant_cluster_ratios",
+        "n": 1435,
+        "value": 1.0
+      },
+      "f1": {
+        "ci95": null,
+        "cluster_event": "any_failure",
+        "cluster_event_ci95": [
+          0.0,
+          0.008004565880361691
+        ],
+        "clusters": 459,
+        "d": 936,
+        "low_support": false,
+        "method": "constant_cluster_ratios",
+        "n": 936,
+        "value": 1.0
+      },
+      "false_admission": {
+        "ci95": null,
+        "cluster_event": "any_success",
+        "cluster_event_ci95": [
+          0.0,
+          0.00795279541574112
+        ],
+        "clusters": 462,
+        "d": 473,
+        "low_support": false,
+        "method": "constant_cluster_ratios",
+        "n": 0,
+        "value": 0.0
+      },
+      "false_exclusion": {
+        "ci95": null,
+        "cluster_event": "any_success",
+        "cluster_event_ci95": [
+          0.0,
+          0.008004565880361691
+        ],
+        "clusters": 459,
+        "d": 468,
+        "low_support": false,
+        "method": "constant_cluster_ratios",
+        "n": 0,
+        "value": 0.0
+      },
+      "matrix": {
+        "conflict/conflict": 11,
+        "ineligible/ineligible": 473,
+        "met/met": 468,
+        "partial/partial": 159,
+        "partial/unknown": 1,
+        "unknown/unknown": 323
+      },
+      "notices": 480,
+      "precision": {
+        "ci95": null,
+        "cluster_event": "any_failure",
+        "cluster_event_ci95": [
+          0.0,
+          0.008004565880361691
+        ],
+        "clusters": 459,
+        "d": 468,
+        "low_support": false,
+        "method": "constant_cluster_ratios",
+        "n": 468,
+        "value": 1.0
+      },
+      "recall": {
+        "ci95": null,
+        "cluster_event": "any_failure",
+        "cluster_event_ci95": [
+          0.0,
+          0.008004565880361691
+        ],
+        "clusters": 459,
+        "d": 468,
+        "low_support": false,
+        "method": "constant_cluster_ratios",
+        "n": 468,
+        "value": 1.0
+      },
+      "unknown_admission": {
+        "ci95": null,
+        "cluster_event": "any_success",
+        "cluster_event_ci95": [
+          0.0,
+          0.007851237810452383
+        ],
+        "clusters": 468,
+        "d": 483,
+        "low_support": false,
+        "method": "constant_cluster_ratios",
+        "n": 0,
+        "value": 0.0
+      },
+      "unknown_retained": {
+        "ci95": null,
+        "cluster_event": "any_failure",
+        "cluster_event_ci95": [
+          0.0,
+          0.007851237810452383
+        ],
+        "clusters": 468,
+        "d": 483,
+        "low_support": false,
+        "method": "constant_cluster_ratios",
+        "n": 483,
+        "value": 1.0
+      },
+      "unsafe_admission": {
+        "ci95": null,
+        "cluster_event": "any_success",
+        "cluster_event_ci95": [
+          0.0,
+          0.0076716313791290736
+        ],
+        "clusters": 479,
+        "d": 967,
+        "low_support": false,
+        "method": "constant_cluster_ratios",
+        "n": 0,
+        "value": 0.0
+      }
+    },
+    "errors": [
+      {
+        "actual": "unknown",
+        "cluster": "www.s.u-tokyo.ac.jp",
+        "expected": "partial",
+        "field": "",
+        "id": "utokyo-utrip-2027",
+        "kind": "research internship",
+        "language": "en",
+        "linked": true,
+        "profile": {
+          "language": "no_test",
+          "study_country": "KR"
+        },
+        "review": "official_agent",
+        "source": "www.s.u-tokyo.ac.jp",
+        "split": "source_out",
+        "url": "https://www.s.u-tokyo.ac.jp/en/utrip/apply-now/index.html"
+      }
+    ]
+  },
+  "deduplication": {
+    "accuracy": {
+      "ci95": null,
+      "cluster_event": "any_failure",
+      "cluster_event_ci95": [
+        0.0,
+        0.36941664755281933
+      ],
+      "clusters": 8,
+      "d": 55,
+      "low_support": true,
+      "method": "constant_cluster_ratios",
+      "n": 55,
+      "value": 1.0
+    },
+    "errors": []
+  },
+  "evaluated_at": "2026-12-30T16:26:00+00:00",
+  "full_report_sha256": "6aefe0b519d449abb96c6cba05b311ccc8c4d326e40c4ebb0f065eb26f5139da",
+  "inputs": {
+    "adverse.json": "9338fe81b900a8306800f9d5f4b256fb2a93f2f6452c99fe08f72cac25148ca0",
+    "answers.json": "4418ffd117ac51757d968f694f7649c09844013dd91d6a22bf713daa7dab4755",
+    "audit.json": "1b114e61a71dfa9e3613addff98734716d4ed702a74237b92c3c9e53d23a1a00",
+    "calls.json": "a4e1388a341e7ecdd72397949ca33392a0e8d41360cf420533b633160802470f",
+    "pairs.csv": "7e0b0bdadcd0fc3779ac5a11129cdc1deb13f0be1e9314eafdf9443d475ac1da",
+    "profiles.csv": "6328facf812cf28417781f39ee320416a779a3a20dd00d005bd2ceaad450727f",
+    "projection.json": "ba740688039d0c86f1ab2af31611df2b481aace0704d85c9c4b78cb67bd79390",
+    "receipts.json": "8ac0a4b2c2b7147d10a115ddbe4a7948f656972586f14f33632b16df4018e721",
+    "vacancies.csv": "aec88edf60dbf776fa0a33d440f07451d18a3ec6c2c6f98385861efcdb70e77c"
+  },
+  "name": "OCB v2",
+  "official_projection": {
+    "actionable": {
+      "accuracy": {
+        "ci95": [
+          0.9347826086956522,
+          1.0
+        ],
+        "clusters": 4,
+        "d": 20,
+        "low_support": true,
+        "method": "cluster_bootstrap",
+        "n": 19,
+        "value": 0.95
+      },
+      "clusters": 4,
+      "evidence": {
+        "ci95": null,
+        "cluster_event": "any_failure",
+        "cluster_event_ci95": [
+          0.0,
+          0.6023646356164747
+        ],
+        "clusters": 4,
+        "d": 20,
+        "low_support": true,
+        "method": "constant_cluster_ratios",
+        "n": 20,
+        "value": 1.0
+      },
+      "f1": {
+        "ci95": [
+          0.9523809523809523,
+          1.0
+        ],
+        "clusters": 3,
+        "d": 29,
+        "low_support": true,
+        "method": "cluster_bootstrap",
+        "n": 28,
+        "value": 0.9655172413793104
+      },
+      "notices": 20,
+      "precision": {
+        "ci95": null,
+        "cluster_event": "any_failure",
+        "cluster_event_ci95": [
+          0.0,
+          0.7075982261787134
+        ],
+        "clusters": 3,
+        "d": 14,
+        "low_support": true,
+        "method": "constant_cluster_ratios",
+        "n": 14,
+        "value": 1.0
+      },
+      "recall": {
+        "ci95": [
+          0.9090909090909091,
+          1.0
+        ],
+        "clusters": 3,
+        "d": 15,
+        "low_support": true,
+        "method": "cluster_bootstrap",
+        "n": 14,
+        "value": 0.9333333333333333
+      }
+    },
+    "errors": [
+      {
+        "actual": false,
+        "cluster": "ukri",
+        "decision": "ineligible",
+        "expected": true,
+        "flags": {},
+        "flags_ok": true,
+        "id": "https://www.ukri.org/opportunity/advanced-materials-highlight-notice/",
+        "layer": "radar",
+        "linked": true,
+        "necessary_recalled": true,
+        "probe_ok": true,
+        "record": "ukri-a2cedba29f5e8c93",
+        "required": "institution_country",
+        "source": "ukri"
+      }
+    ],
+    "necessary_recall": {
+      "ci95": null,
+      "cluster_event": "any_failure",
+      "cluster_event_ci95": [
+        0.0,
+        0.7075982261787134
+      ],
+      "clusters": 3,
+      "d": 19,
+      "low_support": true,
+      "method": "constant_cluster_ratios",
+      "n": 19,
+      "value": 1.0
+    }
+  },
+  "population": {
+    "XML_employers": 464,
+    "XML_templates": 47,
+    "chinese": 466,
+    "distinct_negative_clusters": 462,
+    "distinct_negative_notices": 463,
+    "human_signatures": 0,
+    "negative_XML_employers": 449,
+    "official_programmes": 16,
+    "profiles": 1435,
+    "qualification_notices": 480,
+    "review_counts": {
+      "official_agent": 16,
+      "structured_with_agent_dispute": 11,
+      "upstream_xml": 453
+    }
+  },
+  "private_replay": {
+    "programmes": "PASS",
+    "xml": "PASS",
+    "xml_rows": 494
+  },
+  "programme_fields": {
+    "accuracy": {
+      "ci95": null,
+      "cluster_event": "any_failure",
+      "cluster_event_ci95": [
+        0.0,
+        0.2646484693970512
+      ],
+      "clusters": 12,
+      "d": 53,
+      "low_support": true,
+      "method": "constant_cluster_ratios",
+      "n": 53,
+      "value": 1.0
+    },
+    "errors": []
+  },
+  "scope": "First working-tree assessment. Includes overall decision counts and original errors. Full stratification reproduced separately with subsequent fixes.",
+  "status": "PASS",
+  "synthetic": {
+    "cases": 17,
+    "errors": []
+  }
+}
