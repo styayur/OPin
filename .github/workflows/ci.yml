@@ -110,10 +110,18 @@ jobs:
           path: dist/ocb-v1.json
           if-no-files-found: error
           retention-days: 14
-      - run: uv run --no-sync python -m tools.bundle dist/OPin-Cognition-candidate.zip
+      - name: Verify OCB v2 and enumerate independently evidenced actionable notices
+        run: uv run --no-sync python -m tools.ocb_v2 --index docs/api/v1/index.json --out dist/ocb-v2.json --gate
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ocb-v2
+          path: dist/ocb-v2.json
+          if-no-files-found: error
+          retention-days: 14
+      - run: uv run --no-sync python -m tools.bundle dist/OPin-Empiria-candidate.zip
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: checked-portal
-          path: dist/OPin-Cognition-candidate.*
+          path: dist/OPin-Empiria-candidate.*
           if-no-files-found: error
           retention-days: 14
