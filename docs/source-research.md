@@ -70,7 +70,9 @@
 
 在仓库根目录用项目 Python 执行下列离线检查，输入可以换成任意同版索引。输出列出快照时间、SHA-256、13 项定向检索的逐项 ID、并集去重数、层级和已审美国项目的重合 ID。只有原研究环境留有私有响应时才能另作美国详情重放，普通检查的重放数为零。
 
-    python tools/source_research.py docs/api/v1/index.json
+    uv run python tools/source_research.py docs/api/v1/index.json
+
+先看输出中的 `baseline`。为 `true` 时，输入文件的 SHA-256 与本次研究使用的索引一致。为 `false` 时，`maritime_search` 仍给出所选快照的结果，请按其中的 `as_of`、`denominator` 和 `matches` 解读。换用更新的索引后，命中数可能与下文不同。
 
 检索限标题、学科和项目名，统一字符宽度、大小写和连字符。覆盖轮机工程、船舶工程、海洋工程、船舶推进、海事技术、船舶设计、近海工程、航运脱碳、可持续航运、海洋机器人、海洋能、船用机械与热能工程。对照索引匹配 3/2,709，分别为 Erasmus 海岸与海洋工程硕士、船舶工程实习和热工实习，均待核实。宽口径的海洋科学或机构名称不能直接计作轮机工程岗位。该检索不修改产品的分类或资格。
 
@@ -236,8 +238,9 @@ this research pass happened before the collector existed.
 | grand-challenge | Grand Challenge | https://grand-challenge.org/challenges/ | — | 200, `/api/` disallowed | yes | none in card | REJECT |
 | devpost / ccf / namoc / lsc / tianchi / hackerearth | — | — | — | — | blocked/JS | — | REJECT |
 
-Detail pages fetched for every accepted source returned HTTP 200 with title, publish date and
-body text present in the raw HTML. No source required JS rendering.
+Sample detail requests for the accepted sources returned HTTP 200. MLH supplied Markdown,
+while the other sources used HTML. The dates below may refer to publication, an event or a
+deadline. An event date alone cannot establish an application window.
 
 ---
 
@@ -478,7 +481,8 @@ body text present in the raw HTML. No source required JS rendering.
 
 ## Notes for implementation
 
-1. All 7 accepted sources work with plain HTTP + an HTML parser; no JS engine needed.
+1. These samples were readable over HTTPS without running JavaScript. Parse the MLH table and
+   detail files as Markdown and the other six sources as HTML.
 2. Date normalizers required: ISO `2026-12-11`; Chinese `2026年9月30日`; dotted `2026.04.07`;
    English `Jan 19, 2027` / `Jun 13 – 14, 2026`; epoch-ish `data-start_date="20261210"`.
 3. Relative hrefs on `sie.pku.edu.cn` (listing-dir) and `chinawriter.com.cn` (`/n1/...` root-relative)

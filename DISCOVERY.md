@@ -2,6 +2,10 @@
 
 [原始设计](ACCEPTANCE.md) · [变更记录](CHANGELOG.md) · [来源研究](docs/source-research.md) · [安全策略](SECURITY.md)
 
+当前源码包含 Empiria 功能。[Cognition v0.10.0](https://github.com/styayur/OPin/releases/tag/v0.10.0) 的下载包不含下节的可决策筛选。需要固定版本时请核对[发行列表](https://github.com/styayur/OPin/releases)。线上数据单独刷新，时效以记录的观察和到期时间为准。
+
+首次运行请先[安装命令行工具](#cli-和-agent)。接入静态数据可直接查看[文件清单](#数据与时效)，维护站点请参阅[生产刷新与恢复](#生产刷新与恢复)。
+
 ## Empiria v0.10.1
 
 [版本记录](CHANGELOG.md) · [可决策指标](docs/api/v1/actionability.json) · [OCB v2 独立复验](benchmarks/ocb/v2/METHOD.md) · [来源边界](docs/source-research.md)
@@ -19,6 +23,8 @@ uv run opindex verify_source whoi-ssf-2027
 uv run python -m tools.empiria --api docs/api/v1 --out dist/coverage.json
 uv run python -m tools.ocb_v2 --index docs/api/v1/index.json --out dist/ocb-v2.json --gate
 ```
+
+`verify_source` 读取快照中的来源回执，并按当前时间检查有效性。它不会访问公告原页。结果为空时请先核对索引版本和时效。
 
 Windows 环境可通过[手动 Chrome 测试](.github/workflows/windows-chrome.yml)启动安装在 GitHub 托管运行器上的 Chrome。默认读取检出的站点，选择 production 时使用匿名上下文访问线上站点。检查包含本地的虚构资料、历史链接、筛选及资源一致性。请选用有当前开放证据的构建，保留工作流生成的报告和截图。仅作专项检查，不改变采集计划。
 
@@ -120,6 +126,7 @@ uv run opindex health --source simpler-grants
 | [schema.json](docs/api/v1/schema.json) 和 [OpenAPI](docs/api/v1/openapi.json) | 校验快照结构并枚举静态 JSON 路径。主版本变更使用新路径。 |
 | [changes.json](docs/api/v1/changes.json) | 单次变更集。仅在本地版本等于 base、目标快照 generated 等于 version 时应用。按 id 从新快照取 insert 和 update，以 remove 删除旧索引项。版本断档时完整替换本地副本。移出索引不证明活动取消。 |
 | [observations.json](docs/api/v1/observations.json) | 新来源投影及失败原因。run 指向仓库的 Actions 运行编号。sha256 对应下载响应，所列字段只保留必要片段，无法用片段重算原页摘要。 |
+| [legacy-observations.json](docs/api/v1/legacy-observations.json) | 经典来源的检查时间、请求数、退避和错误记录。一次尝试不能证明公告仍在受理。 |
 | [graph.json](docs/api/v1/graph.json) | 来源机构、主办方、地点、领域、计划、类别、系列到记录 ID 的反向索引。系列下按 edition 查往届。原文不同的机构名可能分开。 |
 | [actionability.json](docs/api/v1/actionability.json) | 指标 v1 的分组分子、分母、分层与集中度。使用 [Empiria 定义](#可决策指标-v1) 核对时点。 |
 | [health.json](docs/api/v1/health.json) | 来源状态、待处理异常和最早允许复核时刻。 |
@@ -148,7 +155,7 @@ uv run opindex verify_source oist-00ee570879acc8e3
 uv run opindex mcp
 ```
 
-查询支持 `--q`、`--source`、`--kind`、`--id`、`--layer active|all|verified|radar|archive`、`--sort deadline|updated|title`、`--offset` 和 `--limit`。默认 active 合并已核验与待核实两层，按截止排序时优先确认开放。分页大小 1–100，默认 20。使用 next_offset 取下一页，null 表示结束。before 按来源标注日期包含当天。since 按 updated 严格晚于所给时刻筛选，删除需另看变更集。所有只读命令用 `--index <本地路径>` 指定已下载快照。
+查询支持 `--q`、`--source`、`--kind`、`--id`、`--layer active|all|verified|radar|archive`、`--sort deadline|updated|title`、`--offset` 和 `--limit`。默认 active 合并已核验与待核实两层，按截止排序时优先确认开放。分页大小 1–100，默认 20。使用 next_offset 取下一页，null 表示结束。before 按来源标注日期包含当天。since 按 updated 严格晚于所给时刻筛选，删除需另看变更集。这些查询命令默认读取 `docs/api/v1/index.json`。要复查另存的快照，在子命令后添加 `--index <本地路径>`。
 
 可在仓库外创建 UTF-8 文件 profile.json，例如 `{"nationality":"CN","degree":"bachelor","language":"en","age":20,"funding":"funded"}`。将文件路径传给 `opindex eligibility oist-00ee570879acc8e3 --profile profile.json` 或 `search --profile`。其他字段有 discipline、location、fee。费用可填 free 或 paid，资助可填 funded 或 unfunded，年龄是 0 至 120 的整数。浏览器与 CLI 均只处理本地资料。不要提交个人资料。
 
@@ -202,13 +209,15 @@ responses 去掉查询参数、响应头和正文。不能用旧检查点倒填�
 
 采集与组装任务只有读取权限。组装任务从同仓库、同分支的刷新记录中恢复与当前初始索引摘要对应的七个 JSON 文件及已有的经典路径回执。校验制品摘要后，仅使用本次通过核验的采集任务。单条来源回滚不会续期，两个任务均失败时保留线上版本。工作流按当前程序重新生成页面，校验字段基准、索引、证据、订阅和站点。预览分支只能打包。只有受保护 main 的当前提交可以进入 github-pages 环境发布，不向仓库写回数据或改动分支保护。
 
-需要恢复已验收快照时，先在受保护分支核实 docs 和校验值。运行 `gh workflow run refresh.yml --ref main -f snapshot=true` 可跳过采集并恢复该目录。此操作会把后续增量的起点重置为该快照，保留原始发布时间与证据时间。核对 Actions 的发布结果并匿名复验。正常刷新可用 `gh workflow run refresh.yml --ref main`，提交前检查是否已有任务。下载制品时区分 pages-state 开头的数据、github-pages 站点和各采集任务的回执。
+需要恢复已验收快照时，先在受保护分支核实 docs 和校验值。运行 `gh workflow run refresh.yml --ref main -f snapshot=true` 会跳过采集并将该目录发布到生产站点。仅需离线复验时，请使用上文的 `tools.stage`。此操作会把后续增量的起点重置为该快照，保留原始发布时间与证据时间。核对 Actions 的发布结果并匿名复验。正常刷新可用 `gh workflow run refresh.yml --ref main`，提交前检查是否已有任务。下载制品时区分 pages-state 开头的数据、github-pages 站点和各采集任务的回执。
 
 用 `python -m tools.bundle dist/nexus.zip` 打包当前 docs。回退前校验保留包摘要，`python -m tools.bundle dist/nexus.zip --stage dist/restored --sha256 <SHA256>` 解包到新目录。使用对应版本的代码检查旧包。通过新提交恢复已验收 docs，在 Pages 重新部署后匿名比对首页、两套数据和订阅。不得回写数据库观测时间或覆盖失败归档。
 
 ---
 
 # 以往版本复核记录
+
+以下各节保留当时的审核结论、样本和命令。文中的分支、生产版本、截止状态和待办均以对应记录日期为准。当前的刷新、发布和回退流程见[生产刷新与恢复](#生产刷新与恢复)。
 
 # Discovery 发行复核 · 2026-12-26 北京时间
 
