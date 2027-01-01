@@ -1,8 +1,9 @@
 # Acceptance record — v0.1.0 “Genesis”
 
-Verified 2026-12-13 against `https://styayur.github.io/OPin/` and the commit history through the last
-push of the v0.1.0 work. Statuses are honest: **PASS** means someone observed it, **NOT EXECUTED** means
-it was never tried, and neither is written as a pass.
+This record covers the [v0.1.0 snapshot](https://github.com/styayur/OPin/tree/v0.1.0) and
+`https://styayur.github.io/OPin/` as observed on 13 December 2026.
+**PASS** records an observed result. **NOT EXECUTED** identifies checks that were never run.
+For the current schedule and recovery procedure, see the [refresh guide](DISCOVERY.md#生产刷新与恢复).
 
 ## 1. Collection and provenance
 
@@ -47,7 +48,7 @@ it was never tried, and neither is written as a pass.
 | No third-party script, font, image or tracker | PASS | `tools/check_site.py` scans every page for external `src`/`href` |
 | CSP, referrer and robots directives present | PASS (as `<meta>`) | emitted in every page; see the blocked item below |
 
-## 5. Blocked by the platform, not by this project
+## 5. Platform limits
 
 | Item | Status | Why |
 |---|---|---|
@@ -59,7 +60,7 @@ it was never tried, and neither is written as a pass.
 | Item | Status | What would be needed |
 |---|---|---|
 | Human field-accuracy benchmark over ≥30 records | **NOT EXECUTED** | A person comparing each extracted value against the source page and grading it. The offline tests pin behaviour, not accuracy against reality. |
-| Scheduled collection (cron / Actions on a timer) | **NOT EXECUTED** | The workflow runs on push and manual dispatch only; a timed crawl needs a host whose egress is not this workstation's fake-IP tunnel. |
+| Scheduled collection (cron / Actions on a timer) | **NOT EXECUTED** | The v0.1.0 workflow ran on pushes to `main`, pull requests and manual dispatch. Scheduled collection required a host with direct outbound access to the approved sources. |
 | Scale run beyond ~140 records | **NOT EXECUTED** | SQLite, per-source budgets and page caps are unexercised above the current volume. |
 | Adapter behaviour against a site redesign | NOT EXECUTED | Only the seven registered layouts have been read live. |
 | Independent security review | NOT EXECUTED | No external auditor has looked at this code. |
@@ -77,9 +78,8 @@ it was never tried, and neither is written as a pass.
 
 ## 8. Known defects at release
 
-- Two published records state a fee; 111 do not, so the portal's fee column is mostly “not stated”.
-  This is the intended reading of the evidence, not a bug — but it makes the index less useful than a
-  guessing one would look.
+- Only two published records state a fee waiver. For the other 111, applicants need to check
+  costs with the organizer.
 - 11 of 113 records carry a deadline the extractor could attribute to a specific gate. Widening that
   ratio means writing more label patterns against real page wording, one source family at a time.
 - `pku-iie` contributes 0 publishable records: its channel pages are course previews and duty rosters,
