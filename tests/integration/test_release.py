@@ -106,7 +106,12 @@ def test_contract():
     dataset = json.loads(Path("docs/data/opportunities.json").read_text(encoding="utf8"))
     assert not list(regressions(dataset))
     for uid in RETIRED:
-        assert "Withdrawn" in Path(f"docs/opportunity/{uid}/index.html").read_text(encoding="utf8")
+        html = Path(f"docs/opportunity/{uid}/index.html").read_text(encoding="utf8")
+        assert "Withdrawn from OPin" in html and uid in html
+        assert "活动是否取消，请向主办方确认" in html
+        assert "Check with the organiser" in html
+        assert 'aria-current="page"' not in html
+        assert 'href="../../index.html"' in html
     calendar = Path("docs/calendar.ics").read_text(encoding="utf8")
     for uid in EVENTS:
         assert calendar.count("UID:" + uid + "@openopportunityindex") == 1

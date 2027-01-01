@@ -602,6 +602,25 @@ def build(
     return {"generated_at": generated, "pages": written, "records": len(records), "counts": counts}
 
 
+def retired_page(uid: str) -> str:
+    """Explain why OPin no longer lists an opportunity at its old address."""
+    body = (
+        '<h1>索引条目已撤回 · <span lang="en">Withdrawn from OPin</span></h1>'
+        f"<p><code>{esc(uid)}</code></p>"
+        "<p>这条旧记录未通过 OPin 复核。活动是否取消，请向主办方确认。</p>"
+        '<p lang="en">This listing did not pass OPin’s review. '
+        "The event may still go ahead. Check with the organiser.</p>"
+        '<a href="../../index.html">返回发现页 · <span lang="en">Discover</span></a>'
+    )
+    return _shell(
+        title="索引条目已撤回 · Withdrawn from OPin",
+        body=body,
+        description="This listing was removed from OPin. Check the event status with the organiser.",
+        depth=2,
+        active="",
+    )
+
+
 def render_pages(db, out_dir, records, now):
     """Render the classic interface from the same public rows and clock as the feeds."""
     by_source = _group(records, lambda o: o.source.source_id)
@@ -751,21 +770,7 @@ def render_pages(db, out_dir, records, now):
                 )
     for uid in retired:
         path = f"opportunity/{uid}/index.html"
-        body = f'<h1>已撤回 · Withdrawn</h1><p>{uid}</p><p>旧索引条目未通过复核，不能据此判断活动已取消。</p><a href="../../index.html">返回发现页 · Discover</a>'
-        pages.append(
-            (
-                path,
-                Page(
-                    path,
-                    _shell(
-                        title="Withdrawn",
-                        body=body,
-                        description="Entry removed from the index",
-                        depth=2,
-                    ),
-                ),
-            )
-        )
+        pages.append((path, Page(path, retired_page(uid))))
     # Every page is rendered above before anything touches disk, so clearing the
     # generated folders here cannot publish a half-built portal: an exception in
     # rendering leaves the previous snapshot in place untouched.
