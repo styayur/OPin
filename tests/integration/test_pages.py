@@ -127,3 +127,19 @@ def test_ui_only_rebuild_preserves_public_data(tmp_path):
         if path.is_file():
             relative = path.relative_to(docs)
             assert (site / relative).read_bytes() == path.read_bytes(), relative
+
+
+def test_all_pages_define_the_same_self_contained_icon():
+    import re
+    from urllib.parse import unquote
+
+    icons = set()
+    for page in Path("docs").rglob("*.html"):
+        markup = page.read_text(encoding="utf-8")
+        matches = re.findall(r'<link rel="icon" type="image/svg\+xml" href="([^"]+)">', markup)
+        assert len(matches) == 1, page
+        assert matches[0].startswith("data:image/svg+xml,")
+        assert "img-src 'self' data:" in markup
+        icons.add(unquote(matches[0].split(",", 1)[1]))
+    assert len(icons) == 1
+    assert icons.pop().endswith("</svg>")
