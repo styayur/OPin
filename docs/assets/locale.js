@@ -1,4 +1,13 @@
 const OPIN_ZH = {
+  "Indexed by date only. Check the notice for the time and time zone.":"索引只记到日期，具体时刻和时区请查原公告。",
+  "The index may use a default time zone. For dates without a time, check the notice for the exact cutoff.":"索引可能使用默认时区。若只显示日期，请查原公告中的具体截止时刻。",
+  "Check what this deadline covers before using it.":"请先核对该日期适用于哪个环节。",
+  "Check the original notice for the prize amount.":"奖金金额请查原公告。",
+  "Source status at collection":"采集时的来源状态",
+  "This record met the index rules. Check current availability with the organiser.":"此条符合索引收录条件。当前是否开放，请向主办方确认。",
+  "All records from this source, including past events.":"该来源的全部收录记录，含往期活动。",
+  "fresh":"采集时可用",
+  "unavailable":"无法访问",
   "Information":"说明","Web history":"网页历史","Observed":"采集时间","See source":"请查阅原文",
   newest:"最近收录", match:"按匹配度", "Funding not stated":"资助未注明",
   "Needs confirmation":"待确认，上次核验", "Source checked":"原文核验于", "Original notice":"查看原文",

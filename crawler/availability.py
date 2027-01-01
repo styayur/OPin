@@ -85,7 +85,7 @@ def date_context(o, field):
 def date_note(o, field):
     context = date_context(o, field)
     if context["precision"] == "date":
-        return "Date only · time and zone unspecified"
+        return "Indexed by date only. Check the notice for the time and time zone."
     if context["timezone_basis"] == "source_default":
         return "Time zone assumed from source settings"
     return ""

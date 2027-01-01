@@ -16,9 +16,10 @@ DTSTART;VALUE=DATE:20280703
 DTEND;VALUE=DATE:20280704
 SUMMARY:Submissions close — Competition: Flu Shot Learning: Predict H1N1
   and Seasonal Flu Vaccines
-DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Date o
- nly · time and zone unspecified. https://www.drivendata.org/competitions/
- 66/flu-shot-learning Source grade B\; fee stated as unknown.
+DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Indexe
+ d by date only. Check the notice for the time and time zone.. https://www.
+ drivendata.org/competitions/66/flu-shot-learning Source grade B\; fee stat
+ ed as unknown.
 URL:https://www.drivendata.org/competitions/66/flu-shot-learning
 TRANSP:TRANSPARENT
 END:VEVENT
