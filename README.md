@@ -19,16 +19,16 @@ Find confirmed openings, leads awaiting verification and past editions. Filter b
 
 Optional profile fields, bookmarks, saved searches and the application timeline stay in your browser. You can export or delete your profile. **Copy link** shares only the public record ID. **Searches & export** downloads filtered snapshots. The [classic view](docs/classic.html) and [Horizon data](docs/data/opportunities.json) remain available.
 
-The [v0.10.1 tag](https://github.com/styayur/OPin/releases/tag/v0.10.1) identifies the fixed snapshot when published. The [live index](https://styayur.github.io/OPin/api/v1/index.json), [RSS](https://styayur.github.io/OPin/api/v1/feed.xml) and [calendar](https://styayur.github.io/OPin/api/v1/calendar.ics) roll forward independently. Check observation and expiry times. Development branches can contain changes beyond the latest release.
+For a fixed snapshot, choose a published version from [GitHub Releases](https://github.com/styayur/OPin/releases) and download its data archive and checksums. [Cognition v0.10.0](https://github.com/styayur/OPin/releases/tag/v0.10.0) predates the Empiria filters described here. The [live index](https://styayur.github.io/OPin/api/v1/index.json), [RSS](https://styayur.github.io/OPin/api/v1/feed.xml) and [calendar](https://styayur.github.io/OPin/api/v1/calendar.ics) roll forward independently. Check observation and expiry times. Development branches can contain changes beyond the latest release.
 
-Run `uv sync --locked --extra dev` and `uv run opindex search --flag actionable --flag individual --limit 5` at the repository root. Use `uv run opindex mcp` for read-only stdio access. Pages serves static files. See [semantic data](docs/api/v1/semantics-schema.json), [OCB v1](benchmarks/ocb/METHOD.md) and [scheduled refresh and recovery](DISCOVERY.md#生产刷新与恢复). The Python test suite also needs Node.js for browser rule comparisons.
+To try the filters with the index in this checkout, use Python 3.12–3.15 and uv. Run `uv sync --locked --extra dev` and `uv run opindex search --flag actionable --flag individual --limit 5` at the repository root. Use `uv run opindex mcp` for read-only stdio access. Pages serves static files. See [semantic data](docs/api/v1/semantics-schema.json), [OCB v1](benchmarks/ocb/METHOD.md) and [scheduled refresh and recovery](DISCOVERY.md#生产刷新与恢复). The Python test suite also needs Node.js for browser rule comparisons.
 
 ## Classic pipeline
 
 1. **Collect** from reviewed sources in [`sources/registry.json`](sources/registry.json). The [feed registry](sources/aperture.json) covers structured imports. A classic
    entry has one host allowlist, one set of entry URLs, one adapter, one review record with a dated
    robots.txt decision.
-2. **Extract** structured fields with deterministic rules — no model at runtime, ever — attaching a
+2. **Extract** structured fields with deterministic rules, attaching a
    source URL, observation time and a bounded excerpt to each populated field.
 3. **Grade and gate** every record. Conflicting or missing proof quarantines the record instead of
    guessing at it, and the previous good snapshot stays published.
@@ -39,43 +39,53 @@ Run `uv sync --locked --extra dev` and `uv run opindex search --flag actionable 
 
 Classic record pages show extracted fields, retained evidence, source links and risk flags. The [method page](docs/method.html) reports the status of classic sources. The **About OPin** panel covers the current index and issues with additional sources.
 
-## Quick start
+## Check the classic pipeline locally
+
+After installing the locked dependencies, run the following commands at the
+repository root. They do not contact opportunity providers.
 
 ```powershell
-uv sync --extra dev
-. .venv\Scripts\Activate.ps1          # or: python -m venv .venv && pip install -e ".[dev]"
+uv run opindex init
+uv run opindex status
+uv run opindex sources list
+uv run opindex sources check --offline
+uv run python -m pytest
+```
 
-opindex init                      # create data/ and the SQLite schema
-opindex status                    # interpreter, egress mode, registry, database counts
-opindex sources list              # what is approved, and what it is allowed to touch
-opindex sources check --offline   # configuration review; sends nothing
-opindex sources check --notes     # polite live probe; writes sources/policies/<id>.json
-opindex net probe --source mlh    # resolve + classify hosts, fetches no page
-opindex crawl                     # collect from the approved registry into the local index
-opindex crawl --source mlh        # one source only
-opindex export --out dist/preview # build a separate classic portal
-opindex validate                  # registry gate + every stored record re-parsed
-python -m pytest                  # no network access required
+## Collect and preview
+
+Use these commands only when you intend to contact approved sources.
+`sources check --notes` also writes or replaces `sources/policies/<id>.json`.
+Review the changes before committing any policy notes. To collect from a single
+registered source, use `uv run opindex crawl --source mlh` in place of the full
+crawl. To inspect the network classification without fetching a page, use
+`uv run opindex net probe --source mlh`.
+
+```powershell
+uv run opindex sources check --notes
+uv run opindex crawl
+uv run opindex validate
+uv run opindex export --out dist/preview
 ```
 
 `crawl` needs outbound HTTPS to registered hosts. `export` requires a nonempty database built with the current rules, and `tools/check_site.py` then verifies the folder that gets published. Page snapshots
 stay out of git (they are third-party documents), so a fresh clone replays from its own crawl: run
-`opindex crawl` once, and `scripts/capture_fixtures.py` if you want `--offline` runs afterwards.
+`uv run opindex crawl` once, and `scripts/capture_fixtures.py` if you want `--offline` runs afterwards.
 
 Exit codes are stable for automation: `0` ok, `1` failure, `2` usage, `3` unsafe configuration,
 `4` blocked or unavailable. The CLI is never interactive.
 
 ## Network and publishing safeguards
 
-Every request goes through one client that resolves the hostname, filters the answers against a
-public-address policy, and then **dials the address it validated** — so a second DNS answer cannot
-move the connection. Only `https`, only port 443, only hosts named in an approved registry entry,
-TLS verification always on, environment proxies ignored, responses streamed under a byte cap, ~1
-request/second/host, ≤15 requests/source/run, conditional GETs honoured, and a 401/403/451 or a
-challenge page stops that source rather than triggering a workaround. Published pages are built from
-escaped text only: no source HTML is ever re-inserted, no third-party script, font, image or tracker is
-loaded, and the portal ships a CSP meta tag. Details — including the one documented narrowing that
-applies to this workstation — are in [SECURITY.md](SECURITY.md).
+The classic collector accepts approved HTTPS hosts on port 443. It checks
+resolved addresses before connecting, verifies TLS and ignores environment
+proxies. If a local tunnel handles the connection, the proxy selects the final
+destination. Check the [egress policy](SECURITY.md) before collecting.
+
+The client caps response sizes and allows up to 15 requests per source per
+run, spaced roughly one second apart per host. It uses conditional requests
+and stops on access restrictions or challenge pages. Published pages escape
+source text, load no third-party assets and include a CSP meta tag.
 
 ## Deliberate limits
 
@@ -84,7 +94,7 @@ applies to this workstation — are in [SECURITY.md](SECURITY.md).
 - **No new crawl targets discovered at run time.** Links are read to resolve detail pages on the same
   approved host; a page's suggestion is not an authorisation.
 - **Sources that need JS rendering or sit behind a WAF challenge are marked unsupported,** not bypassed.
-  See the current screen and earlier reviews — see [docs/source-research.md](docs/source-research.md).
+  See the [source reviews](docs/source-research.md).
 - **Static by design.** No server, no accounts, no comments, no ads, no tracking, no third-party
   assets, no cookies.
 - **GitHub Pages cannot set the response headers this site would prefer.** CSP, `Referrer-Policy` and

@@ -14,7 +14,7 @@
 
 个人资料、收藏、已保存搜索和申请时间轴均在浏览器本地处理。资料可选填、导出或删除。“复制链接”只分享公开编号。“搜索与导出”可下载筛选后的快照。另保留[经典视图](docs/classic.html)和 [Horizon 数据集](docs/data/opportunities.json)。
 
-发行后以 [v0.10.1 标签](https://github.com/styayur/OPin/releases/tag/v0.10.1)标识固定快照。[线上索引](https://styayur.github.io/OPin/api/v1/index.json)、[RSS](https://styayur.github.io/OPin/api/v1/feed.xml) 和[日历](https://styayur.github.io/OPin/api/v1/calendar.ics)独立滚动更新。使用前请核对观察时间与到期时间。开发分支可能包含尚未随稳定版发布的变更。
+需要固定快照时，请在[发行列表](https://github.com/styayur/OPin/releases)中选择已发布的版本，下载数据包和校验表。[Cognition v0.10.0](https://github.com/styayur/OPin/releases/tag/v0.10.0) 发布时还没有上文介绍的 Empiria 筛选功能。[线上索引](https://styayur.github.io/OPin/api/v1/index.json)、[RSS](https://styayur.github.io/OPin/api/v1/feed.xml) 和[日历](https://styayur.github.io/OPin/api/v1/calendar.ics)独立滚动更新。使用前请核对观察时间与到期时间。开发分支可能包含尚未随稳定版发布的变更。
 
 从仓库根目录运行 `uv sync --locked --extra dev`，再试用 `uv run opindex search --flag actionable --flag individual --limit 5`。只读 MCP 使用 `uv run opindex mcp`。Pages 提供静态文件。参阅[语义规范](docs/api/v1/semantics-schema.json)、[OCB v1](benchmarks/ocb/METHOD.md) 和 [定时刷新与恢复](DISCOVERY.md#生产刷新与恢复)。Python 测试还需要 Node.js 来比对浏览器资格规则。
 
@@ -27,12 +27,15 @@
 使用 Python 3.12–3.15 与 uv。在仓库根目录完成安装后，下列检查无需访问公告来源。
 
 ```powershell
-uv sync --extra dev
+uv sync --locked --extra dev
 uv run opindex init
 uv run opindex status
+uv run opindex sources list
 uv run opindex sources check --offline
 uv run python -m pytest
 ```
+
+去掉 `--offline` 会访问获准的公告来源。加上 `--notes` 会写入或覆盖 `sources/policies/<id>.json`，提交前请检查变更。在线采集和预览命令见[英文指南](README.md#collect-and-preview)。
 
 ## 收录边界
 

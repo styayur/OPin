@@ -1,9 +1,7 @@
 """Command line entry point. Non-interactive: every path exits with a code.
 
-Phase 1 ships the inspection and governance surface — environment, egress,
-registry, policy review and validation. Collection, export and portal build
-arrive with the adapters that feed them, so no command here pretends to have
-data it cannot produce yet.
+The classic pipeline manages the registry, collection and static exports.
+The query commands registered by crawler.agent read the local index.
 """
 
 from __future__ import annotations
@@ -466,7 +464,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     checking.add_argument("--source", help="limit to one source id")
     checking.add_argument("--offline", action="store_true", help="configuration check only")
-    checking.add_argument("--notes", action="store_true", help="write sources/policies/<id>.md")
+    checking.add_argument("--notes", action="store_true", help="write sources/policies/<id>.json")
     checking.set_defaults(func=command_sources_check)
 
     net = sub.add_parser("net", help="egress diagnostics")
