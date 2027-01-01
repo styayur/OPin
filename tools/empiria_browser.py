@@ -286,9 +286,23 @@ def verify_legacy(page, index, log):
     page.goto(log["origin"] + "#opportunity=" + uid)
     expect(page.locator("#noticeTitle")).to_have_text(row.title)
     archive = log["origin"] + "opportunity/" + uid + "/"
+    assets = []
+    page.on("response", assets.append)
     with page.expect_response(archive) as navigation:
         page.locator(f'#body a[href="{archive}"]').click()
     assert navigation.value.ok
+    # The title and archive ID can arrive before the style and deferred scripts.
+    # Returning home too early cancels these requests on a cold connection.
+    page.wait_for_url(archive, wait_until="load")
+    page.remove_listener("response", assets.append)
+    delivered = {}
+    for response in assets:
+        path = response.url.removeprefix(log["origin"]).partition("?")[0]
+        if path in {"assets/style.css", "assets/locale.js", "assets/app.js"}:
+            assert response.ok and response.finished() is None
+            delivered[path] = response.status
+    assert set(delivered) == {"assets/style.css", "assets/locale.js", "assets/app.js"}
+    log["archive_assets"] = delivered
     expect(page.locator("h1")).to_have_text(row.title)
     expect(page.locator(f'[data-id="{uid}"]')).to_be_visible()
     log["historical_share_and_archive"] = uid
@@ -314,7 +328,10 @@ def inspect(browser, base, out, log, version):
         page.on("request", lambda req: requests.append((req.url, req.post_data)))
         page.on("pageerror", lambda exc: errors.append(str(exc)))
         page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
-        page.on("requestfailed", lambda req: errors.append(req.failure))
+        page.on(
+            "requestfailed",
+            lambda req: errors.append([req.failure, req.url.removeprefix(base).partition("?")[0]]),
+        )
         responses = []
         page.on("response", responses.append)
         page.goto(base)

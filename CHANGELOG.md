@@ -3,8 +3,9 @@
 All dates are the date the work landed. Format follows Keep a Changelog; the project follows
 semantic versioning.
 
-## [v0.10.1 · Empiria](https://github.com/styayur/OPin/releases/tag/v0.10.1) · 2026-12-30
+## [v0.10.1 · Empiria](https://github.com/styayur/OPin/releases/tag/v0.10.1) · 2026-12-30 – 2027-01-01
 
+- Check coarse deadlines at the end of the local month or year, revalidate classic details on upgrades, and verify published pages against the assembled snapshot after deployment.
 - Quarantine unreviewed classic discoveries, distinguish household registration from team requirements and preserve source clocks across failed or partial deployments. Bind new projections to run manifests and replay them in deterministic order.
 - Add scoped terms for research placements, engineering scholarships and Chinese university notices. Distinguish individual, institutional, nomination and invitation paths. Track targeted degree, dates, fees, stipends and application stages with field evidence.
 - Publish [actionability v1](docs/api/v1/actionability.json) and matching local filters for the site, CLI and MCP. Improve narrow-screen details, evidence navigation, deadline sorting and evaluation of partially known alternatives.
