@@ -3,7 +3,9 @@
 All dates are the date the work landed. Format follows Keep a Changelog; the project follows
 semantic versioning.
 
-## [v0.10.1 · Empiria](https://github.com/styayur/OPin/releases/tag/v0.10.1) · 2026-12-30 – 2027-01-01
+## v0.10.1 · Empiria · 2026-12-30 – 2027-01-01
+
+See [published snapshots and downloads](https://github.com/styayur/OPin/releases).
 
 - Check coarse deadlines at the end of the local month or year, revalidate classic details on upgrades, and verify published pages against the assembled snapshot after deployment.
 - Quarantine unreviewed classic discoveries, distinguish household registration from team requirements and preserve source clocks across failed or partial deployments. Bind new projections to run manifests and replay them in deterministic order.

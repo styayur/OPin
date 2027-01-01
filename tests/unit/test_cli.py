@@ -104,6 +104,13 @@ def test_offline_check_declares_reachability_unverified(workspace, capsys):
     assert "reachability is unverified" in out
 
 
+def test_policy_note_help_matches_written_format(no_sockets, capsys):
+    with pytest.raises(SystemExit) as exit_info:
+        cli.main(["sources", "check", "--help"])
+    assert exit_info.value.code == 0
+    assert "sources/policies/<id>.json" in capsys.readouterr().out
+
+
 def test_offline_check_can_write_a_review_note(workspace, no_sockets, capsys):
     assert cli.main(["sources", "check", "--offline", "--notes"]) == cli.EXIT_OK
     note = workspace / "policies" / "a-example.json"
