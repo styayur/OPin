@@ -263,6 +263,13 @@ def match_rule(opp):
     }
 
 
+def _funding(opp: Opportunity, fallback: str) -> str:
+    description = (opp.prize.description or "").strip()
+    if description.endswith(("人民币", "$", "¥", "￥", "£", "€")):
+        return "Check the original notice for the prize amount."
+    return description or fallback
+
+
 def _card(opp: Opportunity, *, now: datetime, depth: int = 0, hidden=False) -> str:
     up = "../" * depth
     info = availability(opp, now)
@@ -304,7 +311,7 @@ def _card(opp: Opportunity, *, now: datetime, depth: int = 0, hidden=False) -> s
     <h3><a href="{up}opportunity/{esc(opp.id)}/">{esc(opp.title)}</a></h3>
     <p class="sub"><a href="{esc(opp.source.canonical_url)}" rel="external nofollow noopener"><span>Original notice</span></a> · <a href="{up}source/{esc(opp.source.source_id)}/">{esc(org if opp.organizers else opp.source.source_id)}</a></p>
     <p class="sub"><span>{esc(e.note or "Eligibility unknown")}</span></p>
-    <p class="sub"><span>{_FEE_LABEL[opp.entry_fee.status]}</span> · <span>{esc(opp.prize.description or "Funding not stated")}</span></p>
+    <p class="sub"><span>{_FEE_LABEL[opp.entry_fee.status]}</span> · <span>{esc(_funding(opp, "Funding not stated"))}</span></p>
     <div class="bottom"><div>{cats}</div>{_save(opp)}</div></article>"""
 
 
@@ -369,10 +376,10 @@ def detail_page(opp: Opportunity, *, depth: int = 2, now: datetime | None = None
     if opp.deadline_note:
         rows.append(
             f"<tr><th>Deadline wording</th><td>“{esc(opp.deadline_note)}”"
-            "<span class='hint'> — the source does not say which gate this closes.</span></td></tr>"
+            "<span class='hint'> Check what this deadline covers before using it.</span></td></tr>"
         )
     prize = opp.prize
-    prize_text = prize.description or "not stated"
+    prize_text = _funding(opp, "not stated")
     if prize.amount is not None:
         basis = {
             "single_award": "per award",
@@ -408,9 +415,12 @@ def detail_page(opp: Opportunity, *, depth: int = 2, now: datetime | None = None
     )
     alternates = "".join(
         f"<li><a href='{esc(a.canonical_url)}' rel='external nofollow noopener'>{esc(a.source_id)}</a>"
-        f" <span class='hint'>seen {esc(str(a.first_seen_at)[:10])}</span></li>"
+        f" <span class='hint'><span>First seen</span> {esc(str(a.first_seen_at or '—')[:10])}</span></li>"
         for a in opp.alternates
     )
+    review = opp.verification.review_note
+    if review == "all checks passed":
+        review = "This record met the index rules. Check current availability with the organiser."
     unavailable = info["basis"] == "unavailable"
     action = (
         "Original notice · unavailable at last check"
@@ -433,7 +443,7 @@ def detail_page(opp: Opportunity, *, depth: int = 2, now: datetime | None = None
   <table class="fields">
 {chr(10).join(rows)}
   </table>
-  <details><summary>Evidence and limitations</summary><p><span>Grade</span> {esc(opp.verification.source_grade)} · {esc(opp.source.health)}</p>
+  <details><summary>Evidence and limitations</summary><p><span>Grade</span> {esc(opp.verification.source_grade)} · <span>Source status at collection</span> <span>{esc(opp.source.health)}</span></p>
   <table class="fields">
 {evidence_rows}
   </table>
@@ -443,7 +453,7 @@ def detail_page(opp: Opportunity, *, depth: int = 2, now: datetime | None = None
   <ul>{alternates or "<li>This index knows one origin.</li>"}</ul>
   <p class="hint">Record <code>{esc(opp.id)}</code> · <span>First seen</span> {esc(str(opp.source.first_seen_at or "—")[:16])}
     · <span>Last seen</span> {esc(str(opp.source.last_seen_at or "—")[:16])} · schema v{esc(opp.schema_version)}</p>
-  <p class="hint"><span>Review note</span> · <span>{esc(opp.verification.review_note or "all checks passed")}</span></p></details>
+  <p class="hint"><span>Review note</span> · <span>{esc(review or "—")}</span></p></details>
 </article>"""
     title = opp.title[:110] + " — " + BRAND.product_name
     return Page(
@@ -724,7 +734,7 @@ def render_pages(db, out_dir, records, now):
                     f"Source: {source}",
                     items,
                     now=now,
-                    intro=f"{len(items)} <span>results</span>",
+                    intro="<span>All records from this source, including past events.</span>",
                     depth=_depth(path),
                     active="",
                     description=f"{BRAND.product_name} notices from {source}.",
@@ -905,7 +915,7 @@ def _method(db: Database) -> str:
 <p><a href="data/status.json">Status JSON</a> · <a href="data/changes.json">Changes</a> · <a href="data/schema.json">Schema</a></p>
 <div id="metrics"></div>
 <p>A future deadline alone does not confirm applications are open.</p>
-<p>Source settings provide default time zones. Date-only notices have no confirmed time or zone.</p>
+<p>The index may use a default time zone. For dates without a time, check the notice for the exact cutoff.</p>
 <table class="fields"><thead><tr><th>Source</th><th>Grade</th><th>Health</th><th>Error</th></tr></thead><tbody>{rows}</tbody></table>
 <p>Offline replay never verifies an announcement. Unknown fees may apply.</p>
 <p>Rules extract short quotes. Check the original notice for changes.</p></section>"""

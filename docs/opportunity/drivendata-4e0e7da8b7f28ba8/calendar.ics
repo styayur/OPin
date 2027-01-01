@@ -16,9 +16,10 @@ DTSTART;VALUE=DATE:20281002
 DTEND;VALUE=DATE:20281003
 SUMMARY:Submissions close — Competition: Richter's Predictor: Modeling Ea
  rthquake Damage
-DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Date o
- nly · time and zone unspecified. https://www.drivendata.org/competitions/
- 57/nepal-earthquake Source grade B\; fee stated as unknown.
+DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Indexe
+ d by date only. Check the notice for the time and time zone.. https://www.
+ drivendata.org/competitions/57/nepal-earthquake Source grade B\; fee state
+ d as unknown.
 URL:https://www.drivendata.org/competitions/57/nepal-earthquake
 TRANSP:TRANSPARENT
 END:VEVENT

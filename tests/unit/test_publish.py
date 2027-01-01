@@ -244,3 +244,21 @@ def test_public_dataset_gate_rejects_unsanitized_text(tmp_path, monkeypatch):
     path.write_text(json.dumps(payload), encoding="utf8")
     check_site.check_dataset(problems)
     assert any("unfiltered publisher prose" in p for p in problems)
+
+
+def test_index_checks_do_not_promise_availability_or_supply_missing_amounts():
+    opp = _undated()
+    opp.verification.review_note = "all checks passed"
+    opp.alternates = [opp.source.model_copy(update={"first_seen_at": None})]
+    for fragment in ("奖金各人民币", "prize At least $"):
+        opp.prize.description = fragment
+        page = detail_page(opp).html
+        assert "Check the original notice for the prize amount." in page
+        assert "This record met the index rules." in page
+        assert "all checks passed" not in page and "seen None" not in page
+    opp.prize.description = "奖金每人2000元"
+    opp.verification.review_note = "Historical evidence only."
+    page = detail_page(opp).html
+    assert "奖金每人2000元" in page and "Historical evidence only." in page
+    opp.verification.review_note = None
+    assert "met the index rules" not in detail_page(opp).html

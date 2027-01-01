@@ -16,9 +16,10 @@ DTSTART;VALUE=DATE:20280403
 DTEND;VALUE=DATE:20280404
 SUMMARY:Submissions close — Competition: What's Up\, Docs? Document Summa
  rization with LLMs
-DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Date o
- nly · time and zone unspecified. https://www.drivendata.org/competitions/
- 297/whats-up-docs Source grade B\; fee stated as unknown.
+DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Indexe
+ d by date only. Check the notice for the time and time zone.. https://www.
+ drivendata.org/competitions/297/whats-up-docs Source grade B\; fee stated
+  as unknown.
 URL:https://www.drivendata.org/competitions/297/whats-up-docs
 TRANSP:TRANSPARENT
 END:VEVENT

@@ -16,9 +16,9 @@ DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Registration closes — 中国电子学会关于2026年第四季度
  高级会员评定的通知
-DESCRIPTION:Availability unknown. Date only · time and zone unspecified. h
- ttps://www.cie.org.cn/list_43/17108.html Source grade B\; fee stated as un
- known.
+DESCRIPTION:Availability unknown. Indexed by date only. Check the notice fo
+ r the time and time zone.. https://www.cie.org.cn/list_43/17108.html Sourc
+ e grade B\; fee stated as unknown.
 URL:https://www.cie.org.cn/list_43/17108.html
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -49,9 +49,9 @@ DTSTART;VALUE=DATE:20270222
 DTEND;VALUE=DATE:20270223
 SUMMARY:Unverified reminder removed — 关于公开征集2027年度第一
  批中国电子学会标准制修订项目提案的通知
-DESCRIPTION:Notice unavailable · historical dates only. Date only · time
-  and zone unspecified. https://www.cie.org.cn/list_43/17101.html Source gr
- ade B\; fee stated as unknown.
+DESCRIPTION:Notice unavailable · historical dates only. Indexed by date on
+ ly. Check the notice for the time and time zone.. https://www.cie.org.cn/l
+ ist_43/17101.html Source grade B\; fee stated as unknown.
 URL:https://www.cie.org.cn/list_43/17101.html
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -82,9 +82,10 @@ DTSTART;VALUE=DATE:20280403
 DTEND;VALUE=DATE:20280404
 SUMMARY:Submissions close — Competition: What's Up\, Docs? Document Summa
  rization with LLMs
-DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Date o
- nly · time and zone unspecified. https://www.drivendata.org/competitions/
- 297/whats-up-docs Source grade B\; fee stated as unknown.
+DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Indexe
+ d by date only. Check the notice for the time and time zone.. https://www.
+ drivendata.org/competitions/297/whats-up-docs Source grade B\; fee stated
+  as unknown.
 URL:https://www.drivendata.org/competitions/297/whats-up-docs
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -99,9 +100,10 @@ DTSTART;VALUE=DATE:20280703
 DTEND;VALUE=DATE:20280704
 SUMMARY:Submissions close — Competition: Flu Shot Learning: Predict H1N1
   and Seasonal Flu Vaccines
-DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Date o
- nly · time and zone unspecified. https://www.drivendata.org/competitions/
- 66/flu-shot-learning Source grade B\; fee stated as unknown.
+DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Indexe
+ d by date only. Check the notice for the time and time zone.. https://www.
+ drivendata.org/competitions/66/flu-shot-learning Source grade B\; fee stat
+ ed as unknown.
 URL:https://www.drivendata.org/competitions/66/flu-shot-learning
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -116,9 +118,10 @@ DTSTART;VALUE=DATE:20281002
 DTEND;VALUE=DATE:20281003
 SUMMARY:Submissions close — Competition: Richter's Predictor: Modeling Ea
  rthquake Damage
-DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Date o
- nly · time and zone unspecified. https://www.drivendata.org/competitions/
- 57/nepal-earthquake Source grade B\; fee stated as unknown.
+DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Indexe
+ d by date only. Check the notice for the time and time zone.. https://www.
+ drivendata.org/competitions/57/nepal-earthquake Source grade B\; fee state
+ d as unknown.
 URL:https://www.drivendata.org/competitions/57/nepal-earthquake
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -133,10 +136,10 @@ DTSTART;VALUE=DATE:20281002
 DTEND;VALUE=DATE:20281003
 SUMMARY:Submissions close — Competition: Conser-vision Practice Area: Ima
  ge Classification
-DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Date o
- nly · time and zone unspecified. https://www.drivendata.org/competitions/
- 87/competition-image-classification-wildlife-conservation Source grade B\;
-  fee stated as unknown.
+DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Indexe
+ d by date only. Check the notice for the time and time zone.. https://www.
+ drivendata.org/competitions/87/competition-image-classification-wildlife-c
+ onservation Source grade B\; fee stated as unknown.
 URL:https://www.drivendata.org/competitions/87/competition-image-classifica
  tion-wildlife-conservation
 TRANSP:TRANSPARENT
@@ -152,10 +155,10 @@ DTSTART;VALUE=DATE:20281002
 DTEND;VALUE=DATE:20281003
 SUMMARY:Submissions close — Competition: DengAI: Predicting Disease Sprea
  d
-DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Date o
- nly · time and zone unspecified. https://www.drivendata.org/competitions/
- 44/dengai-predicting-disease-spread Source grade B\; fee stated as unknown
- .
+DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Indexe
+ d by date only. Check the notice for the time and time zone.. https://www.
+ drivendata.org/competitions/44/dengai-predicting-disease-spread Source gra
+ de B\; fee stated as unknown.
 URL:https://www.drivendata.org/competitions/44/dengai-predicting-disease-sp
  read
 TRANSP:TRANSPARENT
@@ -171,10 +174,10 @@ DTSTART;VALUE=DATE:20281002
 DTEND;VALUE=DATE:20281003
 SUMMARY:Submissions close — Competition: Pump it Up: Data Mining the Wate
  r Table
-DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Date o
- nly · time and zone unspecified. https://www.drivendata.org/competitions/
- 7/pump-it-up-data-mining-the-water-table Source grade B\; fee stated as un
- known.
+DESCRIPTION:Deadline only · opening unconfirmed. Recheck at source. Indexe
+ d by date only. Check the notice for the time and time zone.. https://www.
+ drivendata.org/competitions/7/pump-it-up-data-mining-the-water-table Sourc
+ e grade B\; fee stated as unknown.
 URL:https://www.drivendata.org/competitions/7/pump-it-up-data-mining-the-wa
  ter-table
 TRANSP:TRANSPARENT
