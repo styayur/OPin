@@ -1,14 +1,14 @@
 {
   "dataset": "openopportunityindex",
   "schema_version": 1,
-  "dataset_version": "2026-12-30T16:54:44Z",
+  "dataset_version": "2027-01-01T05:51:28Z",
   "software_version": "0.10.1",
-  "generated_at": "2026-12-30T16:54:44Z",
+  "generated_at": "2027-01-01T05:51:28Z",
   "license": "NOASSERTION",
   "attribution": "Open Opportunity Index v0.10.1 — https://github.com/styayur/OPin",
   "counts": {
     "publishable": 87,
-    "open_or_upcoming": 32,
+    "open_or_upcoming": 29,
     "with_stated_deadline": 47,
     "sources": 11,
     "quarantined": 72,
@@ -17,10 +17,10 @@
     "organizers": 12,
     "exact_deadlines": 45,
     "eligibility": 24,
-    "open": 30,
+    "open": 27,
     "change_since_prior": {
       "publishable": 0,
-      "open_or_upcoming": 0,
+      "open_or_upcoming": -3,
       "with_stated_deadline": 0,
       "sources": 0,
       "quarantined": 0,
@@ -29,7 +29,7 @@
       "organizers": 0,
       "exact_deadlines": 0,
       "eligibility": 0,
-      "open": 0
+      "open": -3
     }
   },
   "status_semantics": "items.status is a search filter. See quality[id].availability for the evidence at generated_at. items.timezone is a source setting. Only dates[field].stated_timezone records a time zone from the notice.",
@@ -341,7 +341,7 @@
       "last_verified": "2026-12-20T11:02:26Z",
       "evidenced_fields": 6,
       "availability": {
-        "basis": "deadline_only",
+        "basis": "unknown",
         "verified_open": false,
         "within_interval": false,
         "refresh_due_at": "2026-12-21T11:02:26+00:00",
@@ -362,7 +362,7 @@
       "last_verified": "2026-12-20T11:02:30Z",
       "evidenced_fields": 5,
       "availability": {
-        "basis": "deadline_only",
+        "basis": "unknown",
         "verified_open": false,
         "within_interval": false,
         "refresh_due_at": "2026-12-21T11:02:30+00:00",
@@ -384,7 +384,7 @@
       "last_verified": "2026-12-20T11:01:39Z",
       "evidenced_fields": 5,
       "availability": {
-        "basis": "deadline_only",
+        "basis": "unknown",
         "verified_open": false,
         "within_interval": false,
         "refresh_due_at": "2026-12-21T11:01:39+00:00",
@@ -1068,7 +1068,7 @@
       "last_verified": null,
       "evidenced_fields": 5,
       "availability": {
-        "basis": "unknown",
+        "basis": "closed",
         "verified_open": false,
         "within_interval": false,
         "refresh_due_at": null,
@@ -3613,7 +3613,7 @@
         "source_id": "chinawriter",
         "type": "authorized_republisher"
       },
-      "status": "open",
+      "status": "closed",
       "submission_deadline": "2026-12-31",
       "summary": "chinawriter · literature · submission deadline 2026-12-31. Check eligibility and rights at the original source.",
       "timezone": "Asia/Shanghai",
@@ -3740,7 +3740,7 @@
         "source_id": "chinawriter",
         "type": "authorized_republisher"
       },
-      "status": "open",
+      "status": "closed",
       "submission_deadline": "2026-12-31",
       "summary": "chinawriter · literature · submission deadline 2026-12-31. Check eligibility and rights at the original source.",
       "timezone": "Asia/Shanghai",
@@ -3863,7 +3863,7 @@
         "source_id": "cie",
         "type": "organizer_official"
       },
-      "status": "open",
+      "status": "closed",
       "submission_deadline": null,
       "summary": "cie · other · registration deadline 2026-12-31. Check eligibility and rights at the original source.",
       "timezone": "Asia/Shanghai",
@@ -7436,7 +7436,7 @@
         "source_id": "chinawriter",
         "type": "authorized_republisher"
       },
-      "status": "unknown",
+      "status": "closed",
       "submission_deadline": null,
       "summary": "chinawriter · literature. Check eligibility and rights at the original source.",
       "timezone": "Asia/Shanghai",

@@ -200,3 +200,42 @@ def test_proofs_have_the_same_order_after_sorted_json_round_trip():
     row = kaust()
     decoded = type(row).model_validate_json(json.dumps(row.model_dump(), sort_keys=True))
     assert describe(row) == describe(decoded)
+
+
+def test_2027_response_specific_research_statement_and_optional_reference():
+    pages = summer_pages(summer.WHOI)
+    pages[1]["sha256"] = summer.WHOI_ADMISSIONS_2027
+    row = summer.whoi_record(pages)
+    doc = row.evidence["detail"]
+    assert doc["observed"] == pages[1]["observed"]
+    assert [(m["kind"], m["status"]) for m in doc["materials"]][-3:] == [
+        ("references", "required"),
+        ("other", "required"),
+        ("references", "optional"),
+    ]
+    extra = next(f for f in describe(row)["facts"] if "Five research" in f["value"])
+    assert extra["url"] == pages[1]["url"] and extra["expires"] == doc["expires"]
+    pages[1]["sha256"] = "e" * 64
+    changed = summer.whoi_record(pages)
+    assert len(changed.evidence["detail"]["materials"]) == len(doc["materials"]) - 2
+    assert changed.expires == row.expires
+
+
+def test_2027_material_anchors_refresh_independently():
+    url = summer.URLS[summer.WHOI][1]
+    terms = " ".join(summer.EDITION[url].values())
+    html = (
+        "<title>Admissions | Woods Hole Oceanographic Institution</title>"
+        f'<a href="{summer.PORTAL}">Apply</a> {terms} '
+        "Research statement questions - Short essay questions within the application "
+    )
+    extra = "you may submit the name of one additional recommender for a maximum of 3"
+    for questions, optional in [(4, True), (5, False), (5, True), (6, False)]:
+        stats = {}
+        body = html + " (200 words max) " * questions + (extra if optional else "")
+        rows = intake.project(summer.WHOI, body, stats=stats)
+        pages = summer_pages(summer.WHOI)
+        pages[1].update(rows=rows, **stats)
+        terms = summer.whoi_record(pages).evidence["detail"]["materials"]
+        assert any("Five research" in m["label"] for m in terms) == (questions == 5)
+        assert any(m["status"] == "optional" for m in terms) == optional

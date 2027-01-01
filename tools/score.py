@@ -56,6 +56,23 @@ def score(payload):
 
 
 def expected(status, item, payload):
+    if status == "unknown":
+        # A reviewed month or year has no public placeholder day. It can only
+        # move from unknown to closed after the entire local period has ended.
+        coarse = payload.get("coarse_dates", {}).get(item["id"], {})
+        for field in ("registration_deadline", "submission_deadline"):
+            if item.get(field):
+                break
+            if field not in coarse:
+                continue
+            precision = item["date_precision"].get(field)
+            pattern = {"month": "%Y-%m", "year": "%Y"}.get(precision)
+            period = coarse[field]
+            if not pattern or datetime.strptime(period, pattern).strftime(pattern) != period:
+                raise ValueError("Invalid coarse deadline")
+            now = datetime.fromisoformat(payload["generated_at"])
+            local = now.astimezone(ZoneInfo(item["timezone"] or "UTC"))
+            return "closed" if period < local.strftime(pattern) else "unknown"
     if status not in {"open", "upcoming"}:
         return status
     now = datetime.fromisoformat(payload["generated_at"])

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "dataset_version": "2026-12-30T16:54:44Z",
+  "dataset_version": "2027-01-01T05:51:28Z",
   "records": 87,
   "by_source": {
     "amgen": 3,
@@ -16,18 +16,18 @@
     "pku-iie": 1
   },
   "by_basis": {
-    "closed": 1,
-    "deadline_only": 25,
+    "closed": 2,
+    "deadline_only": 22,
     "declared_open": 2,
     "declared_rolling": 1,
     "ended": 39,
     "expired": 13,
     "scheduled": 3,
     "unavailable": 1,
-    "unknown": 1,
+    "unknown": 3,
     "upcoming": 1
   },
-  "active": 32,
+  "active": 29,
   "active_within_interval": 15,
   "verified_open": 2,
   "eligibility_notes": 24,

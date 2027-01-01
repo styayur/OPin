@@ -286,7 +286,7 @@ def project(key, body, *, stats=None):
     if key == tokyo.SOURCE:
         return tokyo.project(body)
     if key in summer.URLS:
-        return summer.page(key, body)
+        return summer.page(key, body, stats=stats)
     if key == details.KAUST:
         return details.kaust_page(body)
     if key in GUIDES:
