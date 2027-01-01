@@ -5,7 +5,7 @@
     <link>https://styayur.github.io/OPin/</link>
     <description>Public calls, competitions and funding — with the evidence attached.</description>
     <language>zh-CN,en</language>
-    <lastBuildDate>Wed, 30 Dec 2026 16:54:44 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 05:51:28 GMT</lastBuildDate>
     <item>
       <title>NMIT Hacks</title>
       <link>https://styayur.github.io/OPin/opportunity/mlh-d91c96b725576f4a/</link>
@@ -596,13 +596,13 @@
       <title>中国电子学会关于2026年第四季度高级会员评定的通知</title>
       <link>https://styayur.github.io/OPin/opportunity/cie-7828eddade8b2a32/</link>
       <guid isPermaLink="false">cie-7828eddade8b2a32</guid>
-      <description>Deadline only · opening unconfirmed. Recheck at source. Date only · time and zone unspecified. cie · other · registration deadline 2026-12-31. Check eligibility and rights at the original source.</description>
+      <description>Availability unknown. Date only · time and zone unspecified. cie · other · registration deadline 2026-12-31. Check eligibility and rights at the original source.</description>
       <opind:sourceId>cie</opind:sourceId>
       <opind:canonicalUrl>https://www.cie.org.cn/list_43/17108.html</opind:canonicalUrl>
       <opind:grade>B</opind:grade>
       <opind:updated>2026-12-18T07:34:52+00:00</opind:updated>
-      <opind:status>open</opind:status>
-      <opind:availability>deadline_only</opind:availability>
+      <opind:status>closed</opind:status>
+      <opind:availability>unknown</opind:availability>
       <opind:verifiedOpen>false</opind:verifiedOpen>
       <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
       <category>other</category>
@@ -830,13 +830,13 @@
       <title>第一届麒麟山文学大赛征稿启事</title>
       <link>https://styayur.github.io/OPin/opportunity/chinawriter-0878dd3023195393/</link>
       <guid isPermaLink="false">chinawriter-0878dd3023195393</guid>
-      <description>Deadline only · opening unconfirmed. Recheck at source. Date only · time and zone unspecified. chinawriter · literature · submission deadline 2026-12-31. Check eligibility and rights at the original source.</description>
+      <description>Availability unknown. Date only · time and zone unspecified. chinawriter · literature · submission deadline 2026-12-31. Check eligibility and rights at the original source.</description>
       <opind:sourceId>chinawriter</opind:sourceId>
       <opind:canonicalUrl>https://www.chinawriter.com.cn/n1/2026/0923/c403988-40804437.html</opind:canonicalUrl>
       <opind:grade>B</opind:grade>
       <opind:updated>2026-12-18T07:35:38+00:00</opind:updated>
-      <opind:status>open</opind:status>
-      <opind:availability>deadline_only</opind:availability>
+      <opind:status>closed</opind:status>
+      <opind:availability>unknown</opind:availability>
       <opind:verifiedOpen>false</opind:verifiedOpen>
       <pubDate>Wed, 23 Sep 2026 06:50:00 GMT</pubDate>
       <category>literature</category>
@@ -881,13 +881,13 @@
       <title>笔落惊风，文启新程：“中文写作大会”来了！</title>
       <link>https://styayur.github.io/OPin/opportunity/chinawriter-e6facdb04a4a4830/</link>
       <guid isPermaLink="false">chinawriter-e6facdb04a4a4830</guid>
-      <description>Deadline only · opening unconfirmed. Recheck at source. Date only · time and zone unspecified. chinawriter · literature · submission deadline 2026-12-31. Check eligibility and rights at the original source.</description>
+      <description>Availability unknown. Date only · time and zone unspecified. chinawriter · literature · submission deadline 2026-12-31. Check eligibility and rights at the original source.</description>
       <opind:sourceId>chinawriter</opind:sourceId>
       <opind:canonicalUrl>https://www.chinawriter.com.cn/n1/2026/0717/c403988-40762743.html</opind:canonicalUrl>
       <opind:grade>C</opind:grade>
       <opind:updated>2026-12-18T07:35:42+00:00</opind:updated>
-      <opind:status>open</opind:status>
-      <opind:availability>deadline_only</opind:availability>
+      <opind:status>closed</opind:status>
+      <opind:availability>unknown</opind:availability>
       <opind:verifiedOpen>false</opind:verifiedOpen>
       <pubDate>Fri, 17 Jul 2026 03:11:00 GMT</pubDate>
       <category>literature</category>
@@ -1000,13 +1000,13 @@
       <title>国家广播电视总局 中国作家协会关于开展“剧美中国”优秀剧本征集推荐活动的通知</title>
       <link>https://styayur.github.io/OPin/opportunity/chinawriter-fd015bcbf4ebe6f9/</link>
       <guid isPermaLink="false">chinawriter-fd015bcbf4ebe6f9</guid>
-      <description>Availability unknown. chinawriter · literature. Check eligibility and rights at the original source.</description>
+      <description>Closed. chinawriter · literature. Check eligibility and rights at the original source.</description>
       <opind:sourceId>chinawriter</opind:sourceId>
       <opind:canonicalUrl>https://www.chinawriter.com.cn/n1/2026/0410/c403988-40698949.html</opind:canonicalUrl>
       <opind:grade>B</opind:grade>
       <opind:updated>2026-12-18T07:34:21+00:00</opind:updated>
-      <opind:status>unknown</opind:status>
-      <opind:availability>unknown</opind:availability>
+      <opind:status>closed</opind:status>
+      <opind:availability>closed</opind:availability>
       <opind:verifiedOpen>false</opind:verifiedOpen>
       <pubDate>Fri, 10 Apr 2026 02:57:00 GMT</pubDate>
       <category>literature</category>

@@ -1063,7 +1063,7 @@
   let horizon;
   async function classicData(r, placeholder, proof) {
     try {
-      horizon ||= fetch("data/opportunities.json").then(response => {
+      horizon ||= fetch("data/opportunities.json",{cache:"no-cache"}).then(response => {
         if (!response.ok) throw Error();
         return response.json();
       });

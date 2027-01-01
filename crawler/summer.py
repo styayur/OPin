@@ -19,6 +19,10 @@ URLS = {
 # The admissions page embeds a static public application campaign link. Do not fetch
 # the login form, copy any cookies, or derive a URL from a user-provided identifier.
 PORTAL = "https://apply.whoi.edu/apply/?sr=62a67d75-da6d-4096-a44a-dc44ceb36e6d"
+# The initial projection retained only a subset of the admissions headings.
+# Additional facts independently checked in this exact 2027 response expire
+# with the same observation. A different page needs a fresh review.
+WHOI_ADMISSIONS_2027 = "3f150db21a075c92bb28ee783c7dea8f35cd23b99ac03419615a770c8eb8b424"
 EDITION = {
     BASE: {
         "open": "The application for Summer 2027 is now open! Apply by February 1.",
@@ -71,7 +75,7 @@ EDITION = {
 }
 
 
-def page(key, body):
+def page(key, body, *, stats=None):
     soup = BeautifulSoup(body, "lxml")
     text = words((soup.select_one("main") or soup) if key == HKU else soup)
     if STOP.search(text):
@@ -87,6 +91,22 @@ def page(key, body):
         if all(anchor in text for anchor in anchors.values()):
             if url == URLS[WHOI][1] and not soup.find("a", href=PORTAL):
                 raise ValueError("WHOI application route changed")
+            if url == URLS[WHOI][1] and stats is not None:
+                # Extra anchors travel inside the digest-bound page projection.
+                # The primary fields can still be replayed from older receipts.
+                header = "Research statement questions - Short essay questions within"
+                start = text.partition(header)[2]
+                if (
+                    start
+                    and start.partition("Questions can be directed to")[0].count("(200 words max)")
+                    == 5
+                ):
+                    stats["research_answers"] = {"questions": 5, "max_words": 200}
+                if (
+                    "you may submit the name of one additional recommender for a maximum of 3"
+                    in text
+                ):
+                    stats["optional_third_recommender"] = True
             return [dict(anchors=list(anchors))]
     raise ValueError("Summer terms or edition changed")
 
@@ -120,6 +140,15 @@ def whoi_record(pages):
             material("references", "Two recommendation letters"),
         ],
     )
+    reviewed = admissions["sha256"] == WHOI_ADMISSIONS_2027
+    if reviewed or admissions.get("research_answers") == {"questions": 5, "max_words": 200}:
+        proof["materials"].append(
+            material("other", "Five research statement responses, up to 200 words each")
+        )
+    if reviewed or admissions.get("optional_third_recommender") is True:
+        proof["materials"].append(
+            material("references", "Name a third recommender (three total at most)", "optional")
+        )
     support = detail(
         faq,
         "FAQs / Deadline, international applicants and stipend",
