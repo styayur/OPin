@@ -1,0 +1,62 @@
+name: Published page check
+on:
+  push:
+    branches: [verify/page-info-8ef3dbdc8]
+permissions: {}
+jobs:
+  browser:
+    if: github.repository_id == '1495135856' && github.actor_id == '324560549' && github.event.created
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - run: |
+          pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+          python - <<'PYCODE'
+          from playwright.sync_api import sync_playwright,expect
+          import hashlib
+          url='https://styayur.github.io/OPin/'
+          sha='8ef3dbdc8a04bf7ed593a3bf49cc4f0b49a5817b'
+          with sync_playwright() as pw:
+           b=pw.chromium.launch()
+           for width in [1280,375]:
+            p=b.new_page(viewport=dict(width=width,height=840),locale='zh-CN')
+            r=p.goto(url)
+            assert r.ok and hashlib.sha256(r.body()).hexdigest()=='b49220d031472ba379718d96fca822300062267ce852b4e80a707d4020519896'
+            p.set_default_timeout(30000)
+            retired='bjp-astro-5e229f6e67b2f9e1'
+            uid='chinawriter-cc7f8781f8f55493'
+            def visit(page):
+             res=p.goto(url+page)
+             assert res.ok
+             assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+            visit('opportunity/'+retired+'/')
+            expect(p.locator('main code')).to_have_text(retired)
+            expect(p.locator('main')).to_contain_text('活动是否取消，请向主办方确认')
+            expect(p.locator('main')).to_contain_text('Withdrawn from OPin')
+            expect(p.locator('main a')).to_have_attribute('href','../../index.html')
+            visit('opportunity/'+uid+'/?lang=zh-CN')
+            expect(p.locator('main h1')).to_contain_text('长城诗会')
+            expect(p.locator('article > table')).to_contain_text('奖金金额请查原公告')
+            p.locator('details summary').first.click()
+            expect(p.locator('article details')).to_contain_text('此条符合索引收录条件')
+            assert 'seen None' not in p.content()
+            btn=p.locator('button.save')
+            btn.click()
+            expect(btn).to_have_attribute('aria-pressed','true')
+            p.reload()
+            expect(btn).to_have_attribute('aria-pressed','true')
+            btn.click()
+            expect(btn).to_have_attribute('aria-pressed','false')
+            visit('classic.html?lang=en')
+            p.locator('#q').fill('长城诗会')
+            expect(p.locator('article.card:visible')).to_have_count(1)
+            expect(p.locator('article.card:visible')).to_contain_text('Check the original notice for the prize amount.')
+            assert 'Indexed by date only' in p.request.get(url+'feed.xml').text()
+            assert 'BEGIN:VEVENT' not in p.request.get(url+'opportunity/'+retired+'/calendar.ics').text()
+
+            assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+            print(width,sha,'PASS')
+            p.close()
+           b.close()
+          PYCODE
